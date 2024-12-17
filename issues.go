@@ -312,13 +312,13 @@ type ListProjectIssuesOptions struct {
 	AuthorID            *int             `url:"author_id,omitempty" json:"author_id,omitempty"`
 	AuthorUsername      *string          `url:"author_username,omitempty" json:"author_username,omitempty"`
 	NotAuthorUsername   *string          `url:"not[author_username],omitempty" json:"not[author_username],omitempty"`
-	NotAuthorID         *[]int           `url:"not[author_id],omitempty" json:"not[author_id],omitempty"`
+	NotAuthorID         *int             `url:"not[author_id],omitempty" json:"not[author_id],omitempty"`
 	AssigneeID          *AssigneeIDValue `url:"assignee_id,omitempty" json:"assignee_id,omitempty"`
-	NotAssigneeID       *[]int           `url:"not[assignee_id],omitempty" json:"not[assignee_id],omitempty"`
+	NotAssigneeID       *int             `url:"not[assignee_id],omitempty" json:"not[assignee_id],omitempty"`
 	AssigneeUsername    *string          `url:"assignee_username,omitempty" json:"assignee_username,omitempty"`
 	NotAssigneeUsername *string          `url:"not[assignee_username],omitempty" json:"not[assignee_username],omitempty"`
 	MyReactionEmoji     *string          `url:"my_reaction_emoji,omitempty" json:"my_reaction_emoji,omitempty"`
-	NotMyReactionEmoji  *[]string        `url:"not[my_reaction_emoji],omitempty" json:"not[my_reaction_emoji],omitempty"`
+	NotMyReactionEmoji  *string          `url:"not[my_reaction_emoji],omitempty" json:"not[my_reaction_emoji],omitempty"`
 	OrderBy             *string          `url:"order_by,omitempty" json:"order_by,omitempty"`
 	Sort                *string          `url:"sort,omitempty" json:"sort,omitempty"`
 	Search              *string          `url:"search,omitempty" json:"search,omitempty"`
