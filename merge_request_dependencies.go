@@ -109,7 +109,7 @@ func (m MergeRequestDependency) String() string {
 // GitLab API docs:
 // https://docs.gitlab.com/ee/api/merge_requests.html#create-a-merge-request-dependency
 type CreateMergeRequestDependencyOptions struct {
-	BlockingMergeRequestID int `url:"blocking_merge_request_id,omitempty" json:"blocking_merge_request_id,omitempty"`
+	BlockingMergeRequestID *int `url:"blocking_merge_request_id,omitempty" json:"blocking_merge_request_id,omitempty"`
 }
 
 // CreateMergeRequestDependency creates a new merge request dependency for a given
