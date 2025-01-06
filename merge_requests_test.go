@@ -511,12 +511,14 @@ func TestCreateMergeRequestDependency(t *testing.T) {
 	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
 		w.WriteHeader(http.StatusCreated)
+
+		fmt.Fprint(w, `[{"id": 1, "blocking_merge_request": {"iid":12}, "project_id": 7}]`)
 	})
 
 	opts := CreateMergeRequestDependencyOptions{
 		BlockingMergeRequestID: &blockingMergeRequest,
 	}
-	resp, err := client.MergeRequests.CreateMergeRequestDependency(project, mergeRequest, opts, nil)
+	dependencies, resp, err := client.MergeRequests.CreateMergeRequestDependency(project, mergeRequest, opts, nil)
 	if err != nil {
 		t.Errorf("MergeRequestDependencies.CreateMergeRequestDependency returned error: %v", err)
 	}
@@ -524,6 +526,19 @@ func TestCreateMergeRequestDependency(t *testing.T) {
 		if resp.StatusCode != http.StatusCreated {
 			t.Errorf("MergeRequestDependencies.CreateMergeRequestDependency = %v, want %v", resp.StatusCode, http.StatusCreated)
 		}
+	}
+
+	want := []MergeRequestDependency{
+		{
+			ID: 1,
+			BlockingMergeRequest: BlockingMergeRequest{
+				Iid: 12,
+			},
+			ProjectID: 7,
+		},
+	}
+	if !reflect.DeepEqual(want, dependencies) {
+		t.Fatalf("MergeRequestDependencies.GetMergeRequestDependencies returned %+v, want %+v", dependencies, want)
 	}
 }
 
