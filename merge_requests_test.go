@@ -505,7 +505,7 @@ func TestCreateMergeRequestDependency(t *testing.T) {
 	mux, client := setup(t)
 	const project = "12345"
 	const mergeRequest = 1
-	const blockingMergeRequest = 2
+	blockingMergeRequest := int(2)
 
 	path := fmt.Sprintf("/%sprojects/%s/merge_requests/%d/blocks", apiVersionPath, project, mergeRequest)
 	mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
@@ -514,7 +514,7 @@ func TestCreateMergeRequestDependency(t *testing.T) {
 	})
 
 	opts := CreateMergeRequestDependencyOptions{
-		BlockingMergeRequestID: blockingMergeRequest,
+		BlockingMergeRequestID: &blockingMergeRequest,
 	}
 	resp, err := client.MergeRequests.CreateMergeRequestDependency(project, mergeRequest, opts, nil)
 	if err != nil {
