@@ -48,6 +48,7 @@ type Environment struct {
 	ClusterAgent        *Agent      `json:"cluster_agent"`
 	KubernetesNamespace string      `json:"kubernetes_namespace"`
 	FluxResourcePath    string      `json:"flux_resource_path"`
+	AutoStopAt          *time.Time  `json:"auto_stop_at"`
 	AutoStopSetting     string      `json:"auto_stop_setting"`
 }
 

@@ -116,6 +116,7 @@ func TestGetEnvironment(t *testing.T) {
 			"state": "stopped",
 			"created_at": "2013-10-02T10:12:29Z",
 			"updated_at": "2013-12-02T10:12:29Z",
+			"auto_stop_at": "2025-01-25T15:08:29Z",
 			"cluster_agent": {
 				"id": 1,
 				"name": "agent-1",
@@ -144,6 +145,7 @@ func TestGetEnvironment(t *testing.T) {
 
 	createdAtWant, _ := time.Parse(timeLayout, "2013-10-02T10:12:29Z")
 	updatedAtWant, _ := time.Parse(timeLayout, "2013-12-02T10:12:29Z")
+	autoStopAtWant, _ := time.Parse(timeLayout, "2025-01-25T15:08:29Z")
 	want := &Environment{
 		ID:          1,
 		Name:        "review/fix-foo",
@@ -169,6 +171,7 @@ func TestGetEnvironment(t *testing.T) {
 		},
 		KubernetesNamespace: "flux-system",
 		FluxResourcePath:    "HelmRelease/flux-system",
+		AutoStopAt:          &autoStopAtWant,
 		AutoStopSetting:     "always",
 	}
 	if !reflect.DeepEqual(want, env) {
