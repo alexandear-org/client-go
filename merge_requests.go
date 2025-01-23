@@ -17,6 +17,7 @@
 package gitlab
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -531,6 +532,41 @@ func (s *MergeRequestsService) ListMergeRequestDiffs(pid interface{}, mergeReque
 	}
 
 	return m, resp, nil
+}
+
+// ListMergeRequestRawDiffsOptions represents the available ListMergeRequestRawDiffs()
+// options.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/ee/api/merge_requests.html#list-merge-request-raw-diffs
+type ListMergeRequestRawDiffsOptions struct {
+	ListOptions
+}
+
+// ListMergeRequestRawDiffs List raw diffs of the files changed in a merge request
+//
+// GitLab API docs:
+// https://docs.gitlab.com/ee/api/merge_requests.html#list-merge-request-raw-diffs
+func (s *MergeRequestsService) ListMergeRequestRawDiffs(pid interface{}, mergeRequest int, opt *ListMergeRequestRawDiffsOptions, options ...RequestOptionFunc) (string, *Response, error) {
+	project, err := parseID(pid)
+	if err != nil {
+		return "", nil, err
+	}
+	u := fmt.Sprintf("projects/%s/merge_requests/%d/raw_diffs", PathEscape(project), mergeRequest)
+
+	req, err := s.client.NewRequest(http.MethodGet, u, opt, options)
+	if err != nil {
+		return "", nil, err
+	}
+
+	rd := &bytes.Buffer{}
+
+	resp, err := s.client.Do(req, rd)
+	if err != nil {
+		return "", resp, err
+	}
+
+	return rd.String(), resp, nil
 }
 
 // GetMergeRequestParticipants gets a list of merge request participants.
