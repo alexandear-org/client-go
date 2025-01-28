@@ -534,7 +534,7 @@ func (s *MergeRequestsService) ListMergeRequestDiffs(pid interface{}, mergeReque
 	return m, resp, nil
 }
 
-// ListMergeRequestRawDiffsOptions represents the available ListMergeRequestRawDiffs()
+// ShowMergeRequestRawDiffsOptions represents the available ShowMergeRequestRawDiffs()
 // options.
 //
 // GitLab API docs:
