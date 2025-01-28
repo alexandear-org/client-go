@@ -446,21 +446,19 @@ func TestListMergeRequestDiffs(t *testing.T) {
 	}
 }
 
-func TestListMergeRequestRawDiffs(t *testing.T) {
+func TestShowMergeRequestRawDiffs(t *testing.T) {
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/projects/1/merge_requests/1/raw_diffs", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		mustWriteHTTPResponse(t, w, "testdata/list_merge_request_raw_diff.txt")
+		mustWriteHTTPResponse(t, w, "testdata/show_merge_request_raw_diff.txt")
 	})
 
-	opts := &ListMergeRequestRawDiffsOptions{
-		ListOptions: ListOptions{},
-	}
+	opts := &ShowMergeRequestRawDiffsOptions{}
 
-	rawDiff, _, err := client.MergeRequests.ListMergeRequestRawDiffs(1, 1, opts)
+	rawDiff, _, err := client.MergeRequests.ShowMergeRequestRawDiffs(1, 1, opts)
 	if err != nil {
-		t.Errorf("MergeRequests.ListMergeRequestRawDiffs returned error: %v", err)
+		t.Errorf("MergeRequests.ShowMergeRequestRawDiffs returned error: %v", err)
 	}
 
 	want := `diff --git a/also_testing b/also_testing
@@ -480,7 +478,7 @@ index c7c7da3..ce2cd85 100644
 +i'm a test :)
 `
 
-	require.Equal(t, want, rawDiff)
+	require.Equal(t, []byte(want), rawDiff)
 }
 
 func TestIntSliceOrString(t *testing.T) {
