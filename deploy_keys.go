@@ -66,7 +66,7 @@ type ProjectDeployKey struct {
 	Title             string     `json:"title"`
 	Key               string     `json:"key"`
 	Fingerprint       string     `json:"fingerprint"`
-	FingerprintSha256 string     `json:"fingerprint_sha256"`
+	FingerprintSHA256 string     `json:"fingerprint_sha256"`
 	CreatedAt         *time.Time `json:"created_at"`
 	CanPush           bool       `json:"can_push"`
 	ExpiresAt         *time.Time `json:"expires_at"`
