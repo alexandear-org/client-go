@@ -44,13 +44,13 @@ type BulkImportStartMigrationOptions struct {
 //
 // GitLab API docs: https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
 type BulkImportStartMigrationResponse struct {
-	ID          *int       `json:"id"`
-	Status      *string    `json:"status"`
-	SourceType  *string    `json:"source_type"`
-	SourceURL   *string    `json:"source_url"`
-	CreatedAt   *time.Time `json:"created_at"`
-	UpdatedAt   *time.Time `json:"updated_at"`
-	HasFailures *bool      `json:"has_failures"`
+	ID          int       `json:"id"`
+	Status      string    `json:"status"`
+	SourceType  string    `json:"source_type"`
+	SourceURL   string    `json:"source_url"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+	HasFailures bool      `json:"has_failures"`
 }
 
 // StartMigration starts a migration.

@@ -29,13 +29,13 @@ func TestBulkImportsService_StartMigration(t *testing.T) {
 		},
 	}
 	wantStartMigrationResponse := &BulkImportStartMigrationResponse{
-		ID:          Ptr(1337),
-		Status:      Ptr("created"),
-		SourceType:  Ptr("group_entity"),
-		SourceURL:   Ptr("https://source-gitlab-instance.example.com"),
-		CreatedAt:   Ptr(time.Date(2021, time.June, 18, 9, 45, 55, 358000000, time.UTC)),
-		UpdatedAt:   Ptr(time.Date(2021, time.June, 18, 9, 46, 27, 3000000, time.UTC)),
-		HasFailures: Ptr(false),
+		ID:          1337,
+		Status:      "created",
+		SourceType:  "group_entity",
+		SourceURL:   "https://source-gitlab-instance.example.com",
+		CreatedAt:   time.Date(2021, time.June, 18, 9, 45, 55, 358000000, time.UTC),
+		UpdatedAt:   time.Date(2021, time.June, 18, 9, 46, 27, 3000000, time.UTC),
+		HasFailures: false,
 	}
 	mux, client := setup(t)
 	mux.HandleFunc("/api/v4/bulk_imports", func(w http.ResponseWriter, r *http.Request) {
