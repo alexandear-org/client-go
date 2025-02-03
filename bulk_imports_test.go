@@ -12,12 +12,12 @@ import (
 )
 
 func TestBulkImportsService_StartMigration(t *testing.T) {
-	startMigrationOptions := &StartMigrationOptions{
-		Configuration: &StartMigrationConfiguration{
+	startMigrationOptions := &BulkImportStartMigrationOptions{
+		Configuration: &BulkImportStartMigrationConfiguration{
 			URL:         Ptr("https://source-gitlab-instance.example.com"),
 			AccessToken: Ptr("source-gitlab-instance-access-token"),
 		},
-		Entities: &[]*StartMigrationEntity{
+		Entities: &[]*BulkImportStartMigrationEntity{
 			{
 				SourceType:           Ptr("group_entity"),
 				SourceFullPath:       Ptr("gitlab-org/gitlab"),
@@ -28,7 +28,7 @@ func TestBulkImportsService_StartMigration(t *testing.T) {
 			},
 		},
 	}
-	wantStartMigrationResponse := &StartMigrationResponse{
+	wantStartMigrationResponse := &BulkImportStartMigrationResponse{
 		ID:          Ptr(1337),
 		Status:      Ptr("created"),
 		SourceType:  Ptr("group_entity"),

@@ -12,18 +12,18 @@ type BulkImportsService struct {
 	client *Client
 }
 
-// StartMigrationConfiguration represents the available configuration options to start a migration.
+// BulkImportStartMigrationConfiguration represents the available configuration options to start a migration.
 //
-// GitLab API docs:https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
-type StartMigrationConfiguration struct {
+// GitLab API docs: https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
+type BulkImportStartMigrationConfiguration struct {
 	URL         *string `json:"url,omitempty"`
 	AccessToken *string `json:"access_token,omitempty"`
 }
 
-// StartMigrationEntity represents the available entity options to start a migration.
+// BulkImportStartMigrationEntity represents the available entity options to start a migration.
 //
-// GitLab API docs:https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
-type StartMigrationEntity struct {
+// GitLab API docs: https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
+type BulkImportStartMigrationEntity struct {
 	SourceType           *string `json:"source_type,omitempty"`
 	SourceFullPath       *string `json:"source_full_path,omitempty"`
 	DestinationSlug      *string `json:"destination_slug,omitempty"`
@@ -32,18 +32,18 @@ type StartMigrationEntity struct {
 	MigrateMemberships   *bool   `json:"migrate_memberships,omitempty"`
 }
 
-// StartMigrationOptions represents the available start migration options.
+// BulkImportStartMigrationOptions represents the available start migration options.
 //
 // GitLab API docs: https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
-type StartMigrationOptions struct {
-	Configuration *StartMigrationConfiguration `json:"configuration,omitempty"`
-	Entities      *[]*StartMigrationEntity     `json:"entities,omitempty"`
+type BulkImportStartMigrationOptions struct {
+	Configuration *BulkImportStartMigrationConfiguration `json:"configuration,omitempty"`
+	Entities      *[]*BulkImportStartMigrationEntity     `json:"entities,omitempty"`
 }
 
-// StartMigrationResponse represents the start migration response.
+// BulkImportStartMigrationResponse represents the start migration response.
 //
 // GitLab API docs: https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
-type StartMigrationResponse struct {
+type BulkImportStartMigrationResponse struct {
 	ID          *int       `json:"id"`
 	Status      *string    `json:"status"`
 	SourceType  *string    `json:"source_type"`
@@ -56,13 +56,13 @@ type StartMigrationResponse struct {
 // StartMigration starts a migration.
 //
 // GitLab API docs: https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
-func (b *BulkImportsService) StartMigration(startMigrationOptions *StartMigrationOptions, options ...RequestOptionFunc) (*StartMigrationResponse, *Response, error) {
+func (b *BulkImportsService) StartMigration(startMigrationOptions *BulkImportStartMigrationOptions, options ...RequestOptionFunc) (*BulkImportStartMigrationResponse, *Response, error) {
 	request, err := b.client.NewRequest(http.MethodPost, "bulk_imports", startMigrationOptions, options)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	startMigrationResponse := new(StartMigrationResponse)
+	startMigrationResponse := new(BulkImportStartMigrationResponse)
 	response, err := b.client.Do(request, startMigrationResponse)
 	if err != nil {
 		return nil, response, err
