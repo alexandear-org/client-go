@@ -37,7 +37,7 @@ type BulkImportStartMigrationEntity struct {
 // GitLab API docs: https://docs.gitlab.com/ee/api/bulk_imports.html#start-a-new-group-or-project-migration
 type BulkImportStartMigrationOptions struct {
 	Configuration *BulkImportStartMigrationConfiguration `json:"configuration,omitempty"`
-	Entities      *[]*BulkImportStartMigrationEntity     `json:"entities,omitempty"`
+	Entities      []BulkImportStartMigrationEntity       `json:"entities,omitempty"`
 }
 
 // BulkImportStartMigrationResponse represents the start migration response.

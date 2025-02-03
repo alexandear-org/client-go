@@ -17,7 +17,7 @@ func TestBulkImportsService_StartMigration(t *testing.T) {
 			URL:         Ptr("https://source-gitlab-instance.example.com"),
 			AccessToken: Ptr("source-gitlab-instance-access-token"),
 		},
-		Entities: &[]*BulkImportStartMigrationEntity{
+		Entities: []BulkImportStartMigrationEntity{
 			{
 				SourceType:           Ptr("group_entity"),
 				SourceFullPath:       Ptr("gitlab-org/gitlab"),
