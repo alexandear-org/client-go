@@ -138,6 +138,25 @@ func (s *ProjectMirrorService) AddProjectMirror(pid interface{}, opt *AddProject
 	return pm, resp, nil
 }
 
+// ForceRunProjectMirror runs a forced update of the project mirror.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/ee/api/remote_mirrors.html#force-push-mirror-update
+func (s *ProjectMirrorService) ForceRunProjectMirror(pid interface{}, mirror int, options ...RequestOptionFunc) (*Response, error) {
+	project, err := parseID(pid)
+	if err != nil {
+		return nil, err
+	}
+	u := fmt.Sprintf("projects/%s/remote_mirrors/%d/sync", PathEscape(project), mirror)
+
+	req, err := s.client.NewRequest(http.MethodPost, u, nil, options)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
+}
+
 // EditProjectMirrorOptions contains the properties requires to edit
 // an existing project mirror.
 //
