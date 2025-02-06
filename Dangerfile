@@ -7,5 +7,5 @@ Gitlab::Dangerfiles.for_project(self) do |dangerfiles|
   dangerfiles.import_plugins
 
   # Import a defined set of danger rules
-  dangerfiles.import_dangerfiles(only: %w[changelog metadata type_label z_add_labels z_retry_link])
+  dangerfiles.import_dangerfiles(only: %w[simple_roulette changelog metadata type_label z_add_labels z_retry_link])
 end
