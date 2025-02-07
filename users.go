@@ -503,6 +503,7 @@ type SSHKey struct {
 	Key       string     `json:"key"`
 	CreatedAt *time.Time `json:"created_at"`
 	ExpiresAt *time.Time `json:"expires_at"`
+	UsageType string     `json:"usage_type"`
 }
 
 // ListSSHKeysOptions represents the available ListSSHKeys options.
