@@ -781,7 +781,6 @@ func TestShareGroupWithGroup(t *testing.T) {
 	var input ShareGroupWithGroupOptions
 	mux.HandleFunc("/api/v4/groups/1/share",
 		func(w http.ResponseWriter, r *http.Request) {
-
 			// Parse the options so we can test them
 			body, err := io.ReadAll(r.Body)
 			if err != nil {
