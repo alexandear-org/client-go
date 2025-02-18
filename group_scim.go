@@ -85,20 +85,20 @@ func (s *GroupSCIMService) GetSCIMIdentity(gid interface{}, uid string, options 
 	return identity, resp, nil
 }
 
-// UpdateExternUIDForSCIMIdentityOptions represent the request options for
-// updating a SCIM Identity's External UID.
+// UpdateSCIMIdentityOptions represent the request options for
+// updating a SCIM Identity.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/ee/api/scim.html#update-extern_uid-field-for-a-scim-identity
-type UpdateExternUIDForSCIMIdentityOptions struct {
+type UpdateSCIMIdentityOptions struct {
 	ExternUID *string `url:"extern_uid,omitempty" json:"extern_uid,omitempty"`
 }
 
-// UpdateExternUIDForSCIMIdentity updates the extern_uid for  a SCIM identity.
+// UpdateSCIMIdentity updates a SCIM identity.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/ee/api/scim.html#update-extern_uid-field-for-a-scim-identity
-func (s *GroupSCIMService) UpdateExternUIDForSCIMIdentity(gid interface{}, uid string, opt *UpdateExternUIDForSCIMIdentityOptions, options ...RequestOptionFunc) (*Response, error) {
+func (s *GroupSCIMService) UpdateSCIMIdentity(gid interface{}, uid string, opt *UpdateSCIMIdentityOptions, options ...RequestOptionFunc) (*Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
 		return nil, err
@@ -113,11 +113,11 @@ func (s *GroupSCIMService) UpdateExternUIDForSCIMIdentity(gid interface{}, uid s
 	return s.client.Do(req, nil)
 }
 
-// UpdateExternUIDForSCIMIdentity updates the extern_uid for  a SCIM identity.
+// DeleteSCIMIdentity deletes a SCIM identity.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/ee/api/scim.html#delete-a-single-scim-identity
-func (s *GroupSCIMService) DeleteSingleSCIMIdentity(gid interface{}, uid string, options ...RequestOptionFunc) (*Response, error) {
+func (s *GroupSCIMService) DeleteSCIMIdentity(gid interface{}, uid string, options ...RequestOptionFunc) (*Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
 		return nil, err
