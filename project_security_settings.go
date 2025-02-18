@@ -79,7 +79,7 @@ func (s *ProjectSecuritySettingsService) ListProjectSecuritySettings(pid interfa
 	return settings, resp, err
 }
 
-// GetProjectSecuritySettingsOptions represent the request options for updating
+// UpdateProjectSecuritySettingsOptions represent the request options for updating
 // the project security settings.
 //
 // GitLab API docs:
