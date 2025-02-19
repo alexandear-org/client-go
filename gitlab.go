@@ -156,6 +156,7 @@ type Client struct {
 	GroupProtectedEnvironments   *GroupProtectedEnvironmentsService
 	GroupReleases                *GroupReleasesService
 	GroupRepositoryStorageMove   *GroupRepositoryStorageMoveService
+	GroupSCIM                    *GroupSCIMService
 	GroupSecuritySettings        *GroupSecuritySettingsService
 	GroupSSHCertificates         *GroupSSHCertificatesService
 	GroupVariables               *GroupVariablesService
@@ -203,6 +204,7 @@ type Client struct {
 	ProjectMembers               *ProjectMembersService
 	ProjectMirrors               *ProjectMirrorService
 	ProjectRepositoryStorageMove *ProjectRepositoryStorageMoveService
+	ProjectSecuritySettings      *ProjectSecuritySettingsService
 	ProjectSnippets              *ProjectSnippetsService
 	ProjectTemplates             *ProjectTemplatesService
 	ProjectVariables             *ProjectVariablesService
@@ -399,6 +401,7 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.GroupProtectedEnvironments = &GroupProtectedEnvironmentsService{client: c}
 	c.GroupReleases = &GroupReleasesService{client: c}
 	c.GroupRepositoryStorageMove = &GroupRepositoryStorageMoveService{client: c}
+	c.GroupSCIM = &GroupSCIMService{client: c}
 	c.GroupSecuritySettings = &GroupSecuritySettingsService{client: c}
 	c.GroupSSHCertificates = &GroupSSHCertificatesService{client: c}
 	c.GroupVariables = &GroupVariablesService{client: c}
@@ -446,6 +449,7 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.ProjectMembers = &ProjectMembersService{client: c}
 	c.ProjectMirrors = &ProjectMirrorService{client: c}
 	c.ProjectRepositoryStorageMove = &ProjectRepositoryStorageMoveService{client: c}
+	c.ProjectSecuritySettings = &ProjectSecuritySettingsService{client: c}
 	c.ProjectSnippets = &ProjectSnippetsService{client: c}
 	c.ProjectTemplates = &ProjectTemplatesService{client: c}
 	c.ProjectVariables = &ProjectVariablesService{client: c}
