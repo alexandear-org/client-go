@@ -23,7 +23,7 @@ import (
 // releases related methods of the GitLab API.
 //
 // GitLab API docs:
-// https://docs.gitlab.com/ee/api/group_releases.html
+// https://docs.gitlab.com/api/group_releases.html
 type GroupReleasesService struct {
 	client *Client
 }
@@ -31,7 +31,7 @@ type GroupReleasesService struct {
 // GroupRelease represents a GitLab group release.
 //
 // GitLab API docs:
-// https://docs.gitlab.com/ee/api/group_releases.html
+// https://docs.gitlab.com/api/group_releases.html
 type GroupRelease struct {
 	Name            string              `json:"name"`
 	TagName         string              `json:"tag_name"`
@@ -48,7 +48,7 @@ type GroupRelease struct {
 // GroupReleaseAuthor represents a GitLab group release author.
 //
 // GitLab API docs:
-// https://docs.gitlab.com/ee/api/group_releases.html
+// https://docs.gitlab.com/api/group_releases.html
 type GroupReleaseAuthor struct {
 	ID        int    `json:"id"`
 	Username  string `json:"username"`
@@ -61,7 +61,7 @@ type GroupReleaseAuthor struct {
 // GroupReleaseCommit represents a GitLab group release commit.
 //
 // GitLab API docs:
-// https://docs.gitlab.com/ee/api/group_releases.html
+// https://docs.gitlab.com/api/group_releases.html
 type GroupReleaseCommit struct {
 	ID             string     `json:"id"`
 	ShortID        string     `json:"short_id"`
@@ -81,7 +81,7 @@ type GroupReleaseCommit struct {
 // ListGroupReleasesOptions represents the available ListGroupReleases() options.
 //
 // GitLab API docs:
-// https://docs.gitlab.com/ee/api/group_releases.html#list-group-releases
+// https://docs.gitlab.com/api/group_releases.html#list-group-releases
 type ListGroupReleasesOptions struct {
 	ListOptions
 	Simple *bool `url:"simple,omitempty" json:"simple,omitempty"`
@@ -90,7 +90,7 @@ type ListGroupReleasesOptions struct {
 // ListGroupReleases gets a list of releases for a group.
 //
 // GitLab API docs:
-// https://docs.gitlab.com/ee/api/group_releases.html#list-group-releases
+// https://docs.gitlab.com/api/group_releases.html#list-group-releases
 func (s *GroupReleasesService) ListGroupReleases(gid interface{}, opts *ListGroupReleasesOptions, options ...RequestOptionFunc) ([]*GroupRelease, *Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
