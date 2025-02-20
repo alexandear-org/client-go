@@ -261,6 +261,18 @@ func TestProjectMembersService_AddProjectMember(t *testing.T) {
 	require.NotNil(t, resp)
 	require.Equal(t, want, pm)
 
+	pm, resp, err = client.ProjectMembers.AddProjectMember(
+		1,
+		&AddProjectMemberOptions{
+			Username: "venkatesh_thalluri",
+			AccessLevel: 30,
+		},
+		nil,
+	)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	require.Equal(t, want, pm)
+
 	pm, resp, err = client.ProjectMembers.AddProjectMember(1.01, nil, nil)
 	require.EqualError(t, err, "invalid ID type 1.01, the ID must be an int or a string")
 	require.Nil(t, resp)
