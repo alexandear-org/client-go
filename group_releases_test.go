@@ -22,14 +22,6 @@ func TestGroupReleases_ListGroupReleases(t *testing.T) {
 				"description": "describing things",
 				"created_at": "2022-01-10T15:23:15.529Z",
 				"released_at": "2022-01-10T15:23:15.529Z",
-				"author": {
-					"id": 1,
-					"username": "root",
-					"name": "Administrator",
-					"state": "active",
-					"avatar_url": "https://www.gravatar.com/avatar/e64c7d89f26bd1972efa854d13d7dd61?s=80&d=identicon",
-					"web_url": "https://gitlab.com/root"
-				},
 				"commit": {
 					"id": "e8cbb845ae5a53a2fef2938cf63cf82efc10d993",
 					"short_id": "e8cbb845",
@@ -54,21 +46,13 @@ func TestGroupReleases_ListGroupReleases(t *testing.T) {
 
 	createdAt := time.Date(2022, time.January, 10, 15, 23, 15, 529000000, time.UTC)
 
-	want := []*GroupRelease{{
+	want := []*Release{{
 		Name:        "standard release",
 		TagName:     "releasetag",
 		Description: "describing things",
 		CreatedAt:   &createdAt,
 		ReleasedAt:  &createdAt,
-		Author: &GroupReleaseAuthor{
-			ID:        1,
-			Username:  "root",
-			Name:      "Administrator",
-			State:     "active",
-			AvatarURL: "https://www.gravatar.com/avatar/e64c7d89f26bd1972efa854d13d7dd61?s=80&d=identicon",
-			WebURL:    "https://gitlab.com/root",
-		},
-		Commit: &GroupReleaseCommit{
+		Commit: Commit{
 			ID:             "e8cbb845ae5a53a2fef2938cf63cf82efc10d993",
 			ShortID:        "e8cbb845",
 			CreatedAt:      &createdAt,

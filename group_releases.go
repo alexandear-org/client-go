@@ -16,7 +16,6 @@ package gitlab
 import (
 	"fmt"
 	"net/http"
-	"time"
 )
 
 // GroupReleasesService handles communication with the group
@@ -26,56 +25,6 @@ import (
 // https://docs.gitlab.com/api/group_releases.html
 type GroupReleasesService struct {
 	client *Client
-}
-
-// GroupRelease represents a GitLab group release.
-//
-// GitLab API docs:
-// https://docs.gitlab.com/api/group_releases.html
-type GroupRelease struct {
-	Name            string              `json:"name"`
-	TagName         string              `json:"tag_name"`
-	Description     string              `json:"description"`
-	CreatedAt       *time.Time          `json:"created_at"`
-	ReleasedAt      *time.Time          `json:"released_at"`
-	Author          *GroupReleaseAuthor `json:"author"`
-	Commit          *GroupReleaseCommit `json:"commit"`
-	UpcomingRelease bool                `json:"upcoming_release"`
-	CommitPath      string              `json:"commit_path"`
-	TagPath         string              `json:"tag_path"`
-}
-
-// GroupReleaseAuthor represents a GitLab group release author.
-//
-// GitLab API docs:
-// https://docs.gitlab.com/api/group_releases.html
-type GroupReleaseAuthor struct {
-	ID        int    `json:"id"`
-	Username  string `json:"username"`
-	Name      string `json:"name"`
-	State     string `json:"state"`
-	AvatarURL string `json:"avatar_url"`
-	WebURL    string `json:"web_url"`
-}
-
-// GroupReleaseCommit represents a GitLab group release commit.
-//
-// GitLab API docs:
-// https://docs.gitlab.com/api/group_releases.html
-type GroupReleaseCommit struct {
-	ID             string     `json:"id"`
-	ShortID        string     `json:"short_id"`
-	CreatedAt      *time.Time `json:"created_at"`
-	ParentIDs      []string   `json:"parent_ids"`
-	Title          string     `json:"title"`
-	Message        string     `json:"message"`
-	AuthorName     string     `json:"author_name"`
-	AuthorEmail    string     `json:"author_email"`
-	AuthoredDate   *time.Time `json:"authored_date"`
-	CommitterName  string     `json:"committer_name"`
-	CommitterEmail string     `json:"committer_email"`
-	CommittedDate  *time.Time `json:"committed_date"`
-	WebURL         string     `json:"web_url"`
 }
 
 // ListGroupReleasesOptions represents the available ListGroupReleases() options.
@@ -91,7 +40,7 @@ type ListGroupReleasesOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_releases.html#list-group-releases
-func (s *GroupReleasesService) ListGroupReleases(gid interface{}, opts *ListGroupReleasesOptions, options ...RequestOptionFunc) ([]*GroupRelease, *Response, error) {
+func (s *GroupReleasesService) ListGroupReleases(gid interface{}, opts *ListGroupReleasesOptions, options ...RequestOptionFunc) ([]*Release, *Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
 		return nil, nil, err
@@ -103,7 +52,7 @@ func (s *GroupReleasesService) ListGroupReleases(gid interface{}, opts *ListGrou
 		return nil, nil, err
 	}
 
-	var releases []*GroupRelease
+	var releases []*Release
 	resp, err := s.client.Do(req, &releases)
 	if err != nil {
 		return nil, resp, err
