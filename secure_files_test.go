@@ -1,6 +1,7 @@
 package gitlab
 
 import (
+	"bytes"
 	"fmt"
 	"net/http"
 	"strings"
@@ -181,12 +182,13 @@ func TestSecureFiles_DownloadSecureFile(t *testing.T) {
 		`))
 	})
 
-	want := []byte("bar = baz")
+	var want bytes.Buffer
+	want.Write([]byte("bar = baz"))
 
 	bytes, resp, err := client.SecureFiles.DownloadSecureFile(1, 2)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
-	assert.Equal(t, want, bytes)
+	assert.Equal(t, &want, bytes)
 }
 
 func TestSecureFiles_RemoveSecureFile(t *testing.T) {

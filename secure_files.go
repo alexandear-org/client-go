@@ -171,7 +171,7 @@ func (s SecureFilesService) CreateSecureFile(pid interface{}, content io.Reader,
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/secure_files/#download-secure-file
-func (s SecureFilesService) DownloadSecureFile(pid interface{}, id int, options ...RequestOptionFunc) ([]byte, *Response, error) {
+func (s SecureFilesService) DownloadSecureFile(pid interface{}, id int, options ...RequestOptionFunc) (io.Reader, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -189,7 +189,7 @@ func (s SecureFilesService) DownloadSecureFile(pid interface{}, id int, options 
 		return nil, resp, err
 	}
 
-	return file.Bytes(), resp, err
+	return &file, resp, err
 }
 
 // RemoveSecureFile removes a project's secure file.
