@@ -178,7 +178,6 @@ func (s *NotesService) GetIssueNote(pid interface{}, issue, note int, options ..
 // https://docs.gitlab.com/api/notes/#create-new-issue-note
 type CreateIssueNoteOptions struct {
 	Body      *string    `url:"body,omitempty" json:"body,omitempty"`
-	Internal  *bool      `url:"internal,omitempty" json:"internal,omitempty"`
 	CreatedAt *time.Time `url:"created_at,omitempty" json:"created_at,omitempty"`
 	Internal  *bool      `url:"internal,omitempty" json:"internal,omitempty"`
 }
@@ -329,7 +328,6 @@ func (s *NotesService) GetSnippetNote(pid interface{}, snippet, note int, option
 // https://docs.gitlab.com/api/notes/#create-new-snippet-note
 type CreateSnippetNoteOptions struct {
 	Body      *string    `url:"body,omitempty" json:"body,omitempty"`
-	Internal  *bool      `url:"internal,omitempty" json:"internal,omitempty"`
 	CreatedAt *time.Time `url:"created_at,omitempty" json:"created_at,omitempty"`
 }
 
