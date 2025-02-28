@@ -51,26 +51,30 @@ func TestListProjectAccessTokens(t *testing.T) {
 
 	want := []*ProjectAccessToken{
 		{
-			ID:          1876,
+			PersonalAccessToken: PersonalAccessToken{
+				ID:          1876,
+				Name:        "token 10",
+				Description: "Describe token 10",
+				Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
+				CreatedAt:   &time1,
+				LastUsedAt:  &time3,
+				Revoked:     false,
+			},
 			UserID:      2453,
-			Name:        "token 10",
-			Description: "Describe token 10",
-			Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
-			CreatedAt:   &time1,
-			LastUsedAt:  &time3,
 			Active:      true,
-			Revoked:     false,
 			AccessLevel: AccessLevelValue(40),
 		},
 		{
-			ID:          1877,
+			PersonalAccessToken: PersonalAccessToken{
+				ID:          1877,
+				Name:        "token 8",
+				Description: "Describe token 8",
+				Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
+				CreatedAt:   &time2,
+				Revoked:     false,
+			},
 			UserID:      2456,
-			Name:        "token 8",
-			Description: "Describe token 8",
-			Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
-			CreatedAt:   &time2,
 			Active:      true,
-			Revoked:     false,
 			AccessLevel: AccessLevelValue(30),
 		},
 	}
@@ -99,14 +103,16 @@ func TestGetProjectAccessToken(t *testing.T) {
 	}
 
 	want := &ProjectAccessToken{
-		ID:          1,
+		PersonalAccessToken: PersonalAccessToken{
+			ID:          1,
+			Name:        "token 10",
+			Description: "Describe token 10",
+			Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
+			CreatedAt:   &createdAt,
+			Revoked:     false,
+		},
 		UserID:      2453,
-		Name:        "token 10",
-		Description: "Describe token 10",
-		Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
-		CreatedAt:   &createdAt,
 		Active:      true,
-		Revoked:     false,
 		AccessLevel: AccessLevelValue(40),
 	}
 
@@ -133,16 +139,18 @@ func TestCreateProjectAccessToken(t *testing.T) {
 		t.Errorf("ProjectAccessTokens.CreateProjectAccessToken returned error: %v", err)
 	}
 	want := &ProjectAccessToken{
-		ID:          1876,
+		PersonalAccessToken: PersonalAccessToken{
+			ID:          1876,
+			Name:        "token 10",
+			Description: "Describe token 10",
+			Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
+			CreatedAt:   &time1,
+			Revoked:     false,
+			Token:       "2UsevZE1x1ZdFZW4MNzH",
+			ExpiresAt:   nil,
+		},
 		UserID:      2453,
-		Name:        "token 10",
-		Description: "Describe token 10",
-		Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
-		ExpiresAt:   nil,
-		CreatedAt:   &time1,
 		Active:      true,
-		Revoked:     false,
-		Token:       "2UsevZE1x1ZdFZW4MNzH",
 		AccessLevel: AccessLevelValue(40),
 	}
 
@@ -167,17 +175,19 @@ func TestRotateProjectAccessToken(t *testing.T) {
 	}
 
 	want := &ProjectAccessToken{
-		ID:          42,
+		PersonalAccessToken: PersonalAccessToken{
+			ID:          42,
+			Name:        "Rotated Token",
+			Description: "Describe rotated token",
+			Scopes:      []string{"api"},
+			ExpiresAt:   &expiration,
+			CreatedAt:   &createdAt,
+			Revoked:     false,
+			Token:       "s3cr3t",
+		},
 		UserID:      1337,
-		Name:        "Rotated Token",
-		Description: "Describe rotated token",
-		Scopes:      []string{"api"},
-		ExpiresAt:   &expiration,
-		CreatedAt:   &createdAt,
 		Active:      true,
-		Revoked:     false,
 		AccessLevel: AccessLevelValue(30),
-		Token:       "s3cr3t",
 	}
 
 	if !reflect.DeepEqual(want, rotatedToken) {
