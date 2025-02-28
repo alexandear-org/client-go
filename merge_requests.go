@@ -98,60 +98,14 @@ func (m BasicMergeRequest) String() string {
 //
 // GitLab API docs: https://docs.gitlab.com/ee/api/merge_requests.html
 type MergeRequest struct {
-	ID                        int              `json:"id"`
-	IID                       int              `json:"iid"`
-	TargetBranch              string           `json:"target_branch"`
-	SourceBranch              string           `json:"source_branch"`
-	ProjectID                 int              `json:"project_id"`
-	Title                     string           `json:"title"`
-	State                     string           `json:"state"`
-	Imported                  bool             `json:"imported"`
-	ImportedFrom              string           `json:"imported_from"`
-	CreatedAt                 *time.Time       `json:"created_at"`
-	UpdatedAt                 *time.Time       `json:"updated_at"`
-	Upvotes                   int              `json:"upvotes"`
-	Downvotes                 int              `json:"downvotes"`
-	Author                    *BasicUser       `json:"author"`
-	Assignee                  *BasicUser       `json:"assignee"`
-	Assignees                 []*BasicUser     `json:"assignees"`
-	Reviewers                 []*BasicUser     `json:"reviewers"`
-	SourceProjectID           int              `json:"source_project_id"`
-	TargetProjectID           int              `json:"target_project_id"`
-	Labels                    Labels           `json:"labels"`
-	LabelDetails              []*LabelDetails  `json:"label_details"`
-	Description               string           `json:"description"`
-	Draft                     bool             `json:"draft"`
-	WorkInProgress            bool             `json:"work_in_progress"`
-	Milestone                 *Milestone       `json:"milestone"`
-	MergeWhenPipelineSucceeds bool             `json:"merge_when_pipeline_succeeds"`
-	DetailedMergeStatus       string           `json:"detailed_merge_status"`
-	MergeError                string           `json:"merge_error"`
-	MergedBy                  *BasicUser       `json:"merged_by"`
-	MergeUser                 *BasicUser       `json:"merge_user"`
-	MergedAt                  *time.Time       `json:"merged_at"`
-	MergeAfter                *time.Time       `json:"merge_after"`
-	PreparedAt                *time.Time       `json:"prepared_at"`
-	ClosedBy                  *BasicUser       `json:"closed_by"`
-	ClosedAt                  *time.Time       `json:"closed_at"`
-	Subscribed                bool             `json:"subscribed"`
-	SHA                       string           `json:"sha"`
-	MergeCommitSHA            string           `json:"merge_commit_sha"`
-	SquashCommitSHA           string           `json:"squash_commit_sha"`
-	UserNotesCount            int              `json:"user_notes_count"`
-	ChangesCount              string           `json:"changes_count"`
-	ShouldRemoveSourceBranch  bool             `json:"should_remove_source_branch"`
-	ForceRemoveSourceBranch   bool             `json:"force_remove_source_branch"`
-	AllowCollaboration        bool             `json:"allow_collaboration"`
-	AllowMaintainerToPush     bool             `json:"allow_maintainer_to_push"`
-	WebURL                    string           `json:"web_url"`
-	References                *IssueReferences `json:"references"`
-	DiscussionLocked          bool             `json:"discussion_locked"`
-	User                      struct {
+	BasicMergeRequest
+	WorkInProgress bool   `json:"work_in_progress"`
+	MergeError     string `json:"merge_error"`
+	Subscribed     bool   `json:"subscribed"`
+	ChangesCount   string `json:"changes_count"`
+	User           struct {
 		CanMerge bool `json:"can_merge"`
 	} `json:"user"`
-	TimeStats                   *TimeStats    `json:"time_stats"`
-	Squash                      bool          `json:"squash"`
-	SquashOnMerge               bool          `json:"squash_on_merge"`
 	LatestBuildStartedAt        *time.Time    `json:"latest_build_started_at"`
 	LatestBuildFinishedAt       *time.Time    `json:"latest_build_finished_at"`
 	FirstDeployedToProductionAt *time.Time    `json:"first_deployed_to_production_at"`
@@ -162,12 +116,9 @@ type MergeRequest struct {
 		HeadSha  string `json:"head_sha"`
 		StartSha string `json:"start_sha"`
 	} `json:"diff_refs"`
-	RebaseInProgress            bool                   `json:"rebase_in_progress"`
-	DivergedCommitsCount        int                    `json:"diverged_commits_count"`
-	FirstContribution           bool                   `json:"first_contribution"`
-	TaskCompletionStatus        *TasksCompletionStatus `json:"task_completion_status"`
-	HasConflicts                bool                   `json:"has_conflicts"`
-	BlockingDiscussionsResolved bool                   `json:"blocking_discussions_resolved"`
+	RebaseInProgress     bool `json:"rebase_in_progress"`
+	DivergedCommitsCount int  `json:"diverged_commits_count"`
+	FirstContribution    bool `json:"first_contribution"`
 }
 
 func (m MergeRequest) String() string {
