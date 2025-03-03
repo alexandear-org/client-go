@@ -52,8 +52,6 @@ type PersonalAccessToken struct {
 // is why it's not exported.
 type resourceAccessToken struct {
 	PersonalAccessToken
-	UserID      int              `json:"user_id"`
-	Active      bool             `json:"active"`
 	AccessLevel AccessLevelValue `json:"access_level"`
 }
 

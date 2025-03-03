@@ -53,6 +53,8 @@ func TestListGroupAccessTokens(t *testing.T) {
 		{
 			PersonalAccessToken: PersonalAccessToken{
 				ID:          1876,
+				UserID:      2453,
+				Active:      true,
 				Name:        "token 10",
 				Description: "Describe token 10",
 				Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
@@ -60,21 +62,19 @@ func TestListGroupAccessTokens(t *testing.T) {
 				LastUsedAt:  &time3,
 				Revoked:     false,
 			},
-			UserID:      2453,
-			Active:      true,
 			AccessLevel: AccessLevelValue(40),
 		},
 		{
 			PersonalAccessToken: PersonalAccessToken{
 				ID:          1877,
+				UserID:      2456,
+				Active:      true,
 				Name:        "token 8",
 				Description: "Describe token 8",
 				Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
 				CreatedAt:   &time2,
 				Revoked:     false,
 			},
-			UserID:      2456,
-			Active:      true,
 			AccessLevel: AccessLevelValue(30),
 		},
 	}
@@ -105,14 +105,14 @@ func TestGetGroupAccessToken(t *testing.T) {
 	want := &GroupAccessToken{
 		PersonalAccessToken: PersonalAccessToken{
 			ID:          1,
+			UserID:      2453,
+			Active:      true,
 			Name:        "token 10",
 			Description: "Describe token 10",
 			Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
 			CreatedAt:   &createdAt,
 			Revoked:     false,
 		},
-		UserID:      2453,
-		Active:      true,
 		AccessLevel: AccessLevelValue(40),
 	}
 
@@ -141,6 +141,8 @@ func TestCreateGroupAccessToken(t *testing.T) {
 	want := &GroupAccessToken{
 		PersonalAccessToken: PersonalAccessToken{
 			ID:          1876,
+			UserID:      2453,
+			Active:      true,
 			Name:        "token 10",
 			Description: "Describe token 10",
 			Scopes:      []string{"api", "read_api", "read_repository", "write_repository"},
@@ -149,8 +151,6 @@ func TestCreateGroupAccessToken(t *testing.T) {
 			Token:       "2UsevZE1x1ZdFZW4MNzH",
 			ExpiresAt:   nil,
 		},
-		UserID:      2453,
-		Active:      true,
 		AccessLevel: AccessLevelValue(40),
 	}
 
@@ -177,6 +177,8 @@ func TestRotateGroupAccessToken(t *testing.T) {
 	want := &GroupAccessToken{
 		PersonalAccessToken: PersonalAccessToken{
 			ID:          42,
+			UserID:      1337,
+			Active:      true,
 			Name:        "Rotated Token",
 			Description: "Describe rotated token",
 			Scopes:      []string{"api"},
@@ -185,8 +187,6 @@ func TestRotateGroupAccessToken(t *testing.T) {
 			Revoked:     false,
 			Token:       "s3cr3t",
 		},
-		UserID:      1337,
-		Active:      true,
 		AccessLevel: AccessLevelValue(30),
 	}
 
