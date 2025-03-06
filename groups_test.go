@@ -751,7 +751,7 @@ func TestAddGroupSAMLLinkCustomRole(t *testing.T) {
 }
 
 func TestGroupsService_ListGroupSharedProjects(t *testing.T) {
-	mux, client, teardown := setup()
+	mux, client, teardown := setup(t)
 	defer teardown()
 
 	mux.HandleFunc("/api/v4/groups/1/projects/shared", func(w http.ResponseWriter, r *http.Request) {
