@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"reflect"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 )
@@ -751,8 +752,7 @@ func TestAddGroupSAMLLinkCustomRole(t *testing.T) {
 }
 
 func TestGroupsService_ListGroupSharedProjects(t *testing.T) {
-	mux, client, teardown := setup(t)
-	defer teardown()
+	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/groups/1/projects/shared", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
@@ -779,7 +779,7 @@ func TestGroupsService_ListGroupSharedProjects(t *testing.T) {
 		]`)
 	})
 
-	opt := &ListGroupProjectsOptions{ListOptions: ListOptions{Page: 2, PerPage: 3}}
+	opt := &ListGroupSharedProjectsOptions{ListOptions: ListOptions{Page: 2, PerPage: 3}}
 	projects, _, err := client.Groups.ListGroupSharedProjects(1, opt)
 	if err != nil {
 		t.Errorf("Groups.ListGroupSharedProjects returned error: %v", err)

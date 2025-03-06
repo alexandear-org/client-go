@@ -927,7 +927,7 @@ func (s *GroupsService) ListGroupSharedProjects(gid interface{}, opt *ListGroupS
 	if err != nil {
 		return nil, nil, err
 	}
-	u := fmt.Sprintf("groups/%s/projects/shared", pathEscape(group))
+	u := fmt.Sprintf("groups/%s/projects/shared", PathEscape(group))
 
 	req, err := s.client.NewRequest(http.MethodGet, u, opt, options)
 	if err != nil {
