@@ -9,147 +9,147 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// func TestServicePingService_GetServicePingData(t *testing.T) {
-// 	mux, client := setup(t)
-//
-// 	mux.HandleFunc("/api/v4/usage_data/service_ping", func(w http.ResponseWriter, r *http.Request) {
-// 		testMethod(t, r, http.MethodGet)
-// 		fmt.Fprint(w, `{
-// 			"recorded_at": "2024-01-15T23:33:50.387Z",
-// 			"license": {},
-// 			"counts": {
-// 				"assignee_lists": 0,
-// 				"ci_builds": 463,
-// 				"ci_external_pipelines": 0
-// 			}
-// 		}`)
-// 	})
-//
-// 	sp, _, err := client.ServicePing.GetServicePingData()
-// 	require.NoError(t, err)
-//
-// 	want := &ServicePingData{
-// 		RecordedAt: "2024-01-15T23:33:50.387Z",
-// 		License:    map[string]string{},
-// 		Counts: map[string]int{
-// 			"assignee_lists":        int(0),
-// 			"ci_builds":             int(463),
-// 			"ci_external_pipelines": int(0),
-// 		},
-// 	}
-// 	require.Equal(t, want, sp)
-// }
+func TestServicePingService_GetServicePingData(t *testing.T) {
+	mux, client := setup(t)
 
-// func TestServicePingService_GetMetricDefinitions(t *testing.T) {
-// 	mux, client := setup(t)
-//
-// 	expectedYAML := `---
-// - key_path: redis_hll_counters.search.i_search_paid_monthly
-//   description: Calculated unique users to perform a search with a paid license enabled
-//     by month
-//   product_group: global_search
-//   value_type: number
-//   status: active
-//   time_frame: 28d
-//   data_source: redis_hll
-//   tier:
-//   - premium
-//   - ultimate
-// `
-//
-// 	mux.HandleFunc("/api/v4/usage_data/metric_definitions", func(w http.ResponseWriter, r *http.Request) {
-// 		testMethod(t, r, http.MethodGet)
-// 		w.Header().Set("Content-Type", "text/yaml")
-// 		fmt.Fprint(w, expectedYAML)
-// 	})
-//
-// 	yaml, _, err := client.ServicePing.GetMetricDefinitions()
-// 	require.NoError(t, err)
-// 	require.Equal(t, expectedYAML, yaml)
-// }
+	mux.HandleFunc("/api/v4/usage_data/service_ping", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		fmt.Fprint(w, `{
+			"recorded_at": "2024-01-15T23:33:50.387Z",
+			"license": {},
+			"counts": {
+				"assignee_lists": 0,
+				"ci_builds": 463,
+				"ci_external_pipelines": 0
+			}
+		}`)
+	})
 
-// func TestServicePingService_GetServicePingQueries(t *testing.T) {
-// 	mux, client := setup(t)
-//
-// 	mux.HandleFunc("/api/v4/usage_data/queries", func(w http.ResponseWriter, r *http.Request) {
-// 		testMethod(t, r, http.MethodGet)
-// 		fmt.Fprint(w, `{
-// 			"recorded_at": "2021-03-23T06:31:21.267Z",
-// 			"uuid": "123",
-// 			"hostname": "localhost",
-// 			"version": "13.11.0-pre",
-// 			"installation_type": "gitlab-development-kit",
-// 			"active_user_count": "SELECT COUNT(\"users\".\"id\") FROM \"users\" WHERE (\"users\".\"state\" IN ('active')) AND (\"users\".\"user_type\" IS NULL OR \"users\".\"user_type\" IN (NULL, 6, 4))",
-// 			"edition": "EE",
-// 			"license_md5": "c701acc03844c45366dd175ef7a4e19c",
-// 			"license_sha256": "366dd175ef7a4e19cc701acc03844c45366dd175ef7a4e19cc701acc03844c45",
-// 			"license_id": "abc",
-// 			"historical_max_users": 0,
-// 			"licensee": {
-// 				"Name": "John Doe1"
-// 			},
-// 			"license_user_count": 5,
-// 			"license_starts_at": "1970-01-01",
-// 			"license_expires_at": "2022-02-23",
-// 			"license_plan": "starter",
-// 			"license_subscription_id": "0000",
-// 			"license_add_ons": {
-// 				"GitLab_FileLocks": 1,
-// 				"GitLab_Auditor_User": 1
-// 			},
-// 			"license_trial": "license",
-// 			"license": {},
-// 			"settings": {
-// 				"ldap_encrypted_secrets_enabled": "false",
-// 				"operating_system": "mac_os_x-11.2.2"
-// 			},
-// 			"counts": {
-// 				"assignee_lists": "SELECT COUNT(\"lists\".\"id\") FROM \"lists\" WHERE \"lists\".\"list_type\" = 3",
-// 				"boards": "SELECT COUNT(\"boards\".\"id\") FROM \"boards\""
-// 			}
-// 		}`)
-// 	})
-//
-// 	sq, _, err := client.ServicePing.GetServicePingQueries()
-// 	require.NoError(t, err)
-//
-// 	want := &ServicePingQueries{
-// 		RecordedAt:         "2021-03-23T06:31:21.267Z",
-// 		UUID:               "123",
-// 		Hostname:           "localhost",
-// 		Version:            "13.11.0-pre",
-// 		InstallationType:   "gitlab-development-kit",
-// 		ActiveUserCount:    "SELECT COUNT(\"users\".\"id\") FROM \"users\" WHERE (\"users\".\"state\" IN ('active')) AND (\"users\".\"user_type\" IS NULL OR \"users\".\"user_type\" IN (NULL, 6, 4))",
-// 		Edition:            "EE",
-// 		LicenseMD5:         "c701acc03844c45366dd175ef7a4e19c",
-// 		LicenseSHA256:      "366dd175ef7a4e19cc701acc03844c45366dd175ef7a4e19cc701acc03844c45",
-// 		LicenseID:          "abc",
-// 		HistoricalMaxUsers: 0,
-// 		Licensee: map[string]string{
-// 			"Name": "John Doe1",
-// 		},
-// 		LicenseUserCount:      5,
-// 		LicenseStartsAt:       "1970-01-01",
-// 		LicenseExpiresAt:      "2022-02-23",
-// 		LicensePlan:           "starter",
-// 		LicenseSubscriptionID: "0000",
-// 		LicenseAddOns: map[string]int{
-// 			"GitLab_FileLocks":    1,
-// 			"GitLab_Auditor_User": 1,
-// 		},
-// 		LicenseTrial: "license",
-// 		License:      map[string]string{},
-// 		Settings: map[string]string{
-// 			"ldap_encrypted_secrets_enabled": "false",
-// 			"operating_system":               "mac_os_x-11.2.2",
-// 		},
-// 		Counts: map[string]string{
-// 			"assignee_lists": "SELECT COUNT(\"lists\".\"id\") FROM \"lists\" WHERE \"lists\".\"list_type\" = 3",
-// 			"boards":         "SELECT COUNT(\"boards\".\"id\") FROM \"boards\"",
-// 		},
-// 	}
-// 	require.Equal(t, want, sq)
-// }
+	sp, _, err := client.ServicePing.GetServicePingData()
+	require.NoError(t, err)
+
+	want := &ServicePingData{
+		RecordedAt: "2024-01-15T23:33:50.387Z",
+		License:    map[string]string{},
+		Counts: map[string]int{
+			"assignee_lists":        int(0),
+			"ci_builds":             int(463),
+			"ci_external_pipelines": int(0),
+		},
+	}
+	require.Equal(t, want, sp)
+}
+
+func TestServicePingService_GetMetricDefinitions(t *testing.T) {
+	mux, client := setup(t)
+
+	expectedYAML := `---
+- key_path: redis_hll_counters.search.i_search_paid_monthly
+  description: Calculated unique users to perform a search with a paid license enabled
+    by month
+  product_group: global_search
+  value_type: number
+  status: active
+  time_frame: 28d
+  data_source: redis_hll
+  tier:
+  - premium
+  - ultimate
+`
+
+	mux.HandleFunc("/api/v4/usage_data/metric_definitions", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		w.Header().Set("Content-Type", "text/yaml")
+		fmt.Fprint(w, expectedYAML)
+	})
+
+	yaml, _, err := client.ServicePing.GetMetricDefinitions()
+	require.NoError(t, err)
+	require.Equal(t, expectedYAML, yaml)
+}
+
+func TestServicePingService_GetServicePingQueries(t *testing.T) {
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/usage_data/queries", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		fmt.Fprint(w, `{
+			"recorded_at": "2021-03-23T06:31:21.267Z",
+			"uuid": "123",
+			"hostname": "localhost",
+			"version": "13.11.0-pre",
+			"installation_type": "gitlab-development-kit",
+			"active_user_count": "SELECT COUNT(\"users\".\"id\") FROM \"users\" WHERE (\"users\".\"state\" IN ('active')) AND (\"users\".\"user_type\" IS NULL OR \"users\".\"user_type\" IN (NULL, 6, 4))",
+			"edition": "EE",
+			"license_md5": "c701acc03844c45366dd175ef7a4e19c",
+			"license_sha256": "366dd175ef7a4e19cc701acc03844c45366dd175ef7a4e19cc701acc03844c45",
+			"license_id": "abc",
+			"historical_max_users": 0,
+			"licensee": {
+				"Name": "John Doe1"
+			},
+			"license_user_count": 5,
+			"license_starts_at": "1970-01-01",
+			"license_expires_at": "2022-02-23",
+			"license_plan": "starter",
+			"license_subscription_id": "0000",
+			"license_add_ons": {
+				"GitLab_FileLocks": 1,
+				"GitLab_Auditor_User": 1
+			},
+			"license_trial": "license",
+			"license": {},
+			"settings": {
+				"ldap_encrypted_secrets_enabled": "false",
+				"operating_system": "mac_os_x-11.2.2"
+			},
+			"counts": {
+				"assignee_lists": "SELECT COUNT(\"lists\".\"id\") FROM \"lists\" WHERE \"lists\".\"list_type\" = 3",
+				"boards": "SELECT COUNT(\"boards\".\"id\") FROM \"boards\""
+			}
+		}`)
+	})
+
+	sq, _, err := client.ServicePing.GetServicePingQueries()
+	require.NoError(t, err)
+
+	want := &ServicePingQueries{
+		RecordedAt:         "2021-03-23T06:31:21.267Z",
+		UUID:               "123",
+		Hostname:           "localhost",
+		Version:            "13.11.0-pre",
+		InstallationType:   "gitlab-development-kit",
+		ActiveUserCount:    "SELECT COUNT(\"users\".\"id\") FROM \"users\" WHERE (\"users\".\"state\" IN ('active')) AND (\"users\".\"user_type\" IS NULL OR \"users\".\"user_type\" IN (NULL, 6, 4))",
+		Edition:            "EE",
+		LicenseMD5:         "c701acc03844c45366dd175ef7a4e19c",
+		LicenseSHA256:      "366dd175ef7a4e19cc701acc03844c45366dd175ef7a4e19cc701acc03844c45",
+		LicenseID:          "abc",
+		HistoricalMaxUsers: 0,
+		Licensee: map[string]string{
+			"Name": "John Doe1",
+		},
+		LicenseUserCount:      5,
+		LicenseStartsAt:       "1970-01-01",
+		LicenseExpiresAt:      "2022-02-23",
+		LicensePlan:           "starter",
+		LicenseSubscriptionID: "0000",
+		LicenseAddOns: map[string]int{
+			"GitLab_FileLocks":    1,
+			"GitLab_Auditor_User": 1,
+		},
+		LicenseTrial: "license",
+		License:      map[string]string{},
+		Settings: map[string]string{
+			"ldap_encrypted_secrets_enabled": "false",
+			"operating_system":               "mac_os_x-11.2.2",
+		},
+		Counts: map[string]string{
+			"assignee_lists": "SELECT COUNT(\"lists\".\"id\") FROM \"lists\" WHERE \"lists\".\"list_type\" = 3",
+			"boards":         "SELECT COUNT(\"boards\".\"id\") FROM \"boards\"",
+		},
+	}
+	require.Equal(t, want, sq)
+}
 
 func TestServicePingService_GetServicePingNonSqlMetrics(t *testing.T) {
 	mux, client := setup(t)
