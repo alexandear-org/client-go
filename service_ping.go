@@ -15,7 +15,7 @@ type ServicePingService struct {
 
 // ServicePingData represents a service ping data response.
 type ServicePingData struct {
-	RecordedAt string            `json:"recorded_at"`
+	RecordedAt time.Time            `json:"recorded_at"`
 	License    map[string]string `json:"license"`
 	Counts     map[string]int    `json:"counts"`
 }
@@ -77,7 +77,7 @@ func (s *ServicePingService) GetMetricDefinitions(options ...RequestOptionFunc) 
 
 // ServicePingQueries represents the raw service ping SQL queries.
 type ServicePingQueries struct {
-	RecordedAt            string            `json:"recorded_at"`
+	RecordedAt            time.Time            `json:"recorded_at"`
 	UUID                  string            `json:"uuid"`
 	Hostname              string            `json:"hostname"`
 	Version               string            `json:"version"`

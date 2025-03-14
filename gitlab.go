@@ -476,6 +476,7 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.Runners = &RunnersService{client: c}
 	c.Search = &SearchService{client: c}
 	c.SecureFiles = &SecureFilesService{client: c}
+	c.ServicePing = &ServicePingService{client: c}
 	c.Services = &ServicesService{client: c}
 	c.UsageData = &UsageDataService{client: c}
 	c.Settings = &SettingsService{client: c}
