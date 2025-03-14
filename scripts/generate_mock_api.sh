@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+# This script generates the `api_generated.go` file, which includes one `go:generate` line for each interface.
+# This is used to ensure we have a mocked setup for each interface we create in the client.
 testing_pkg_dir=$(readlink -e "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)/../testing")
 api_file="$testing_pkg_dir/api_generated.go"
 

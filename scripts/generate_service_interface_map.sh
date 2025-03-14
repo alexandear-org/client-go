@@ -1,5 +1,8 @@
 #!/usr/bin/env sh
 
+# This script generates a map keyed from the Service structs to the interfaces they implement. This is used
+# to test that each of the service structs implement their interface properly, and automatically keeps the 
+# map up to date so that contributors who implement new services don't need to do as much manual work.
 root_dir=$(readlink -e "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)/..")
 api_service_map_test_file="$root_dir/gitlab_service_map_generated_test.go"
 
