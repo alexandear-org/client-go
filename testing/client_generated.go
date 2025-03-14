@@ -127,6 +127,7 @@ type testClientMocks struct {
 	MockResourceWeightEvents         *MockResourceWeightEventsServiceInterface
 	MockRunners                      *MockRunnersServiceInterface
 	MockSearch                       *MockSearchServiceInterface
+	MockUsageData                    *MockUsageDataServiceInterface
 	MockSecureFiles                  *MockSecureFilesServiceInterface
 	MockServices                     *MockServicesServiceInterface
 	MockSettings                     *MockSettingsServiceInterface
@@ -263,6 +264,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockResourceWeightEvents := NewMockResourceWeightEventsServiceInterface(ctrl)
 	mockRunners := NewMockRunnersServiceInterface(ctrl)
 	mockSearch := NewMockSearchServiceInterface(ctrl)
+	mockUsageData := NewMockUsageDataServiceInterface(ctrl)
 	mockSecureFiles := NewMockSecureFilesServiceInterface(ctrl)
 	mockServices := NewMockServicesServiceInterface(ctrl)
 	mockSettings := NewMockSettingsServiceInterface(ctrl)
@@ -399,6 +401,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			ResourceWeightEvents:         mockResourceWeightEvents,
 			Runners:                      mockRunners,
 			Search:                       mockSearch,
+			UsageData:                    mockUsageData,
 			SecureFiles:                  mockSecureFiles,
 			Services:                     mockServices,
 			Settings:                     mockSettings,
@@ -534,6 +537,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockResourceWeightEvents:         mockResourceWeightEvents,
 			MockRunners:                      mockRunners,
 			MockSearch:                       mockSearch,
+			MockUsageData:                    mockUsageData,
 			MockSecureFiles:                  mockSecureFiles,
 			MockServices:                     mockServices,
 			MockSettings:                     mockSettings,

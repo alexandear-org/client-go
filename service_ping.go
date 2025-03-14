@@ -7,13 +7,24 @@ import (
 	"time"
 )
 
-// UsageDataService handles communication with the service ping related
-// methods of the GitLab API.
-//
-// GitLab API docs: https://docs.gitlab.com/api/usage_data.html
-type UsageDataService struct {
-	client *Client
-}
+type (
+	UsageDataServiceInterface interface {
+		GetServicePing(options ...RequestOptionFunc) (*ServicePingData, *Response, error)
+		GetMetricDefinitionsAsYAML(options ...RequestOptionFunc) (io.Reader, *Response, error)
+		GetQueries(options ...RequestOptionFunc) (*ServicePingQueries, *Response, error)
+		GetNonSQLMetrics(options ...RequestOptionFunc) (*ServicePingNonSqlMetrics, *Response, error)
+		TrackEvent(opt *TrackEventOptions, options ...RequestOptionFunc) (*Response, error)
+		TrackEvents(opt *TrackEventsOptions, options ...RequestOptionFunc) (*Response, error)
+	}
+
+	// UsageDataService handles communication with the service ping related
+	// methods of the GitLab API.
+	//
+	// GitLab API docs: https://docs.gitlab.com/api/usage_data.html
+	UsageDataService struct {
+		client *Client
+	}
+)
 
 // ServicePingData represents a service ping data response.
 type ServicePingData struct {

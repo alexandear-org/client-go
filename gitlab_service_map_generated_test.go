@@ -123,6 +123,7 @@ var (
 		&RunnersService{}:                      (*RunnersServiceInterface)(nil),
 		&SearchService{}:                       (*SearchServiceInterface)(nil),
 		&SecureFilesService{}:                  (*SecureFilesServiceInterface)(nil),
+		&UsageDataService{}:                    (*UsageDataServiceInterface)(nil),
 		&ServicesService{}:                     (*ServicesServiceInterface)(nil),
 		&SettingsService{}:                     (*SettingsServiceInterface)(nil),
 		&SidekiqService{}:                      (*SidekiqServiceInterface)(nil),

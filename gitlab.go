@@ -227,7 +227,7 @@ type Client struct {
 	ResourceWeightEvents         ResourceWeightEventsServiceInterface
 	Runners                      RunnersServiceInterface
 	Search                       SearchServiceInterface
-	UsageData                    UsageDataService
+	UsageData                    UsageDataServiceInterface
 	SecureFiles                  SecureFilesServiceInterface
 	Services                     ServicesServiceInterface
 	Settings                     SettingsServiceInterface
@@ -476,7 +476,6 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.Runners = &RunnersService{client: c}
 	c.Search = &SearchService{client: c}
 	c.SecureFiles = &SecureFilesService{client: c}
-	c.ServicePing = &UsageDataService{client: c}
 	c.Services = &ServicesService{client: c}
 	c.UsageData = &UsageDataService{client: c}
 	c.Settings = &SettingsService{client: c}
