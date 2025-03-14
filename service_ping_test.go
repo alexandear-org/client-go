@@ -5,11 +5,12 @@ import (
 	"io"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 )
 
-func TestServicePingService_GetServicePingData(t *testing.T) {
+func TestUsageDataService_GetServicePing(t *testing.T) {
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/usage_data/service_ping", func(w http.ResponseWriter, r *http.Request) {
@@ -25,11 +26,11 @@ func TestServicePingService_GetServicePingData(t *testing.T) {
 		}`)
 	})
 
-	sp, _, err := client.ServicePing.GetServicePingData()
+	sp, _, err := client.ServicePing.GetServicePing()
 	require.NoError(t, err)
 
 	want := &ServicePingData{
-		RecordedAt: "2024-01-15T23:33:50.387Z",
+		RecordedAt: Time(time.Date(2024, time.January, 15, 23, 33, 50, 387000000, time.UTC)),
 		License:    map[string]string{},
 		Counts: map[string]int{
 			"assignee_lists":        int(0),
@@ -40,7 +41,7 @@ func TestServicePingService_GetServicePingData(t *testing.T) {
 	require.Equal(t, want, sp)
 }
 
-func TestServicePingService_GetMetricDefinitions(t *testing.T) {
+func TestUsageDataService_GetMetricDefinitionsAsYAML(t *testing.T) {
 	mux, client := setup(t)
 
 	expectedYAML := `---
@@ -63,12 +64,12 @@ func TestServicePingService_GetMetricDefinitions(t *testing.T) {
 		fmt.Fprint(w, expectedYAML)
 	})
 
-	yaml, _, err := client.ServicePing.GetMetricDefinitions()
+	yaml, _, err := client.ServicePing.GetMetricDefinitionsAsYAML()
 	require.NoError(t, err)
 	require.Equal(t, expectedYAML, yaml)
 }
 
-func TestServicePingService_GetServicePingQueries(t *testing.T) {
+func TestUsageDataService_GetQueries(t *testing.T) {
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/usage_data/queries", func(w http.ResponseWriter, r *http.Request) {
@@ -110,11 +111,11 @@ func TestServicePingService_GetServicePingQueries(t *testing.T) {
 		}`)
 	})
 
-	sq, _, err := client.ServicePing.GetServicePingQueries()
+	sq, _, err := client.ServicePing.GetQueries()
 	require.NoError(t, err)
 
 	want := &ServicePingQueries{
-		RecordedAt:         "2021-03-23T06:31:21.267Z",
+		RecordedAt:         Time(time.Date(2021, time.March, 23, 6, 31, 21, 267000000, time.UTC)),
 		UUID:               "123",
 		Hostname:           "localhost",
 		Version:            "13.11.0-pre",
@@ -151,7 +152,7 @@ func TestServicePingService_GetServicePingQueries(t *testing.T) {
 	require.Equal(t, want, sq)
 }
 
-func TestServicePingService_GetServicePingNonSqlMetrics(t *testing.T) {
+func TestUsageDataService_GetServicePingNonSqlMetrics(t *testing.T) {
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/usage_data/non_sql_metrics", func(w http.ResponseWriter, r *http.Request) {
@@ -189,7 +190,7 @@ func TestServicePingService_GetServicePingNonSqlMetrics(t *testing.T) {
 		}`)
 	})
 
-	nsm, _, err := client.ServicePing.GetServicePingNonSqlMetrics()
+	nsm, _, err := client.ServicePing.GetNonSQLMetrics()
 	require.NoError(t, err)
 
 	want := &ServicePingNonSqlMetrics{
@@ -226,7 +227,7 @@ func TestServicePingService_GetServicePingNonSqlMetrics(t *testing.T) {
 	require.Equal(t, want, nsm)
 }
 
-func TestServicePingService_TrackEvent(t *testing.T) {
+func TestUsageDataService_TrackEvent(t *testing.T) {
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/usage_data/track_event", func(w http.ResponseWriter, r *http.Request) {
@@ -256,7 +257,7 @@ func TestServicePingService_TrackEvent(t *testing.T) {
 	require.Equal(t, http.StatusNoContent, resp.StatusCode)
 }
 
-func TestServicePingService_TrackEvents(t *testing.T) {
+func TestUsageDataService_TrackEvents(t *testing.T) {
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/usage_data/track_events", func(w http.ResponseWriter, r *http.Request) {

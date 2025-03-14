@@ -2,29 +2,31 @@ package gitlab
 
 import (
 	"bytes"
+	"io"
 	"net/http"
+	"time"
 )
 
-// ServicePingService handles communication with the service ping related
+// UsageDataService handles communication with the service ping related
 // methods of the GitLab API.
 //
 // GitLab API docs: https://docs.gitlab.com/api/usage_data.html
-type ServicePingService struct {
+type UsageDataService struct {
 	client *Client
 }
 
 // ServicePingData represents a service ping data response.
 type ServicePingData struct {
-	RecordedAt time.Time            `json:"recorded_at"`
+	RecordedAt *time.Time        `json:"recorded_at"`
 	License    map[string]string `json:"license"`
 	Counts     map[string]int    `json:"counts"`
 }
 
-// GetServicePingData gets the current service ping data.
+// GetServicePing gets the current service ping data.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/usage_data.html#export-service-ping-data
-func (s *ServicePingService) GetServicePingData(options ...RequestOptionFunc) (*ServicePingData, *Response, error) {
+func (s *UsageDataService) GetServicePing(options ...RequestOptionFunc) (*ServicePingData, *Response, error) {
 	req, err := s.client.NewRequest(http.MethodGet, "usage_data/service_ping", nil, options)
 	if err != nil {
 		return nil, nil, err
@@ -39,29 +41,14 @@ func (s *ServicePingService) GetServicePingData(options ...RequestOptionFunc) (*
 	return sp, resp, nil
 }
 
-// MetricDefinition represents a service ping metric definition.
-type MetricDefinition struct {
-	KeyPath       string   `json:"key_path"`
-	Description   string   `json:"description"`
-	ProductGroup  string   `json:"product_group"`
-	ValueType     string   `json:"value_type"`
-	Status        string   `json:"status"`
-	TimeFrame     string   `json:"time_frame"`
-	DataSource    string   `json:"data_source"`
-	Tier          []string `json:"tier"`
-	Distribution  []string `json:"distribution,omitempty"`
-	BusinessGroup string   `json:"business_group,omitempty"`
-	DashboardURL  string   `json:"dashboard_url,omitempty"`
-}
-
-// GetMetricDefinitions gets all metric definitions as a single YAML file.
+// GetMetricDefinitionsAsYAML gets all metric definitions as a single YAML file.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/usage_data.html#export-metric-definitions-as-a-single-yaml-file
-func (s *ServicePingService) GetMetricDefinitions(options ...RequestOptionFunc) (string, *Response, error) {
+func (s *UsageDataService) GetMetricDefinitionsAsYAML(options ...RequestOptionFunc) (io.Reader, *Response, error) {
 	req, err := s.client.NewRequest(http.MethodGet, "usage_data/metric_definitions", nil, options)
 	if err != nil {
-		return "", nil, err
+		return nil, nil, err
 	}
 
 	req.Header.Set("Accept", "text/yaml")
@@ -69,15 +56,15 @@ func (s *ServicePingService) GetMetricDefinitions(options ...RequestOptionFunc) 
 	var buf bytes.Buffer
 	resp, err := s.client.Do(req, &buf)
 	if err != nil {
-		return "", resp, err
+		return nil, resp, err
 	}
 
-	return buf.String(), resp, nil
+	return &buf, resp, nil
 }
 
 // ServicePingQueries represents the raw service ping SQL queries.
 type ServicePingQueries struct {
-	RecordedAt            time.Time            `json:"recorded_at"`
+	RecordedAt            *time.Time        `json:"recorded_at"`
 	UUID                  string            `json:"uuid"`
 	Hostname              string            `json:"hostname"`
 	Version               string            `json:"version"`
@@ -101,11 +88,11 @@ type ServicePingQueries struct {
 	Counts                map[string]string `json:"counts"`
 }
 
-// GetServicePingQueries gets all raw SQL queries used to compute service ping.
+// GetQueries gets all raw SQL queries used to compute service ping.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/usage_data.html#export-service-ping-sql-queries
-func (s *ServicePingService) GetServicePingQueries(options ...RequestOptionFunc) (*ServicePingQueries, *Response, error) {
+func (s *UsageDataService) GetQueries(options ...RequestOptionFunc) (*ServicePingQueries, *Response, error) {
 	req, err := s.client.NewRequest(http.MethodGet, "usage_data/queries", nil, options)
 	if err != nil {
 		return nil, nil, err
@@ -145,11 +132,11 @@ type ServicePingNonSqlMetrics struct {
 	Settings              map[string]string `json:"settings"`
 }
 
-// GetServicePingNonSqlMetrics gets all non-SQL metrics data used in the service ping.
+// GetNonSQLMetrics gets all non-SQL metrics data used in the service ping.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/usage_data.html#usagedatanonsqlmetrics-api
-func (s *ServicePingService) GetServicePingNonSqlMetrics(options ...RequestOptionFunc) (*ServicePingNonSqlMetrics, *Response, error) {
+func (s *UsageDataService) GetNonSQLMetrics(options ...RequestOptionFunc) (*ServicePingNonSqlMetrics, *Response, error) {
 	req, err := s.client.NewRequest(http.MethodGet, "usage_data/non_sql_metrics", nil, options)
 	if err != nil {
 		return nil, nil, err
@@ -177,7 +164,7 @@ type TrackEventOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/usage_data.html#events-tracking-api
-func (s *ServicePingService) TrackEvent(opt *TrackEventOptions, options ...RequestOptionFunc) (*Response, error) {
+func (s *UsageDataService) TrackEvent(opt *TrackEventOptions, options ...RequestOptionFunc) (*Response, error) {
 	req, err := s.client.NewRequest(http.MethodPost, "usage_data/track_event", opt, options)
 	if err != nil {
 		return nil, err
@@ -195,7 +182,7 @@ type TrackEventsOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/usage_data.html#events-tracking-api
-func (s *ServicePingService) TrackEvents(opt *TrackEventsOptions, options ...RequestOptionFunc) (*Response, error) {
+func (s *UsageDataService) TrackEvents(opt *TrackEventsOptions, options ...RequestOptionFunc) (*Response, error) {
 	req, err := s.client.NewRequest(http.MethodPost, "usage_data/track_events", opt, options)
 	if err != nil {
 		return nil, err
