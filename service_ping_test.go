@@ -27,7 +27,7 @@ func TestUsageDataService_GetServicePing(t *testing.T) {
 		}`)
 	})
 
-	sp, _, err := client.ServicePing.GetServicePing()
+	sp, _, err := client.UsageData.GetServicePing()
 	require.NoError(t, err)
 
 	want := &ServicePingData{
@@ -65,7 +65,7 @@ func TestUsageDataService_GetMetricDefinitionsAsYAML(t *testing.T) {
 		fmt.Fprint(w, expectedYAML)
 	})
 
-	yaml, _, err := client.ServicePing.GetMetricDefinitionsAsYAML()
+	yaml, _, err := client.UsageData.GetMetricDefinitionsAsYAML()
 	require.NoError(t, err)
 
 	var want bytes.Buffer
@@ -116,7 +116,7 @@ func TestUsageDataService_GetQueries(t *testing.T) {
 		}`)
 	})
 
-	sq, _, err := client.ServicePing.GetQueries()
+	sq, _, err := client.UsageData.GetQueries()
 	require.NoError(t, err)
 
 	want := &ServicePingQueries{
@@ -195,7 +195,7 @@ func TestUsageDataService_GetServicePingNonSqlMetrics(t *testing.T) {
 		}`)
 	})
 
-	nsm, _, err := client.ServicePing.GetNonSQLMetrics()
+	nsm, _, err := client.UsageData.GetNonSQLMetrics()
 	require.NoError(t, err)
 
 	want := &ServicePingNonSqlMetrics{
@@ -257,7 +257,7 @@ func TestUsageDataService_TrackEvent(t *testing.T) {
 		AdditionalProperties: additionalProperties,
 	}
 
-	resp, err := client.ServicePing.TrackEvent(opt)
+	resp, err := client.UsageData.TrackEvent(opt)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusNoContent, resp.StatusCode)
 }
@@ -298,7 +298,7 @@ func TestUsageDataService_TrackEvents(t *testing.T) {
 		Events: []TrackEventOptions{event1, event2},
 	}
 
-	resp, err := client.ServicePing.TrackEvents(opt)
+	resp, err := client.UsageData.TrackEvents(opt)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusNoContent, resp.StatusCode)
 }
