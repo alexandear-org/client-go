@@ -1,6 +1,7 @@
 package gitlab
 
 import (
+	"bytes"
 	"fmt"
 	"io"
 	"net/http"
@@ -66,7 +67,11 @@ func TestUsageDataService_GetMetricDefinitionsAsYAML(t *testing.T) {
 
 	yaml, _, err := client.ServicePing.GetMetricDefinitionsAsYAML()
 	require.NoError(t, err)
-	require.Equal(t, expectedYAML, yaml)
+
+	var want bytes.Buffer
+	want.Write([]byte(expectedYAML))
+
+	require.Equal(t, &want, yaml)
 }
 
 func TestUsageDataService_GetQueries(t *testing.T) {
