@@ -227,7 +227,6 @@ type Client struct {
 	ResourceWeightEvents         ResourceWeightEventsServiceInterface
 	Runners                      RunnersServiceInterface
 	Search                       SearchServiceInterface
-	UsageData                    UsageDataServiceInterface
 	SecureFiles                  SecureFilesServiceInterface
 	Services                     ServicesServiceInterface
 	Settings                     SettingsServiceInterface
@@ -238,6 +237,7 @@ type Client struct {
 	Tags                         TagsServiceInterface
 	Todos                        TodosServiceInterface
 	Topics                       TopicsServiceInterface
+	UsageData                    UsageDataServiceInterface
 	Users                        UsersServiceInterface
 	Validate                     ValidateServiceInterface
 	Version                      VersionServiceInterface
@@ -477,7 +477,6 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.Search = &SearchService{client: c}
 	c.SecureFiles = &SecureFilesService{client: c}
 	c.Services = &ServicesService{client: c}
-	c.UsageData = &UsageDataService{client: c}
 	c.Settings = &SettingsService{client: c}
 	c.Sidekiq = &SidekiqService{client: c}
 	c.Snippets = &SnippetsService{client: c}
@@ -486,6 +485,7 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.Tags = &TagsService{client: c}
 	c.Todos = &TodosService{client: c}
 	c.Topics = &TopicsService{client: c}
+	c.UsageData = &UsageDataService{client: c}
 	c.Users = &UsersService{client: c}
 	c.Validate = &ValidateService{client: c}
 	c.Version = &VersionService{client: c}

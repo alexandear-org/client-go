@@ -127,7 +127,6 @@ type testClientMocks struct {
 	MockResourceWeightEvents         *MockResourceWeightEventsServiceInterface
 	MockRunners                      *MockRunnersServiceInterface
 	MockSearch                       *MockSearchServiceInterface
-	MockUsageData                    *MockUsageDataServiceInterface
 	MockSecureFiles                  *MockSecureFilesServiceInterface
 	MockServices                     *MockServicesServiceInterface
 	MockSettings                     *MockSettingsServiceInterface
@@ -138,6 +137,7 @@ type testClientMocks struct {
 	MockTags                         *MockTagsServiceInterface
 	MockTodos                        *MockTodosServiceInterface
 	MockTopics                       *MockTopicsServiceInterface
+	MockUsageData                    *MockUsageDataServiceInterface
 	MockUsers                        *MockUsersServiceInterface
 	MockValidate                     *MockValidateServiceInterface
 	MockVersion                      *MockVersionServiceInterface
@@ -264,7 +264,6 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockResourceWeightEvents := NewMockResourceWeightEventsServiceInterface(ctrl)
 	mockRunners := NewMockRunnersServiceInterface(ctrl)
 	mockSearch := NewMockSearchServiceInterface(ctrl)
-	mockUsageData := NewMockUsageDataServiceInterface(ctrl)
 	mockSecureFiles := NewMockSecureFilesServiceInterface(ctrl)
 	mockServices := NewMockServicesServiceInterface(ctrl)
 	mockSettings := NewMockSettingsServiceInterface(ctrl)
@@ -275,6 +274,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockTags := NewMockTagsServiceInterface(ctrl)
 	mockTodos := NewMockTodosServiceInterface(ctrl)
 	mockTopics := NewMockTopicsServiceInterface(ctrl)
+	mockUsageData := NewMockUsageDataServiceInterface(ctrl)
 	mockUsers := NewMockUsersServiceInterface(ctrl)
 	mockValidate := NewMockValidateServiceInterface(ctrl)
 	mockVersion := NewMockVersionServiceInterface(ctrl)
@@ -401,7 +401,6 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			ResourceWeightEvents:         mockResourceWeightEvents,
 			Runners:                      mockRunners,
 			Search:                       mockSearch,
-			UsageData:                    mockUsageData,
 			SecureFiles:                  mockSecureFiles,
 			Services:                     mockServices,
 			Settings:                     mockSettings,
@@ -412,6 +411,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			Tags:                         mockTags,
 			Todos:                        mockTodos,
 			Topics:                       mockTopics,
+			UsageData:                    mockUsageData,
 			Users:                        mockUsers,
 			Validate:                     mockValidate,
 			Version:                      mockVersion,
@@ -537,7 +537,6 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockResourceWeightEvents:         mockResourceWeightEvents,
 			MockRunners:                      mockRunners,
 			MockSearch:                       mockSearch,
-			MockUsageData:                    mockUsageData,
 			MockSecureFiles:                  mockSecureFiles,
 			MockServices:                     mockServices,
 			MockSettings:                     mockSettings,
@@ -548,6 +547,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockTags:                         mockTags,
 			MockTodos:                        mockTodos,
 			MockTopics:                       mockTopics,
+			MockUsageData:                    mockUsageData,
 			MockUsers:                        mockUsers,
 			MockValidate:                     mockValidate,
 			MockVersion:                      mockVersion,
