@@ -9,7 +9,7 @@ help: ## Display this help
 reviewable: setup generate fmt lint test ## Run before committing.
 
 fmt: install-gofumpt ## Format code
-	@gofumpt -l -w .
+	@gofumpt -l -w *.go testing/*.go examples/*.go
 
 lint: install-golangci-lint ## Run linter
 	@golangci-lint run
