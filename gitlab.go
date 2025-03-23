@@ -523,6 +523,7 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 
 // retryHTTPCheck provides a callback for Client.CheckRetry which
 // will retry both rate limit (429) and server (>= 500) errors.
+// If [WithRetryForStatusCodes] is used, those status codes will also be retried.
 func (c *Client) retryHTTPCheck(ctx context.Context, resp *http.Response, err error) (bool, error) {
 	if ctx.Err() != nil {
 		return false, ctx.Err()
@@ -530,9 +531,20 @@ func (c *Client) retryHTTPCheck(ctx context.Context, resp *http.Response, err er
 	if err != nil {
 		return false, err
 	}
-	if !c.disableRetries && (resp.StatusCode == 429 || resp.StatusCode >= 500) {
+	if c.disableRetries {
+		return false, nil
+	}
+	if resp.StatusCode == 429 || resp.StatusCode >= 500 {
 		return true, nil
 	}
+
+	retryableStatusCodes := getRetryableStatusCodesFromContext(ctx)
+	for _, retryableStatusCode := range retryableStatusCodes {
+		if resp.StatusCode == retryableStatusCode {
+			return true, nil
+		}
+	}
+
 	return false, nil
 }
 

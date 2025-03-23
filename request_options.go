@@ -113,3 +113,15 @@ func WithToken(authType AuthType, token string) RequestOptionFunc {
 		return nil
 	}
 }
+
+func WithRetryForStatusCodes(statusCodes []int) RequestOptionFunc {
+	return func(req *retryablehttp.Request) error {
+		retryableStatusCodes := getRetryableStatusCodesFromContext(req.Context())
+		retryableStatusCodes = append(retryableStatusCodes, statusCodes...)
+
+		// Store retryableStatusCodes to context
+		ctx := context.WithValue(req.Context(), retryableStatusCodesKey, retryableStatusCodes)
+		*req = *req.WithContext(ctx)
+		return nil
+	}
+}

@@ -185,3 +185,46 @@ func TestWithKeysetPaginationParameters(t *testing.T) {
 	// Ensure cursor gets properly pulled from "next link" header
 	assert.Equal(t, "eyJuYW1lIjoiRmxpZ2h0anMiLCJpZCI6IjI2IiwiX2tkIjoibiJ9", values.Get("cursor"))
 }
+
+func TestWithRetryForStatusCodes(t *testing.T) {
+	retryCount := 0
+
+	mux, client := setup(t)
+	mux.HandleFunc("/api/v4/success-on-3rd", func(w http.ResponseWriter, r *http.Request) {
+		retryCount += 1
+		switch retryCount {
+		case 1:
+			w.WriteHeader(405)
+		case 2:
+			w.WriteHeader(422)
+		default:
+			w.WriteHeader(http.StatusOK)
+		}
+	})
+
+	req, err := client.NewRequest(
+		http.MethodGet,
+		"/success-on-3rd",
+		nil,
+		[]RequestOptionFunc{WithRetryForStatusCodes([]int{405, 422})},
+	)
+	assert.NoError(t, err)
+
+	_, err = client.Do(req, nil)
+	assert.NoError(t, err)
+
+	retryCount = 0
+	req, err = client.NewRequest(
+		http.MethodGet,
+		"/success-on-3rd",
+		nil,
+		[]RequestOptionFunc{
+			WithRetryForStatusCodes([]int{405}),
+			WithRetryForStatusCodes([]int{422}),
+		},
+	)
+	assert.NoError(t, err)
+
+	_, err = client.Do(req, nil)
+	assert.NoError(t, err)
+}
