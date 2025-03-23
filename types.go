@@ -295,8 +295,7 @@ const (
 // https://docs.gitlab.com/api/container_repository_protection_rules/
 type ProtectionRuleAccessLevel string
 
-// ProtectionRuleAccessLevel represents the access level for a Container
-// Registry Protection Rule.
+// These constants represent all valid protection rule access levels.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/container_repository_protection_rules/
