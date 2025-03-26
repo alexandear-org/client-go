@@ -77,7 +77,7 @@ golangci-lint:
     REPORT_FILENAME: 'gl-code-quality-report.json'
   image: golangci/golangci-lint:v2.0.0
   script:
-    - golangci-lint run --print-issued-lines=false --out-format code-climate:$REPORT_FILENAME,line-number
+    - golangci-lint run
   artifacts:
     reports:
       codequality: $REPORT_FILENAME
