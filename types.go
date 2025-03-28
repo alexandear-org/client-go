@@ -64,7 +64,7 @@ type AccessLevelValue int
 
 // List of available access levels.
 //
-// GitLab API docs: https://docs.gitlab.com/user/permissions/#roles
+// GitLab API docs: https://docs.gitlab.com/api/access_requests/#valid-access-levels
 const (
 	NoPermissions            AccessLevelValue = 0
 	MinimalAccessPermissions AccessLevelValue = 5
