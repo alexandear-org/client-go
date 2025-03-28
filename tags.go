@@ -26,6 +26,7 @@ type (
 	TagsServiceInterface interface {
 		ListTags(pid interface{}, opt *ListTagsOptions, options ...RequestOptionFunc) ([]*Tag, *Response, error)
 		GetTag(pid interface{}, tag string, options ...RequestOptionFunc) (*Tag, *Response, error)
+		GetTagSignature(pid interface{}, tag string, options ...RequestOptionFunc) (*X509Signature, *Response, error)
 		CreateTag(pid interface{}, opt *CreateTagOptions, options ...RequestOptionFunc) (*Tag, *Response, error)
 		DeleteTag(pid interface{}, tag string, options ...RequestOptionFunc) (*Response, error)
 		CreateReleaseNote(pid interface{}, tag string, opt *CreateReleaseNoteOptions, options ...RequestOptionFunc) (*ReleaseNote, *Response, error)
@@ -53,6 +54,32 @@ type Tag struct {
 	Message   string       `json:"message"`
 	Protected bool         `json:"protected"`
 	Target    string       `json:"target"`
+}
+
+// X509Signature represents a GitLab Tag Signature object.
+//
+// GitLab API docs: https://docs.gitlab.com/api/tags/#get-x509-signature-of-a-tag
+type X509Signature struct {
+	SignatureType      string          `json:"signature_type"`
+	VerificationStatus string          `json:"verification_status"`
+	X509Certificate    X509Certificate `json:"x509_certificate"`
+}
+
+type X509Certificate struct {
+	Id                   int        `json:"id"`
+	Subject              string     `json:"subject"`
+	SubjectKeyIdentifier string     `json:"subject_key_identifier"`
+	Email                string     `json:"email"`
+	SerialNumber         string     `json:"serial_number"`
+	CertificateStatus    string     `json:"certificate_status"`
+	X509Issuer           X509Issuer `json:"x509_issuer"`
+}
+
+type X509Issuer struct {
+	Id                   int    `json:"id"`
+	Subject              string `json:"subject"`
+	SubjectKeyIdentifier string `json:"subject_key_identifier"`
+	CrlUrl               string `json:"crl_url"`
 }
 
 // ReleaseNote represents a GitLab version release.
@@ -128,6 +155,32 @@ func (s *TagsService) GetTag(pid interface{}, tag string, options ...RequestOpti
 	}
 
 	return t, resp, nil
+}
+
+// GetTagSignature a specific repository tag determined by its name. It returns 200 together
+// with the signature if the tag exists. It returns 404 if the tag does not exist.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/tags/#get-x509-signature-of-a-tag
+func (s *TagsService) GetTagSignature(pid interface{}, tag string, options ...RequestOptionFunc) (*X509Signature, *Response, error) {
+	project, err := parseID(pid)
+	if err != nil {
+		return nil, nil, err
+	}
+	u := fmt.Sprintf("projects/%s/repository/tags/%s/signature", PathEscape(project), url.PathEscape(tag))
+
+	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var sig *X509Signature
+	resp, err := s.client.Do(req, &sig)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return sig, resp, nil
 }
 
 // CreateTagOptions represents the available CreateTag() options.
