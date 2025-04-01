@@ -144,6 +144,8 @@ func TestSecureFiles_CreateSecureFile(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/secure_files", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
+		testFormBody(t, r, "name", "test.jks")
+
 		fmt.Fprint(w, `
 			{
 				"id": 1,
