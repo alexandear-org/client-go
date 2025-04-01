@@ -22,6 +22,26 @@ import (
 	"time"
 )
 
+// PipelineSource is the source of a pipeline.
+// GitLab API docs: https://docs.gitlab.com/ci/jobs/job_rules/#ci_pipeline_source-predefined-variable
+const (
+	PipelineSourceAPI                         = "api"
+	PipelineSourceChat                        = "chat"
+	PipelineSourceExternal                    = "external"
+	PipelineSourceExternalPullRequestEvent    = "external_pull_request_event"
+	PipelineSourceMergeRequestEvent           = "merge_request_event"
+	PipelineSourceOndemandDastScan            = "ondemand_dast_scan"
+	PipelineSourceOndemandDastValidation      = "ondemand_dast_validation"
+	PipelineSourceParentPipeline              = "parent_pipeline"
+	PipelineSourcePipeline                    = "pipeline"
+	PipelineSourcePush                        = "push"
+	PipelineSourceSchedule                    = "schedule"
+	PipelineSourceSecurityOrchestrationPolicy = "security_orchestration_policy"
+	PipelineSourceTrigger                     = "trigger"
+	PipelineSourceWeb                         = "web"
+	PipelineSourceWebIDE                      = "webide"
+)
+
 type (
 	PipelinesServiceInterface interface {
 		ListProjectPipelines(pid interface{}, opt *ListProjectPipelinesOptions, options ...RequestOptionFunc) ([]*PipelineInfo, *Response, error)
