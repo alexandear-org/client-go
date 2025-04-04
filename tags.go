@@ -18,6 +18,7 @@ package gitlab
 
 import (
 	"fmt"
+	"math/big"
 	"net/http"
 	"net/url"
 )
@@ -70,7 +71,7 @@ type X509Certificate struct {
 	Subject              string     `json:"subject"`
 	SubjectKeyIdentifier string     `json:"subject_key_identifier"`
 	Email                string     `json:"email"`
-	SerialNumber         string     `json:"serial_number"`
+	SerialNumber         *big.Int   `json:"serial_number"`
 	CertificateStatus    string     `json:"certificate_status"`
 	X509Issuer           X509Issuer `json:"x509_issuer"`
 }
