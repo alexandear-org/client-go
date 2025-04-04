@@ -20,7 +20,6 @@ import (
 	"fmt"
 	"math/big"
 	"net/http"
-	"reflect"
 	"testing"
 	"time"
 
@@ -262,7 +261,5 @@ func TestTagsService_GetTagSignature(t *testing.T) {
 		},
 	}
 
-	if !reflect.DeepEqual(want, signature) {
-		t.Errorf("Tags.GetTagSignature returned %+v, want %+v", signature, want)
-	}
+	assert.Equal(t, signature, want)
 }
