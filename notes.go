@@ -92,6 +92,7 @@ type Note struct {
 		AvatarURL string `json:"avatar_url"`
 		WebURL    string `json:"web_url"`
 	} `json:"resolved_by"`
+	// Deprecated: use Internal instead
 	Confidential bool `json:"confidential"`
 	Internal     bool `json:"internal"`
 }

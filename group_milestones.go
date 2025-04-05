@@ -73,11 +73,12 @@ func (m GroupMilestone) String() string {
 // https://docs.gitlab.com/api/group_milestones/#list-group-milestones
 type ListGroupMilestonesOptions struct {
 	ListOptions
-	IIDs                    *[]int   `url:"iids[],omitempty" json:"iids,omitempty"`
-	State                   *string  `url:"state,omitempty" json:"state,omitempty"`
-	Title                   *string  `url:"title,omitempty" json:"title,omitempty"`
-	Search                  *string  `url:"search,omitempty" json:"search,omitempty"`
-	SearchTitle             *string  `url:"search_title,omitempty" json:"search_title,omitempty"`
+	IIDs        *[]int  `url:"iids[],omitempty" json:"iids,omitempty"`
+	State       *string `url:"state,omitempty" json:"state,omitempty"`
+	Title       *string `url:"title,omitempty" json:"title,omitempty"`
+	Search      *string `url:"search,omitempty" json:"search,omitempty"`
+	SearchTitle *string `url:"search_title,omitempty" json:"search_title,omitempty"`
+	// Deprecated: in GitLab 16.7, use IncludeAncestors instead
 	IncludeParentMilestones *bool    `url:"include_parent_milestones,omitempty" json:"include_parent_milestones,omitempty"`
 	IncludeAncestors        *bool    `url:"include_ancestors,omitempty" json:"include_ancestors,omitempty"`
 	IncludeDescendents      *bool    `url:"include_descendents,omitempty" json:"include_descendents,omitempty"`
