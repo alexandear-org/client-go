@@ -23,6 +23,7 @@ import (
 
 // timeStatsService handles communication with the time tracking related
 // methods of the GitLab API.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 type timeStatsService struct {
@@ -30,6 +31,7 @@ type timeStatsService struct {
 }
 
 // TimeStats represents the time estimates and time spent for an issue.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 type TimeStats struct {
@@ -39,12 +41,14 @@ type TimeStats struct {
 	TotalTimeSpent      int    `json:"total_time_spent"`
 }
 
+// Deprecated: no matching docs found
 func (t TimeStats) String() string {
 	return Stringify(t)
 }
 
 // SetTimeEstimateOptions represents the available SetTimeEstimate()
 // options.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 type SetTimeEstimateOptions struct {
@@ -52,6 +56,7 @@ type SetTimeEstimateOptions struct {
 }
 
 // setTimeEstimate sets the time estimate for a single project issue.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 func (s *timeStatsService) setTimeEstimate(pid interface{}, entity string, issue int, opt *SetTimeEstimateOptions, options ...RequestOptionFunc) (*TimeStats, *Response, error) {
@@ -76,6 +81,7 @@ func (s *timeStatsService) setTimeEstimate(pid interface{}, entity string, issue
 }
 
 // resetTimeEstimate resets the time estimate for a single project issue.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 func (s *timeStatsService) resetTimeEstimate(pid interface{}, entity string, issue int, options ...RequestOptionFunc) (*TimeStats, *Response, error) {
@@ -100,6 +106,7 @@ func (s *timeStatsService) resetTimeEstimate(pid interface{}, entity string, iss
 }
 
 // AddSpentTimeOptions represents the available AddSpentTime() options.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 type AddSpentTimeOptions struct {
@@ -108,6 +115,7 @@ type AddSpentTimeOptions struct {
 }
 
 // addSpentTime adds spent time for a single project issue.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 func (s *timeStatsService) addSpentTime(pid interface{}, entity string, issue int, opt *AddSpentTimeOptions, options ...RequestOptionFunc) (*TimeStats, *Response, error) {
@@ -132,6 +140,7 @@ func (s *timeStatsService) addSpentTime(pid interface{}, entity string, issue in
 }
 
 // resetSpentTime resets the spent time for a single project issue.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 func (s *timeStatsService) resetSpentTime(pid interface{}, entity string, issue int, options ...RequestOptionFunc) (*TimeStats, *Response, error) {
@@ -156,6 +165,7 @@ func (s *timeStatsService) resetSpentTime(pid interface{}, entity string, issue 
 }
 
 // getTimeSpent gets the spent time for a single project issue.
+// Deprecated: no matching docs found
 //
 // GitLab docs: https://docs.gitlab.com/ee/workflow/time_tracking.html
 func (s *timeStatsService) getTimeSpent(pid interface{}, entity string, issue int, options ...RequestOptionFunc) (*TimeStats, *Response, error) {
