@@ -78,34 +78,32 @@ var _ MergeRequestsServiceInterface = (*MergeRequestsService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/ee/api/merge_requests.html
 type BasicMergeRequest struct {
-	ID                        int             `json:"id"`
-	IID                       int             `json:"iid"`
-	TargetBranch              string          `json:"target_branch"`
-	SourceBranch              string          `json:"source_branch"`
-	ProjectID                 int             `json:"project_id"`
-	Title                     string          `json:"title"`
-	State                     string          `json:"state"`
-	Imported                  bool            `json:"imported"`
-	ImportedFrom              string          `json:"imported_from"`
-	CreatedAt                 *time.Time      `json:"created_at"`
-	UpdatedAt                 *time.Time      `json:"updated_at"`
-	Upvotes                   int             `json:"upvotes"`
-	Downvotes                 int             `json:"downvotes"`
-	Author                    *BasicUser      `json:"author"`
-	Assignee                  *BasicUser      `json:"assignee"`
-	Assignees                 []*BasicUser    `json:"assignees"`
-	Reviewers                 []*BasicUser    `json:"reviewers"`
-	SourceProjectID           int             `json:"source_project_id"`
-	TargetProjectID           int             `json:"target_project_id"`
-	Labels                    Labels          `json:"labels"`
-	LabelDetails              []*LabelDetails `json:"label_details"`
-	Description               string          `json:"description"`
-	Draft                     bool            `json:"draft"`
-	Milestone                 *Milestone      `json:"milestone"`
-	MergeWhenPipelineSucceeds bool            `json:"merge_when_pipeline_succeeds"`
-	DetailedMergeStatus       string          `json:"detailed_merge_status"`
-	// Deprecated: will be removed in v5 of the API, use MergeUser instead
-	MergedBy                    *BasicUser             `json:"merged_by"`
+	ID                          int                    `json:"id"`
+	IID                         int                    `json:"iid"`
+	TargetBranch                string                 `json:"target_branch"`
+	SourceBranch                string                 `json:"source_branch"`
+	ProjectID                   int                    `json:"project_id"`
+	Title                       string                 `json:"title"`
+	State                       string                 `json:"state"`
+	Imported                    bool                   `json:"imported"`
+	ImportedFrom                string                 `json:"imported_from"`
+	CreatedAt                   *time.Time             `json:"created_at"`
+	UpdatedAt                   *time.Time             `json:"updated_at"`
+	Upvotes                     int                    `json:"upvotes"`
+	Downvotes                   int                    `json:"downvotes"`
+	Author                      *BasicUser             `json:"author"`
+	Assignee                    *BasicUser             `json:"assignee"`
+	Assignees                   []*BasicUser           `json:"assignees"`
+	Reviewers                   []*BasicUser           `json:"reviewers"`
+	SourceProjectID             int                    `json:"source_project_id"`
+	TargetProjectID             int                    `json:"target_project_id"`
+	Labels                      Labels                 `json:"labels"`
+	LabelDetails                []*LabelDetails        `json:"label_details"`
+	Description                 string                 `json:"description"`
+	Draft                       bool                   `json:"draft"`
+	Milestone                   *Milestone             `json:"milestone"`
+	MergeWhenPipelineSucceeds   bool                   `json:"merge_when_pipeline_succeeds"`
+	DetailedMergeStatus         string                 `json:"detailed_merge_status"`
 	MergeUser                   *BasicUser             `json:"merge_user"`
 	MergedAt                    *time.Time             `json:"merged_at"`
 	MergeAfter                  *time.Time             `json:"merge_after"`
@@ -129,6 +127,9 @@ type BasicMergeRequest struct {
 	TaskCompletionStatus        *TasksCompletionStatus `json:"task_completion_status"`
 	HasConflicts                bool                   `json:"has_conflicts"`
 	BlockingDiscussionsResolved bool                   `json:"blocking_discussions_resolved"`
+
+	// Deprecated: will be removed in v5 of the API, use MergeUser instead
+	MergedBy *BasicUser `json:"merged_by"`
 }
 
 func (m BasicMergeRequest) String() string {
@@ -140,12 +141,10 @@ func (m BasicMergeRequest) String() string {
 // GitLab API docs: https://docs.gitlab.com/ee/api/merge_requests.html
 type MergeRequest struct {
 	BasicMergeRequest
-	// Deprecated: use Draft instead
-	WorkInProgress bool   `json:"work_in_progress"`
-	MergeError     string `json:"merge_error"`
-	Subscribed     bool   `json:"subscribed"`
-	ChangesCount   string `json:"changes_count"`
-	User           struct {
+	MergeError   string `json:"merge_error"`
+	Subscribed   bool   `json:"subscribed"`
+	ChangesCount string `json:"changes_count"`
+	User         struct {
 		CanMerge bool `json:"can_merge"`
 	} `json:"user"`
 	LatestBuildStartedAt        *time.Time    `json:"latest_build_started_at"`
@@ -161,6 +160,9 @@ type MergeRequest struct {
 	RebaseInProgress     bool `json:"rebase_in_progress"`
 	DivergedCommitsCount int  `json:"diverged_commits_count"`
 	FirstContribution    bool `json:"first_contribution"`
+
+	// Deprecated: use Draft instead
+	WorkInProgress bool `json:"work_in_progress"`
 }
 
 func (m MergeRequest) String() string {
@@ -789,6 +791,7 @@ type CreateMergeRequestOptions struct {
 	RemoveSourceBranch *bool         `url:"remove_source_branch,omitempty" json:"remove_source_branch,omitempty"`
 	Squash             *bool         `url:"squash,omitempty" json:"squash,omitempty"`
 	AllowCollaboration *bool         `url:"allow_collaboration,omitempty" json:"allow_collaboration,omitempty"`
+
 	// Deprecated: will be removed in v5 of the API, use the Merge Request Approvals API instead
 	ApprovalsBeforeMerge *int `url:"approvals_before_merge,omitempty" json:"approvals_before_merge,omitempty"`
 }
@@ -1189,64 +1192,65 @@ type MergeRequestDependency struct {
 // GitLab API docs:
 // https://docs.gitlab.com/ee/api/merge_requests.html#create-a-merge-request-dependency
 type BlockingMergeRequest struct {
-	ID              int           `json:"id"`
-	Iid             int           `json:"iid"`
-	TargetBranch    string        `json:"target_branch"`
-	SourceBranch    string        `json:"source_branch"`
-	ProjectID       int           `json:"project_id"`
-	Title           string        `json:"title"`
-	State           string        `json:"state"`
-	CreatedAt       time.Time     `json:"created_at"`
-	UpdatedAt       time.Time     `json:"updated_at"`
-	Upvotes         int           `json:"upvotes"`
-	Downvotes       int           `json:"downvotes"`
-	Author          *BasicUser    `json:"author"`
-	Assignee        *BasicUser    `json:"assignee"`
-	Assignees       []*BasicUser  `json:"assignees"`
-	Reviewers       []*BasicUser  `json:"reviewers"`
-	SourceProjectID int           `json:"source_project_id"`
-	TargetProjectID int           `json:"target_project_id"`
-	Labels          *LabelOptions `json:"labels"`
-	Description     string        `json:"description"`
-	Draft           bool          `json:"draft"`
-	// Deprecated: use Draft instead
-	WorkInProgress bool    `json:"work_in_progress"`
-	Milestone      *string `json:"milestone"`
-	// Deprecated: will be removed in v5 of the API, use AutoMerge instead
-	MergeWhenPipelineSucceeds bool   `json:"merge_when_pipeline_succeeds"`
-	AutoMerge                 bool   `json:"auto_merge"`
-	DetailedMergeStatus       string `json:"detailed_merge_status"`
-	// Deprecated: will be removed in v5 of the API, use MergeUser instead
-	MergedBy                 *BasicUser       `json:"merged_by"`
-	MergedAt                 *time.Time       `json:"merged_at"`
-	ClosedBy                 *BasicUser       `json:"closed_by"`
-	ClosedAt                 *time.Time       `json:"closed_at"`
-	Sha                      string           `json:"sha"`
-	MergeCommitSha           string           `json:"merge_commit_sha"`
-	SquashCommitSha          string           `json:"squash_commit_sha"`
-	UserNotesCount           int              `json:"user_notes_count"`
-	ShouldRemoveSourceBranch *bool            `json:"should_remove_source_branch"`
-	ForceRemoveSourceBranch  bool             `json:"force_remove_source_branch"`
-	WebURL                   string           `json:"web_url"`
-	References               *IssueReferences `json:"references"`
-	DiscussionLocked         *bool            `json:"discussion_locked"`
-	TimeStats                *TimeStats       `json:"time_stats"`
-	Squash                   bool             `json:"squash"`
-	// Deprecated: will be removed in v5 of the API, use the Merge Request Approvals API instead
-	ApprovalsBeforeMerge *int `json:"approvals_before_merge"`
-	// Deprecated: will be removed in v5 of the API, use References instead
-	Reference                   string                 `json:"reference"`
+	ID                          int                    `json:"id"`
+	Iid                         int                    `json:"iid"`
+	TargetBranch                string                 `json:"target_branch"`
+	SourceBranch                string                 `json:"source_branch"`
+	ProjectID                   int                    `json:"project_id"`
+	Title                       string                 `json:"title"`
+	State                       string                 `json:"state"`
+	CreatedAt                   time.Time              `json:"created_at"`
+	UpdatedAt                   time.Time              `json:"updated_at"`
+	Upvotes                     int                    `json:"upvotes"`
+	Downvotes                   int                    `json:"downvotes"`
+	Author                      *BasicUser             `json:"author"`
+	Assignee                    *BasicUser             `json:"assignee"`
+	Assignees                   []*BasicUser           `json:"assignees"`
+	Reviewers                   []*BasicUser           `json:"reviewers"`
+	SourceProjectID             int                    `json:"source_project_id"`
+	TargetProjectID             int                    `json:"target_project_id"`
+	Labels                      *LabelOptions          `json:"labels"`
+	Description                 string                 `json:"description"`
+	Draft                       bool                   `json:"draft"`
+	Milestone                   *string                `json:"milestone"`
+	AutoMerge                   bool                   `json:"auto_merge"`
+	DetailedMergeStatus         string                 `json:"detailed_merge_status"`
+	MergedAt                    *time.Time             `json:"merged_at"`
+	ClosedBy                    *BasicUser             `json:"closed_by"`
+	ClosedAt                    *time.Time             `json:"closed_at"`
+	Sha                         string                 `json:"sha"`
+	MergeCommitSha              string                 `json:"merge_commit_sha"`
+	SquashCommitSha             string                 `json:"squash_commit_sha"`
+	UserNotesCount              int                    `json:"user_notes_count"`
+	ShouldRemoveSourceBranch    *bool                  `json:"should_remove_source_branch"`
+	ForceRemoveSourceBranch     bool                   `json:"force_remove_source_branch"`
+	WebURL                      string                 `json:"web_url"`
+	References                  *IssueReferences       `json:"references"`
+	DiscussionLocked            *bool                  `json:"discussion_locked"`
+	TimeStats                   *TimeStats             `json:"time_stats"`
+	Squash                      bool                   `json:"squash"`
 	TaskCompletionStatus        *TasksCompletionStatus `json:"task_completion_status"`
 	HasConflicts                bool                   `json:"has_conflicts"`
 	BlockingDiscussionsResolved bool                   `json:"blocking_discussions_resolved"`
+	MergeUser                   *BasicUser             `json:"merge_user"`
+	MergeAfter                  time.Time              `json:"merge_after"`
+	Imported                    bool                   `json:"imported"`
+	ImportedFrom                string                 `json:"imported_from"`
+	PreparedAt                  *time.Time             `json:"prepared_at"`
+	SquashOnMerge               bool                   `json:"squash_on_merge"`
+
+	// Deprecated: use Draft instead
+	WorkInProgress bool `json:"work_in_progress"`
+	// Deprecated: will be removed in v5 of the API, use AutoMerge instead
+	MergeWhenPipelineSucceeds bool `json:"merge_when_pipeline_succeeds"`
+	// Deprecated: will be removed in v5 of the API, use MergeUser instead
+	MergedBy *BasicUser `json:"merged_by"`
+	// Deprecated: will be removed in v5 of the API, use the Merge Request Approvals API instead
+	ApprovalsBeforeMerge *int `json:"approvals_before_merge"`
+	// Deprecated: will be removed in v5 of the API, use References instead
+	Reference string `json:"reference"`
 	// Deprecated: in 15.6, use DetailedMergeStatus instead
-	MergeStatus   string     `json:"merge_status"`
-	MergeUser     *BasicUser `json:"merge_user"`
-	MergeAfter    time.Time  `json:"merge_after"`
-	Imported      bool       `json:"imported"`
-	ImportedFrom  string     `json:"imported_from"`
-	PreparedAt    *time.Time `json:"prepared_at"`
-	SquashOnMerge bool       `json:"squash_on_merge"`
+	MergeStatus string `json:"merge_status"`
 }
 
 func (m MergeRequestDependency) String() string {
