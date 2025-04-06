@@ -598,7 +598,7 @@ func (s *RunnersService) ResetGroupRunnerRegistrationToken(gid interface{}, opti
 	return r, resp, nil
 }
 
-// ResetGroupRunnerRegistrationToken resets a projects's runner registration token.
+// ResetProjectRunnerRegistrationToken resets a projects's runner registration token.
 // Deprecated: for removal in GitLab 20.0, see https://docs.gitlab.com/ci/runners/new_creation_workflow/ instead
 //
 // GitLab API docs:
