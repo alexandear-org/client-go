@@ -127,7 +127,7 @@ type Project struct {
 	CreatorID                                 int                        `json:"creator_id"`
 	Namespace                                 *ProjectNamespace          `json:"namespace"`
 	Permissions                               *Permissions               `json:"permissions"`
-	MarkedForDeletionOn                       *time.Time                 `json:"marked_for_deletion_on"`
+	MarkedForDeletionOn                       *ISOTime                   `json:"marked_for_deletion_on"`
 	EmptyRepo                                 bool                       `json:"empty_repo"`
 	Archived                                  bool                       `json:"archived"`
 	AvatarURL                                 string                     `json:"avatar_url"`
