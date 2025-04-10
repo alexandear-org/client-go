@@ -67,7 +67,7 @@ func Scan[T any](f func(p PaginationOptionFunc) ([]T, *Response, error)) (iter.S
 	return it, hasErr
 }
 
-// Scan scans all pages for the given request function f and returns individual items and potential errors in an iterator.
+// Scan2 scans all pages for the given request function f and returns individual items and potential errors in an iterator.
 // The caller must consume the error element of the iterator during each iteration
 // to ensure that no errors happened.
 //
