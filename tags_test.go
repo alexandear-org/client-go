@@ -214,7 +214,7 @@ func TestTagsService_GetTagSignature(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/projects/1/repository/tags/v1.0.0/signature", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v4/projects/1/repository/tags/v1.0.0%2Frc-1/signature", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
 		fmt.Fprint(w, `{
 			"signature_type": "X509",
@@ -236,7 +236,7 @@ func TestTagsService_GetTagSignature(t *testing.T) {
 		}`)
 	})
 
-	signature, _, err := client.Tags.GetTagSignature(1, "v1.0.0", nil)
+	signature, _, err := client.Tags.GetTagSignature(1, "v1.0.0/rc-1", nil)
 	if err != nil {
 		t.Errorf("Tags.GetTagSignature returned error: %v", err)
 	}
@@ -246,14 +246,14 @@ func TestTagsService_GetTagSignature(t *testing.T) {
 		SignatureType:      "X509",
 		VerificationStatus: "unverified",
 		X509Certificate: X509Certificate{
-			Id:                   1,
+			ID:                   1,
 			Subject:              "CN=gitlab@example.org,OU=Example,O=World",
 			SubjectKeyIdentifier: "BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC:BC",
 			Email:                "gitlab@example.org",
 			SerialNumber:         serialNumber,
 			CertificateStatus:    "good",
 			X509Issuer: X509Issuer{
-				Id:                   1,
+				ID:                   1,
 				Subject:              "CN=PKI,OU=Example,O=World",
 				SubjectKeyIdentifier: "AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB",
 				CrlUrl:               "http://example.com/pki.crl",
