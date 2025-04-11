@@ -65,7 +65,7 @@ type X509Signature struct {
 }
 
 type X509Certificate struct {
-	Id                   int        `json:"id"`
+	ID                   int        `json:"id"`
 	Subject              string     `json:"subject"`
 	SubjectKeyIdentifier string     `json:"subject_key_identifier"`
 	Email                string     `json:"email"`
@@ -75,7 +75,7 @@ type X509Certificate struct {
 }
 
 type X509Issuer struct {
-	Id                   int    `json:"id"`
+	ID                   int    `json:"id"`
 	Subject              string `json:"subject"`
 	SubjectKeyIdentifier string `json:"subject_key_identifier"`
 	CrlUrl               string `json:"crl_url"`
