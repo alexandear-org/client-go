@@ -41,7 +41,7 @@ var _ DatabaseMigrationsServiceInterface = (*DatabaseMigrationsService)(nil)
 // GitLab API docs:
 // https://docs.gitlab.com/api/database_migrations/#mark-a-migration-as-successful
 type MarkMigrationAsSuccessfulOptions struct {
-	Database string `url:"database" json:"database"`
+	Database string `url:"database,omitempty" json:"database,omitempty"`
 }
 
 // MarkMigrationAsSuccessful markd pending migrations as successfully executed
