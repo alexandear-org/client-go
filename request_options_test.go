@@ -187,6 +187,8 @@ func TestWithKeysetPaginationParameters(t *testing.T) {
 }
 
 func TestWithRetryForStatusCodes(t *testing.T) {
+	t.Parallel()
+
 	retryCount := 0
 
 	mux, client := setup(t)
