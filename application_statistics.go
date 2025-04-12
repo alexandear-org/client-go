@@ -36,17 +36,17 @@ var _ ApplicationStatisticsServiceInterface = (*ApplicationStatisticsService)(ni
 //
 // GitLab API docs: https://docs.gitlab.com/api/statistics/
 type ApplicationStatistics struct {
-	Forks         int `json:"forks"`
-	Issues        int `json:"issues"`
-	MergeRequests int `json:"merge_requests"`
-	Notes         int `json:"notes"`
-	Snippets      int `json:"snippets"`
-	SSHKeys       int `json:"ssh_keys"`
-	Milestones    int `json:"milestones"`
-	Users         int `json:"users"`
-	Groups        int `json:"groups"`
-	Projects      int `json:"projects"`
-	ActiveUsers   int `json:"active_users"`
+	Forks         int `url:"forks" json:"forks"`
+	Issues        int `url:"issues" json:"issues"`
+	MergeRequests int `url:"merge_requests" json:"merge_requests"`
+	Notes         int `url:"notes" json:"notes"`
+	Snippets      int `url:"snippets" json:"snippets"`
+	SSHKeys       int `url:"ssh_keys" json:"ssh_keys"`
+	Milestones    int `url:"milestones" json:"milestones"`
+	Users         int `url:"users" json:"users"`
+	Groups        int `url:"groups" json:"groups"`
+	Projects      int `url:"projects" json:"projects"`
+	ActiveUsers   int `url:"active_users" json:"active_users"`
 }
 
 // GetApplicationStatistics gets details on the current application statistics.
