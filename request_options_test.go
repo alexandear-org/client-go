@@ -194,9 +194,9 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 		retryCount += 1
 		switch retryCount {
 		case 1:
-			w.WriteHeader(405)
+			w.WriteHeader(http.StatusMethodNotAllowed)
 		case 2:
-			w.WriteHeader(422)
+			w.WriteHeader(http.StatusUnprocessableEntity)
 		default:
 			w.WriteHeader(http.StatusOK)
 		}
@@ -206,28 +206,28 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 		http.MethodGet,
 		"/success-on-3rd",
 		nil,
-		[]RequestOptionFunc{WithRetryForStatusCodes([]int{405, 422})},
+		[]RequestOptionFunc{WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed, http.StatusUnprocessableEntity})},
 	)
 	assert.NoError(t, err)
 
 	_, err = client.Do(req, nil)
 	assert.NoError(t, err)
 
-	// fails because it is retried only in case of 422 error. (WithRetryForStatusCodes(405) is overwritten)
+	// fails because it is retried only in case of StatusUnprocessableEntity error. (WithRetryForStatusCodes(StatusMethodNotAllowed) is overwritten)
 	retryCount = 0
 	req, err = client.NewRequest(
 		http.MethodGet,
 		"/success-on-3rd",
 		nil,
 		[]RequestOptionFunc{
-			WithRetryForStatusCodes([]int{405}),
-			WithRetryForStatusCodes([]int{422}),
+			WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed}),
+			WithRetryForStatusCodes([]int{http.StatusUnprocessableEntity}),
 		},
 	)
 	assert.NoError(t, err)
 
 	_, err = client.Do(req, nil)
-	assert.ErrorContains(t, err, ": 405", "expect to returns 405 error")
+	assert.ErrorContains(t, err, ": 405", "expect to returns StatusMethodNotAllowed error")
 
 	// fails because 422 error is not allow to retryable
 	retryCount = 0
@@ -236,11 +236,11 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 		"/success-on-3rd",
 		nil,
 		[]RequestOptionFunc{
-			WithRetryForStatusCodes([]int{405}),
+			WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed}),
 		},
 	)
 	assert.NoError(t, err)
 
 	_, err = client.Do(req, nil)
-	assert.ErrorContains(t, err, ": 422", "expect to returns 422 error")
+	assert.ErrorContains(t, err, ": 422", "expect to returns StatusUnprocessableEntity error")
 }
