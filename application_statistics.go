@@ -29,17 +29,17 @@ type (
 var _ ApplicationStatisticsServiceInterface = (*ApplicationStatisticsService)(nil)
 
 type ApplicationStatistics struct {
-	Forks         string `json:"forks"`
-	Issues        string `json:"issues"`
-	MergeRequests string `json:"merge_requests"`
-	Notes         string `json:"notes"`
-	Snippets      string `json:"snippets"`
-	SSHKeys       string `json:"ssh_keys"`
-	Milestones    string `json:"milestones"`
-	Users         string `json:"users"`
-	Groups        string `json:"groups"`
-	Projects      string `json:"projects"`
-	ActiveUsers   string `json:"active_users"`
+	Forks         int `json:"forks"`
+	Issues        int `json:"issues"`
+	MergeRequests int `json:"merge_requests"`
+	Notes         int `json:"notes"`
+	Snippets      int `json:"snippets"`
+	SSHKeys       int `json:"ssh_keys"`
+	Milestones    int `json:"milestones"`
+	Users         int `json:"users"`
+	Groups        int `json:"groups"`
+	Projects      int `json:"projects"`
+	ActiveUsers   int `json:"active_users"`
 }
 
 func (s *ApplicationStatisticsService) GetApplicationStatistics(options ...RequestOptionFunc) (*ApplicationStatistics, *Response, error) {
