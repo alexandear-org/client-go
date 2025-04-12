@@ -14,6 +14,7 @@
 package gitlab
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"testing"
@@ -22,6 +23,35 @@ import (
 	"github.com/hashicorp/go-retryablehttp"
 	"github.com/stretchr/testify/assert"
 )
+
+func TestWithContext(t *testing.T) {
+	t.Parallel()
+
+	retryCount := 0
+	mux, client := setup(t)
+	mux.HandleFunc("/api/v4/success-on-3rd", func(w http.ResponseWriter, r *http.Request) {
+		retryCount += 1
+
+		if retryCount < 3 {
+			w.WriteHeader(http.StatusMethodNotAllowed)
+		} else {
+			w.WriteHeader(http.StatusOK)
+		}
+	})
+
+	// retryableStatusCodes in context is restored when WithContext is called
+	newCtx := context.Background()
+	req, err := client.NewRequest(
+		http.MethodGet,
+		"/success-on-3rd",
+		nil,
+		[]RequestOptionFunc{WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed}), WithContext(newCtx)},
+	)
+	assert.NoError(t, err)
+
+	_, err = client.Do(req, nil)
+	assert.NoError(t, err)
+}
 
 func TestWithHeader(t *testing.T) {
 	t.Parallel()

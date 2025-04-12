@@ -30,9 +30,22 @@ type RequestOptionFunc func(*retryablehttp.Request) error
 // WithContext runs the request with the provided context
 func WithContext(ctx context.Context) RequestOptionFunc {
 	return func(req *retryablehttp.Request) error {
-		*req = *req.WithContext(ctx)
+		newCtx := copyContextValues(req.Context(), ctx)
+
+		*req = *req.WithContext(newCtx)
 		return nil
 	}
+}
+
+// copyContextValues copy some context key and values in old context
+func copyContextValues(oldCtx context.Context, newCtx context.Context) context.Context {
+	retryableStatusCodes := getRetryableStatusCodesFromContext(oldCtx)
+
+	if len(retryableStatusCodes) > 0 {
+		newCtx = context.WithValue(newCtx, retryableStatusCodesKey, retryableStatusCodes)
+	}
+
+	return newCtx
 }
 
 // WithHeader takes a header name and value and appends it to the request headers.
