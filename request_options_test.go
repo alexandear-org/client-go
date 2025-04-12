@@ -228,4 +228,19 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 
 	_, err = client.Do(req, nil)
 	assert.ErrorContains(t, err, ": 405", "expect to returns 405 error")
+
+	// fails because 422 error is not allow to retryable
+	retryCount = 0
+	req, err = client.NewRequest(
+		http.MethodGet,
+		"/success-on-3rd",
+		nil,
+		[]RequestOptionFunc{
+			WithRetryForStatusCodes([]int{405}),
+		},
+	)
+	assert.NoError(t, err)
+
+	_, err = client.Do(req, nil)
+	assert.ErrorContains(t, err, ": 422", "expect to returns 422 error")
 }
