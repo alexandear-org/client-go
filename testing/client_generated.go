@@ -10,6 +10,7 @@ import (
 type testClientMocks struct {
 	MockGraphQL                          *MockGraphQLInterface
 	MockAccessRequests                   *MockAccessRequestsServiceInterface
+	MockAlertManagement                  *MockAlertManagementServiceInterface
 	MockAppearance                       *MockAppearanceServiceInterface
 	MockApplications                     *MockApplicationsServiceInterface
 	MockAuditEvents                      *MockAuditEventsServiceInterface
@@ -150,6 +151,7 @@ type testClientMocks struct {
 func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockGraphQL := NewMockGraphQLInterface(ctrl)
 	mockAccessRequests := NewMockAccessRequestsServiceInterface(ctrl)
+	mockAlertManagement := NewMockAlertManagementServiceInterface(ctrl)
 	mockAppearance := NewMockAppearanceServiceInterface(ctrl)
 	mockApplications := NewMockApplicationsServiceInterface(ctrl)
 	mockAuditEvents := NewMockAuditEventsServiceInterface(ctrl)
@@ -290,6 +292,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 		Client: &gitlab.Client{
 			GraphQL:                          mockGraphQL,
 			AccessRequests:                   mockAccessRequests,
+			AlertManagement:                  mockAlertManagement,
 			Appearance:                       mockAppearance,
 			Applications:                     mockApplications,
 			AuditEvents:                      mockAuditEvents,
@@ -429,6 +432,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 		testClientMocks: &testClientMocks{
 			MockGraphQL:                          mockGraphQL,
 			MockAccessRequests:                   mockAccessRequests,
+			MockAlertManagement:                  mockAlertManagement,
 			MockAppearance:                       mockAppearance,
 			MockApplications:                     mockApplications,
 			MockAuditEvents:                      mockAuditEvents,
