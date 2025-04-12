@@ -21,6 +21,10 @@ type (
 		GetApplicationStatistics(options ...RequestOptionFunc) (*ApplicationStatistics, *Response, error)
 	}
 
+	// ApplicationStatisticsService handles communication with the application
+	// statistics related methods of the GitLab API.
+	//
+	// GitLab API docs: https://docs.gitlab.com/api/statistics/
 	ApplicationStatisticsService struct {
 		client *Client
 	}
@@ -28,6 +32,9 @@ type (
 
 var _ ApplicationStatisticsServiceInterface = (*ApplicationStatisticsService)(nil)
 
+// ApplicationStatistics represents application statistics.
+//
+// GitLab API docs: https://docs.gitlab.com/api/statistics/
 type ApplicationStatistics struct {
 	Forks         int `json:"forks"`
 	Issues        int `json:"issues"`
@@ -42,6 +49,10 @@ type ApplicationStatistics struct {
 	ActiveUsers   int `json:"active_users"`
 }
 
+// GetApplicationStatistics gets details on the current application statistics.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/statistics/#get-details-on-current-application-statistics
 func (s *ApplicationStatisticsService) GetApplicationStatistics(options ...RequestOptionFunc) (*ApplicationStatistics, *Response, error) {
 	req, err := s.client.NewRequest(http.MethodGet, "application/statistics", nil, options)
 	if err != nil {
