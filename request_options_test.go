@@ -213,6 +213,7 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 	_, err = client.Do(req, nil)
 	assert.NoError(t, err)
 
+	// fails because it is retried only in case of 422 error. (WithRetryForStatusCodes(405) is overwritten)
 	retryCount = 0
 	req, err = client.NewRequest(
 		http.MethodGet,
@@ -226,5 +227,5 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 	assert.NoError(t, err)
 
 	_, err = client.Do(req, nil)
-	assert.NoError(t, err)
+	assert.ErrorContains(t, err, ": 405", "expect to returns 405 error")
 }
