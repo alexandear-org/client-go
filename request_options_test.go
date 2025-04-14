@@ -24,6 +24,48 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestWithContext(t *testing.T) {
+	t.Parallel()
+
+	mux, client := setup(t)
+	mux.HandleFunc("/api/v4/ok", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	})
+
+	// WithContext is called once
+	ctx1 := context.WithValue(context.Background(), retryableStatusCodesKey, []int{http.StatusMethodNotAllowed})
+
+	req, err := client.NewRequest(
+		http.MethodGet,
+		"/ok",
+		nil,
+		[]RequestOptionFunc{WithContext(ctx1)},
+	)
+	assert.NoError(t, err)
+
+	_, err = client.Do(req, nil)
+	assert.NoError(t, err)
+
+	assert.Equal(t, []int{http.StatusMethodNotAllowed}, req.Context().Value(retryableStatusCodesKey))
+
+	// WithContext is called twice
+	ctx1 = context.WithValue(context.Background(), retryableStatusCodesKey, []int{http.StatusTooManyRequests, http.StatusNotFound})
+	ctx2 := context.WithValue(context.Background(), retryableStatusCodesKey, []int{http.StatusBadRequest})
+
+	req, err = client.NewRequest(
+		http.MethodGet,
+		"/ok",
+		nil,
+		[]RequestOptionFunc{WithContext(ctx1), WithContext(ctx2)},
+	)
+	assert.NoError(t, err)
+
+	_, err = client.Do(req, nil)
+	assert.NoError(t, err)
+
+	assert.Equal(t, []int{http.StatusTooManyRequests, http.StatusNotFound}, req.Context().Value(retryableStatusCodesKey))
+}
+
 func TestWithContextAndWithRetryForStatusCodes(t *testing.T) {
 	t.Parallel()
 
