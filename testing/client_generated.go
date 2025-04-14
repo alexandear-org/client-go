@@ -13,6 +13,7 @@ type testClientMocks struct {
 	MockAlertManagement                  *MockAlertManagementServiceInterface
 	MockAppearance                       *MockAppearanceServiceInterface
 	MockApplications                     *MockApplicationsServiceInterface
+	MockApplicationStatistics            *MockApplicationStatisticsServiceInterface
 	MockAuditEvents                      *MockAuditEventsServiceInterface
 	MockAvatar                           *MockAvatarRequestsServiceInterface
 	MockAwardEmoji                       *MockAwardEmojiServiceInterface
@@ -26,7 +27,9 @@ type testClientMocks struct {
 	MockContainerRegistry                *MockContainerRegistryServiceInterface
 	MockContainerRegistryProtectionRules *MockContainerRegistryProtectionRulesServiceInterface
 	MockCustomAttribute                  *MockCustomAttributesServiceInterface
+	MockDatabaseMigrations               *MockDatabaseMigrationsServiceInterface
 	MockDependencyListExport             *MockDependencyListExportServiceInterface
+	MockDependencyProxy                  *MockDependencyProxyServiceInterface
 	MockDeployKeys                       *MockDeployKeysServiceInterface
 	MockDeployTokens                     *MockDeployTokensServiceInterface
 	MockDeploymentMergeRequests          *MockDeploymentMergeRequestsServiceInterface
@@ -35,12 +38,14 @@ type testClientMocks struct {
 	MockDockerfileTemplate               *MockDockerfileTemplatesServiceInterface
 	MockDORAMetrics                      *MockDORAMetricsServiceInterface
 	MockDraftNotes                       *MockDraftNotesServiceInterface
+	MockEnterpriseUsers                  *MockEnterpriseUsersServiceInterface
 	MockEnvironments                     *MockEnvironmentsServiceInterface
 	MockEpicIssues                       *MockEpicIssuesServiceInterface
 	MockEpics                            *MockEpicsServiceInterface
 	MockErrorTracking                    *MockErrorTrackingServiceInterface
 	MockEvents                           *MockEventsServiceInterface
 	MockExternalStatusChecks             *MockExternalStatusChecksServiceInterface
+	MockFeatureFlagUserLists             *MockFeatureFlagUserListsServiceInterface
 	MockFeatures                         *MockFeaturesServiceInterface
 	MockFreezePeriods                    *MockFreezePeriodsServiceInterface
 	MockGenericPackages                  *MockGenericPackagesServiceInterface
@@ -48,6 +53,7 @@ type testClientMocks struct {
 	MockGeoSites                         *MockGeoSitesServiceInterface
 	MockGitIgnoreTemplates               *MockGitIgnoreTemplatesServiceInterface
 	MockGroupAccessTokens                *MockGroupAccessTokensServiceInterface
+	MockGroupActivityAnalytics           *MockGroupActivityAnalyticsServiceInterface
 	MockGroupBadges                      *MockGroupBadgesServiceInterface
 	MockGroupCluster                     *MockGroupClustersServiceInterface
 	MockGroupEpicBoards                  *MockGroupEpicBoardsServiceInterface
@@ -154,6 +160,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockAlertManagement := NewMockAlertManagementServiceInterface(ctrl)
 	mockAppearance := NewMockAppearanceServiceInterface(ctrl)
 	mockApplications := NewMockApplicationsServiceInterface(ctrl)
+	mockApplicationStatistics := NewMockApplicationStatisticsServiceInterface(ctrl)
 	mockAuditEvents := NewMockAuditEventsServiceInterface(ctrl)
 	mockAvatar := NewMockAvatarRequestsServiceInterface(ctrl)
 	mockAwardEmoji := NewMockAwardEmojiServiceInterface(ctrl)
@@ -167,7 +174,9 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockContainerRegistry := NewMockContainerRegistryServiceInterface(ctrl)
 	mockContainerRegistryProtectionRules := NewMockContainerRegistryProtectionRulesServiceInterface(ctrl)
 	mockCustomAttribute := NewMockCustomAttributesServiceInterface(ctrl)
+	mockDatabaseMigrations := NewMockDatabaseMigrationsServiceInterface(ctrl)
 	mockDependencyListExport := NewMockDependencyListExportServiceInterface(ctrl)
+	mockDependencyProxy := NewMockDependencyProxyServiceInterface(ctrl)
 	mockDeployKeys := NewMockDeployKeysServiceInterface(ctrl)
 	mockDeployTokens := NewMockDeployTokensServiceInterface(ctrl)
 	mockDeploymentMergeRequests := NewMockDeploymentMergeRequestsServiceInterface(ctrl)
@@ -176,12 +185,14 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockDockerfileTemplate := NewMockDockerfileTemplatesServiceInterface(ctrl)
 	mockDORAMetrics := NewMockDORAMetricsServiceInterface(ctrl)
 	mockDraftNotes := NewMockDraftNotesServiceInterface(ctrl)
+	mockEnterpriseUsers := NewMockEnterpriseUsersServiceInterface(ctrl)
 	mockEnvironments := NewMockEnvironmentsServiceInterface(ctrl)
 	mockEpicIssues := NewMockEpicIssuesServiceInterface(ctrl)
 	mockEpics := NewMockEpicsServiceInterface(ctrl)
 	mockErrorTracking := NewMockErrorTrackingServiceInterface(ctrl)
 	mockEvents := NewMockEventsServiceInterface(ctrl)
 	mockExternalStatusChecks := NewMockExternalStatusChecksServiceInterface(ctrl)
+	mockFeatureFlagUserLists := NewMockFeatureFlagUserListsServiceInterface(ctrl)
 	mockFeatures := NewMockFeaturesServiceInterface(ctrl)
 	mockFreezePeriods := NewMockFreezePeriodsServiceInterface(ctrl)
 	mockGenericPackages := NewMockGenericPackagesServiceInterface(ctrl)
@@ -189,6 +200,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockGeoSites := NewMockGeoSitesServiceInterface(ctrl)
 	mockGitIgnoreTemplates := NewMockGitIgnoreTemplatesServiceInterface(ctrl)
 	mockGroupAccessTokens := NewMockGroupAccessTokensServiceInterface(ctrl)
+	mockGroupActivityAnalytics := NewMockGroupActivityAnalyticsServiceInterface(ctrl)
 	mockGroupBadges := NewMockGroupBadgesServiceInterface(ctrl)
 	mockGroupCluster := NewMockGroupClustersServiceInterface(ctrl)
 	mockGroupEpicBoards := NewMockGroupEpicBoardsServiceInterface(ctrl)
@@ -295,6 +307,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			AlertManagement:                  mockAlertManagement,
 			Appearance:                       mockAppearance,
 			Applications:                     mockApplications,
+			ApplicationStatistics:            mockApplicationStatistics,
 			AuditEvents:                      mockAuditEvents,
 			Avatar:                           mockAvatar,
 			AwardEmoji:                       mockAwardEmoji,
@@ -308,7 +321,9 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			ContainerRegistry:                mockContainerRegistry,
 			ContainerRegistryProtectionRules: mockContainerRegistryProtectionRules,
 			CustomAttribute:                  mockCustomAttribute,
+			DatabaseMigrations:               mockDatabaseMigrations,
 			DependencyListExport:             mockDependencyListExport,
+			DependencyProxy:                  mockDependencyProxy,
 			DeployKeys:                       mockDeployKeys,
 			DeployTokens:                     mockDeployTokens,
 			DeploymentMergeRequests:          mockDeploymentMergeRequests,
@@ -317,12 +332,14 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			DockerfileTemplate:               mockDockerfileTemplate,
 			DORAMetrics:                      mockDORAMetrics,
 			DraftNotes:                       mockDraftNotes,
+			EnterpriseUsers:                  mockEnterpriseUsers,
 			Environments:                     mockEnvironments,
 			EpicIssues:                       mockEpicIssues,
 			Epics:                            mockEpics,
 			ErrorTracking:                    mockErrorTracking,
 			Events:                           mockEvents,
 			ExternalStatusChecks:             mockExternalStatusChecks,
+			FeatureFlagUserLists:             mockFeatureFlagUserLists,
 			Features:                         mockFeatures,
 			FreezePeriods:                    mockFreezePeriods,
 			GenericPackages:                  mockGenericPackages,
@@ -330,6 +347,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			GeoSites:                         mockGeoSites,
 			GitIgnoreTemplates:               mockGitIgnoreTemplates,
 			GroupAccessTokens:                mockGroupAccessTokens,
+			GroupActivityAnalytics:           mockGroupActivityAnalytics,
 			GroupBadges:                      mockGroupBadges,
 			GroupCluster:                     mockGroupCluster,
 			GroupEpicBoards:                  mockGroupEpicBoards,
@@ -435,6 +453,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockAlertManagement:                  mockAlertManagement,
 			MockAppearance:                       mockAppearance,
 			MockApplications:                     mockApplications,
+			MockApplicationStatistics:            mockApplicationStatistics,
 			MockAuditEvents:                      mockAuditEvents,
 			MockAvatar:                           mockAvatar,
 			MockAwardEmoji:                       mockAwardEmoji,
@@ -448,7 +467,9 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockContainerRegistry:                mockContainerRegistry,
 			MockContainerRegistryProtectionRules: mockContainerRegistryProtectionRules,
 			MockCustomAttribute:                  mockCustomAttribute,
+			MockDatabaseMigrations:               mockDatabaseMigrations,
 			MockDependencyListExport:             mockDependencyListExport,
+			MockDependencyProxy:                  mockDependencyProxy,
 			MockDeployKeys:                       mockDeployKeys,
 			MockDeployTokens:                     mockDeployTokens,
 			MockDeploymentMergeRequests:          mockDeploymentMergeRequests,
@@ -457,12 +478,14 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockDockerfileTemplate:               mockDockerfileTemplate,
 			MockDORAMetrics:                      mockDORAMetrics,
 			MockDraftNotes:                       mockDraftNotes,
+			MockEnterpriseUsers:                  mockEnterpriseUsers,
 			MockEnvironments:                     mockEnvironments,
 			MockEpicIssues:                       mockEpicIssues,
 			MockEpics:                            mockEpics,
 			MockErrorTracking:                    mockErrorTracking,
 			MockEvents:                           mockEvents,
 			MockExternalStatusChecks:             mockExternalStatusChecks,
+			MockFeatureFlagUserLists:             mockFeatureFlagUserLists,
 			MockFeatures:                         mockFeatures,
 			MockFreezePeriods:                    mockFreezePeriods,
 			MockGenericPackages:                  mockGenericPackages,
@@ -470,6 +493,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockGeoSites:                         mockGeoSites,
 			MockGitIgnoreTemplates:               mockGitIgnoreTemplates,
 			MockGroupAccessTokens:                mockGroupAccessTokens,
+			MockGroupActivityAnalytics:           mockGroupActivityAnalytics,
 			MockGroupBadges:                      mockGroupBadges,
 			MockGroupCluster:                     mockGroupCluster,
 			MockGroupEpicBoards:                  mockGroupEpicBoards,
