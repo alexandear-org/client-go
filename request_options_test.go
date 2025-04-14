@@ -24,7 +24,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestWithContext(t *testing.T) {
+func TestWithContextAndWithRetryForStatusCodes(t *testing.T) {
 	t.Parallel()
 
 	retryCount := 0
