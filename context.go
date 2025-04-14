@@ -27,13 +27,13 @@ type contextKey struct{}
 var retryableStatusCodesKey contextKey
 
 // getRetryableStatusCodesFromContext returns retryableStatusCodes from Context.
-// If retryableStatusCodes doesn't exist in context, return empty slice
+// If retryableStatusCodes doesn't exist in context, return nil
 func getRetryableStatusCodesFromContext(ctx context.Context) []int {
 	val := ctx.Value(retryableStatusCodesKey)
 
-	// initialize retryableStatusCodes in context
+	// There is no retryableStatusCodes in context
 	if val == nil {
-		return []int{}
+		return nil
 	}
 
 	return val.([]int)

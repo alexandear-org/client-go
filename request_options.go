@@ -41,7 +41,7 @@ func WithContext(ctx context.Context) RequestOptionFunc {
 func copyContextValues(oldCtx context.Context, newCtx context.Context) context.Context {
 	retryableStatusCodes := getRetryableStatusCodesFromContext(oldCtx)
 
-	if len(retryableStatusCodes) > 0 {
+	if retryableStatusCodes != nil {
 		newCtx = context.WithValue(newCtx, retryableStatusCodesKey, retryableStatusCodes)
 	}
 
