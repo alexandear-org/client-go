@@ -42,9 +42,9 @@ func (m *MockAlertManagementServiceInterface) EXPECT() *MockAlertManagementServi
 }
 
 // DeleteMetricImage mocks base method.
-func (m *MockAlertManagementServiceInterface) DeleteMetricImage(pid any, alertIid, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) DeleteMetricImage(pid any, alertIID, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{pid, alertIid, id}
+	varargs := []any{pid, alertIID, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
@@ -55,9 +55,9 @@ func (m *MockAlertManagementServiceInterface) DeleteMetricImage(pid any, alertIi
 }
 
 // DeleteMetricImage indicates an expected call of DeleteMetricImage.
-func (mr *MockAlertManagementServiceInterfaceMockRecorder) DeleteMetricImage(pid, alertIid, id any, options ...any) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
+func (mr *MockAlertManagementServiceInterfaceMockRecorder) DeleteMetricImage(pid, alertIID, id any, options ...any) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{pid, alertIid, id}, options...)
+	varargs := append([]any{pid, alertIID, id}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteMetricImage", reflect.TypeOf((*MockAlertManagementServiceInterface)(nil).DeleteMetricImage), varargs...)
 	return &MockAlertManagementServiceInterfaceDeleteMetricImageCall{Call: call}
 }
@@ -86,9 +86,9 @@ func (c *MockAlertManagementServiceInterfaceDeleteMetricImageCall) DoAndReturn(f
 }
 
 // ListMetricImages mocks base method.
-func (m *MockAlertManagementServiceInterface) ListMetricImages(pid any, alertIid int, opt *gitlab.ListMetricImagesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MetricImage, *gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) ListMetricImages(pid any, alertIID int, opt *gitlab.ListMetricImagesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MetricImage, *gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{pid, alertIid, opt}
+	varargs := []any{pid, alertIID, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
@@ -100,9 +100,9 @@ func (m *MockAlertManagementServiceInterface) ListMetricImages(pid any, alertIid
 }
 
 // ListMetricImages indicates an expected call of ListMetricImages.
-func (mr *MockAlertManagementServiceInterfaceMockRecorder) ListMetricImages(pid, alertIid, opt any, options ...any) *MockAlertManagementServiceInterfaceListMetricImagesCall {
+func (mr *MockAlertManagementServiceInterfaceMockRecorder) ListMetricImages(pid, alertIID, opt any, options ...any) *MockAlertManagementServiceInterfaceListMetricImagesCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{pid, alertIid, opt}, options...)
+	varargs := append([]any{pid, alertIID, opt}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListMetricImages", reflect.TypeOf((*MockAlertManagementServiceInterface)(nil).ListMetricImages), varargs...)
 	return &MockAlertManagementServiceInterfaceListMetricImagesCall{Call: call}
 }
@@ -131,9 +131,9 @@ func (c *MockAlertManagementServiceInterfaceListMetricImagesCall) DoAndReturn(f 
 }
 
 // UpdateMetricImage mocks base method.
-func (m *MockAlertManagementServiceInterface) UpdateMetricImage(pid any, alertIid, id int, opt *gitlab.UpdateMetricImageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) UpdateMetricImage(pid any, alertIID, id int, opt *gitlab.UpdateMetricImageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{pid, alertIid, id, opt}
+	varargs := []any{pid, alertIID, id, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
@@ -145,9 +145,9 @@ func (m *MockAlertManagementServiceInterface) UpdateMetricImage(pid any, alertIi
 }
 
 // UpdateMetricImage indicates an expected call of UpdateMetricImage.
-func (mr *MockAlertManagementServiceInterfaceMockRecorder) UpdateMetricImage(pid, alertIid, id, opt any, options ...any) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
+func (mr *MockAlertManagementServiceInterfaceMockRecorder) UpdateMetricImage(pid, alertIID, id, opt any, options ...any) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{pid, alertIid, id, opt}, options...)
+	varargs := append([]any{pid, alertIID, id, opt}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateMetricImage", reflect.TypeOf((*MockAlertManagementServiceInterface)(nil).UpdateMetricImage), varargs...)
 	return &MockAlertManagementServiceInterfaceUpdateMetricImageCall{Call: call}
 }
@@ -176,9 +176,9 @@ func (c *MockAlertManagementServiceInterfaceUpdateMetricImageCall) DoAndReturn(f
 }
 
 // UploadMetricImage mocks base method.
-func (m *MockAlertManagementServiceInterface) UploadMetricImage(pid any, alertIid int, content io.Reader, filename string, opt *gitlab.UploadMetricImageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) UploadMetricImage(pid any, alertIID int, content io.Reader, filename string, opt *gitlab.UploadMetricImageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{pid, alertIid, content, filename, opt}
+	varargs := []any{pid, alertIID, content, filename, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
@@ -190,9 +190,9 @@ func (m *MockAlertManagementServiceInterface) UploadMetricImage(pid any, alertIi
 }
 
 // UploadMetricImage indicates an expected call of UploadMetricImage.
-func (mr *MockAlertManagementServiceInterfaceMockRecorder) UploadMetricImage(pid, alertIid, content, filename, opt any, options ...any) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
+func (mr *MockAlertManagementServiceInterfaceMockRecorder) UploadMetricImage(pid, alertIID, content, filename, opt any, options ...any) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{pid, alertIid, content, filename, opt}, options...)
+	varargs := append([]any{pid, alertIID, content, filename, opt}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UploadMetricImage", reflect.TypeOf((*MockAlertManagementServiceInterface)(nil).UploadMetricImage), varargs...)
 	return &MockAlertManagementServiceInterfaceUploadMetricImageCall{Call: call}
 }

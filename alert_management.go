@@ -23,10 +23,10 @@ import (
 
 type (
 	AlertManagementServiceInterface interface {
-		UploadMetricImage(pid interface{}, alertIid int, content io.Reader, filename string, opt *UploadMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error)
-		ListMetricImages(pid interface{}, alertIid int, opt *ListMetricImagesOptions, options ...RequestOptionFunc) ([]*MetricImage, *Response, error)
-		UpdateMetricImage(pid interface{}, alertIid int, id int, opt *UpdateMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error)
-		DeleteMetricImage(pid interface{}, alertIid int, id int, options ...RequestOptionFunc) (*Response, error)
+		UploadMetricImage(pid interface{}, alertIID int, content io.Reader, filename string, opt *UploadMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error)
+		ListMetricImages(pid interface{}, alertIID int, opt *ListMetricImagesOptions, options ...RequestOptionFunc) ([]*MetricImage, *Response, error)
+		UpdateMetricImage(pid interface{}, alertIID int, id int, opt *UpdateMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error)
+		DeleteMetricImage(pid interface{}, alertIID int, id int, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// AlertManagementService handles communication with the alert management
@@ -67,12 +67,12 @@ type UploadMetricImageOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/alert_management_alerts/#upload-metric-image
-func (s *AlertManagementService) UploadMetricImage(pid interface{}, alertIid int, content io.Reader, filename string, opt *UploadMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error) {
+func (s *AlertManagementService) UploadMetricImage(pid interface{}, alertIID int, content io.Reader, filename string, opt *UploadMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
 	}
-	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images", PathEscape(project), alertIid)
+	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images", PathEscape(project), alertIID)
 
 	req, err := s.client.UploadRequest(http.MethodPost, u, content, filename, UploadFile, opt, options)
 	if err != nil {
@@ -100,12 +100,12 @@ type ListMetricImagesOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/alert_management_alerts/#list-metric-images
-func (s *AlertManagementService) ListMetricImages(pid interface{}, alertIid int, opt *ListMetricImagesOptions, options ...RequestOptionFunc) ([]*MetricImage, *Response, error) {
+func (s *AlertManagementService) ListMetricImages(pid interface{}, alertIID int, opt *ListMetricImagesOptions, options ...RequestOptionFunc) ([]*MetricImage, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
 	}
-	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images", PathEscape(project), alertIid)
+	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images", PathEscape(project), alertIID)
 
 	req, err := s.client.NewRequest(http.MethodGet, u, opt, options)
 	if err != nil {
@@ -134,12 +134,12 @@ type UpdateMetricImageOptions struct {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/alert_management_alerts/#update-metric-image
-func (s *AlertManagementService) UpdateMetricImage(pid interface{}, alertIid int, id int, opt *UpdateMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error) {
+func (s *AlertManagementService) UpdateMetricImage(pid interface{}, alertIID int, id int, opt *UpdateMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
 	}
-	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images/%d", PathEscape(project), alertIid, id)
+	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images/%d", PathEscape(project), alertIID, id)
 
 	req, err := s.client.NewRequest(http.MethodPut, u, opt, options)
 	if err != nil {
@@ -159,12 +159,12 @@ func (s *AlertManagementService) UpdateMetricImage(pid interface{}, alertIid int
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/alert_management_alerts/#delete-metric-image
-func (s *AlertManagementService) DeleteMetricImage(pid interface{}, alertIid int, id int, options ...RequestOptionFunc) (*Response, error) {
+func (s *AlertManagementService) DeleteMetricImage(pid interface{}, alertIID int, id int, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err
 	}
-	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images/%d", PathEscape(project), alertIid, id)
+	u := fmt.Sprintf("projects/%s/alert_management_alerts/%d/metric_images/%d", PathEscape(project), alertIID, id)
 
 	req, err := s.client.NewRequest(http.MethodDelete, u, nil, options)
 	if err != nil {
