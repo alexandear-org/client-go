@@ -1018,6 +1018,7 @@ func (e *ErrorResponse) Error() string {
 	if path == "" {
 		path = e.Response.Request.URL.Path
 	}
+	url := fmt.Sprintf("%s://%s%s", e.Response.Request.URL.Scheme, e.Response.Request.URL.Host, path)
 
 	if e.Message == "" {
 		return fmt.Sprintf("%s %s: %d", e.Response.Request.Method, url, e.Response.StatusCode)
