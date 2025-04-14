@@ -194,6 +194,12 @@ func TestJobEventUnmarshal(t *testing.T) {
 	expectedEvent.Environment.Action = "start"
 	expectedEvent.Environment.DeploymentTier = "production"
 
+	expectedEvent.SourcePipeline.Project.ID = 41
+	expectedEvent.SourcePipeline.Project.WebURL = "https://gitlab.example.com/gitlab-org/upstream-project"
+	expectedEvent.SourcePipeline.Project.PathWithNamespace = "gitlab-org/upstream-project"
+	expectedEvent.SourcePipeline.PipelineID = 30
+	expectedEvent.SourcePipeline.JobID = 3401
+
 	assert.Equal(t, expectedEvent, *event, "event should be equal to the expected one")
 }
 
@@ -607,6 +613,22 @@ func TestMergeCommentEventUnmarshal(t *testing.T) {
 
 	if event.MergeRequest.AssigneeID != 28 {
 		t.Errorf("MergeRequest.AssigneeID is %v, want %v", event.MergeRequest.AssigneeID, 28)
+	}
+
+	if len(event.MergeRequest.AssigneeIDs) < 1 {
+		t.Errorf("MergeRequest.AssigneeIDs length is %d, want %d", len(event.MergeRequest.AssigneeIDs), 1)
+	}
+
+	if event.MergeRequest.AssigneeIDs[0] != 28 {
+		t.Errorf("MergeRequest.AssigneeIDs[0] is %v, want %v", event.MergeRequest.AssigneeIDs[0], 28)
+	}
+
+	if len(event.MergeRequest.ReviewerIDs) < 1 {
+		t.Errorf("MergeRequest.ReviewerIDs length is %d, want %d", len(event.MergeRequest.ReviewerIDs), 1)
+	}
+
+	if event.MergeRequest.ReviewerIDs[0] != 13 {
+		t.Errorf("MergeRequest.ReviewerIDs[0] is %v, want %v", event.MergeRequest.ReviewerIDs[0], 13)
 	}
 
 	if event.MergeRequest.State != "opened" {
