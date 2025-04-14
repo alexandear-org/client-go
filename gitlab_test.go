@@ -24,6 +24,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"strings"
 	"testing"
@@ -494,5 +495,38 @@ func TestExponentialBackoffLogic(t *testing.T) {
 	}
 	if resp.StatusCode != 429 {
 		t.Fatal("Expected to get a 429 code given the server is hard-coded to return this. Received instead:", resp.StatusCode)
+	}
+}
+
+func TestErrorResponsePreservesURLEncoding(t *testing.T) {
+	t.Parallel()
+
+	projectID := "group/subgroup"
+	fileName := "path/file.txt"
+
+	escapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s",
+		strings.ReplaceAll(url.PathEscape(projectID), ".", "%2E"),
+		strings.ReplaceAll(url.PathEscape(fileName), ".", "%2E"))
+	fullURL := "https://gitlab.com" + escapedPath
+
+	req, _ := http.NewRequest("GET", fullURL, nil)
+	resp := &http.Response{
+		Request:    req,
+		StatusCode: http.StatusNotFound,
+		Body:       io.NopCloser(strings.NewReader(`{"message":"Not Found"}`)),
+	}
+
+	errorResponse := &ErrorResponse{Response: resp, Message: "Not Found"}
+	errorMsg := errorResponse.Error()
+
+	if !strings.Contains(errorMsg, escapedPath) {
+		t.Errorf("Error should contain escaped path.\nGot: %s\nExpected to contain: %s",
+			errorMsg, escapedPath)
+	}
+
+	unescapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s", projectID, fileName)
+	if strings.Contains(errorMsg, unescapedPath) {
+		t.Errorf("Error should not contain unescaped path.\nGot: %s\nShould not contain: %s",
+			errorMsg, unescapedPath)
 	}
 }
