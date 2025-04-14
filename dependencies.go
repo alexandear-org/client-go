@@ -39,12 +39,12 @@ var _ DependenciesServiceInterface = (*DependenciesService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/dependencies/
 type Dependency struct {
-	Name               string                     `url:"name" json:"name"`
-	Version            string                     `url:"version" json:"version"`
-	PackageManager     string                     `url:"package_manager" json:"package_manager"`
-	DependencyFilePath string                     `url:"dependency_file_path" json:"dependency_file_path"`
-	Vulnerabilities    []*DependencyVulnerability `url:"vulnerabilities" json:"vulnerabilities"`
-	Licenses           []*DependencyLicense       `url:"licenses" json:"licenses"`
+	Name               string                        `url:"name" json:"name"`
+	Version            string                        `url:"version" json:"version"`
+	PackageManager     DependencyPackageManagerValue `url:"package_manager" json:"package_manager"`
+	DependencyFilePath string                        `url:"dependency_file_path" json:"dependency_file_path"`
+	Vulnerabilities    []*DependencyVulnerability    `url:"vulnerabilities" json:"vulnerabilities"`
+	Licenses           []*DependencyLicense          `url:"licenses" json:"licenses"`
 }
 
 // DependencyVulnerability represents a project dependency vulnerability.
@@ -72,7 +72,7 @@ type DependencyLicense struct {
 // https://docs.gitlab.com/api/dependencies/#list-project-dependencies
 type ListProjectDependenciesOptions struct {
 	ListOptions
-	PackageManager []*string `url:"package_manager,omitempty" json:"package_manager,omitempty"`
+	PackageManager []*DependencyPackageManagerValue `url:"package_manager,omitempty" json:"package_manager,omitempty"`
 }
 
 // ListProjectDependencies Get a list of project dependencies. This API partially
