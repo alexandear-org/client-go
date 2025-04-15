@@ -164,7 +164,6 @@ type Client struct {
 	GroupIssueBoards                 GroupIssueBoardsServiceInterface
 	GroupIterations                  GroupIterationsServiceInterface
 	GroupLabels                      GroupLabelsServiceInterface
-	GroupMarkdownUploads             GroupMarkdownUploadsServiceInterface
 	GroupMembers                     GroupMembersServiceInterface
 	GroupMilestones                  GroupMilestonesServiceInterface
 	GroupProtectedEnvironments       GroupProtectedEnvironmentsServiceInterface
@@ -191,6 +190,7 @@ type Client struct {
 	LicenseTemplates                 LicenseTemplatesServiceInterface
 	ManagedLicenses                  ManagedLicensesServiceInterface
 	Markdown                         MarkdownServiceInterface
+	MarkdownUploads                  MarkdownUploadsServiceInterface
 	MemberRolesService               MemberRolesServiceInterface
 	MergeRequestApprovals            MergeRequestApprovalsServiceInterface
 	MergeRequestApprovalSettings     MergeRequestApprovalSettingsServiceInterface
@@ -215,7 +215,6 @@ type Client struct {
 	ProjectFeatureFlags              ProjectFeatureFlagServiceInterface
 	ProjectImportExport              ProjectImportExportServiceInterface
 	ProjectIterations                ProjectIterationsServiceInterface
-	ProjectMarkdownUploads           ProjectMarkdownUploadsServiceInterface
 	ProjectMembers                   ProjectMembersServiceInterface
 	ProjectMirrors                   ProjectMirrorServiceInterface
 	ProjectRepositoryStorageMove     ProjectRepositoryStorageMoveServiceInterface
@@ -426,7 +425,6 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.GroupIssueBoards = &GroupIssueBoardsService{client: c}
 	c.GroupIterations = &GroupIterationsService{client: c}
 	c.GroupLabels = &GroupLabelsService{client: c}
-	c.GroupMarkdownUploads = &GroupMarkdownUploadsService{client: c}
 	c.GroupMembers = &GroupMembersService{client: c}
 	c.GroupMilestones = &GroupMilestonesService{client: c}
 	c.GroupProtectedEnvironments = &GroupProtectedEnvironmentsService{client: c}
@@ -453,6 +451,7 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.LicenseTemplates = &LicenseTemplatesService{client: c}
 	c.ManagedLicenses = &ManagedLicensesService{client: c}
 	c.Markdown = &MarkdownService{client: c}
+	c.MarkdownUploads = &MarkdownUploadsService{client: c}
 	c.MemberRolesService = &MemberRolesService{client: c}
 	c.MergeRequestApprovals = &MergeRequestApprovalsService{client: c}
 	c.MergeRequestApprovalSettings = &MergeRequestApprovalSettingsService{client: c}
@@ -477,7 +476,6 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	c.ProjectFeatureFlags = &ProjectFeatureFlagService{client: c}
 	c.ProjectImportExport = &ProjectImportExportService{client: c}
 	c.ProjectIterations = &ProjectIterationsService{client: c}
-	c.ProjectMarkdownUploads = &ProjectMarkdownUploadsService{client: c}
 	c.ProjectMembers = &ProjectMembersService{client: c}
 	c.ProjectMirrors = &ProjectMirrorService{client: c}
 	c.ProjectRepositoryStorageMove = &ProjectRepositoryStorageMoveService{client: c}
