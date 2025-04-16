@@ -85,7 +85,6 @@ func TestSearchService_Users(t *testing.T) {
 	})
 }
 
-
 func TestSearchService_UsersByGroup(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
