@@ -115,19 +115,46 @@ func errorOption(*retryablehttp.Request) error {
 
 func TestNewClient(t *testing.T) {
 	t.Parallel()
-	c, err := NewClient("")
-	if err != nil {
-		t.Fatalf("Failed to create client: %v", err)
-	}
 
-	expectedBaseURL := defaultBaseURL + apiVersionPath
+	t.Run("Default Configuration", func(t *testing.T) {
+		t.Parallel()
+		c, err := NewClient("")
+		if err != nil {
+			t.Fatalf("Failed to create client: %v", err)
+		}
 
-	if c.BaseURL().String() != expectedBaseURL {
-		t.Errorf("NewClient BaseURL is %s, want %s", c.BaseURL().String(), expectedBaseURL)
-	}
-	if c.UserAgent != userAgent {
-		t.Errorf("NewClient UserAgent is %s, want %s", c.UserAgent, userAgent)
-	}
+		expectedBaseURL := defaultBaseURL + apiVersionPath
+
+		if c.BaseURL().String() != expectedBaseURL {
+			t.Errorf("NewClient BaseURL is %s, want %s", c.BaseURL().String(), expectedBaseURL)
+		}
+		if c.UserAgent != userAgent {
+			t.Errorf("NewClient UserAgent is %s, want %s", c.UserAgent, userAgent)
+		}
+	})
+
+	t.Run("Custom Base URL", func(t *testing.T) {
+		t.Parallel()
+		customURL := "https://custom.gitlab.com/api/v4"
+		c, err := NewClient("", WithBaseURL(customURL))
+		if err != nil {
+			t.Fatalf("Failed to create client: %v", err)
+		}
+
+		// The client will append a trailing slash to the base URL
+		expectedURL := customURL + "/"
+		if c.BaseURL().String() != expectedURL {
+			t.Errorf("NewClient BaseURL is %s, want %s", c.BaseURL().String(), expectedURL)
+		}
+	})
+
+	t.Run("Invalid Base URL", func(t *testing.T) {
+		t.Parallel()
+		_, err := NewClient("", WithBaseURL(":invalid:"))
+		if err == nil {
+			t.Error("Expected error for invalid base URL, got nil")
+		}
+	})
 }
 
 func TestCheckResponse(t *testing.T) {
