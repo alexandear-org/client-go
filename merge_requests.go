@@ -40,7 +40,7 @@ type (
 		ListMergeRequestPipelines(pid interface{}, mergeRequest int, options ...RequestOptionFunc) ([]*PipelineInfo, *Response, error)
 		CreateMergeRequestPipeline(pid interface{}, mergeRequest int, options ...RequestOptionFunc) (*PipelineInfo, *Response, error)
 		GetIssuesClosedOnMerge(pid interface{}, mergeRequest int, opt *GetIssuesClosedOnMergeOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error)
-		GetIssuesRelated(pid interface{}, mergeRequest int, opt *GetIssuesRelatedOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error)
+		ListRelatedIssues(pid interface{}, mergeRequest int, opt *ListRelatedIssuesOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error)
 		CreateMergeRequest(pid interface{}, opt *CreateMergeRequestOptions, options ...RequestOptionFunc) (*MergeRequest, *Response, error)
 		UpdateMergeRequest(pid interface{}, mergeRequest int, opt *UpdateMergeRequestOptions, options ...RequestOptionFunc) (*MergeRequest, *Response, error)
 		DeleteMergeRequest(pid interface{}, mergeRequest int, options ...RequestOptionFunc) (*Response, error)
@@ -775,17 +775,17 @@ func (s *MergeRequestsService) GetIssuesClosedOnMerge(pid interface{}, mergeRequ
 	return i, resp, nil
 }
 
-// GetIssuesRelatedOptions represents the available GetIssuesRelated() options.
+// ListRelatedIssuesOptions represents the available ListRelatedIssues() options.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/merge_requests/#list-issues-related-to-the-merge-request
-type GetIssuesRelatedOptions ListOptions
+type ListRelatedIssuesOptions ListOptions
 
-// GetIssuesRelated gets all the issues related to provided merge request.
+// ListRelatedIssues gets all the issues related to provided merge request.
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/merge_requests/#list-issues-related-to-the-merge-request
-func (s *MergeRequestsService) GetIssuesRelated(pid interface{}, mergeRequest int, opt *GetIssuesRelatedOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
+func (s *MergeRequestsService) ListRelatedIssues(pid interface{}, mergeRequest int, opt *ListRelatedIssuesOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
