@@ -488,6 +488,51 @@ func (c *MockMergeRequestsServiceInterfaceGetIssuesClosedOnMergeCall) DoAndRetur
 	return c
 }
 
+// GetIssuesRelated mocks base method.
+func (m *MockMergeRequestsServiceInterface) GetIssuesRelated(pid any, mergeRequest int, opt *gitlab.GetIssuesRelatedOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{pid, mergeRequest, opt}
+	for _, a := range options {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetIssuesRelated", varargs...)
+	ret0, _ := ret[0].([]*gitlab.Issue)
+	ret1, _ := ret[1].(*gitlab.Response)
+	ret2, _ := ret[2].(error)
+	return ret0, ret1, ret2
+}
+
+// GetIssuesRelated indicates an expected call of GetIssuesRelated.
+func (mr *MockMergeRequestsServiceInterfaceMockRecorder) GetIssuesRelated(pid, mergeRequest, opt any, options ...any) *MockMergeRequestsServiceInterfaceGetIssuesRelatedCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{pid, mergeRequest, opt}, options...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetIssuesRelated", reflect.TypeOf((*MockMergeRequestsServiceInterface)(nil).GetIssuesRelated), varargs...)
+	return &MockMergeRequestsServiceInterfaceGetIssuesRelatedCall{Call: call}
+}
+
+// MockMergeRequestsServiceInterfaceGetIssuesRelatedCall wrap *gomock.Call
+type MockMergeRequestsServiceInterfaceGetIssuesRelatedCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockMergeRequestsServiceInterfaceGetIssuesRelatedCall) Return(arg0 []*gitlab.Issue, arg1 *gitlab.Response, arg2 error) *MockMergeRequestsServiceInterfaceGetIssuesRelatedCall {
+	c.Call = c.Call.Return(arg0, arg1, arg2)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockMergeRequestsServiceInterfaceGetIssuesRelatedCall) Do(f func(any, int, *gitlab.GetIssuesRelatedOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockMergeRequestsServiceInterfaceGetIssuesRelatedCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockMergeRequestsServiceInterfaceGetIssuesRelatedCall) DoAndReturn(f func(any, int, *gitlab.GetIssuesRelatedOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockMergeRequestsServiceInterfaceGetIssuesRelatedCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // GetMergeRequest mocks base method.
 func (m *MockMergeRequestsServiceInterface) GetMergeRequest(pid any, mergeRequest int, opt *gitlab.GetMergeRequestsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequest, *gitlab.Response, error) {
 	m.ctrl.T.Helper()
