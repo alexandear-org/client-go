@@ -46,9 +46,11 @@ func TestListTodos(t *testing.T) {
 
 func TestMarkAllTodosAsDone(t *testing.T) {
 	t.Parallel()
-	mux, client := setup(t)
 
 	t.Run("successful request", func(t *testing.T) {
+		t.Parallel()
+		mux, client := setup(t)
+
 		mux.HandleFunc("/api/v4/todos/mark_as_done", func(w http.ResponseWriter, r *http.Request) {
 			testMethod(t, r, http.MethodPost)
 			w.WriteHeader(http.StatusNoContent)
@@ -60,6 +62,9 @@ func TestMarkAllTodosAsDone(t *testing.T) {
 	})
 
 	t.Run("error handling", func(t *testing.T) {
+		t.Parallel()
+		mux, client := setup(t)
+
 		mux.HandleFunc("/api/v4/todos/mark_as_done", func(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(http.StatusInternalServerError)
 		})
