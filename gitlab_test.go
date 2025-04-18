@@ -24,7 +24,6 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"os"
 	"strings"
 	"testing"
@@ -504,11 +503,19 @@ func TestErrorResponsePreservesURLEncoding(t *testing.T) {
 	projectID := "group/subgroup"
 	fileName := "path/file.txt"
 
-	escapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s",
-		strings.ReplaceAll(url.PathEscape(projectID), ".", "%2E"),
-		strings.ReplaceAll(url.PathEscape(fileName), ".", "%2E"))
-	fullURL := "https://gitlab.com" + escapedPath
+	expectedEscapedPath := "/api/v4/projects/group%2Fsubgroup/repository/files/path%2Ffile%2Etxt"
 
+	escapedProjectID := PathEscape(projectID)
+	escapedFileName := PathEscape(fileName)
+	escapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s",
+		escapedProjectID, escapedFileName)
+
+	if escapedPath != expectedEscapedPath {
+		t.Errorf("Hardcoded path doesn't match escaped path.\nExpected: %s\nEscaped: %s",
+			expectedEscapedPath, escapedPath)
+	}
+
+	fullURL := "https://gitlab.com" + expectedEscapedPath
 	req, _ := http.NewRequest("GET", fullURL, nil)
 	resp := &http.Response{
 		Request:    req,
@@ -519,9 +526,9 @@ func TestErrorResponsePreservesURLEncoding(t *testing.T) {
 	errorResponse := &ErrorResponse{Response: resp, Message: "Not Found"}
 	errorMsg := errorResponse.Error()
 
-	if !strings.Contains(errorMsg, escapedPath) {
+	if !strings.Contains(errorMsg, expectedEscapedPath) {
 		t.Errorf("Error should contain escaped path.\nGot: %s\nExpected to contain: %s",
-			errorMsg, escapedPath)
+			errorMsg, expectedEscapedPath)
 	}
 
 	unescapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s", projectID, fileName)
