@@ -30,6 +30,7 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
+
 	retryablehttp "github.com/hashicorp/go-retryablehttp"
 )
 
