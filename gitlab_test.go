@@ -137,23 +137,18 @@ func TestNewClient(t *testing.T) {
 		t.Parallel()
 		customURL := "https://custom.gitlab.com/api/v4"
 		c, err := NewClient("", WithBaseURL(customURL))
-		if err != nil {
-			t.Fatalf("Failed to create client: %v", err)
-		}
+		require.NoError(t, err)
+		require.NotNil(t, c, "Client is nil")
 
 		// The client will append a trailing slash to the base URL
 		expectedURL := customURL + "/"
-		if c.BaseURL().String() != expectedURL {
-			t.Errorf("NewClient BaseURL is %s, want %s", c.BaseURL().String(), expectedURL)
-		}
+		require.Equal(t, expectedURL, c.BaseURL().String(), "BaseURL mismatch")
 	})
 
 	t.Run("Invalid Base URL", func(t *testing.T) {
 		t.Parallel()
 		_, err := NewClient("", WithBaseURL(":invalid:"))
-		if err == nil {
-			t.Error("Expected error for invalid base URL, got nil")
-		}
+		require.Error(t, err)
 	})
 }
 
