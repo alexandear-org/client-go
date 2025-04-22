@@ -514,7 +514,6 @@ func TestErrorResponsePreservesURLEncoding(t *testing.T) {
 
 	require.Equal(t, expectedEscapedPath, escapedPath)
 
-
 	fullURL := "https://gitlab.com" + expectedEscapedPath
 	req, _ := http.NewRequest("GET", fullURL, nil)
 	resp := &http.Response{
