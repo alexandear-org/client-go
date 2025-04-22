@@ -33,7 +33,6 @@ import (
 
 	retryablehttp "github.com/hashicorp/go-retryablehttp"
 	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 )
 
 var timeLayout = "2006-01-02T15:04:05Z07:00"
