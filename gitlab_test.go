@@ -510,10 +510,8 @@ func TestErrorResponsePreservesURLEncoding(t *testing.T) {
 	escapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s",
 		escapedProjectID, escapedFileName)
 
-	if escapedPath != expectedEscapedPath {
-		t.Errorf("Hardcoded path doesn't match escaped path.\nExpected: %s\nEscaped: %s",
-			expectedEscapedPath, escapedPath)
-	}
+	require.Equal(t, expectedEscapedPath, escapedPath)
+
 
 	fullURL := "https://gitlab.com" + expectedEscapedPath
 	req, _ := http.NewRequest("GET", fullURL, nil)
