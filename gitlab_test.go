@@ -522,16 +522,9 @@ func TestErrorResponsePreservesURLEncoding(t *testing.T) {
 	}
 
 	errorResponse := &ErrorResponse{Response: resp, Message: "Not Found"}
-	errorMsg := errorResponse.Error()
 
-	if !strings.Contains(errorMsg, expectedEscapedPath) {
-		t.Errorf("Error should contain escaped path.\nGot: %s\nExpected to contain: %s",
-			errorMsg, expectedEscapedPath)
-	}
+	require.ErrorContains(t, errorResponse, expectedEscapedPath)
 
 	unescapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s", projectID, fileName)
-	if strings.Contains(errorMsg, unescapedPath) {
-		t.Errorf("Error should not contain unescaped path.\nGot: %s\nShould not contain: %s",
-			errorMsg, unescapedPath)
-	}
+	assert.NotContains(t, errorResponse.Error(), unescapedPath)
 }
