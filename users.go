@@ -485,7 +485,7 @@ func (s *UsersService) CurrentUserStatus(options ...RequestOptionFunc) (*UserSta
 
 // GetUserStatus retrieves a user's status.
 //
-// uid can be either a user ID (int) or a username (string).
+// uid can be either a user ID (int) or a username (string); will trim one "@" character off the username, if present.
 // Other types will cause an error to be returned.
 //
 // GitLab API docs:
