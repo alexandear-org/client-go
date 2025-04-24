@@ -1091,7 +1091,7 @@ func TestGetUserStatus(t *testing.T) {
 				mustWriteHTTPResponse(t, w, "testdata/get_user_status.json")
 			})
 
-			user, _, err := client.Users.GetUserStatus(tt.uid)
+			got, _, err := client.Users.GetUserStatus(tt.uid)
 			require.ErrorIs(t, err, tt.wantErr)
 			if tt.wantErr != nil {
 				return
@@ -1103,7 +1103,7 @@ func TestGetUserStatus(t *testing.T) {
 				Availability: "busy",
 				MessageHTML:  "Duly swamped",
 			}
-			require.Equal(t, want, user)
+			require.Equal(t, want, got)
 		})
 	}
 }
