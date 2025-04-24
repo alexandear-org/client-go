@@ -538,7 +538,7 @@ func (c *Client) retryHTTPCheck(ctx context.Context, resp *http.Response, err er
 		return true, nil
 	}
 
-	for _, code := range getRetryableStatusCodesFromContext(ctx) {
+	for _, code := range retryableStatusCodesFromContext(ctx) {
 		if resp.StatusCode == code {
 			return true, nil
 		}

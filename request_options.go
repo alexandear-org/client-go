@@ -39,7 +39,7 @@ func WithContext(ctx context.Context) RequestOptionFunc {
 
 // copyContextValues copy some context key and values in old context
 func copyContextValues(oldCtx context.Context, newCtx context.Context) context.Context {
-	retryableStatusCodes := getRetryableStatusCodesFromContext(oldCtx)
+	retryableStatusCodes := retryableStatusCodesFromContext(oldCtx)
 
 	if retryableStatusCodes != nil {
 		newCtx = context.WithValue(newCtx, retryableStatusCodesKey, retryableStatusCodes)

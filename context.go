@@ -26,9 +26,9 @@ type contextKey struct{}
 // This is used in [WithRetryForStatusCodes] and [retryHTTPCheck].
 var retryableStatusCodesKey contextKey
 
-// getRetryableStatusCodesFromContext returns retryableStatusCodes from Context.
+// retryableStatusCodesFromContext returns retryableStatusCodes from Context.
 // If retryableStatusCodes doesn't exist in context, return nil
-func getRetryableStatusCodesFromContext(ctx context.Context) []int {
+func retryableStatusCodesFromContext(ctx context.Context) []int {
 	val := ctx.Value(retryableStatusCodesKey)
 
 	// There is no retryableStatusCodes in context
