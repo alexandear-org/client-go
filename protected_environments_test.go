@@ -15,15 +15,14 @@
 //
 
 package gitlab
-
 import (
 	"fmt"
 	"net/http"
 	"testing"
-	"github.com/stretchr/testify/require"
-	"github.com/stretchr/testify/assert"
-)
 
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
 func TestListProtectedEnvironments(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
