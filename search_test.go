@@ -83,54 +83,113 @@ func TestSearchService_Users(t *testing.T) {
 		require.NoError(t, err)
 		require.Empty(t, users)
 	})
+	t.Run("pagination - second page", func(t *testing.T) {
+		t.Parallel()
+		mux, client := setup(t)
+
+		mux.HandleFunc("/api/v4/search", func(w http.ResponseWriter, r *http.Request) {
+			require.Equal(t, "2", r.URL.Query().Get("page"))
+			require.Equal(t, "1", r.URL.Query().Get("per_page"))
+			testMethod(t, r, http.MethodGet)
+			mustWriteHTTPResponse(t, w, "testdata/search_users_pagination.json")
+		})
+
+		opts := &SearchOptions{ListOptions: ListOptions{Page: 2, PerPage: 1}}
+		users, _, err := client.Search.Users("doe", opts)
+
+		require.NoError(t, err)
+		require.Len(t, users, 1)
+		require.Equal(t, 2, users[0].ID)
+	})
 }
 
 func TestSearchService_UsersByGroup(t *testing.T) {
 	t.Parallel()
-	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/groups/3/-/search", func(w http.ResponseWriter, r *http.Request) {
-		testMethod(t, r, http.MethodGet)
-		mustWriteHTTPResponse(t, w, "testdata/search_users.json")
+	t.Run("valid group ID - returns expected users", func(t *testing.T) {
+		t.Parallel()
+		mux, client := setup(t)
+
+		mux.HandleFunc("/api/v4/groups/3/-/search", func(w http.ResponseWriter, r *http.Request) {
+			testMethod(t, r, http.MethodGet)
+			mustWriteHTTPResponse(t, w, "testdata/search_users.json")
+		})
+
+		opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
+		users, _, err := client.Search.UsersByGroup("3", "doe", opts)
+
+		require.NoError(t, err)
+
+		want := []*User{{
+			ID:        1,
+			Username:  "user1",
+			Name:      "John Doe1",
+			State:     "active",
+			AvatarURL: "http://www.gravatar.com/avatar/c922747a93b40d1ea88262bf1aebee62?s=80&d=identicon",
+			WebURL:    "http://localhost/user1",
+		}}
+		require.Equal(t, want, users)
 	})
 
-	opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
-	users, _, err := client.Search.UsersByGroup("3", "doe", opts)
+	t.Run("invalid group ID - returns 404", func(t *testing.T) {
+		t.Parallel()
+		mux, client := setup(t)
 
-	require.NoError(t, err)
+		mux.HandleFunc("/api/v4/groups/invalid/-/search", func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusNotFound)
+			w.Write([]byte(`{"message": "404 Group Not Found"}`))
+		})
 
-	want := []*User{{
-		ID:        1,
-		Username:  "user1",
-		Name:      "John Doe1",
-		State:     "active",
-		AvatarURL: "http://www.gravatar.com/avatar/c922747a93b40d1ea88262bf1aebee62?s=80&d=identicon",
-		WebURL:    "http://localhost/user1",
-	}}
-	require.Equal(t, want, users)
+		users, resp, err := client.Search.UsersByGroup("invalid", "doe", &SearchOptions{})
+		require.Error(t, err)
+		require.Nil(t, users)
+		require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	})
 }
 
 func TestSearchService_UsersByProject(t *testing.T) {
 	t.Parallel()
-	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/projects/6/-/search", func(w http.ResponseWriter, r *http.Request) {
-		testMethod(t, r, http.MethodGet)
-		mustWriteHTTPResponse(t, w, "testdata/search_users.json")
+	t.Run("valid project ID", func(t *testing.T) {
+		t.Parallel()
+		mux, client := setup(t)
+
+		mux.HandleFunc("/api/v4/projects/6/-/search", func(w http.ResponseWriter, r *http.Request) {
+			testMethod(t, r, http.MethodGet)
+			mustWriteHTTPResponse(t, w, "testdata/search_users.json")
+		})
+
+		opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
+		users, _, err := client.Search.UsersByProject("6", "doe", opts)
+
+		require.NoError(t, err)
+
+		want := []*User{{
+			ID:        1,
+			Username:  "user1",
+			Name:      "John Doe1",
+			State:     "active",
+			AvatarURL: "http://www.gravatar.com/avatar/c922747a93b40d1ea88262bf1aebee62?s=80&d=identicon",
+			WebURL:    "http://localhost/user1",
+		}}
+		require.Equal(t, want, users)
 	})
 
-	opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
-	users, _, err := client.Search.UsersByProject("6", "doe", opts)
+	t.Run("invalid project ID", func(t *testing.T) {
+		t.Parallel()
+		mux, client := setup(t)
 
-	require.NoError(t, err)
+		mux.HandleFunc("/api/v4/projects/invalid/-/search", func(w http.ResponseWriter, r *http.Request) {
+			testMethod(t, r, http.MethodGet)
+			w.WriteHeader(http.StatusNotFound)
+			w.Write([]byte(`{"message": "404 Project Not Found"}`))
+		})
 
-	want := []*User{{
-		ID:        1,
-		Username:  "user1",
-		Name:      "John Doe1",
-		State:     "active",
-		AvatarURL: "http://www.gravatar.com/avatar/c922747a93b40d1ea88262bf1aebee62?s=80&d=identicon",
-		WebURL:    "http://localhost/user1",
-	}}
-	require.Equal(t, want, users)
+		opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
+		users, resp, err := client.Search.UsersByProject("invalid", "doe", opts)
+
+		require.Error(t, err)
+		require.Nil(t, users)
+		require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	})
 }
