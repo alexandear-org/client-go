@@ -20,7 +20,6 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
-	
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/assert"
 )
