@@ -44,7 +44,7 @@ func TestMarkdownUploads_UploadProjectMarkdown(t *testing.T) {
 	}
 
 	b := strings.NewReader("dummy")
-	upload, resp, err := client.MarkdownUploads.UploadProjectMarkdown(1, b, "test.txt")
+	upload, resp, err := client.ProjectMarkdownUploads.UploadProjectMarkdown(1, b, "test.txt")
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, want, upload)
@@ -90,7 +90,7 @@ func TestMarkdownUploads_UploadProjectMarkdown_Retry(t *testing.T) {
 	}
 
 	b := strings.NewReader("dummy")
-	upload, resp, err := client.MarkdownUploads.UploadProjectMarkdown(1, b, "test.txt")
+	upload, resp, err := client.ProjectMarkdownUploads.UploadProjectMarkdown(1, b, "test.txt")
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, want, upload)
@@ -148,7 +148,7 @@ func TestMarkdownUploads_ListProjectMarkdownUploads(t *testing.T) {
 		},
 	}
 
-	uploads, resp, err := client.MarkdownUploads.ListProjectMarkdownUploads(1)
+	uploads, resp, err := client.ProjectMarkdownUploads.ListProjectMarkdownUploads(1)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, want, uploads)
@@ -206,7 +206,7 @@ func TestMarkdownUploads_ListGroupMarkdownUploads(t *testing.T) {
 		},
 	}
 
-	uploads, resp, err := client.MarkdownUploads.ListGroupMarkdownUploads(1, nil)
+	uploads, resp, err := client.GroupMarkdownUploads.ListGroupMarkdownUploads(1, nil)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, want, uploads)
@@ -225,7 +225,7 @@ func TestMarkdownUploads_DownloadProjectMarkdownUploadByID(t *testing.T) {
 
 	want := []byte("bar = baz")
 
-	bytes, resp, err := client.MarkdownUploads.DownloadProjectMarkdownUploadByID(1, 2)
+	bytes, resp, err := client.ProjectMarkdownUploads.DownloadProjectMarkdownUploadByID(1, 2)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, want, bytes)
@@ -245,7 +245,7 @@ func TestMarkdownUploads_DownloadGroupMarkdownUploadByID(t *testing.T) {
 	var want bytes.Buffer
 	want.Write([]byte("bar = baz"))
 
-	bytes, resp, err := client.MarkdownUploads.DownloadGroupMarkdownUploadByID(1, 2)
+	bytes, resp, err := client.GroupMarkdownUploads.DownloadGroupMarkdownUploadByID(1, 2)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, &want, bytes)
@@ -264,7 +264,7 @@ func TestMarkdownUploads_DownloadProjectMarkdownUploadBySecretAndFilename(t *tes
 
 	want := []byte("bar = baz")
 
-	bytes, resp, err := client.MarkdownUploads.DownloadProjectMarkdownUploadBySecretAndFilename(1, "secret", "filename")
+	bytes, resp, err := client.ProjectMarkdownUploads.DownloadProjectMarkdownUploadBySecretAndFilename(1, "secret", "filename")
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, want, bytes)
@@ -284,7 +284,7 @@ func TestMarkdownUploads_DownloadGroupMarkdownUploadBySecretAndFilename(t *testi
 	var want bytes.Buffer
 	want.Write([]byte("bar = baz"))
 
-	bytes, resp, err := client.MarkdownUploads.DownloadGroupMarkdownUploadBySecretAndFilename(1, "secret", "filename")
+	bytes, resp, err := client.GroupMarkdownUploads.DownloadGroupMarkdownUploadBySecretAndFilename(1, "secret", "filename")
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, &want, bytes)
@@ -299,7 +299,7 @@ func TestMarkdownUploads_DeleteProjectMarkdownUploadByID(t *testing.T) {
 		w.WriteHeader(204)
 	})
 
-	resp, err := client.MarkdownUploads.DeleteProjectMarkdownUploadByID(1, 2)
+	resp, err := client.ProjectMarkdownUploads.DeleteProjectMarkdownUploadByID(1, 2)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, 204, resp.StatusCode)
@@ -314,7 +314,7 @@ func TestMarkdownUploads_DeleteGroupMarkdownUploadByID(t *testing.T) {
 		w.WriteHeader(204)
 	})
 
-	resp, err := client.MarkdownUploads.DeleteGroupMarkdownUploadByID(1, 2)
+	resp, err := client.GroupMarkdownUploads.DeleteGroupMarkdownUploadByID(1, 2)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, 204, resp.StatusCode)
@@ -329,7 +329,7 @@ func TestMarkdownUploads_DeleteProjectMarkdownUploadBySecretAndFilename(t *testi
 		w.WriteHeader(204)
 	})
 
-	resp, err := client.MarkdownUploads.DeleteProjectMarkdownUploadBySecretAndFilename(1, "secret", "filename")
+	resp, err := client.ProjectMarkdownUploads.DeleteProjectMarkdownUploadBySecretAndFilename(1, "secret", "filename")
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, 204, resp.StatusCode)
@@ -344,7 +344,7 @@ func TestMarkdownUploads_DeleteGroupMarkdownUploadBySecretAndFilename(t *testing
 		w.WriteHeader(204)
 	})
 
-	resp, err := client.MarkdownUploads.DeleteGroupMarkdownUploadBySecretAndFilename(1, "secret", "filename")
+	resp, err := client.GroupMarkdownUploads.DeleteGroupMarkdownUploadBySecretAndFilename(1, "secret", "filename")
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Equal(t, 204, resp.StatusCode)

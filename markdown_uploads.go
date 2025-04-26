@@ -25,32 +25,46 @@ import (
 )
 
 type (
-	MarkdownUploadsServiceInterface interface {
-		UploadProjectMarkdown(pid interface{}, content io.Reader, filename string, options ...RequestOptionFunc) (*ProjectMarkdownUploadedFile, *Response, error)
-		ListProjectMarkdownUploads(pid interface{}, options ...RequestOptionFunc) ([]*ProjectMarkdownUpload, *Response, error)
-		ListGroupMarkdownUploads(gid interface{}, opt *ListMarkdownUploadsOptions, options ...RequestOptionFunc) ([]*GroupMarkdownUpload, *Response, error)
-		DownloadProjectMarkdownUploadByID(pid interface{}, uploadID int, options ...RequestOptionFunc) ([]byte, *Response, error)
-		DownloadGroupMarkdownUploadByID(gid interface{}, uploadID int, options ...RequestOptionFunc) (io.Reader, *Response, error)
-		DownloadProjectMarkdownUploadBySecretAndFilename(pid interface{}, secret string, filename string, options ...RequestOptionFunc) ([]byte, *Response, error)
-		DownloadGroupMarkdownUploadBySecretAndFilename(gid interface{}, secret string, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error)
-		DeleteProjectMarkdownUploadByID(pid interface{}, uploadID int, options ...RequestOptionFunc) (*Response, error)
-		DeleteGroupMarkdownUploadByID(gid interface{}, uploadID int, options ...RequestOptionFunc) (*Response, error)
-		DeleteProjectMarkdownUploadBySecretAndFilename(pid interface{}, secret string, filename string, options ...RequestOptionFunc) (*Response, error)
-		DeleteGroupMarkdownUploadBySecretAndFilename(gid interface{}, secret string, filename string, options ...RequestOptionFunc) (*Response, error)
+	ProjectMarkdownUploadsServiceInterface interface {
+		UploadProjectMarkdown(pid any, content io.Reader, filename string, options ...RequestOptionFunc) (*ProjectMarkdownUploadedFile, *Response, error)
+		ListProjectMarkdownUploads(pid any, options ...RequestOptionFunc) ([]*ProjectMarkdownUpload, *Response, error)
+		DownloadProjectMarkdownUploadByID(pid any, uploadID int, options ...RequestOptionFunc) ([]byte, *Response, error)
+		DownloadProjectMarkdownUploadBySecretAndFilename(pid any, secret string, filename string, options ...RequestOptionFunc) ([]byte, *Response, error)
+		DeleteProjectMarkdownUploadByID(pid any, uploadID int, options ...RequestOptionFunc) (*Response, error)
+		DeleteProjectMarkdownUploadBySecretAndFilename(pid any, secret string, filename string, options ...RequestOptionFunc) (*Response, error)
 	}
 
-	// MarkdownUploadsService handles communication with the project and group
+	// MarkdownUploadsService handles communication with the project
 	// markdown uploads related methods of the GitLab API.
 	//
 	// GitLab API docs:
 	// https://docs.gitlab.com/api/project_markdown_uploads/
+	ProjectMarkdownUploadsService struct {
+		client *Client
+	}
+
+	GroupMarkdownUploadsServiceInterface interface {
+		ListGroupMarkdownUploads(gid any, opt *ListMarkdownUploadsOptions, options ...RequestOptionFunc) ([]*GroupMarkdownUpload, *Response, error)
+		DownloadGroupMarkdownUploadByID(gid any, uploadID int, options ...RequestOptionFunc) (io.Reader, *Response, error)
+		DownloadGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error)
+		DeleteGroupMarkdownUploadByID(gid any, uploadID int, options ...RequestOptionFunc) (*Response, error)
+		DeleteGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (*Response, error)
+	}
+
+	// GroupMarkdownUploadsService handles communication with the group
+	// markdown uploads related methods of the GitLab API.
+	//
+	// GitLab API docs:
 	// https://docs.gitlab.com/api/group_access_tokens/
-	MarkdownUploadsService struct {
+	GroupMarkdownUploadsService struct {
 		client *Client
 	}
 )
 
-var _ MarkdownUploadsServiceInterface = (*MarkdownUploadsService)(nil)
+var (
+	_ ProjectMarkdownUploadsServiceInterface = (*ProjectMarkdownUploadsService)(nil)
+	_ GroupMarkdownUploadsServiceInterface   = (*GroupMarkdownUploadsService)(nil)
+)
 
 // MarkdownUpload represents a single markdown upload.
 //
@@ -105,7 +119,7 @@ const (
 //
 // GitLab docs:
 // https://docs.gitlab.com/api/project_markdown_uploads/#upload-a-file
-func (s *MarkdownUploadsService) UploadProjectMarkdown(pid interface{}, content io.Reader, filename string, options ...RequestOptionFunc) (*ProjectMarkdownUploadedFile, *Response, error) {
+func (s *ProjectMarkdownUploadsService) UploadProjectMarkdown(pid any, content io.Reader, filename string, options ...RequestOptionFunc) (*ProjectMarkdownUploadedFile, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -138,7 +152,7 @@ func (s *MarkdownUploadsService) UploadProjectMarkdown(pid interface{}, content 
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/project_markdown_uploads/#list-uploads
-func (s *MarkdownUploadsService) ListProjectMarkdownUploads(pid interface{}, options ...RequestOptionFunc) ([]*ProjectMarkdownUpload, *Response, error) {
+func (s *ProjectMarkdownUploadsService) ListProjectMarkdownUploads(pid any, options ...RequestOptionFunc) ([]*ProjectMarkdownUpload, *Response, error) {
 	return listMarkdownUploads[ProjectMarkdownUpload](s.client, ProjectResource, pid, nil, options)
 }
 
@@ -150,12 +164,12 @@ type ListMarkdownUploadsOptions struct {
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/group_markdown_uploads/#list-uploads
-func (s *MarkdownUploadsService) ListGroupMarkdownUploads(gid interface{}, opt *ListMarkdownUploadsOptions, options ...RequestOptionFunc) ([]*GroupMarkdownUpload, *Response, error) {
+func (s *GroupMarkdownUploadsService) ListGroupMarkdownUploads(gid any, opt *ListMarkdownUploadsOptions, options ...RequestOptionFunc) ([]*GroupMarkdownUpload, *Response, error) {
 	return listMarkdownUploads[GroupMarkdownUpload](s.client, GroupResource, gid, opt, options)
 }
 
 // listMarkdownUploads gets all markdown uploads for a resource
-func listMarkdownUploads[T any](client *Client, resourceType ResourceType, id interface{}, opt *ListMarkdownUploadsOptions, options []RequestOptionFunc) ([]*T, *Response, error) {
+func listMarkdownUploads[T any](client *Client, resourceType ResourceType, id any, opt *ListMarkdownUploadsOptions, options []RequestOptionFunc) ([]*T, *Response, error) {
 	resourceID, err := parseID(id)
 	if err != nil {
 		return nil, nil, err
@@ -180,7 +194,7 @@ func listMarkdownUploads[T any](client *Client, resourceType ResourceType, id in
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/project_markdown_uploads/#download-an-uploaded-file-by-id
-func (s *MarkdownUploadsService) DownloadProjectMarkdownUploadByID(pid interface{}, uploadID int, options ...RequestOptionFunc) ([]byte, *Response, error) {
+func (s *ProjectMarkdownUploadsService) DownloadProjectMarkdownUploadByID(pid any, uploadID int, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	buffer, resp, err := downloadMarkdownUploadByID(s.client, ProjectResource, pid, uploadID, options)
 	if err != nil {
 		return nil, resp, err
@@ -192,7 +206,7 @@ func (s *MarkdownUploadsService) DownloadProjectMarkdownUploadByID(pid interface
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/group_markdown_uploads/#download-an-uploaded-file-by-id
-func (s *MarkdownUploadsService) DownloadGroupMarkdownUploadByID(gid interface{}, uploadID int, options ...RequestOptionFunc) (io.Reader, *Response, error) {
+func (s *GroupMarkdownUploadsService) DownloadGroupMarkdownUploadByID(gid any, uploadID int, options ...RequestOptionFunc) (io.Reader, *Response, error) {
 	buffer, resp, err := downloadMarkdownUploadByID(s.client, GroupResource, gid, uploadID, options)
 	if err != nil {
 		return nil, resp, err
@@ -201,7 +215,7 @@ func (s *MarkdownUploadsService) DownloadGroupMarkdownUploadByID(gid interface{}
 }
 
 // downloadMarkdownUploadByID downloads a specific upload by ID
-func downloadMarkdownUploadByID(client *Client, resourceType ResourceType, id interface{}, uploadID int, options []RequestOptionFunc) (*bytes.Buffer, *Response, error) {
+func downloadMarkdownUploadByID(client *Client, resourceType ResourceType, id any, uploadID int, options []RequestOptionFunc) (*bytes.Buffer, *Response, error) {
 	resourceID, err := parseID(id)
 	if err != nil {
 		return nil, nil, err
@@ -227,7 +241,7 @@ func downloadMarkdownUploadByID(client *Client, resourceType ResourceType, id in
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/project_markdown_uploads/#download-an-uploaded-file-by-secret-and-filename
-func (s *MarkdownUploadsService) DownloadProjectMarkdownUploadBySecretAndFilename(pid interface{}, secret string, filename string, options ...RequestOptionFunc) ([]byte, *Response, error) {
+func (s *ProjectMarkdownUploadsService) DownloadProjectMarkdownUploadBySecretAndFilename(pid any, secret string, filename string, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	buffer, resp, err := downloadMarkdownUploadBySecretAndFilename(s.client, ProjectResource, pid, secret, filename, options)
 	if err != nil {
 		return nil, resp, err
@@ -240,7 +254,7 @@ func (s *MarkdownUploadsService) DownloadProjectMarkdownUploadBySecretAndFilenam
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/group_markdown_uploads/#download-an-uploaded-file-by-secret-and-filename
-func (s *MarkdownUploadsService) DownloadGroupMarkdownUploadBySecretAndFilename(gid interface{}, secret string, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error) {
+func (s *GroupMarkdownUploadsService) DownloadGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error) {
 	buffer, resp, err := downloadMarkdownUploadBySecretAndFilename(s.client, GroupResource, gid, secret, filename, options)
 	if err != nil {
 		return nil, resp, err
@@ -249,7 +263,7 @@ func (s *MarkdownUploadsService) DownloadGroupMarkdownUploadBySecretAndFilename(
 }
 
 // downloadMarkdownUploadBySecretAndFilename downloads a specific upload by secret and filename
-func downloadMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id interface{}, secret string, filename string, options []RequestOptionFunc) (*bytes.Buffer, *Response, error) {
+func downloadMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id any, secret string, filename string, options []RequestOptionFunc) (*bytes.Buffer, *Response, error) {
 	resourceID, err := parseID(id)
 	if err != nil {
 		return nil, nil, err
@@ -274,7 +288,7 @@ func downloadMarkdownUploadBySecretAndFilename(client *Client, resourceType Reso
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/project_markdown_uploads/#delete-an-uploaded-file-by-id
-func (s *MarkdownUploadsService) DeleteProjectMarkdownUploadByID(pid interface{}, uploadID int, options ...RequestOptionFunc) (*Response, error) {
+func (s *ProjectMarkdownUploadsService) DeleteProjectMarkdownUploadByID(pid any, uploadID int, options ...RequestOptionFunc) (*Response, error) {
 	return deleteMarkdownUploadByID(s.client, ProjectResource, pid, uploadID, options)
 }
 
@@ -282,12 +296,12 @@ func (s *MarkdownUploadsService) DeleteProjectMarkdownUploadByID(pid interface{}
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/group_markdown_uploads/#delete-an-uploaded-file-by-id
-func (s *MarkdownUploadsService) DeleteGroupMarkdownUploadByID(gid interface{}, uploadID int, options ...RequestOptionFunc) (*Response, error) {
+func (s *GroupMarkdownUploadsService) DeleteGroupMarkdownUploadByID(gid any, uploadID int, options ...RequestOptionFunc) (*Response, error) {
 	return deleteMarkdownUploadByID(s.client, GroupResource, gid, uploadID, options)
 }
 
 // deleteMarkdownUploadByID deletes an upload by ID
-func deleteMarkdownUploadByID(client *Client, resourceType ResourceType, id interface{}, uploadID int, options []RequestOptionFunc) (*Response, error) {
+func deleteMarkdownUploadByID(client *Client, resourceType ResourceType, id any, uploadID int, options []RequestOptionFunc) (*Response, error) {
 	resourceID, err := parseID(id)
 	if err != nil {
 		return nil, err
@@ -307,7 +321,7 @@ func deleteMarkdownUploadByID(client *Client, resourceType ResourceType, id inte
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/project_markdown_uploads/#delete-an-uploaded-file-by-secret-and-filename
-func (s *MarkdownUploadsService) DeleteProjectMarkdownUploadBySecretAndFilename(pid interface{}, secret string, filename string, options ...RequestOptionFunc) (*Response, error) {
+func (s *ProjectMarkdownUploadsService) DeleteProjectMarkdownUploadBySecretAndFilename(pid any, secret string, filename string, options ...RequestOptionFunc) (*Response, error) {
 	return deleteMarkdownUploadBySecretAndFilename(s.client, ProjectResource, pid, secret, filename, options)
 }
 
@@ -316,12 +330,12 @@ func (s *MarkdownUploadsService) DeleteProjectMarkdownUploadBySecretAndFilename(
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/group_markdown_uploads/#delete-an-uploaded-file-by-secret-and-filename
-func (s *MarkdownUploadsService) DeleteGroupMarkdownUploadBySecretAndFilename(gid interface{}, secret string, filename string, options ...RequestOptionFunc) (*Response, error) {
+func (s *GroupMarkdownUploadsService) DeleteGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (*Response, error) {
 	return deleteMarkdownUploadBySecretAndFilename(s.client, GroupResource, gid, secret, filename, options)
 }
 
 // deleteMarkdownUploadBySecretAndFilename deletes an upload by secret and filename
-func deleteMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id interface{}, secret string, filename string, options []RequestOptionFunc) (*Response, error) {
+func deleteMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id any, secret string, filename string, options []RequestOptionFunc) (*Response, error) {
 	resourceID, err := parseID(id)
 	if err != nil {
 		return nil, err
