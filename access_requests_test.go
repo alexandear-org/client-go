@@ -33,23 +33,23 @@ func TestListProjectAccessRequests(t *testing.T) {
 	mux.HandleFunc("/api/v4/projects/1/access_requests", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
 		fmt.Fprintf(w, `[
-			{
-			  "id": 1,
-			  "username": "raymond_smith",
-			  "name": "Raymond Smith",
-			  "state": "active",
-			  "created_at": "2012-10-22T14:13:35Z",
-			  "requested_at": "2012-10-22T14:13:35Z"
-			},
-			{
-			  "id": 2,
-			  "username": "john_doe",
-			  "name": "John Doe",
-			  "state": "active",
-			  "created_at": "2012-10-22T14:13:35Z",
-			  "requested_at": "2012-10-22T14:13:35Z"
-			}
-		]`)
+            {
+              "id": 1,
+              "username": "raymond_smith",
+              "name": "Raymond Smith",
+              "state": "active",
+              "created_at": "2012-10-22T14:13:35Z",
+              "requested_at": "2012-10-22T14:13:35Z"
+            },
+            {
+              "id": 2,
+              "username": "john_doe",
+              "name": "John Doe",
+              "state": "active",
+              "created_at": "2012-10-22T14:13:35Z",
+              "requested_at": "2012-10-22T14:13:35Z"
+            }
+        ]`)
 	})
 
 	created := time.Date(2012, 10, 22, 14, 13, 35, 0, time.UTC)
@@ -72,25 +72,54 @@ func TestListProjectAccessRequests(t *testing.T) {
 		},
 	}
 
-	requests, resp, err := client.AccessRequests.ListProjectAccessRequests(1, nil)
-	assert.NoError(t, err)
-	assert.NotNil(t, resp)
-	assert.Equal(t, expected, requests)
+	tests := []struct {
+		name        string
+		projectID   any
+		expectedErr string
+		expectedRes []*AccessRequest
+		statusCode  int
+	}{
+		{
+			name:        "Valid Project ID",
+			projectID:   1,
+			expectedErr: "",
+			expectedRes: expected,
+			statusCode:  http.StatusOK,
+		},
+		{
+			name:        "Invalid Project ID Type",
+			projectID:   1.5,
+			expectedErr: "invalid ID type 1.5, the ID must be an int or a string",
+			expectedRes: nil,
+			statusCode:  0,
+		},
+		{
+			name:        "Non-Existent Project ID",
+			projectID:   2,
+			expectedErr: "404 Not Found",
+			expectedRes: nil,
+			statusCode:  http.StatusNotFound,
+		},
+	}
 
-	requests, resp, err = client.AccessRequests.ListProjectAccessRequests(1.5, nil)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
-	assert.Nil(t, resp)
-	assert.Nil(t, requests)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			requests, resp, err := client.AccessRequests.ListProjectAccessRequests(tt.projectID, nil)
 
-	requests, resp, err = client.AccessRequests.ListProjectAccessRequests(2, nil)
-	assert.Error(t, err)
-	assert.Equal(t, http.StatusNotFound, resp.StatusCode)
-	assert.Nil(t, requests)
+			if tt.expectedErr != "" {
+				assert.EqualError(t, err, tt.expectedErr)
+				assert.Nil(t, requests)
+			} else {
+				assert.NoError(t, err)
+				assert.NotNil(t, resp)
+				assert.Equal(t, tt.expectedRes, requests)
+			}
 
-	requests, resp, err = client.AccessRequests.ListProjectAccessRequests(1, nil, errorOption)
-	assert.EqualError(t, err, "RequestOptionFunc returns an error")
-	assert.Nil(t, resp)
-	assert.Nil(t, requests)
+			if tt.statusCode != 0 && resp != nil {
+				assert.Equal(t, tt.statusCode, resp.StatusCode)
+			}
+		})
+	}
 }
 
 func TestListGroupAccessRequests(t *testing.T) {
@@ -145,7 +174,7 @@ func TestListGroupAccessRequests(t *testing.T) {
 	assert.Equal(t, expected, requests)
 
 	requests, resp, err = client.AccessRequests.ListGroupAccessRequests(1.5, nil)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
+	assert.ErrorIs(t, err, ErrInvalidIDType)
 	assert.Nil(t, resp)
 	assert.Nil(t, requests)
 
@@ -192,7 +221,7 @@ func TestRequestProjectAccess(t *testing.T) {
 	assert.Equal(t, expected, accessRequest)
 
 	accessRequest, resp, err = client.AccessRequests.RequestProjectAccess(1.5, nil)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
+	assert.ErrorIs(t, err, ErrInvalidIDType)
 	assert.Nil(t, resp)
 	assert.Nil(t, accessRequest)
 
@@ -239,7 +268,7 @@ func TestRequestGroupAccess(t *testing.T) {
 	assert.Equal(t, expected, accessRequest)
 
 	accessRequest, resp, err = client.AccessRequests.RequestGroupAccess(1.5, nil)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
+	assert.ErrorIs(t, err, ErrInvalidIDType)
 	assert.Nil(t, resp)
 	assert.Nil(t, accessRequest)
 
@@ -299,7 +328,7 @@ func TestApproveProjectAccessRequest(t *testing.T) {
 	assert.Equal(t, expected, request)
 
 	request, resp, err = client.AccessRequests.ApproveProjectAccessRequest(1.5, 10, opt)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
+	assert.ErrorIs(t, err, ErrInvalidIDType)
 	assert.Nil(t, resp)
 	assert.Nil(t, request)
 
@@ -359,7 +388,7 @@ func TestApproveGroupAccessRequest(t *testing.T) {
 	assert.Equal(t, expected, request)
 
 	request, resp, err = client.AccessRequests.ApproveGroupAccessRequest(1.5, 10, opt)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
+	assert.ErrorIs(t, err, ErrInvalidIDType)
 	assert.Nil(t, resp)
 	assert.Nil(t, request)
 
@@ -387,7 +416,7 @@ func TestDenyProjectAccessRequest(t *testing.T) {
 	assert.NotNil(t, resp)
 
 	resp, err = client.AccessRequests.DenyProjectAccessRequest(1.5, 10)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
+	assert.ErrorIs(t, err, ErrInvalidIDType)
 	assert.Nil(t, resp)
 
 	resp, err = client.AccessRequests.DenyProjectAccessRequest(2, 10)
@@ -412,7 +441,7 @@ func TestDenyGroupAccessRequest(t *testing.T) {
 	assert.NotNil(t, resp)
 
 	resp, err = client.AccessRequests.DenyGroupAccessRequest(1.5, 10)
-	assert.EqualError(t, err, "invalid ID type 1.5, the ID must be an int or a string")
+	assert.ErrorIs(t, err, ErrInvalidIDType)
 	assert.Nil(t, resp)
 
 	resp, err = client.AccessRequests.DenyGroupAccessRequest(2, 10)

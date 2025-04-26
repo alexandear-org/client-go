@@ -29,7 +29,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/stretchr/testify/require"
+
 	retryablehttp "github.com/hashicorp/go-retryablehttp"
+	"github.com/stretchr/testify/assert"
 )
 
 var timeLayout = "2006-01-02T15:04:05Z07:00"
@@ -115,19 +118,41 @@ func errorOption(*retryablehttp.Request) error {
 
 func TestNewClient(t *testing.T) {
 	t.Parallel()
-	c, err := NewClient("")
-	if err != nil {
-		t.Fatalf("Failed to create client: %v", err)
-	}
 
-	expectedBaseURL := defaultBaseURL + apiVersionPath
+	t.Run("Default Configuration", func(t *testing.T) {
+		t.Parallel()
+		c, err := NewClient("")
+		if err != nil {
+			t.Fatalf("Failed to create client: %v", err)
+		}
 
-	if c.BaseURL().String() != expectedBaseURL {
-		t.Errorf("NewClient BaseURL is %s, want %s", c.BaseURL().String(), expectedBaseURL)
-	}
-	if c.UserAgent != userAgent {
-		t.Errorf("NewClient UserAgent is %s, want %s", c.UserAgent, userAgent)
-	}
+		expectedBaseURL := defaultBaseURL + apiVersionPath
+
+		if c.BaseURL().String() != expectedBaseURL {
+			t.Errorf("NewClient BaseURL is %s, want %s", c.BaseURL().String(), expectedBaseURL)
+		}
+		if c.UserAgent != userAgent {
+			t.Errorf("NewClient UserAgent is %s, want %s", c.UserAgent, userAgent)
+		}
+	})
+
+	t.Run("Custom Base URL", func(t *testing.T) {
+		t.Parallel()
+		customURL := "https://custom.gitlab.com/api/v4"
+		c, err := NewClient("", WithBaseURL(customURL))
+		require.NoError(t, err)
+		require.NotNil(t, c, "Client is nil")
+
+		// The client will append a trailing slash to the base URL
+		expectedURL := customURL + "/"
+		require.Equal(t, expectedURL, c.BaseURL().String(), "BaseURL mismatch")
+	})
+
+	t.Run("Invalid Base URL", func(t *testing.T) {
+		t.Parallel()
+		_, err := NewClient("", WithBaseURL(":invalid:"))
+		require.Error(t, err)
+	})
 }
 
 func TestCheckResponse(t *testing.T) {
@@ -471,4 +496,35 @@ func TestExponentialBackoffLogic(t *testing.T) {
 	if resp.StatusCode != 429 {
 		t.Fatal("Expected to get a 429 code given the server is hard-coded to return this. Received instead:", resp.StatusCode)
 	}
+}
+
+func TestErrorResponsePreservesURLEncoding(t *testing.T) {
+	t.Parallel()
+
+	projectID := "group/subgroup"
+	fileName := "path/file.txt"
+
+	expectedEscapedPath := "/api/v4/projects/group%2Fsubgroup/repository/files/path%2Ffile%2Etxt"
+
+	escapedProjectID := PathEscape(projectID)
+	escapedFileName := PathEscape(fileName)
+	escapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s",
+		escapedProjectID, escapedFileName)
+
+	require.Equal(t, expectedEscapedPath, escapedPath)
+
+	fullURL := "https://gitlab.com" + expectedEscapedPath
+	req, _ := http.NewRequest("GET", fullURL, nil)
+	resp := &http.Response{
+		Request:    req,
+		StatusCode: http.StatusNotFound,
+		Body:       io.NopCloser(strings.NewReader(`{"message":"Not Found"}`)),
+	}
+
+	errorResponse := &ErrorResponse{Response: resp, Message: "Not Found"}
+
+	require.ErrorContains(t, errorResponse, expectedEscapedPath)
+
+	unescapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s", projectID, fileName)
+	assert.NotContains(t, errorResponse.Error(), unescapedPath)
 }
