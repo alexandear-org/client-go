@@ -10,6 +10,7 @@ import (
 type testClientMocks struct {
 	MockGraphQL                          *MockGraphQLInterface
 	MockAccessRequests                   *MockAccessRequestsServiceInterface
+	MockAlertManagement                  *MockAlertManagementServiceInterface
 	MockAppearance                       *MockAppearanceServiceInterface
 	MockApplications                     *MockApplicationsServiceInterface
 	MockApplicationStatistics            *MockApplicationStatisticsServiceInterface
@@ -27,6 +28,7 @@ type testClientMocks struct {
 	MockContainerRegistryProtectionRules *MockContainerRegistryProtectionRulesServiceInterface
 	MockCustomAttribute                  *MockCustomAttributesServiceInterface
 	MockDatabaseMigrations               *MockDatabaseMigrationsServiceInterface
+	MockDependencies                     *MockDependenciesServiceInterface
 	MockDependencyListExport             *MockDependencyListExportServiceInterface
 	MockDependencyProxy                  *MockDependencyProxyServiceInterface
 	MockDeployKeys                       *MockDeployKeysServiceInterface
@@ -156,6 +158,7 @@ type testClientMocks struct {
 func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockGraphQL := NewMockGraphQLInterface(ctrl)
 	mockAccessRequests := NewMockAccessRequestsServiceInterface(ctrl)
+	mockAlertManagement := NewMockAlertManagementServiceInterface(ctrl)
 	mockAppearance := NewMockAppearanceServiceInterface(ctrl)
 	mockApplications := NewMockApplicationsServiceInterface(ctrl)
 	mockApplicationStatistics := NewMockApplicationStatisticsServiceInterface(ctrl)
@@ -173,6 +176,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockContainerRegistryProtectionRules := NewMockContainerRegistryProtectionRulesServiceInterface(ctrl)
 	mockCustomAttribute := NewMockCustomAttributesServiceInterface(ctrl)
 	mockDatabaseMigrations := NewMockDatabaseMigrationsServiceInterface(ctrl)
+	mockDependencies := NewMockDependenciesServiceInterface(ctrl)
 	mockDependencyListExport := NewMockDependencyListExportServiceInterface(ctrl)
 	mockDependencyProxy := NewMockDependencyProxyServiceInterface(ctrl)
 	mockDeployKeys := NewMockDeployKeysServiceInterface(ctrl)
@@ -302,6 +306,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 		Client: &gitlab.Client{
 			GraphQL:                          mockGraphQL,
 			AccessRequests:                   mockAccessRequests,
+			AlertManagement:                  mockAlertManagement,
 			Appearance:                       mockAppearance,
 			Applications:                     mockApplications,
 			ApplicationStatistics:            mockApplicationStatistics,
@@ -319,6 +324,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			ContainerRegistryProtectionRules: mockContainerRegistryProtectionRules,
 			CustomAttribute:                  mockCustomAttribute,
 			DatabaseMigrations:               mockDatabaseMigrations,
+			Dependencies:                     mockDependencies,
 			DependencyListExport:             mockDependencyListExport,
 			DependencyProxy:                  mockDependencyProxy,
 			DeployKeys:                       mockDeployKeys,
@@ -447,6 +453,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 		testClientMocks: &testClientMocks{
 			MockGraphQL:                          mockGraphQL,
 			MockAccessRequests:                   mockAccessRequests,
+			MockAlertManagement:                  mockAlertManagement,
 			MockAppearance:                       mockAppearance,
 			MockApplications:                     mockApplications,
 			MockApplicationStatistics:            mockApplicationStatistics,
@@ -464,6 +471,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockContainerRegistryProtectionRules: mockContainerRegistryProtectionRules,
 			MockCustomAttribute:                  mockCustomAttribute,
 			MockDatabaseMigrations:               mockDatabaseMigrations,
+			MockDependencies:                     mockDependencies,
 			MockDependencyListExport:             mockDependencyListExport,
 			MockDependencyProxy:                  mockDependencyProxy,
 			MockDeployKeys:                       mockDeployKeys,

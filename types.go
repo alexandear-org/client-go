@@ -101,11 +101,11 @@ const (
 
 // ApproverIDsValue represents an approver ID value within GitLab.
 type ApproverIDsValue struct {
-	value interface{}
+	value any
 }
 
 // ApproverIDs is a helper routine that creates a new ApproverIDsValue.
-func ApproverIDs(v interface{}) *ApproverIDsValue {
+func ApproverIDs(v any) *ApproverIDsValue {
 	switch v.(type) {
 	case UserIDValue, []int:
 		return &ApproverIDsValue{value: v}
@@ -141,11 +141,11 @@ func (a *ApproverIDsValue) UnmarshalJSON(bytes []byte) error {
 
 // AssigneeIDValue represents an assignee ID value within GitLab.
 type AssigneeIDValue struct {
-	value interface{}
+	value any
 }
 
 // AssigneeID is a helper routine that creates a new AssigneeIDValue.
-func AssigneeID(v interface{}) *AssigneeIDValue {
+func AssigneeID(v any) *AssigneeIDValue {
 	switch v.(type) {
 	case UserIDValue, int:
 		return &AssigneeIDValue{value: v}
@@ -177,11 +177,11 @@ func (a *AssigneeIDValue) UnmarshalJSON(bytes []byte) error {
 
 // ReviewerIDValue represents a reviewer ID value within GitLab.
 type ReviewerIDValue struct {
-	value interface{}
+	value any
 }
 
 // ReviewerID is a helper routine that creates a new ReviewerIDValue.
-func ReviewerID(v interface{}) *ReviewerIDValue {
+func ReviewerID(v any) *ReviewerIDValue {
 	switch v.(type) {
 	case UserIDValue, int:
 		return &ReviewerIDValue{value: v}
@@ -221,6 +221,24 @@ type AvailabilityValue string
 const (
 	NotSet AvailabilityValue = "not_set"
 	Busy   AvailabilityValue = "busy"
+)
+
+// ClearStatusAfterValue represents the time period after which the user's status will be cleared.
+//
+// The duration is specified using one of the constants defined in this package.
+type ClearStatusAfterValue string
+
+// List of available clear status after values.
+//
+// https://docs.gitlab.com/api/users/#set-your-user-status:~:text=clear_status_after
+const (
+	ClearStatusAfter30Minutes ClearStatusAfterValue = "30_minutes"
+	ClearStatusAfter3Hours    ClearStatusAfterValue = "3_hours"
+	ClearStatusAfter8Hours    ClearStatusAfterValue = "8_hours"
+	ClearStatusAfter1Day      ClearStatusAfterValue = "1_day"
+	ClearStatusAfter3Days     ClearStatusAfterValue = "3_days"
+	ClearStatusAfter7Days     ClearStatusAfterValue = "7_days"
+	ClearStatusAfter30Days    ClearStatusAfterValue = "30_days"
 )
 
 // Availability is a helper routine that allocates a new AvailabilityValue
@@ -549,7 +567,7 @@ func (l *LabelOptions) MarshalJSON() ([]byte, error) {
 func (l *LabelOptions) UnmarshalJSON(data []byte) error {
 	type alias LabelOptions
 	if !bytes.HasPrefix(data, []byte("[")) {
-		data = []byte(fmt.Sprintf("[%s]", string(data)))
+		data = fmt.Appendf(nil, "[%s]", string(data))
 	}
 	return json.Unmarshal(data, (*alias)(l))
 }
@@ -659,7 +677,7 @@ func (l NotificationLevelValue) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements the json.Unmarshaler interface.
 func (l *NotificationLevelValue) UnmarshalJSON(data []byte) error {
-	var raw interface{}
+	var raw any
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return err
 	}
@@ -714,6 +732,31 @@ func NotificationLevel(v NotificationLevelValue) *NotificationLevelValue {
 	return Ptr(v)
 }
 
+// DependencyPackageManagerValue represents a dependency package manager.
+//
+// GitLab API docs: https://docs.gitlab.com/api/dependencies/
+type DependencyPackageManagerValue string
+
+// List of available package manager for dependencies
+//
+// GitLab API docs: https://docs.gitlab.com/api/dependencies/
+const (
+	Bundler    DependencyPackageManagerValue = "bundler"
+	Composer   DependencyPackageManagerValue = "composer"
+	Conan      DependencyPackageManagerValue = "conan"
+	Go         DependencyPackageManagerValue = "go"
+	Gradle     DependencyPackageManagerValue = "gradle"
+	Maven      DependencyPackageManagerValue = "maven"
+	NPM        DependencyPackageManagerValue = "npm"
+	NuGet      DependencyPackageManagerValue = "nuget"
+	Pip        DependencyPackageManagerValue = "pip"
+	Pipenv     DependencyPackageManagerValue = "pipenv"
+	PNPM       DependencyPackageManagerValue = "pnpm"
+	Yarn       DependencyPackageManagerValue = "yarn"
+	SBT        DependencyPackageManagerValue = "sbt"
+	Setuptools DependencyPackageManagerValue = "setuptools"
+)
+
 // ProjectCreationLevelValue represents a project creation level within GitLab.
 //
 // GitLab API docs: https://docs.gitlab.com/api/groups/
@@ -731,7 +774,7 @@ const (
 
 // ProjectCreationLevel is a helper routine that allocates a new ProjectCreationLevelValue
 // to store v and returns a pointer to it.
-// Please use Ptr instead.
+// Deprecated: Please use Ptr instead.
 func ProjectCreationLevel(v ProjectCreationLevelValue) *ProjectCreationLevelValue {
 	return Ptr(v)
 }

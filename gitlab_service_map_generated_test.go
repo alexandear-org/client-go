@@ -3,6 +3,7 @@ package gitlab
 
 var serviceMap = map[any]any{
 	&AccessRequestsService{}:                   (*AccessRequestsServiceInterface)(nil),
+	&AlertManagementService{}:                  (*AlertManagementServiceInterface)(nil),
 	&AppearanceService{}:                       (*AppearanceServiceInterface)(nil),
 	&ApplicationStatisticsService{}:            (*ApplicationStatisticsServiceInterface)(nil),
 	&ApplicationsService{}:                     (*ApplicationsServiceInterface)(nil),
@@ -20,6 +21,7 @@ var serviceMap = map[any]any{
 	&CustomAttributesService{}:                 (*CustomAttributesServiceInterface)(nil),
 	&DORAMetricsService{}:                      (*DORAMetricsServiceInterface)(nil),
 	&DatabaseMigrationsService{}:               (*DatabaseMigrationsServiceInterface)(nil),
+	&DependenciesService{}:                     (*DependenciesServiceInterface)(nil),
 	&DependencyListExportService{}:             (*DependencyListExportServiceInterface)(nil),
 	&DependencyProxyService{}:                  (*DependencyProxyServiceInterface)(nil),
 	&DeployKeysService{}:                       (*DeployKeysServiceInterface)(nil),
