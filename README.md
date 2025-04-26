@@ -2,6 +2,9 @@
 
 A GitLab API client enabling Go programs to interact with GitLab in a simple and uniform way.
 
+[![Pipeline Status](https://gitlab.com/gitlab-org/gitlab-runner/badges/main/pipeline.svg)](https://gitlab.com/gitlab-org/api/client-go/-/commits/main)
+[![Go Report Card](https://goreportcard.com/badge/gitlab.com/gitlab-org/gitlab-runner)](https://goreportcard.com/report/gitlab.com/gitlab-org/api/client-go)
+
 ## Table of Contents
 
 [[_TOC_]]
