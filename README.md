@@ -3,17 +3,8 @@
 A GitLab API client enabling Go programs to interact with GitLab in a simple and uniform way.
 
 ## Table of Contents
-- [Introduction](#gitlab-client-go-former-githubcomxanzygo-gitlab)
-- [Usage](#usage)
-- [Examples](#examples)
-- [Installation](#installation)
-- [Testing](#testing)
-  - [Generating Your Own Mocks](#i-want-to-generate-my-own-mocks)
-- [Compatibility](#compatibility)
-- [Contributing](#contributing)
-- [Maintenance](#maintenance)
-  - [Known GitLab Projects Using This Package](#known-gitlab-projects-using-this-package)
 
+[[_TOC_]]
 
 ## Usage
 
