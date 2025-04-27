@@ -39,10 +39,10 @@ func WithContext(ctx context.Context) RequestOptionFunc {
 
 // copyContextValues copy some context key and values in old context
 func copyContextValues(oldCtx context.Context, newCtx context.Context) context.Context {
-	retryableStatusCodes := retryableStatusCodesFromContext(oldCtx)
+	cheryRetry := checkRetryFromContext(oldCtx)
 
-	if retryableStatusCodes != nil {
-		newCtx = context.WithValue(newCtx, retryableStatusCodesKey, retryableStatusCodes)
+	if cheryRetry != nil {
+		newCtx = context.WithValue(newCtx, checkRetryKey, *cheryRetry)
 	}
 
 	return newCtx
@@ -123,15 +123,6 @@ func WithToken(authType AuthType, token string) RequestOptionFunc {
 		case PrivateToken:
 			req.Header.Set("PRIVATE-TOKEN", token)
 		}
-		return nil
-	}
-}
-
-func WithRetryForStatusCodes(statusCodes []int) RequestOptionFunc {
-	return func(req *retryablehttp.Request) error {
-		// Store retryableStatusCodes to context
-		ctx := context.WithValue(req.Context(), retryableStatusCodesKey, statusCodes)
-		*req = *req.WithContext(ctx)
 		return nil
 	}
 }

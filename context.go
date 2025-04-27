@@ -24,28 +24,10 @@ import (
 // contextKey is key of context used internal client-go
 type contextKey struct{}
 
-// retryableStatusCodesKey is context key of retryableStatusCodes.
-// Value type of this key must be `[]int`
-// This is used in [WithRetryForStatusCodes] and [RetryHTTPCheck].
-var retryableStatusCodesKey contextKey
-
 // checkRetryKey is context key of requestRetry.
 // Value type of this key must be `retryablehttp.CheckRetry`
 // This is used in [WithRequestRetry].
 var checkRetryKey contextKey
-
-// retryableStatusCodesFromContext returns retryableStatusCodes from Context.
-// If retryableStatusCodes doesn't exist in context, return nil
-func retryableStatusCodesFromContext(ctx context.Context) []int {
-	val := ctx.Value(retryableStatusCodesKey)
-
-	// There is no retryableStatusCodes in context
-	if val == nil {
-		return nil
-	}
-
-	return val.([]int)
-}
 
 // checkRetryFromContext returns checkRetry from Context.
 // If checkRetry doesn't exist in context, return nil

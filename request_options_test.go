@@ -33,7 +33,14 @@ func TestWithContext(t *testing.T) {
 	})
 
 	// WithContext is called once
-	ctx1 := context.WithValue(context.Background(), retryableStatusCodesKey, []int{http.StatusMethodNotAllowed})
+	ctx1 := context.WithValue(context.Background(), checkRetryKey, retryablehttp.CheckRetry(
+		client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+			if resp.StatusCode == http.StatusMethodNotAllowed {
+				return true, nil
+			}
+			return false, nil
+		})),
+	)
 
 	req, err := client.NewRequest(
 		http.MethodGet,
@@ -46,11 +53,23 @@ func TestWithContext(t *testing.T) {
 	_, err = client.Do(req, nil)
 	assert.NoError(t, err)
 
-	assert.Equal(t, []int{http.StatusMethodNotAllowed}, req.Context().Value(retryableStatusCodesKey))
-
 	// WithContext is called twice
-	ctx1 = context.WithValue(context.Background(), retryableStatusCodesKey, []int{http.StatusTooManyRequests, http.StatusNotFound})
-	ctx2 := context.WithValue(context.Background(), retryableStatusCodesKey, []int{http.StatusBadRequest})
+	ctx1 = context.WithValue(context.Background(), checkRetryKey, retryablehttp.CheckRetry(
+		client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+			if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusNotFound {
+				return true, nil
+			}
+			return false, nil
+		})),
+	)
+	ctx2 := context.WithValue(context.Background(), checkRetryKey, retryablehttp.CheckRetry(
+		client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+			if resp.StatusCode == http.StatusBadRequest {
+				return true, nil
+			}
+			return false, nil
+		})),
+	)
 
 	req, err = client.NewRequest(
 		http.MethodGet,
@@ -62,11 +81,9 @@ func TestWithContext(t *testing.T) {
 
 	_, err = client.Do(req, nil)
 	assert.NoError(t, err)
-
-	assert.Equal(t, []int{http.StatusTooManyRequests, http.StatusNotFound}, req.Context().Value(retryableStatusCodesKey))
 }
 
-func TestWithContextAndWithRetryForStatusCodes(t *testing.T) {
+func TestWithContextAndWithRequestRetry(t *testing.T) {
 	t.Parallel()
 
 	retryCount := 0
@@ -87,7 +104,15 @@ func TestWithContextAndWithRetryForStatusCodes(t *testing.T) {
 		http.MethodGet,
 		"/success-on-3rd",
 		nil,
-		[]RequestOptionFunc{WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed}), WithContext(newCtx)},
+		[]RequestOptionFunc{
+			WithRequestRetry(client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+				if resp.StatusCode == http.StatusMethodNotAllowed {
+					return true, nil
+				}
+				return false, nil
+			})),
+			WithContext(newCtx),
+		},
 	)
 	assert.NoError(t, err)
 
@@ -258,7 +283,7 @@ func TestWithKeysetPaginationParameters(t *testing.T) {
 	assert.Equal(t, "eyJuYW1lIjoiRmxpZ2h0anMiLCJpZCI6IjI2IiwiX2tkIjoibiJ9", values.Get("cursor"))
 }
 
-func TestWithRetryForStatusCodes(t *testing.T) {
+func TestWithRequestRetry(t *testing.T) {
 	t.Parallel()
 
 	retryCount := 0
@@ -280,7 +305,14 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 		http.MethodGet,
 		"/success-on-3rd",
 		nil,
-		[]RequestOptionFunc{WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed, http.StatusUnprocessableEntity})},
+		[]RequestOptionFunc{
+			WithRequestRetry(client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+				if resp.StatusCode == http.StatusMethodNotAllowed || resp.StatusCode == http.StatusUnprocessableEntity {
+					return true, nil
+				}
+				return false, nil
+			})),
+		},
 	)
 	assert.NoError(t, err)
 
@@ -294,8 +326,18 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 		"/success-on-3rd",
 		nil,
 		[]RequestOptionFunc{
-			WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed}),
-			WithRetryForStatusCodes([]int{http.StatusUnprocessableEntity}),
+			WithRequestRetry(client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+				if resp.StatusCode == http.StatusMethodNotAllowed {
+					return true, nil
+				}
+				return false, nil
+			})),
+			WithRequestRetry(client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+				if resp.StatusCode == http.StatusUnprocessableEntity {
+					return true, nil
+				}
+				return false, nil
+			})),
 		},
 	)
 	assert.NoError(t, err)
@@ -310,7 +352,12 @@ func TestWithRetryForStatusCodes(t *testing.T) {
 		"/success-on-3rd",
 		nil,
 		[]RequestOptionFunc{
-			WithRetryForStatusCodes([]int{http.StatusMethodNotAllowed}),
+			WithRequestRetry(client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+				if resp.StatusCode == http.StatusMethodNotAllowed {
+					return true, nil
+				}
+				return false, nil
+			})),
 		},
 	)
 	assert.NoError(t, err)
