@@ -6,7 +6,6 @@ import (
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
-//
 // This example demonstrates how to manage merge requests in GitLab using the GitLab API client.
 // It covers the following steps:
 // 1. Initialize the GitLab client with a personal access token.
