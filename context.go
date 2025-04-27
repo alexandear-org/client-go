@@ -26,7 +26,7 @@ type contextKey struct{}
 
 // retryableStatusCodesKey is context key of retryableStatusCodes.
 // Value type of this key must be `[]int`
-// This is used in [WithRetryForStatusCodes] and [retryHTTPCheck].
+// This is used in [WithRetryForStatusCodes] and [RetryHTTPCheck].
 var retryableStatusCodesKey contextKey
 
 // checkRetryKey is context key of requestRetry.

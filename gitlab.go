@@ -336,8 +336,10 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 
 	// Configure the HTTP client.
 	c.client = &retryablehttp.Client{
-		Backoff:      c.retryHTTPBackoff,
-		CheckRetry:   c.retryHTTPCheck,
+		Backoff: c.retryHTTPBackoff,
+		CheckRetry: c.RetryHTTPCheck(func() (bool, error) {
+			return false, nil
+		}),
 		ErrorHandler: retryablehttp.PassthroughErrorHandler,
 		HTTPClient:   cleanhttp.DefaultPooledClient(),
 		RetryWaitMin: 100 * time.Millisecond,
@@ -521,30 +523,30 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	return c, nil
 }
 
-// retryHTTPCheck provides a callback for Client.CheckRetry which
+// RetryHTTPCheck provides a callback for Client.CheckRetry which
 // will retry both rate limit (429) and server (>= 500) errors.
-// If [WithRetryForStatusCodes] is used, those status codes will also be retried.
-func (c *Client) retryHTTPCheck(ctx context.Context, resp *http.Response, err error) (bool, error) {
-	if ctx.Err() != nil {
-		return false, ctx.Err()
-	}
-	if err != nil {
-		return false, err
-	}
-	if c.disableRetries {
-		return false, nil
-	}
-	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= http.StatusInternalServerError {
-		return true, nil
-	}
-
-	for _, code := range retryableStatusCodesFromContext(ctx) {
-		if resp.StatusCode == code {
+func (c *Client) RetryHTTPCheck(customRetry func() (bool, error)) func(context.Context, *http.Response, error) (bool, error) {
+	return func(ctx context.Context, resp *http.Response, err error) (bool, error) {
+		if ctx.Err() != nil {
+			return false, ctx.Err()
+		}
+		if err != nil {
+			return false, err
+		}
+		if c.disableRetries {
+			return false, nil
+		}
+		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= http.StatusInternalServerError {
 			return true, nil
 		}
-	}
 
-	return false, nil
+		ret, err := customRetry()
+		if err != nil {
+			return false, err
+		}
+
+		return ret, nil
+	}
 }
 
 // retryHTTPBackoff provides a generic callback for Client.Backoff which
