@@ -298,7 +298,7 @@ func TestBranchesService_DeleteBranch(t *testing.T) {
 		testMethod(t, r, http.MethodDelete)
 	})
 
-	resp, err := client.Branches.DeleteBranch(1, DefaultBranch nil)
+	resp, err := client.Branches.DeleteBranch(1, DefaultBranch, nil)
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 
