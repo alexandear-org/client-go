@@ -25,6 +25,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+const DefaultBranch = "master"
+
 func TestGetBranch(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
@@ -34,7 +36,7 @@ func TestGetBranch(t *testing.T) {
 		mustWriteHTTPResponse(t, w, "testdata/get_branch.json")
 	})
 
-	branch, resp, err := client.Branches.GetBranch(1, "master")
+	branch, resp, err := client.Branches.GetBranch(1, DefaultBranch)
 	if err != nil {
 		t.Fatalf("Branches.GetBranch returned error: %v, response %v", err, resp)
 	}
@@ -42,7 +44,7 @@ func TestGetBranch(t *testing.T) {
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
 	want := &Branch{
-		Name:               "master",
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
@@ -79,7 +81,7 @@ func TestBranchesService_ListBranches(t *testing.T) {
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
 	want := []*Branch{{
-		Name:               "master",
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
@@ -135,7 +137,7 @@ func TestBranchesService_ProtectBranch(t *testing.T) {
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
 	want := &Branch{
-		Name:               "master",
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
@@ -157,22 +159,22 @@ func TestBranchesService_ProtectBranch(t *testing.T) {
 		},
 	}
 
-	b, resp, err := client.Branches.ProtectBranch(1, "master", nil)
+	b, resp, err := client.Branches.ProtectBranch(1, DefaultBranch, nil)
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 	require.Equal(t, want, b)
 
-	b, resp, err = client.Branches.ProtectBranch(1.01, "master", nil)
+	b, resp, err = client.Branches.ProtectBranch(1.01, DefaultBranch, nil)
 	require.ErrorIs(t, err, ErrInvalidIDType)
 	require.Nil(t, resp)
 	require.Nil(t, b)
 
-	b, resp, err = client.Branches.ProtectBranch(1, "master", nil, errorOption)
+	b, resp, err = client.Branches.ProtectBranch(1, DefaultBranch, nil, errorOption)
 	require.EqualError(t, err, "RequestOptionFunc returns an error")
 	require.Nil(t, resp)
 	require.Nil(t, b)
 
-	b, resp, err = client.Branches.ProtectBranch(3, "master", nil)
+	b, resp, err = client.Branches.ProtectBranch(3, DefaultBranch, nil)
 	require.Error(t, err)
 	require.Nil(t, b)
 	require.Equal(t, http.StatusNotFound, resp.StatusCode)
@@ -190,7 +192,7 @@ func TestBranchesService_UnprotectBranch(t *testing.T) {
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
 	want := &Branch{
-		Name:               "master",
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
@@ -212,22 +214,22 @@ func TestBranchesService_UnprotectBranch(t *testing.T) {
 		},
 	}
 
-	b, resp, err := client.Branches.UnprotectBranch(1, "master", nil)
+	b, resp, err := client.Branches.UnprotectBranch(1, DefaultBranch, nil)
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 	require.Equal(t, want, b)
 
-	b, resp, err = client.Branches.UnprotectBranch(1.01, "master", nil)
+	b, resp, err = client.Branches.UnprotectBranch(1.01, DefaultBranch, nil)
 	require.ErrorIs(t, err, ErrInvalidIDType)
 	require.Nil(t, resp)
 	require.Nil(t, b)
 
-	b, resp, err = client.Branches.UnprotectBranch(1, "master", nil, errorOption)
+	b, resp, err = client.Branches.UnprotectBranch(1, DefaultBranch, nil, errorOption)
 	require.EqualError(t, err, "RequestOptionFunc returns an error")
 	require.Nil(t, resp)
 	require.Nil(t, b)
 
-	b, resp, err = client.Branches.UnprotectBranch(3, "master", nil)
+	b, resp, err = client.Branches.UnprotectBranch(3, DefaultBranch, nil)
 	require.Error(t, err)
 	require.Nil(t, b)
 	require.Equal(t, http.StatusNotFound, resp.StatusCode)
@@ -296,19 +298,19 @@ func TestBranchesService_DeleteBranch(t *testing.T) {
 		testMethod(t, r, http.MethodDelete)
 	})
 
-	resp, err := client.Branches.DeleteBranch(1, "master", nil)
+	resp, err := client.Branches.DeleteBranch(1, DefaultBranch nil)
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 
-	resp, err = client.Branches.DeleteBranch(1.01, "master", nil)
+	resp, err = client.Branches.DeleteBranch(1.01, DefaultBranch, nil)
 	require.ErrorIs(t, err, ErrInvalidIDType)
 	require.Nil(t, resp)
 
-	resp, err = client.Branches.DeleteBranch(1, "master", nil, errorOption)
+	resp, err = client.Branches.DeleteBranch(1, DefaultBranch, nil, errorOption)
 	require.EqualError(t, err, "RequestOptionFunc returns an error")
 	require.Nil(t, resp)
 
-	resp, err = client.Branches.DeleteBranch(3, "master", nil)
+	resp, err = client.Branches.DeleteBranch(3, DefaultBranch, nil)
 	require.Error(t, err)
 	require.Equal(t, http.StatusNotFound, resp.StatusCode)
 }
