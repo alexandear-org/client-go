@@ -926,6 +926,11 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 		}
 	}
 
+	requestRetry := checkRetryFromContext(req.Context())
+	if requestRetry != nil {
+		c.client.CheckRetry = *requestRetry
+	}
+
 	resp, err := c.client.Do(req)
 	if err != nil {
 		return nil, err

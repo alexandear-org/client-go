@@ -16,7 +16,10 @@
 
 package gitlab
 
-import "context"
+import (
+	"context"
+	"github.com/hashicorp/go-retryablehttp"
+)
 
 // contextKey is key of context used internal client-go
 type contextKey struct{}
@@ -25,6 +28,11 @@ type contextKey struct{}
 // Value type of this key must be `[]int`
 // This is used in [WithRetryForStatusCodes] and [retryHTTPCheck].
 var retryableStatusCodesKey contextKey
+
+// checkRetryKey is context key of requestRetry.
+// Value type of this key must be `retryablehttp.CheckRetry`
+// This is used in [WithRequestRetry].
+var checkRetryKey contextKey
 
 // retryableStatusCodesFromContext returns retryableStatusCodes from Context.
 // If retryableStatusCodes doesn't exist in context, return nil
@@ -37,4 +45,19 @@ func retryableStatusCodesFromContext(ctx context.Context) []int {
 	}
 
 	return val.([]int)
+}
+
+// checkRetryFromContext returns checkRetry from Context.
+// If checkRetry doesn't exist in context, return nil
+func checkRetryFromContext(ctx context.Context) *retryablehttp.CheckRetry {
+	val := ctx.Value(checkRetryKey)
+
+	// There is no checkRetry in context
+	if val == nil {
+		return nil
+	}
+
+	fun := val.(retryablehttp.CheckRetry)
+
+	return &fun
 }
