@@ -33,14 +33,12 @@ func TestWithContext(t *testing.T) {
 	})
 
 	// WithContext is called once
-	ctx1 := context.WithValue(context.Background(), checkRetryKey, retryablehttp.CheckRetry(
-		client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
-			if resp.StatusCode == http.StatusMethodNotAllowed {
-				return true, nil
-			}
-			return false, nil
-		})),
-	)
+	ctx1 := contextWithCheckRetry(context.Background(), client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+		if resp.StatusCode == http.StatusMethodNotAllowed {
+			return true, nil
+		}
+		return false, nil
+	}))
 
 	req, err := client.NewRequest(
 		http.MethodGet,
@@ -54,22 +52,18 @@ func TestWithContext(t *testing.T) {
 	assert.NoError(t, err)
 
 	// WithContext is called twice
-	ctx1 = context.WithValue(context.Background(), checkRetryKey, retryablehttp.CheckRetry(
-		client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
-			if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusNotFound {
-				return true, nil
-			}
-			return false, nil
-		})),
-	)
-	ctx2 := context.WithValue(context.Background(), checkRetryKey, retryablehttp.CheckRetry(
-		client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
-			if resp.StatusCode == http.StatusBadRequest {
-				return true, nil
-			}
-			return false, nil
-		})),
-	)
+	ctx1 = contextWithCheckRetry(context.Background(), client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusNotFound {
+			return true, nil
+		}
+		return false, nil
+	}))
+	ctx2 := contextWithCheckRetry(context.Background(), client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+		if resp.StatusCode == http.StatusBadRequest {
+			return true, nil
+		}
+		return false, nil
+	}))
 
 	req, err = client.NewRequest(
 		http.MethodGet,

@@ -42,3 +42,8 @@ func checkRetryFromContext(ctx context.Context) retryablehttp.CheckRetry {
 
 	return val.(retryablehttp.CheckRetry)
 }
+
+// contextWithCheckRetry create and return new context with checkRetry
+func contextWithCheckRetry(ctx context.Context, checkRetry retryablehttp.CheckRetry) context.Context {
+	return context.WithValue(ctx, checkRetryKey, checkRetry)
+}

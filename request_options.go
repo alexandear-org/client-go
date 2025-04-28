@@ -42,7 +42,7 @@ func copyContextValues(oldCtx context.Context, newCtx context.Context) context.C
 	cheryRetry := checkRetryFromContext(oldCtx)
 
 	if cheryRetry != nil {
-		newCtx = context.WithValue(newCtx, checkRetryKey, cheryRetry)
+		newCtx = contextWithCheckRetry(newCtx, cheryRetry)
 	}
 
 	return newCtx
@@ -144,7 +144,7 @@ func WithToken(authType AuthType, token string) RequestOptionFunc {
 func WithRequestRetry(checkRetry retryablehttp.CheckRetry) RequestOptionFunc {
 	return func(req *retryablehttp.Request) error {
 		// Store checkRetry to context
-		ctx := context.WithValue(req.Context(), checkRetryKey, checkRetry)
+		ctx := contextWithCheckRetry(req.Context(), checkRetry)
 		*req = *req.WithContext(ctx)
 		return nil
 	}
