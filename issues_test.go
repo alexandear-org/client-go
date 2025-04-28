@@ -1015,3 +1015,33 @@ func TestGetIssueWithServiceDesk(t *testing.T) {
 		t.Errorf("Issues.GetIssue returned %+v, want %+v", issue, want)
 	}
 }
+
+func TestUpdateIssue_RemoveWeight(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+	
+	mux.HandleFunc("/api/v4/projects/1/issues/5", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			fmt.Fprint(w, `{"id": 1, "title": "Test issue", "weight": 5}`)
+		} else if r.Method == http.MethodPut {
+			testMethod(t, r, http.MethodPut)
+			testBody(t, r, `{"remove_weight":true}`)
+			fmt.Fprint(w, `{"id": 1, "title": "Test issue", "weight": null}`)
+		}
+	})
+
+	// Fetch the issue and validate the initial weight
+	issue, _, err := client.Issues.GetIssue(1, 5)
+	require.NoError(t, err)
+	assert.Equal(t, 5, issue.Weight)
+
+	// Clear the weight
+	removeWeight := true
+	updateIssueOpt := &UpdateIssueOptions{
+		RemoveWeight: &removeWeight,
+	}
+
+	updatedIssue, _, err := client.Issues.UpdateIssue(1, 5, updateIssueOpt)
+	require.NoError(t, err)
+	assert.Equal(t, 0, updatedIssue.Weight)
+}

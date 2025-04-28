@@ -501,6 +501,7 @@ type UpdateIssueOptions struct {
 	Weight           *int          `url:"weight,omitempty" json:"weight,omitempty"`
 	DiscussionLocked *bool         `url:"discussion_locked,omitempty" json:"discussion_locked,omitempty"`
 	IssueType        *string       `url:"issue_type,omitempty" json:"issue_type,omitempty"`
+	RemoveWeight     *bool         `url:"remove_weight,omitempty" json:"remove_weight,omitempty"`
 }
 
 // UpdateIssue updates an existing project issue. This function is also used
