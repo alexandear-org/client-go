@@ -1020,7 +1020,7 @@ func TestGetIssueWithServiceDesk(t *testing.T) {
 func TestUpdateIssue_RemoveWeight(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
-	
+
 	mux.HandleFunc("/api/v4/projects/1/issues/5", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodGet {
 			fmt.Fprint(w, `{"id": 1, "title": "Test issue", "weight": 5}`)
