@@ -32,7 +32,7 @@ var checkRetryKey contextKey
 
 // checkRetryFromContext returns checkRetry from Context.
 // If checkRetry doesn't exist in context, return nil
-func checkRetryFromContext(ctx context.Context) *retryablehttp.CheckRetry {
+func checkRetryFromContext(ctx context.Context) retryablehttp.CheckRetry {
 	val := ctx.Value(checkRetryKey)
 
 	// There is no checkRetry in context
@@ -40,7 +40,5 @@ func checkRetryFromContext(ctx context.Context) *retryablehttp.CheckRetry {
 		return nil
 	}
 
-	fun := val.(retryablehttp.CheckRetry)
-
-	return &fun
+	return val.(retryablehttp.CheckRetry)
 }

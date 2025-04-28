@@ -42,7 +42,7 @@ func copyContextValues(oldCtx context.Context, newCtx context.Context) context.C
 	cheryRetry := checkRetryFromContext(oldCtx)
 
 	if cheryRetry != nil {
-		newCtx = context.WithValue(newCtx, checkRetryKey, *cheryRetry)
+		newCtx = context.WithValue(newCtx, checkRetryKey, cheryRetry)
 	}
 
 	return newCtx
