@@ -928,12 +928,14 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 		}
 	}
 
-	requestRetry := checkRetryFromContext(req.Context())
-	if requestRetry != nil {
-		c.client.CheckRetry = requestRetry
+	// for avoid overwriting c.client. Use copy of c.client and apply any client options from request context
+	client := *c.client
+
+	if cr := checkRetryFromContext(req.Context()); cr != nil {
+		client.CheckRetry = cr
 	}
 
-	resp, err := c.client.Do(req)
+	resp, err := client.Do(req)
 	if err != nil {
 		return nil, err
 	}
