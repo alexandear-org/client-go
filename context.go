@@ -28,7 +28,7 @@ type contextKey struct{}
 // checkRetryKey is context key of requestRetry.
 // Value type of this key must be `retryablehttp.CheckRetry`
 // This is used in [WithRequestRetry].
-var checkRetryKey contextKey
+var checkRetryKey = &contextKey{}
 
 // checkRetryFromContext returns checkRetry from Context.
 // If checkRetry doesn't exist in context, return nil
