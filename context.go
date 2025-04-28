@@ -18,7 +18,8 @@ package gitlab
 
 import (
 	"context"
-	"github.com/hashicorp/go-retryablehttp"
+
+	retryablehttp "github.com/hashicorp/go-retryablehttp"
 )
 
 // contextKey is key of context used internal client-go
