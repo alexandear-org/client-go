@@ -1022,10 +1022,10 @@ func TestUpdateIssue_RemoveWeight(t *testing.T) {
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/projects/1/issues/5", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == http.MethodGet {
+		switch r.Method {
+		case http.MethodGet:
 			fmt.Fprint(w, `{"id": 1, "title": "Test issue", "weight": 5}`)
-		} else if r.Method == http.MethodPut {
-			testMethod(t, r, http.MethodPut)
+		case http.MethodPut:
 			testBody(t, r, `{"remove_weight":true}`)
 			fmt.Fprint(w, `{"id": 1, "title": "Test issue", "weight": null}`)
 		}
