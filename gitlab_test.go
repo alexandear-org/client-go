@@ -83,22 +83,25 @@ func testFormBody(t *testing.T, r *http.Request, key string, want string) {
 	}
 }
 
-// testBodyJSON tests that the JSON request body is what we expect.
-// The want argument is typically either a struct, a map[string]string, or a
+// testBodyJSON tests that the JSON request body is what we expect. The want
+// argument is typically either a struct, a map[string]string, or a
 // map[string]any, though other types are handled as well.
 //
-// Calls t.Fatalf if decoding the request body fails.
-func testBodyJSON[T any](t *testing.T, r *http.Request, want T) {
-	// Create a pointer to a zero value of the same type as "want".
-	gotPtr := new(T)
+// Calls t.Fatal if decoding the request body fails, failing the test
+// immediately.
+//
+// When the request body is not equal to "want", the error is reported but the
+// test is allowed to continue. You can use the return value to end the test on
+// error: returns true if the decoded body is identical to want, false
+// otherwise.
+func testBodyJSON[T any](t *testing.T, r *http.Request, want T) bool {
+	var got T
 
-	// Read the body of the request into gotPtr.
-	if err := json.NewDecoder(r.Body).Decode(gotPtr); err != nil {
+	if err := json.NewDecoder(r.Body).Decode(&got); err != nil {
 		t.Fatalf("Failed to decode JSON from request body: %v", err)
 	}
 
-	// Dereference gotPtr and compare it with "want".
-	assert.Equal(t, want, *gotPtr)
+	return assert.Equal(t, want, got)
 }
 
 func testParams(t *testing.T, r *http.Request, want string) {
