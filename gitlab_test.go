@@ -17,14 +17,15 @@
 package gitlab
 
 import (
-	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -83,16 +84,22 @@ func testFormBody(t *testing.T, r *http.Request, key string, want string) {
 	}
 }
 
-func testBody(t *testing.T, r *http.Request, want string) {
-	buffer := new(bytes.Buffer)
-	_, err := buffer.ReadFrom(r.Body)
-	if err != nil {
-		t.Fatalf("Failed to Read Body: %v", err)
+// testBodyJSON tests that the JSON request body is what we expect.
+// The want argument is typically either a struct, a map[string]string, or a
+// map[string]any, though other types are handled as well.
+//
+// Calls t.Fatalf if decoding the request body fails.
+func testBodyJSON(t *testing.T, r *http.Request, want any) {
+	// Create a pointer to a zero value of the same type as "want".
+	gotPtr := reflect.New(reflect.TypeOf(want))
+
+	// Read the body of the request into gotPtr.
+	if err := json.NewDecoder(r.Body).Decode(gotPtr.Interface()); err != nil {
+		t.Fatalf("Failed to decode JSON from request body: %v", err)
 	}
 
-	if got := buffer.String(); got != want {
-		t.Errorf("Request body: %s, want %s", got, want)
-	}
+	// Dereference gotPtr and compare it with "want".
+	assert.Equal(t, want, reflect.Indirect(gotPtr).Interface())
 }
 
 func testParams(t *testing.T, r *http.Request, want string) {

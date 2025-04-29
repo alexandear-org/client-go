@@ -746,7 +746,9 @@ func TestChangeApprovalConfiguration(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/approvals", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
-		testBody(t, r, `{"approvals_before_merge":3}`)
+		testBodyJSON(t, r, map[string]int{
+			"approvals_before_merge": 3,
+		})
 		fmt.Fprint(w, `{
 			"approvers": [],
 			"approver_groups": [],
@@ -790,7 +792,10 @@ func TestChangeAllowedApprovers(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/approvers", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPut)
-		testBody(t, r, `{"approver_group_ids":[1],"approver_ids":[2]}`)
+		testBodyJSON(t, r, map[string][]int{
+			"approver_group_ids": {1},
+			"approver_ids":       {2},
+		})
 		fmt.Fprint(w, `{
 			"approver_groups": [{"group":{"id":1}}],
 			"approvers": [{"user":{"id":2}}]
@@ -851,7 +856,12 @@ func TestForkProject(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/fork", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodPost)
-		testBody(t, r, fmt.Sprintf(`{"branches":"main","name":"%s","namespace_id":%d,"path":"%s"}`, name, namespaceID, path))
+		testBodyJSON(t, r, struct {
+			Branches    string `json:"branches"`
+			Name        string `json:"name"`
+			NamespaceID int    `json:"namespace_id"`
+			Path        string `json:"path"`
+		}{"main", name, namespaceID, path})
 		fmt.Fprint(w, `{"id":2}`)
 	})
 
