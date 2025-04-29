@@ -78,6 +78,9 @@ type Runner struct {
 
 	// Deprecated: for removal in v5 of the API, use Paused instead
 	Active bool `json:"active"`
+
+	// Deprecated: for removal in v5 of the API, returns an empty string from 17.0 onwards, see GraphQL resource CiRunnerManager instead
+	IPAddress string `json:"ip_address"`
 }
 
 // RunnerDetails represents the GitLab CI runner details.
@@ -115,6 +118,9 @@ type RunnerDetails struct {
 
 	// Deprecated: for removal in v5 of the API, see GraphQL resource CiRunnerManager instead
 	Architecture string `json:"architecture"`
+
+	// Deprecated: for removal in v5 of the API, returns an empty string from 17.0 onwards, see GraphQL resource CiRunnerManager instead
+	IPAddress string `json:"ip_address"`
 
 	// Deprecated: for removal in v5 of the API, see GraphQL resource CiRunnerManager instead
 	Platform string `json:"platform"`
