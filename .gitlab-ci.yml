@@ -148,7 +148,8 @@ generate-release-notes:
     - |
       # Download upstream tags if running from a fork
       if [ "${CI_MERGE_REQUEST_SOURCE_PROJECT_ID}" != "${CI_MERGE_REQUEST_PROJECT_ID}" ]; then
-        git remote add -f --tags upstream "${CI_MERGE_REQUEST_PROJECT_URL}"
+        #git remote add -f --tags upstream "${CI_MERGE_REQUEST_PROJECT_URL}"
+        git fetch --tags "${CI_MERGE_REQUEST_PROJECT_URL}"
       fi
       git tag -l 'v*' --sort '-version:refname' | head
     - |
