@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-	
+
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
