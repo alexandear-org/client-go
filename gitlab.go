@@ -929,7 +929,7 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	}
 
 	// for avoid overwriting c.client. Use copy of c.client and apply any client options from request context
-	client := *c.client
+	client := c.cloneRetryablehttpClient()
 
 	if cr := checkRetryFromContext(req.Context()); cr != nil {
 		client.CheckRetry = cr
