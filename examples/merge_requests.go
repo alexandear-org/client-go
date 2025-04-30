@@ -13,8 +13,6 @@ import (
 // 3. List all merge requests for a project.
 // 4. Approve or reject a merge request.
 // 5. Add comments to a merge request.
-
-
 func mergeRequestsExample() {
 	git, err := gitlab.NewClient("yourtokengoeshere")
 	if err != nil {
