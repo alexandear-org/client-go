@@ -1119,3 +1119,18 @@ func parseError(raw any) string {
 		return fmt.Sprintf("failed to parse unexpected error type: %T", raw)
 	}
 }
+
+// cloneRetryablehttpClient returns a `retryablehttp.Client` clone of itself
+func (c *Client) cloneRetryablehttpClient() *retryablehttp.Client {
+	return &retryablehttp.Client{
+		Logger:         c.client.Logger,
+		RetryWaitMin:   c.client.RetryWaitMin,
+		RetryWaitMax:   c.client.RetryWaitMax,
+		RetryMax:       c.client.RetryMax,
+		RequestLogHook: c.client.RequestLogHook,
+		CheckRetry:     c.client.CheckRetry,
+		Backoff:        c.client.Backoff,
+		ErrorHandler:   c.client.ErrorHandler,
+		PrepareRetry:   c.client.PrepareRetry,
+	}
+}
