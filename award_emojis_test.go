@@ -1411,3 +1411,28 @@ func TestAwardEmojiService_DeleteSnippetAwardEmojiOnNote(t *testing.T) {
 	require.Error(t, err)
 	require.Equal(t, http.StatusNotFound, resp.StatusCode)
 }
+
+func TestAwardEmojiService_Timeout(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/1/merge_requests/80/award_emoji", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		time.Sleep(3 * time.Second) // simulate a slow response
+		fmt.Fprintf(w, `[]`)
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
+	defer cancel()
+
+	opt := &ListAwardEmojiOptions{
+		Page:    1,
+		PerPage: 20,
+	}
+
+	aes, resp, err := client.AwardEmoji.ListMergeRequestAwardEmoji(1, 80, opt, WithContext(ctx))
+	require.Error(t, err)
+	require.Nil(t, aes)
+	require.Nil(t, resp)
+	require.True(t, errors.Is(err, context.DeadlineExceeded))
+}
