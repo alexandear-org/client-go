@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 const DefaultBranch = "master"
@@ -139,8 +140,8 @@ func TestBranchesService_ListBranchesWithSearch(t *testing.T) {
 
 	b, resp, err := client.Branches.ListBranches(5, opts)
 	assert.NoError(t, err)
-	assert.NotNil(t, resp)
-	assert.NotNil(t, b)
+	require.NotNil(t, resp)
+	require.NotNil(t, b)
 	assert.Equal(t, http.StatusOK, resp.StatusCode)
 	assert.Len(t, b, 1, "Expected exactly one branch in the response")
 
@@ -188,8 +189,8 @@ func TestBranchesService_ListBranchesWithRegex(t *testing.T) {
 
 	b, resp, err := client.Branches.ListBranches(5, opts)
 	assert.NoError(t, err)
-	assert.NotNil(t, resp)
-	assert.NotNil(t, b)
+	require.NotNil(t, resp)
+	require.NotNil(t, b)
 	assert.Equal(t, http.StatusOK, resp.StatusCode)
 	assert.Len(t, b, 1, "Expected exactly one branch in the response")
 
