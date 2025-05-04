@@ -155,12 +155,12 @@ func TestSearchService_UsersByProject(t *testing.T) {
 		mux, client := setup(t)
 
 		mux.HandleFunc("/api/v4/projects/6/-/search", func(w http.ResponseWriter, r *http.Request) {
-			require.Equal(t, "doe", r.URL.Query().Get("search")) 
+			require.Equal(t, "doe", r.URL.Query().Get("search"))
 			require.Equal(t, "users", r.URL.Query().Get("scope"))
 			testMethod(t, r, http.MethodGet)
 			mustWriteHTTPResponse(t, w, "testdata/search_users.json")
 		})
-
+		
 		opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
 		users, _, err := client.Search.UsersByProject("6", "doe", opts)
 
