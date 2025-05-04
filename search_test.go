@@ -160,7 +160,6 @@ func TestSearchService_UsersByProject(t *testing.T) {
 			testMethod(t, r, http.MethodGet)
 			mustWriteHTTPResponse(t, w, "testdata/search_users.json")
 		})
-		
 		opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
 		users, _, err := client.Search.UsersByProject("6", "doe", opts)
 
