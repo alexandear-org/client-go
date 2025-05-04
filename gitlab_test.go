@@ -528,3 +528,7 @@ func TestErrorResponsePreservesURLEncoding(t *testing.T) {
 	unescapedPath := fmt.Sprintf("/api/v4/projects/%s/repository/files/%s", projectID, fileName)
 	assert.NotContains(t, errorResponse.Error(), unescapedPath)
 }
+
+func testParam(t *testing.T, r *http.Request, key, value string) {
+	require.Equal(t, value, r.URL.Query().Get(key))
+}

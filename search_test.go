@@ -88,8 +88,8 @@ func TestSearchService_Users(t *testing.T) {
 		mux, client := setup(t)
 
 		mux.HandleFunc("/api/v4/search", func(w http.ResponseWriter, r *http.Request) {
-			require.Equal(t, "2", r.URL.Query().Get("page"))
-			require.Equal(t, "1", r.URL.Query().Get("per_page"))
+			testParam(t, r, "page", "2")
+			testParam(t, r, "per_page", "1")
 			testMethod(t, r, http.MethodGet)
 			mustWriteHTTPResponse(t, w, "testdata/search_users_pagination.json")
 		})
