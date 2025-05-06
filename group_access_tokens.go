@@ -61,10 +61,10 @@ func (v GroupAccessToken) String() string {
 // https://docs.gitlab.com/api/group_access_tokens/#list-all-group-access-tokens
 type ListGroupAccessTokensOptions struct {
 	ListOptions
-	CreatedAfter   *time.Time        `url:"created_after,omitempty" json:"created_after,omitempty"`
-	CreatedBefore  *time.Time        `url:"created_before,omitempty" json:"created_before,omitempty"`
-	LastUsedAfter  *time.Time        `url:"last_used_after,omitempty" json:"last_used_after,omitempty"`
-	LastUsedBefore *time.Time        `url:"last_used_before,omitempty" json:"last_used_before,omitempty"`
+	CreatedAfter   *ISOTime          `url:"created_after,omitempty" json:"created_after,omitempty"`
+	CreatedBefore  *ISOTime          `url:"created_before,omitempty" json:"created_before,omitempty"`
+	LastUsedAfter  *ISOTime          `url:"last_used_after,omitempty" json:"last_used_after,omitempty"`
+	LastUsedBefore *ISOTime          `url:"last_used_before,omitempty" json:"last_used_before,omitempty"`
 	Revoked        *bool             `url:"revoked,omitempty" json:"revoked,omitempty"`
 	Search         *string           `url:"search,omitempty" json:"search,omitempty"`
 	State          *AccessTokenState `url:"state,omitempty" json:"state,omitempty"`
