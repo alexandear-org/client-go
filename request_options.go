@@ -128,19 +128,6 @@ func WithToken(authType AuthType, token string) RequestOptionFunc {
 }
 
 // WithRequestRetry takes a `retryablehttp.CheckRetry` which is then used when making this one request.
-//
-// Example: Additional retries in addition to the default retriable status codes (rate limit (429) and server (>= 500) errors)
-//
-//	client, err := gitlab.NewClient("yourtokengoeshere")
-//	client.MergeRequests.AcceptMergeRequest(
-//		projectName, mergeRequestIID, &gitlab.AcceptMergeRequestOptions{MergeWhenPipelineSucceeds: gitlab.Ptr(true)},
-//		gitlab.WithRequestRetry(client.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
-//			if resp.StatusCode == http.StatusMethodNotAllowed || resp.StatusCode == http.StatusUnprocessableEntity {
-//				return true, nil
-//			}
-//			return false, nil
-//		})),
-//	)
 func WithRequestRetry(checkRetry retryablehttp.CheckRetry) RequestOptionFunc {
 	return func(req *retryablehttp.Request) error {
 		// Store checkRetry to context
