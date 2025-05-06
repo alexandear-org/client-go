@@ -336,10 +336,8 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 
 	// Configure the HTTP client.
 	c.client = &retryablehttp.Client{
-		Backoff: c.retryHTTPBackoff,
-		CheckRetry: c.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
-			return false, nil
-		}),
+		Backoff:      c.retryHTTPBackoff,
+		CheckRetry:   c.retryHTTPCheck,
 		ErrorHandler: retryablehttp.PassthroughErrorHandler,
 		HTTPClient:   cleanhttp.DefaultPooledClient(),
 		RetryWaitMin: 100 * time.Millisecond,
@@ -523,30 +521,19 @@ func newClient(options ...ClientOptionFunc) (*Client, error) {
 	return c, nil
 }
 
-// RetryHTTPCheck provides a callback for Client.CheckRetry which
+// retryHTTPCheck provides a callback for Client.CheckRetry which
 // will retry both rate limit (429) and server (>= 500) errors.
-func (c *Client) RetryHTTPCheck(customRetry func(ctx context.Context, resp *http.Response) (bool, error)) func(context.Context, *http.Response, error) (bool, error) {
-	return func(ctx context.Context, resp *http.Response, err error) (bool, error) {
-		if ctx.Err() != nil {
-			return false, ctx.Err()
-		}
-		if err != nil {
-			return false, err
-		}
-		if c.disableRetries {
-			return false, nil
-		}
-		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= http.StatusInternalServerError {
-			return true, nil
-		}
-
-		ret, err := customRetry(ctx, resp)
-		if err != nil {
-			return false, err
-		}
-
-		return ret, nil
+func (c *Client) retryHTTPCheck(ctx context.Context, resp *http.Response, err error) (bool, error) {
+	if ctx.Err() != nil {
+		return false, ctx.Err()
 	}
+	if err != nil {
+		return false, err
+	}
+	if !c.disableRetries && (resp.StatusCode == 429 || resp.StatusCode >= 500) {
+		return true, nil
+	}
+	return false, nil
 }
 
 // retryHTTPBackoff provides a generic callback for Client.Backoff which

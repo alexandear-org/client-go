@@ -33,17 +33,26 @@ func createMergeRequestAndSetAutoMerge() {
 	_, _, err = git.MergeRequests.AcceptMergeRequest(
 		projectName, mr.IID, &gitlab.AcceptMergeRequestOptions{MergeWhenPipelineSucceeds: gitlab.Ptr(true)},
 
-		// RetryHTTPCheck retries when 429 and 5xx errors.
-		gitlab.WithRequestRetry(git.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
-			// In addition to the above, further retries are made at 405 and 422 errors
-			//
-			// If AcceptMergeRequest is called immediately after CreateMergeRequest, 405 or 422 error will be returned.
-			// c.f. https://docs.gitlab.com/api/merge_requests/#merge-a-merge-request
-			if resp.StatusCode == http.StatusMethodNotAllowed || resp.StatusCode == http.StatusUnprocessableEntity {
+		// client-go provides retries on rate limit (429) and server (>= 500) errors by default.
+		//
+		// But Method Not Allowed (405) and Unprocessable Content (422) errors will be returned
+		// when AcceptMergeRequest is called immediately after CreateMergeRequest.
+		//
+		// c.f. https://docs.gitlab.com/api/merge_requests/#merge-a-merge-request
+		//
+		// Therefore, add a retryable status code only for AcceptMergeRequest calls
+		gitlab.WithRequestRetry(func(ctx context.Context, resp *http.Response, err error) (bool, error) {
+			if ctx.Err() != nil {
+				return false, ctx.Err()
+			}
+			if err != nil {
+				return false, err
+			}
+			if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= http.StatusInternalServerError || resp.StatusCode == http.StatusMethodNotAllowed || resp.StatusCode == http.StatusUnprocessableEntity {
 				return true, nil
 			}
 			return false, nil
-		})),
+		}),
 	)
 	if err != nil {
 		log.Fatal(err)
