@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockResourceStateEventsServiceInterface) EXPECT() *MockResourceStateEve
 }
 
 // GetIssueStateEvent mocks base method.
-func (m *MockResourceStateEventsServiceInterface) GetIssueStateEvent(pid any, issue, event int, options ...gitlab.RequestOptionFunc) (*gitlab.StateEvent, *gitlab.Response, error) {
+func (m *MockResourceStateEventsServiceInterface) GetIssueStateEvent(pid any, issue, event int, options ...RequestOptionFunc) (*StateEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueStateEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.StateEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*StateEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockResourceStateEventsServiceInterfaceGetIssueStateEventCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall) Return(arg0 *gitlab.StateEvent, arg1 *gitlab.Response, arg2 error) *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall {
+func (c *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall) Return(arg0 *StateEvent, arg1 *Response, arg2 error) *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall {
+func (c *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall) Do(f func(any, int, int, ...RequestOptionFunc) (*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall {
+func (c *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceGetIssueStateEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetMergeRequestStateEvent mocks base method.
-func (m *MockResourceStateEventsServiceInterface) GetMergeRequestStateEvent(pid any, request, event int, options ...gitlab.RequestOptionFunc) (*gitlab.StateEvent, *gitlab.Response, error) {
+func (m *MockResourceStateEventsServiceInterface) GetMergeRequestStateEvent(pid any, request, event int, options ...RequestOptionFunc) (*StateEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, request, event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMergeRequestStateEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.StateEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*StateEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall) Return(arg0 *gitlab.StateEvent, arg1 *gitlab.Response, arg2 error) *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall {
+func (c *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall) Return(arg0 *StateEvent, arg1 *Response, arg2 error) *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall {
+func (c *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall) Do(f func(any, int, int, ...RequestOptionFunc) (*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall {
+func (c *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceGetMergeRequestStateEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListIssueStateEvents mocks base method.
-func (m *MockResourceStateEventsServiceInterface) ListIssueStateEvents(pid any, issue int, opt *gitlab.ListStateEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.StateEvent, *gitlab.Response, error) {
+func (m *MockResourceStateEventsServiceInterface) ListIssueStateEvents(pid any, issue int, opt *ListStateEventsOptions, options ...RequestOptionFunc) ([]*StateEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListIssueStateEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.StateEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*StateEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockResourceStateEventsServiceInterfaceListIssueStateEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall) Return(arg0 []*gitlab.StateEvent, arg1 *gitlab.Response, arg2 error) *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall {
+func (c *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall) Return(arg0 []*StateEvent, arg1 *Response, arg2 error) *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall) Do(f func(any, int, *gitlab.ListStateEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall {
+func (c *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall) Do(f func(any, int, *ListStateEventsOptions, ...RequestOptionFunc) ([]*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall) DoAndReturn(f func(any, int, *gitlab.ListStateEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall {
+func (c *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall) DoAndReturn(f func(any, int, *ListStateEventsOptions, ...RequestOptionFunc) ([]*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceListIssueStateEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListMergeStateEvents mocks base method.
-func (m *MockResourceStateEventsServiceInterface) ListMergeStateEvents(pid any, request int, opt *gitlab.ListStateEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.StateEvent, *gitlab.Response, error) {
+func (m *MockResourceStateEventsServiceInterface) ListMergeStateEvents(pid any, request int, opt *ListStateEventsOptions, options ...RequestOptionFunc) ([]*StateEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, request, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListMergeStateEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.StateEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*StateEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockResourceStateEventsServiceInterfaceListMergeStateEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall) Return(arg0 []*gitlab.StateEvent, arg1 *gitlab.Response, arg2 error) *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall {
+func (c *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall) Return(arg0 []*StateEvent, arg1 *Response, arg2 error) *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall) Do(f func(any, int, *gitlab.ListStateEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall {
+func (c *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall) Do(f func(any, int, *ListStateEventsOptions, ...RequestOptionFunc) ([]*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall) DoAndReturn(f func(any, int, *gitlab.ListStateEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.StateEvent, *gitlab.Response, error)) *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall {
+func (c *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall) DoAndReturn(f func(any, int, *ListStateEventsOptions, ...RequestOptionFunc) ([]*StateEvent, *Response, error)) *MockResourceStateEventsServiceInterfaceListMergeStateEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockPipelinesServiceInterface) EXPECT() *MockPipelinesServiceInterfaceM
 }
 
 // CancelPipelineBuild mocks base method.
-func (m *MockPipelinesServiceInterface) CancelPipelineBuild(pid any, pipeline int, options ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) CancelPipelineBuild(pid any, pipeline int, options ...RequestOptionFunc) (*Pipeline, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, pipeline}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CancelPipelineBuild", varargs...)
-	ret0, _ := ret[0].(*gitlab.Pipeline)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Pipeline)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockPipelinesServiceInterfaceCancelPipelineBuildCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceCancelPipelineBuildCall) Return(arg0 *gitlab.Pipeline, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceCancelPipelineBuildCall {
+func (c *MockPipelinesServiceInterfaceCancelPipelineBuildCall) Return(arg0 *Pipeline, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceCancelPipelineBuildCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceCancelPipelineBuildCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceCancelPipelineBuildCall {
+func (c *MockPipelinesServiceInterfaceCancelPipelineBuildCall) Do(f func(any, int, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceCancelPipelineBuildCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceCancelPipelineBuildCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceCancelPipelineBuildCall {
+func (c *MockPipelinesServiceInterfaceCancelPipelineBuildCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceCancelPipelineBuildCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreatePipeline mocks base method.
-func (m *MockPipelinesServiceInterface) CreatePipeline(pid any, opt *gitlab.CreatePipelineOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) CreatePipeline(pid any, opt *CreatePipelineOptions, options ...RequestOptionFunc) (*Pipeline, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreatePipeline", varargs...)
-	ret0, _ := ret[0].(*gitlab.Pipeline)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Pipeline)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,32 +113,32 @@ type MockPipelinesServiceInterfaceCreatePipelineCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceCreatePipelineCall) Return(arg0 *gitlab.Pipeline, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceCreatePipelineCall {
+func (c *MockPipelinesServiceInterfaceCreatePipelineCall) Return(arg0 *Pipeline, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceCreatePipelineCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceCreatePipelineCall) Do(f func(any, *gitlab.CreatePipelineOptions, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceCreatePipelineCall {
+func (c *MockPipelinesServiceInterfaceCreatePipelineCall) Do(f func(any, *CreatePipelineOptions, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceCreatePipelineCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceCreatePipelineCall) DoAndReturn(f func(any, *gitlab.CreatePipelineOptions, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceCreatePipelineCall {
+func (c *MockPipelinesServiceInterfaceCreatePipelineCall) DoAndReturn(f func(any, *CreatePipelineOptions, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceCreatePipelineCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeletePipeline mocks base method.
-func (m *MockPipelinesServiceInterface) DeletePipeline(pid any, pipeline int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) DeletePipeline(pid any, pipeline int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, pipeline}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeletePipeline", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -157,33 +157,33 @@ type MockPipelinesServiceInterfaceDeletePipelineCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceDeletePipelineCall) Return(arg0 *gitlab.Response, arg1 error) *MockPipelinesServiceInterfaceDeletePipelineCall {
+func (c *MockPipelinesServiceInterfaceDeletePipelineCall) Return(arg0 *Response, arg1 error) *MockPipelinesServiceInterfaceDeletePipelineCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceDeletePipelineCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPipelinesServiceInterfaceDeletePipelineCall {
+func (c *MockPipelinesServiceInterfaceDeletePipelineCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockPipelinesServiceInterfaceDeletePipelineCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceDeletePipelineCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPipelinesServiceInterfaceDeletePipelineCall {
+func (c *MockPipelinesServiceInterfaceDeletePipelineCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockPipelinesServiceInterfaceDeletePipelineCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetLatestPipeline mocks base method.
-func (m *MockPipelinesServiceInterface) GetLatestPipeline(pid any, opt *gitlab.GetLatestPipelineOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) GetLatestPipeline(pid any, opt *GetLatestPipelineOptions, options ...RequestOptionFunc) (*Pipeline, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetLatestPipeline", varargs...)
-	ret0, _ := ret[0].(*gitlab.Pipeline)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Pipeline)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockPipelinesServiceInterfaceGetLatestPipelineCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceGetLatestPipelineCall) Return(arg0 *gitlab.Pipeline, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceGetLatestPipelineCall {
+func (c *MockPipelinesServiceInterfaceGetLatestPipelineCall) Return(arg0 *Pipeline, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceGetLatestPipelineCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceGetLatestPipelineCall) Do(f func(any, *gitlab.GetLatestPipelineOptions, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetLatestPipelineCall {
+func (c *MockPipelinesServiceInterfaceGetLatestPipelineCall) Do(f func(any, *GetLatestPipelineOptions, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceGetLatestPipelineCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceGetLatestPipelineCall) DoAndReturn(f func(any, *gitlab.GetLatestPipelineOptions, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetLatestPipelineCall {
+func (c *MockPipelinesServiceInterfaceGetLatestPipelineCall) DoAndReturn(f func(any, *GetLatestPipelineOptions, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceGetLatestPipelineCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetPipeline mocks base method.
-func (m *MockPipelinesServiceInterface) GetPipeline(pid any, pipeline int, options ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) GetPipeline(pid any, pipeline int, options ...RequestOptionFunc) (*Pipeline, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, pipeline}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetPipeline", varargs...)
-	ret0, _ := ret[0].(*gitlab.Pipeline)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Pipeline)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockPipelinesServiceInterfaceGetPipelineCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceGetPipelineCall) Return(arg0 *gitlab.Pipeline, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceGetPipelineCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineCall) Return(arg0 *Pipeline, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceGetPipelineCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceGetPipelineCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetPipelineCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineCall) Do(f func(any, int, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceGetPipelineCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceGetPipelineCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetPipelineCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceGetPipelineCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetPipelineTestReport mocks base method.
-func (m *MockPipelinesServiceInterface) GetPipelineTestReport(pid any, pipeline int, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineTestReport, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) GetPipelineTestReport(pid any, pipeline int, options ...RequestOptionFunc) (*PipelineTestReport, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, pipeline}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetPipelineTestReport", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineTestReport)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineTestReport)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockPipelinesServiceInterfaceGetPipelineTestReportCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceGetPipelineTestReportCall) Return(arg0 *gitlab.PipelineTestReport, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceGetPipelineTestReportCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineTestReportCall) Return(arg0 *PipelineTestReport, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceGetPipelineTestReportCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceGetPipelineTestReportCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.PipelineTestReport, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetPipelineTestReportCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineTestReportCall) Do(f func(any, int, ...RequestOptionFunc) (*PipelineTestReport, *Response, error)) *MockPipelinesServiceInterfaceGetPipelineTestReportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceGetPipelineTestReportCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.PipelineTestReport, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetPipelineTestReportCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineTestReportCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*PipelineTestReport, *Response, error)) *MockPipelinesServiceInterfaceGetPipelineTestReportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetPipelineVariables mocks base method.
-func (m *MockPipelinesServiceInterface) GetPipelineVariables(pid any, pipeline int, options ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineVariable, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) GetPipelineVariables(pid any, pipeline int, options ...RequestOptionFunc) ([]*PipelineVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, pipeline}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetPipelineVariables", varargs...)
-	ret0, _ := ret[0].([]*gitlab.PipelineVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*PipelineVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,33 +337,33 @@ type MockPipelinesServiceInterfaceGetPipelineVariablesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceGetPipelineVariablesCall) Return(arg0 []*gitlab.PipelineVariable, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceGetPipelineVariablesCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineVariablesCall) Return(arg0 []*PipelineVariable, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceGetPipelineVariablesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceGetPipelineVariablesCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetPipelineVariablesCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineVariablesCall) Do(f func(any, int, ...RequestOptionFunc) ([]*PipelineVariable, *Response, error)) *MockPipelinesServiceInterfaceGetPipelineVariablesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceGetPipelineVariablesCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelinesServiceInterfaceGetPipelineVariablesCall {
+func (c *MockPipelinesServiceInterfaceGetPipelineVariablesCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) ([]*PipelineVariable, *Response, error)) *MockPipelinesServiceInterfaceGetPipelineVariablesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectPipelines mocks base method.
-func (m *MockPipelinesServiceInterface) ListProjectPipelines(pid any, opt *gitlab.ListProjectPipelinesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineInfo, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) ListProjectPipelines(pid any, opt *ListProjectPipelinesOptions, options ...RequestOptionFunc) ([]*PipelineInfo, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectPipelines", varargs...)
-	ret0, _ := ret[0].([]*gitlab.PipelineInfo)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*PipelineInfo)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -382,33 +382,33 @@ type MockPipelinesServiceInterfaceListProjectPipelinesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceListProjectPipelinesCall) Return(arg0 []*gitlab.PipelineInfo, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceListProjectPipelinesCall {
+func (c *MockPipelinesServiceInterfaceListProjectPipelinesCall) Return(arg0 []*PipelineInfo, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceListProjectPipelinesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceListProjectPipelinesCall) Do(f func(any, *gitlab.ListProjectPipelinesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineInfo, *gitlab.Response, error)) *MockPipelinesServiceInterfaceListProjectPipelinesCall {
+func (c *MockPipelinesServiceInterfaceListProjectPipelinesCall) Do(f func(any, *ListProjectPipelinesOptions, ...RequestOptionFunc) ([]*PipelineInfo, *Response, error)) *MockPipelinesServiceInterfaceListProjectPipelinesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceListProjectPipelinesCall) DoAndReturn(f func(any, *gitlab.ListProjectPipelinesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineInfo, *gitlab.Response, error)) *MockPipelinesServiceInterfaceListProjectPipelinesCall {
+func (c *MockPipelinesServiceInterfaceListProjectPipelinesCall) DoAndReturn(f func(any, *ListProjectPipelinesOptions, ...RequestOptionFunc) ([]*PipelineInfo, *Response, error)) *MockPipelinesServiceInterfaceListProjectPipelinesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RetryPipelineBuild mocks base method.
-func (m *MockPipelinesServiceInterface) RetryPipelineBuild(pid any, pipeline int, options ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) RetryPipelineBuild(pid any, pipeline int, options ...RequestOptionFunc) (*Pipeline, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, pipeline}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RetryPipelineBuild", varargs...)
-	ret0, _ := ret[0].(*gitlab.Pipeline)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Pipeline)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -427,33 +427,33 @@ type MockPipelinesServiceInterfaceRetryPipelineBuildCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceRetryPipelineBuildCall) Return(arg0 *gitlab.Pipeline, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceRetryPipelineBuildCall {
+func (c *MockPipelinesServiceInterfaceRetryPipelineBuildCall) Return(arg0 *Pipeline, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceRetryPipelineBuildCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceRetryPipelineBuildCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceRetryPipelineBuildCall {
+func (c *MockPipelinesServiceInterfaceRetryPipelineBuildCall) Do(f func(any, int, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceRetryPipelineBuildCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceRetryPipelineBuildCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceRetryPipelineBuildCall {
+func (c *MockPipelinesServiceInterfaceRetryPipelineBuildCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceRetryPipelineBuildCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdatePipelineMetadata mocks base method.
-func (m *MockPipelinesServiceInterface) UpdatePipelineMetadata(pid any, pipeline int, opt *gitlab.UpdatePipelineMetadataOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error) {
+func (m *MockPipelinesServiceInterface) UpdatePipelineMetadata(pid any, pipeline int, opt *UpdatePipelineMetadataOptions, options ...RequestOptionFunc) (*Pipeline, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, pipeline, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdatePipelineMetadata", varargs...)
-	ret0, _ := ret[0].(*gitlab.Pipeline)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Pipeline)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -472,19 +472,19 @@ type MockPipelinesServiceInterfaceUpdatePipelineMetadataCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall) Return(arg0 *gitlab.Pipeline, arg1 *gitlab.Response, arg2 error) *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall {
+func (c *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall) Return(arg0 *Pipeline, arg1 *Response, arg2 error) *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall) Do(f func(any, int, *gitlab.UpdatePipelineMetadataOptions, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall {
+func (c *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall) Do(f func(any, int, *UpdatePipelineMetadataOptions, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall) DoAndReturn(f func(any, int, *gitlab.UpdatePipelineMetadataOptions, ...gitlab.RequestOptionFunc) (*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall {
+func (c *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall) DoAndReturn(f func(any, int, *UpdatePipelineMetadataOptions, ...RequestOptionFunc) (*Pipeline, *Response, error)) *MockPipelinesServiceInterfaceUpdatePipelineMetadataCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

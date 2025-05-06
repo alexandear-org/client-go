@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockPlanLimitsServiceInterface) EXPECT() *MockPlanLimitsServiceInterfac
 }
 
 // ChangePlanLimits mocks base method.
-func (m *MockPlanLimitsServiceInterface) ChangePlanLimits(opt *gitlab.ChangePlanLimitOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PlanLimit, *gitlab.Response, error) {
+func (m *MockPlanLimitsServiceInterface) ChangePlanLimits(opt *ChangePlanLimitOptions, options ...RequestOptionFunc) (*PlanLimit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ChangePlanLimits", varargs...)
-	ret0, _ := ret[0].(*gitlab.PlanLimit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PlanLimit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockPlanLimitsServiceInterfaceChangePlanLimitsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPlanLimitsServiceInterfaceChangePlanLimitsCall) Return(arg0 *gitlab.PlanLimit, arg1 *gitlab.Response, arg2 error) *MockPlanLimitsServiceInterfaceChangePlanLimitsCall {
+func (c *MockPlanLimitsServiceInterfaceChangePlanLimitsCall) Return(arg0 *PlanLimit, arg1 *Response, arg2 error) *MockPlanLimitsServiceInterfaceChangePlanLimitsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPlanLimitsServiceInterfaceChangePlanLimitsCall) Do(f func(*gitlab.ChangePlanLimitOptions, ...gitlab.RequestOptionFunc) (*gitlab.PlanLimit, *gitlab.Response, error)) *MockPlanLimitsServiceInterfaceChangePlanLimitsCall {
+func (c *MockPlanLimitsServiceInterfaceChangePlanLimitsCall) Do(f func(*ChangePlanLimitOptions, ...RequestOptionFunc) (*PlanLimit, *Response, error)) *MockPlanLimitsServiceInterfaceChangePlanLimitsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPlanLimitsServiceInterfaceChangePlanLimitsCall) DoAndReturn(f func(*gitlab.ChangePlanLimitOptions, ...gitlab.RequestOptionFunc) (*gitlab.PlanLimit, *gitlab.Response, error)) *MockPlanLimitsServiceInterfaceChangePlanLimitsCall {
+func (c *MockPlanLimitsServiceInterfaceChangePlanLimitsCall) DoAndReturn(f func(*ChangePlanLimitOptions, ...RequestOptionFunc) (*PlanLimit, *Response, error)) *MockPlanLimitsServiceInterfaceChangePlanLimitsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCurrentPlanLimits mocks base method.
-func (m *MockPlanLimitsServiceInterface) GetCurrentPlanLimits(opt *gitlab.GetCurrentPlanLimitsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PlanLimit, *gitlab.Response, error) {
+func (m *MockPlanLimitsServiceInterface) GetCurrentPlanLimits(opt *GetCurrentPlanLimitsOptions, options ...RequestOptionFunc) (*PlanLimit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCurrentPlanLimits", varargs...)
-	ret0, _ := ret[0].(*gitlab.PlanLimit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PlanLimit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall) Return(arg0 *gitlab.PlanLimit, arg1 *gitlab.Response, arg2 error) *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall {
+func (c *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall) Return(arg0 *PlanLimit, arg1 *Response, arg2 error) *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall) Do(f func(*gitlab.GetCurrentPlanLimitsOptions, ...gitlab.RequestOptionFunc) (*gitlab.PlanLimit, *gitlab.Response, error)) *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall {
+func (c *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall) Do(f func(*GetCurrentPlanLimitsOptions, ...RequestOptionFunc) (*PlanLimit, *Response, error)) *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall) DoAndReturn(f func(*gitlab.GetCurrentPlanLimitsOptions, ...gitlab.RequestOptionFunc) (*gitlab.PlanLimit, *gitlab.Response, error)) *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall {
+func (c *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall) DoAndReturn(f func(*GetCurrentPlanLimitsOptions, ...RequestOptionFunc) (*PlanLimit, *Response, error)) *MockPlanLimitsServiceInterfaceGetCurrentPlanLimitsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,7 +42,7 @@ func (m *MockUsersServiceInterface) EXPECT() *MockUsersServiceInterfaceMockRecor
 }
 
 // ActivateUser mocks base method.
-func (m *MockUsersServiceInterface) ActivateUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) ActivateUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -73,27 +73,27 @@ func (c *MockUsersServiceInterfaceActivateUserCall) Return(arg0 error) *MockUser
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceActivateUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceActivateUserCall {
+func (c *MockUsersServiceInterfaceActivateUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceActivateUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceActivateUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceActivateUserCall {
+func (c *MockUsersServiceInterfaceActivateUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceActivateUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddEmail mocks base method.
-func (m *MockUsersServiceInterface) AddEmail(opt *gitlab.AddEmailOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) AddEmail(opt *AddEmailOptions, options ...RequestOptionFunc) (*Email, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddEmail", varargs...)
-	ret0, _ := ret[0].(*gitlab.Email)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Email)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -112,33 +112,33 @@ type MockUsersServiceInterfaceAddEmailCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceAddEmailCall) Return(arg0 *gitlab.Email, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceAddEmailCall {
+func (c *MockUsersServiceInterfaceAddEmailCall) Return(arg0 *Email, arg1 *Response, arg2 error) *MockUsersServiceInterfaceAddEmailCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceAddEmailCall) Do(f func(*gitlab.AddEmailOptions, ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceAddEmailCall {
+func (c *MockUsersServiceInterfaceAddEmailCall) Do(f func(*AddEmailOptions, ...RequestOptionFunc) (*Email, *Response, error)) *MockUsersServiceInterfaceAddEmailCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceAddEmailCall) DoAndReturn(f func(*gitlab.AddEmailOptions, ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceAddEmailCall {
+func (c *MockUsersServiceInterfaceAddEmailCall) DoAndReturn(f func(*AddEmailOptions, ...RequestOptionFunc) (*Email, *Response, error)) *MockUsersServiceInterfaceAddEmailCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddEmailForUser mocks base method.
-func (m *MockUsersServiceInterface) AddEmailForUser(user int, opt *gitlab.AddEmailOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) AddEmailForUser(user int, opt *AddEmailOptions, options ...RequestOptionFunc) (*Email, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddEmailForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.Email)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Email)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockUsersServiceInterfaceAddEmailForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceAddEmailForUserCall) Return(arg0 *gitlab.Email, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceAddEmailForUserCall {
+func (c *MockUsersServiceInterfaceAddEmailForUserCall) Return(arg0 *Email, arg1 *Response, arg2 error) *MockUsersServiceInterfaceAddEmailForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceAddEmailForUserCall) Do(f func(int, *gitlab.AddEmailOptions, ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceAddEmailForUserCall {
+func (c *MockUsersServiceInterfaceAddEmailForUserCall) Do(f func(int, *AddEmailOptions, ...RequestOptionFunc) (*Email, *Response, error)) *MockUsersServiceInterfaceAddEmailForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceAddEmailForUserCall) DoAndReturn(f func(int, *gitlab.AddEmailOptions, ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceAddEmailForUserCall {
+func (c *MockUsersServiceInterfaceAddEmailForUserCall) DoAndReturn(f func(int, *AddEmailOptions, ...RequestOptionFunc) (*Email, *Response, error)) *MockUsersServiceInterfaceAddEmailForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddGPGKey mocks base method.
-func (m *MockUsersServiceInterface) AddGPGKey(opt *gitlab.AddGPGKeyOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) AddGPGKey(opt *AddGPGKeyOptions, options ...RequestOptionFunc) (*GPGKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddGPGKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.GPGKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GPGKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockUsersServiceInterfaceAddGPGKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceAddGPGKeyCall) Return(arg0 *gitlab.GPGKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceAddGPGKeyCall {
+func (c *MockUsersServiceInterfaceAddGPGKeyCall) Return(arg0 *GPGKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceAddGPGKeyCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceAddGPGKeyCall) Do(f func(*gitlab.AddGPGKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddGPGKeyCall {
+func (c *MockUsersServiceInterfaceAddGPGKeyCall) Do(f func(*AddGPGKeyOptions, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceAddGPGKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceAddGPGKeyCall) DoAndReturn(f func(*gitlab.AddGPGKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddGPGKeyCall {
+func (c *MockUsersServiceInterfaceAddGPGKeyCall) DoAndReturn(f func(*AddGPGKeyOptions, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceAddGPGKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddGPGKeyForUser mocks base method.
-func (m *MockUsersServiceInterface) AddGPGKeyForUser(user int, opt *gitlab.AddGPGKeyOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) AddGPGKeyForUser(user int, opt *AddGPGKeyOptions, options ...RequestOptionFunc) (*GPGKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddGPGKeyForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.GPGKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GPGKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockUsersServiceInterfaceAddGPGKeyForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceAddGPGKeyForUserCall) Return(arg0 *gitlab.GPGKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceAddGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceAddGPGKeyForUserCall) Return(arg0 *GPGKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceAddGPGKeyForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceAddGPGKeyForUserCall) Do(f func(int, *gitlab.AddGPGKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceAddGPGKeyForUserCall) Do(f func(int, *AddGPGKeyOptions, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceAddGPGKeyForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceAddGPGKeyForUserCall) DoAndReturn(f func(int, *gitlab.AddGPGKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceAddGPGKeyForUserCall) DoAndReturn(f func(int, *AddGPGKeyOptions, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceAddGPGKeyForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddSSHKey mocks base method.
-func (m *MockUsersServiceInterface) AddSSHKey(opt *gitlab.AddSSHKeyOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) AddSSHKey(opt *AddSSHKeyOptions, options ...RequestOptionFunc) (*SSHKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddSSHKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.SSHKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SSHKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockUsersServiceInterfaceAddSSHKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceAddSSHKeyCall) Return(arg0 *gitlab.SSHKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceAddSSHKeyCall {
+func (c *MockUsersServiceInterfaceAddSSHKeyCall) Return(arg0 *SSHKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceAddSSHKeyCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceAddSSHKeyCall) Do(f func(*gitlab.AddSSHKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddSSHKeyCall {
+func (c *MockUsersServiceInterfaceAddSSHKeyCall) Do(f func(*AddSSHKeyOptions, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceAddSSHKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceAddSSHKeyCall) DoAndReturn(f func(*gitlab.AddSSHKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddSSHKeyCall {
+func (c *MockUsersServiceInterfaceAddSSHKeyCall) DoAndReturn(f func(*AddSSHKeyOptions, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceAddSSHKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddSSHKeyForUser mocks base method.
-func (m *MockUsersServiceInterface) AddSSHKeyForUser(user int, opt *gitlab.AddSSHKeyOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) AddSSHKeyForUser(user int, opt *AddSSHKeyOptions, options ...RequestOptionFunc) (*SSHKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddSSHKeyForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.SSHKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SSHKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,25 +337,25 @@ type MockUsersServiceInterfaceAddSSHKeyForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceAddSSHKeyForUserCall) Return(arg0 *gitlab.SSHKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceAddSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceAddSSHKeyForUserCall) Return(arg0 *SSHKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceAddSSHKeyForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceAddSSHKeyForUserCall) Do(f func(int, *gitlab.AddSSHKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceAddSSHKeyForUserCall) Do(f func(int, *AddSSHKeyOptions, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceAddSSHKeyForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceAddSSHKeyForUserCall) DoAndReturn(f func(int, *gitlab.AddSSHKeyOptions, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceAddSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceAddSSHKeyForUserCall) DoAndReturn(f func(int, *AddSSHKeyOptions, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceAddSSHKeyForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ApproveUser mocks base method.
-func (m *MockUsersServiceInterface) ApproveUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) ApproveUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -386,19 +386,19 @@ func (c *MockUsersServiceInterfaceApproveUserCall) Return(arg0 error) *MockUsers
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceApproveUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceApproveUserCall {
+func (c *MockUsersServiceInterfaceApproveUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceApproveUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceApproveUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceApproveUserCall {
+func (c *MockUsersServiceInterfaceApproveUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceApproveUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // BanUser mocks base method.
-func (m *MockUsersServiceInterface) BanUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) BanUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -429,19 +429,19 @@ func (c *MockUsersServiceInterfaceBanUserCall) Return(arg0 error) *MockUsersServ
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceBanUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceBanUserCall {
+func (c *MockUsersServiceInterfaceBanUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceBanUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceBanUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceBanUserCall {
+func (c *MockUsersServiceInterfaceBanUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceBanUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // BlockUser mocks base method.
-func (m *MockUsersServiceInterface) BlockUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) BlockUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -472,27 +472,27 @@ func (c *MockUsersServiceInterfaceBlockUserCall) Return(arg0 error) *MockUsersSe
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceBlockUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceBlockUserCall {
+func (c *MockUsersServiceInterfaceBlockUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceBlockUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceBlockUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceBlockUserCall {
+func (c *MockUsersServiceInterfaceBlockUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceBlockUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateImpersonationToken mocks base method.
-func (m *MockUsersServiceInterface) CreateImpersonationToken(user int, opt *gitlab.CreateImpersonationTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ImpersonationToken, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CreateImpersonationToken(user int, opt *CreateImpersonationTokenOptions, options ...RequestOptionFunc) (*ImpersonationToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateImpersonationToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.ImpersonationToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ImpersonationToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -511,33 +511,33 @@ type MockUsersServiceInterfaceCreateImpersonationTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCreateImpersonationTokenCall) Return(arg0 *gitlab.ImpersonationToken, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCreateImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceCreateImpersonationTokenCall) Return(arg0 *ImpersonationToken, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCreateImpersonationTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCreateImpersonationTokenCall) Do(f func(int, *gitlab.CreateImpersonationTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ImpersonationToken, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceCreateImpersonationTokenCall) Do(f func(int, *CreateImpersonationTokenOptions, ...RequestOptionFunc) (*ImpersonationToken, *Response, error)) *MockUsersServiceInterfaceCreateImpersonationTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCreateImpersonationTokenCall) DoAndReturn(f func(int, *gitlab.CreateImpersonationTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ImpersonationToken, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceCreateImpersonationTokenCall) DoAndReturn(f func(int, *CreateImpersonationTokenOptions, ...RequestOptionFunc) (*ImpersonationToken, *Response, error)) *MockUsersServiceInterfaceCreateImpersonationTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreatePersonalAccessToken mocks base method.
-func (m *MockUsersServiceInterface) CreatePersonalAccessToken(user int, opt *gitlab.CreatePersonalAccessTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PersonalAccessToken, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CreatePersonalAccessToken(user int, opt *CreatePersonalAccessTokenOptions, options ...RequestOptionFunc) (*PersonalAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreatePersonalAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.PersonalAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PersonalAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -556,33 +556,33 @@ type MockUsersServiceInterfaceCreatePersonalAccessTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenCall) Return(arg0 *gitlab.PersonalAccessToken, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCreatePersonalAccessTokenCall {
+func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenCall) Return(arg0 *PersonalAccessToken, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCreatePersonalAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenCall) Do(f func(int, *gitlab.CreatePersonalAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.PersonalAccessToken, *gitlab.Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenCall {
+func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenCall) Do(f func(int, *CreatePersonalAccessTokenOptions, ...RequestOptionFunc) (*PersonalAccessToken, *Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenCall) DoAndReturn(f func(int, *gitlab.CreatePersonalAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.PersonalAccessToken, *gitlab.Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenCall {
+func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenCall) DoAndReturn(f func(int, *CreatePersonalAccessTokenOptions, ...RequestOptionFunc) (*PersonalAccessToken, *Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreatePersonalAccessTokenForCurrentUser mocks base method.
-func (m *MockUsersServiceInterface) CreatePersonalAccessTokenForCurrentUser(opt *gitlab.CreatePersonalAccessTokenForCurrentUserOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PersonalAccessToken, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CreatePersonalAccessTokenForCurrentUser(opt *CreatePersonalAccessTokenForCurrentUserOptions, options ...RequestOptionFunc) (*PersonalAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreatePersonalAccessTokenForCurrentUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.PersonalAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PersonalAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -601,33 +601,33 @@ type MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall) Return(arg0 *gitlab.PersonalAccessToken, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall {
+func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall) Return(arg0 *PersonalAccessToken, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall) Do(f func(*gitlab.CreatePersonalAccessTokenForCurrentUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.PersonalAccessToken, *gitlab.Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall {
+func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall) Do(f func(*CreatePersonalAccessTokenForCurrentUserOptions, ...RequestOptionFunc) (*PersonalAccessToken, *Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall) DoAndReturn(f func(*gitlab.CreatePersonalAccessTokenForCurrentUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.PersonalAccessToken, *gitlab.Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall {
+func (c *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall) DoAndReturn(f func(*CreatePersonalAccessTokenForCurrentUserOptions, ...RequestOptionFunc) (*PersonalAccessToken, *Response, error)) *MockUsersServiceInterfaceCreatePersonalAccessTokenForCurrentUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateServiceAccountUser mocks base method.
-func (m *MockUsersServiceInterface) CreateServiceAccountUser(opts *gitlab.CreateServiceAccountUserOptions, options ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CreateServiceAccountUser(opts *CreateServiceAccountUserOptions, options ...RequestOptionFunc) (*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateServiceAccountUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -646,33 +646,33 @@ type MockUsersServiceInterfaceCreateServiceAccountUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCreateServiceAccountUserCall) Return(arg0 *gitlab.User, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCreateServiceAccountUserCall {
+func (c *MockUsersServiceInterfaceCreateServiceAccountUserCall) Return(arg0 *User, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCreateServiceAccountUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCreateServiceAccountUserCall) Do(f func(*gitlab.CreateServiceAccountUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateServiceAccountUserCall {
+func (c *MockUsersServiceInterfaceCreateServiceAccountUserCall) Do(f func(*CreateServiceAccountUserOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceCreateServiceAccountUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCreateServiceAccountUserCall) DoAndReturn(f func(*gitlab.CreateServiceAccountUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateServiceAccountUserCall {
+func (c *MockUsersServiceInterfaceCreateServiceAccountUserCall) DoAndReturn(f func(*CreateServiceAccountUserOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceCreateServiceAccountUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateUser mocks base method.
-func (m *MockUsersServiceInterface) CreateUser(opt *gitlab.CreateUserOptions, options ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CreateUser(opt *CreateUserOptions, options ...RequestOptionFunc) (*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -691,33 +691,33 @@ type MockUsersServiceInterfaceCreateUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCreateUserCall) Return(arg0 *gitlab.User, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCreateUserCall {
+func (c *MockUsersServiceInterfaceCreateUserCall) Return(arg0 *User, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCreateUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCreateUserCall) Do(f func(*gitlab.CreateUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateUserCall {
+func (c *MockUsersServiceInterfaceCreateUserCall) Do(f func(*CreateUserOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceCreateUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCreateUserCall) DoAndReturn(f func(*gitlab.CreateUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateUserCall {
+func (c *MockUsersServiceInterfaceCreateUserCall) DoAndReturn(f func(*CreateUserOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceCreateUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateUserRunner mocks base method.
-func (m *MockUsersServiceInterface) CreateUserRunner(opts *gitlab.CreateUserRunnerOptions, options ...gitlab.RequestOptionFunc) (*gitlab.UserRunner, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CreateUserRunner(opts *CreateUserRunnerOptions, options ...RequestOptionFunc) (*UserRunner, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateUserRunner", varargs...)
-	ret0, _ := ret[0].(*gitlab.UserRunner)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*UserRunner)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -736,33 +736,33 @@ type MockUsersServiceInterfaceCreateUserRunnerCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCreateUserRunnerCall) Return(arg0 *gitlab.UserRunner, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCreateUserRunnerCall {
+func (c *MockUsersServiceInterfaceCreateUserRunnerCall) Return(arg0 *UserRunner, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCreateUserRunnerCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCreateUserRunnerCall) Do(f func(*gitlab.CreateUserRunnerOptions, ...gitlab.RequestOptionFunc) (*gitlab.UserRunner, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateUserRunnerCall {
+func (c *MockUsersServiceInterfaceCreateUserRunnerCall) Do(f func(*CreateUserRunnerOptions, ...RequestOptionFunc) (*UserRunner, *Response, error)) *MockUsersServiceInterfaceCreateUserRunnerCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCreateUserRunnerCall) DoAndReturn(f func(*gitlab.CreateUserRunnerOptions, ...gitlab.RequestOptionFunc) (*gitlab.UserRunner, *gitlab.Response, error)) *MockUsersServiceInterfaceCreateUserRunnerCall {
+func (c *MockUsersServiceInterfaceCreateUserRunnerCall) DoAndReturn(f func(*CreateUserRunnerOptions, ...RequestOptionFunc) (*UserRunner, *Response, error)) *MockUsersServiceInterfaceCreateUserRunnerCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CurrentUser mocks base method.
-func (m *MockUsersServiceInterface) CurrentUser(options ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CurrentUser(options ...RequestOptionFunc) (*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CurrentUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -780,33 +780,33 @@ type MockUsersServiceInterfaceCurrentUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCurrentUserCall) Return(arg0 *gitlab.User, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCurrentUserCall {
+func (c *MockUsersServiceInterfaceCurrentUserCall) Return(arg0 *User, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCurrentUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCurrentUserCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceCurrentUserCall {
+func (c *MockUsersServiceInterfaceCurrentUserCall) Do(f func(...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceCurrentUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCurrentUserCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceCurrentUserCall {
+func (c *MockUsersServiceInterfaceCurrentUserCall) DoAndReturn(f func(...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceCurrentUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CurrentUserStatus mocks base method.
-func (m *MockUsersServiceInterface) CurrentUserStatus(options ...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) CurrentUserStatus(options ...RequestOptionFunc) (*UserStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CurrentUserStatus", varargs...)
-	ret0, _ := ret[0].(*gitlab.UserStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*UserStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -824,25 +824,25 @@ type MockUsersServiceInterfaceCurrentUserStatusCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceCurrentUserStatusCall) Return(arg0 *gitlab.UserStatus, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceCurrentUserStatusCall {
+func (c *MockUsersServiceInterfaceCurrentUserStatusCall) Return(arg0 *UserStatus, arg1 *Response, arg2 error) *MockUsersServiceInterfaceCurrentUserStatusCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceCurrentUserStatusCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error)) *MockUsersServiceInterfaceCurrentUserStatusCall {
+func (c *MockUsersServiceInterfaceCurrentUserStatusCall) Do(f func(...RequestOptionFunc) (*UserStatus, *Response, error)) *MockUsersServiceInterfaceCurrentUserStatusCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceCurrentUserStatusCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error)) *MockUsersServiceInterfaceCurrentUserStatusCall {
+func (c *MockUsersServiceInterfaceCurrentUserStatusCall) DoAndReturn(f func(...RequestOptionFunc) (*UserStatus, *Response, error)) *MockUsersServiceInterfaceCurrentUserStatusCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeactivateUser mocks base method.
-func (m *MockUsersServiceInterface) DeactivateUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) DeactivateUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -873,26 +873,26 @@ func (c *MockUsersServiceInterfaceDeactivateUserCall) Return(arg0 error) *MockUs
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeactivateUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceDeactivateUserCall {
+func (c *MockUsersServiceInterfaceDeactivateUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceDeactivateUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeactivateUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceDeactivateUserCall {
+func (c *MockUsersServiceInterfaceDeactivateUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceDeactivateUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteEmail mocks base method.
-func (m *MockUsersServiceInterface) DeleteEmail(email int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteEmail(email int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{email}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteEmail", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -911,32 +911,32 @@ type MockUsersServiceInterfaceDeleteEmailCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteEmailCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteEmailCall {
+func (c *MockUsersServiceInterfaceDeleteEmailCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteEmailCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteEmailCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteEmailCall {
+func (c *MockUsersServiceInterfaceDeleteEmailCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteEmailCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteEmailCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteEmailCall {
+func (c *MockUsersServiceInterfaceDeleteEmailCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteEmailCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteEmailForUser mocks base method.
-func (m *MockUsersServiceInterface) DeleteEmailForUser(user, email int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteEmailForUser(user, email int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, email}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteEmailForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -955,32 +955,32 @@ type MockUsersServiceInterfaceDeleteEmailForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteEmailForUserCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteEmailForUserCall {
+func (c *MockUsersServiceInterfaceDeleteEmailForUserCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteEmailForUserCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteEmailForUserCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteEmailForUserCall {
+func (c *MockUsersServiceInterfaceDeleteEmailForUserCall) Do(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteEmailForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteEmailForUserCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteEmailForUserCall {
+func (c *MockUsersServiceInterfaceDeleteEmailForUserCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteEmailForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGPGKey mocks base method.
-func (m *MockUsersServiceInterface) DeleteGPGKey(key int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteGPGKey(key int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGPGKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -999,32 +999,32 @@ type MockUsersServiceInterfaceDeleteGPGKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteGPGKeyCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteGPGKeyCall {
+func (c *MockUsersServiceInterfaceDeleteGPGKeyCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteGPGKeyCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteGPGKeyCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyCall {
+func (c *MockUsersServiceInterfaceDeleteGPGKeyCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteGPGKeyCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyCall {
+func (c *MockUsersServiceInterfaceDeleteGPGKeyCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGPGKeyForUser mocks base method.
-func (m *MockUsersServiceInterface) DeleteGPGKeyForUser(user, key int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteGPGKeyForUser(user, key int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGPGKeyForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -1043,32 +1043,32 @@ type MockUsersServiceInterfaceDeleteGPGKeyForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteGPGKeyForUserCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceDeleteGPGKeyForUserCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteGPGKeyForUserCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteGPGKeyForUserCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceDeleteGPGKeyForUserCall) Do(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteGPGKeyForUserCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceDeleteGPGKeyForUserCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteGPGKeyForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteSSHKey mocks base method.
-func (m *MockUsersServiceInterface) DeleteSSHKey(key int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteSSHKey(key int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteSSHKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -1087,32 +1087,32 @@ type MockUsersServiceInterfaceDeleteSSHKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteSSHKeyCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteSSHKeyCall {
+func (c *MockUsersServiceInterfaceDeleteSSHKeyCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteSSHKeyCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteSSHKeyCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyCall {
+func (c *MockUsersServiceInterfaceDeleteSSHKeyCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteSSHKeyCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyCall {
+func (c *MockUsersServiceInterfaceDeleteSSHKeyCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteSSHKeyForUser mocks base method.
-func (m *MockUsersServiceInterface) DeleteSSHKeyForUser(user, key int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteSSHKeyForUser(user, key int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteSSHKeyForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -1131,32 +1131,32 @@ type MockUsersServiceInterfaceDeleteSSHKeyForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteSSHKeyForUserCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceDeleteSSHKeyForUserCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteSSHKeyForUserCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteSSHKeyForUserCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceDeleteSSHKeyForUserCall) Do(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteSSHKeyForUserCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceDeleteSSHKeyForUserCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteSSHKeyForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteUser mocks base method.
-func (m *MockUsersServiceInterface) DeleteUser(user int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteUser(user int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -1175,32 +1175,32 @@ type MockUsersServiceInterfaceDeleteUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteUserCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteUserCall {
+func (c *MockUsersServiceInterfaceDeleteUserCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteUserCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteUserCall {
+func (c *MockUsersServiceInterfaceDeleteUserCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteUserCall {
+func (c *MockUsersServiceInterfaceDeleteUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteUserIdentity mocks base method.
-func (m *MockUsersServiceInterface) DeleteUserIdentity(user int, provider string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) DeleteUserIdentity(user int, provider string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, provider}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteUserIdentity", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -1219,25 +1219,25 @@ type MockUsersServiceInterfaceDeleteUserIdentityCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceDeleteUserIdentityCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceDeleteUserIdentityCall {
+func (c *MockUsersServiceInterfaceDeleteUserIdentityCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceDeleteUserIdentityCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDeleteUserIdentityCall) Do(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteUserIdentityCall {
+func (c *MockUsersServiceInterfaceDeleteUserIdentityCall) Do(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteUserIdentityCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDeleteUserIdentityCall) DoAndReturn(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceDeleteUserIdentityCall {
+func (c *MockUsersServiceInterfaceDeleteUserIdentityCall) DoAndReturn(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceDeleteUserIdentityCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DisableTwoFactor mocks base method.
-func (m *MockUsersServiceInterface) DisableTwoFactor(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) DisableTwoFactor(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -1268,27 +1268,27 @@ func (c *MockUsersServiceInterfaceDisableTwoFactorCall) Return(arg0 error) *Mock
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceDisableTwoFactorCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceDisableTwoFactorCall {
+func (c *MockUsersServiceInterfaceDisableTwoFactorCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceDisableTwoFactorCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceDisableTwoFactorCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceDisableTwoFactorCall {
+func (c *MockUsersServiceInterfaceDisableTwoFactorCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceDisableTwoFactorCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetAllImpersonationTokens mocks base method.
-func (m *MockUsersServiceInterface) GetAllImpersonationTokens(user int, opt *gitlab.GetAllImpersonationTokensOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ImpersonationToken, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetAllImpersonationTokens(user int, opt *GetAllImpersonationTokensOptions, options ...RequestOptionFunc) ([]*ImpersonationToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetAllImpersonationTokens", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ImpersonationToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ImpersonationToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1307,33 +1307,33 @@ type MockUsersServiceInterfaceGetAllImpersonationTokensCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetAllImpersonationTokensCall) Return(arg0 []*gitlab.ImpersonationToken, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetAllImpersonationTokensCall {
+func (c *MockUsersServiceInterfaceGetAllImpersonationTokensCall) Return(arg0 []*ImpersonationToken, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetAllImpersonationTokensCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetAllImpersonationTokensCall) Do(f func(int, *gitlab.GetAllImpersonationTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ImpersonationToken, *gitlab.Response, error)) *MockUsersServiceInterfaceGetAllImpersonationTokensCall {
+func (c *MockUsersServiceInterfaceGetAllImpersonationTokensCall) Do(f func(int, *GetAllImpersonationTokensOptions, ...RequestOptionFunc) ([]*ImpersonationToken, *Response, error)) *MockUsersServiceInterfaceGetAllImpersonationTokensCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetAllImpersonationTokensCall) DoAndReturn(f func(int, *gitlab.GetAllImpersonationTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ImpersonationToken, *gitlab.Response, error)) *MockUsersServiceInterfaceGetAllImpersonationTokensCall {
+func (c *MockUsersServiceInterfaceGetAllImpersonationTokensCall) DoAndReturn(f func(int, *GetAllImpersonationTokensOptions, ...RequestOptionFunc) ([]*ImpersonationToken, *Response, error)) *MockUsersServiceInterfaceGetAllImpersonationTokensCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetEmail mocks base method.
-func (m *MockUsersServiceInterface) GetEmail(email int, options ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetEmail(email int, options ...RequestOptionFunc) (*Email, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{email}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetEmail", varargs...)
-	ret0, _ := ret[0].(*gitlab.Email)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Email)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1352,33 +1352,33 @@ type MockUsersServiceInterfaceGetEmailCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetEmailCall) Return(arg0 *gitlab.Email, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetEmailCall {
+func (c *MockUsersServiceInterfaceGetEmailCall) Return(arg0 *Email, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetEmailCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetEmailCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceGetEmailCall {
+func (c *MockUsersServiceInterfaceGetEmailCall) Do(f func(int, ...RequestOptionFunc) (*Email, *Response, error)) *MockUsersServiceInterfaceGetEmailCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetEmailCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceGetEmailCall {
+func (c *MockUsersServiceInterfaceGetEmailCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Email, *Response, error)) *MockUsersServiceInterfaceGetEmailCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGPGKey mocks base method.
-func (m *MockUsersServiceInterface) GetGPGKey(key int, options ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetGPGKey(key int, options ...RequestOptionFunc) (*GPGKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGPGKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.GPGKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GPGKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1397,33 +1397,33 @@ type MockUsersServiceInterfaceGetGPGKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetGPGKeyCall) Return(arg0 *gitlab.GPGKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetGPGKeyCall {
+func (c *MockUsersServiceInterfaceGetGPGKeyCall) Return(arg0 *GPGKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetGPGKeyCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetGPGKeyCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetGPGKeyCall {
+func (c *MockUsersServiceInterfaceGetGPGKeyCall) Do(f func(int, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceGetGPGKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetGPGKeyCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetGPGKeyCall {
+func (c *MockUsersServiceInterfaceGetGPGKeyCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceGetGPGKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGPGKeyForUser mocks base method.
-func (m *MockUsersServiceInterface) GetGPGKeyForUser(user, key int, options ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetGPGKeyForUser(user, key int, options ...RequestOptionFunc) (*GPGKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGPGKeyForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.GPGKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GPGKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1442,33 +1442,33 @@ type MockUsersServiceInterfaceGetGPGKeyForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetGPGKeyForUserCall) Return(arg0 *gitlab.GPGKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceGetGPGKeyForUserCall) Return(arg0 *GPGKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetGPGKeyForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetGPGKeyForUserCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceGetGPGKeyForUserCall) Do(f func(int, int, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceGetGPGKeyForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetGPGKeyForUserCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetGPGKeyForUserCall {
+func (c *MockUsersServiceInterfaceGetGPGKeyForUserCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*GPGKey, *Response, error)) *MockUsersServiceInterfaceGetGPGKeyForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetImpersonationToken mocks base method.
-func (m *MockUsersServiceInterface) GetImpersonationToken(user, token int, options ...gitlab.RequestOptionFunc) (*gitlab.ImpersonationToken, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetImpersonationToken(user, token int, options ...RequestOptionFunc) (*ImpersonationToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, token}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetImpersonationToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.ImpersonationToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ImpersonationToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1487,33 +1487,33 @@ type MockUsersServiceInterfaceGetImpersonationTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetImpersonationTokenCall) Return(arg0 *gitlab.ImpersonationToken, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceGetImpersonationTokenCall) Return(arg0 *ImpersonationToken, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetImpersonationTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetImpersonationTokenCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.ImpersonationToken, *gitlab.Response, error)) *MockUsersServiceInterfaceGetImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceGetImpersonationTokenCall) Do(f func(int, int, ...RequestOptionFunc) (*ImpersonationToken, *Response, error)) *MockUsersServiceInterfaceGetImpersonationTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetImpersonationTokenCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.ImpersonationToken, *gitlab.Response, error)) *MockUsersServiceInterfaceGetImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceGetImpersonationTokenCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*ImpersonationToken, *Response, error)) *MockUsersServiceInterfaceGetImpersonationTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSSHKey mocks base method.
-func (m *MockUsersServiceInterface) GetSSHKey(key int, options ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetSSHKey(key int, options ...RequestOptionFunc) (*SSHKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSSHKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.SSHKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SSHKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1532,33 +1532,33 @@ type MockUsersServiceInterfaceGetSSHKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetSSHKeyCall) Return(arg0 *gitlab.SSHKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetSSHKeyCall {
+func (c *MockUsersServiceInterfaceGetSSHKeyCall) Return(arg0 *SSHKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetSSHKeyCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetSSHKeyCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetSSHKeyCall {
+func (c *MockUsersServiceInterfaceGetSSHKeyCall) Do(f func(int, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceGetSSHKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetSSHKeyCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetSSHKeyCall {
+func (c *MockUsersServiceInterfaceGetSSHKeyCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceGetSSHKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSSHKeyForUser mocks base method.
-func (m *MockUsersServiceInterface) GetSSHKeyForUser(user, key int, options ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetSSHKeyForUser(user, key int, options ...RequestOptionFunc) (*SSHKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSSHKeyForUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.SSHKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SSHKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1577,33 +1577,33 @@ type MockUsersServiceInterfaceGetSSHKeyForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetSSHKeyForUserCall) Return(arg0 *gitlab.SSHKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceGetSSHKeyForUserCall) Return(arg0 *SSHKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetSSHKeyForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetSSHKeyForUserCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceGetSSHKeyForUserCall) Do(f func(int, int, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceGetSSHKeyForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetSSHKeyForUserCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceGetSSHKeyForUserCall {
+func (c *MockUsersServiceInterfaceGetSSHKeyForUserCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*SSHKey, *Response, error)) *MockUsersServiceInterfaceGetSSHKeyForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetUser mocks base method.
-func (m *MockUsersServiceInterface) GetUser(user int, opt gitlab.GetUsersOptions, options ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetUser(user int, opt GetUsersOptions, options ...RequestOptionFunc) (*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1622,33 +1622,33 @@ type MockUsersServiceInterfaceGetUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetUserCall) Return(arg0 *gitlab.User, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetUserCall {
+func (c *MockUsersServiceInterfaceGetUserCall) Return(arg0 *User, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetUserCall) Do(f func(int, gitlab.GetUsersOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserCall {
+func (c *MockUsersServiceInterfaceGetUserCall) Do(f func(int, GetUsersOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceGetUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetUserCall) DoAndReturn(f func(int, gitlab.GetUsersOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserCall {
+func (c *MockUsersServiceInterfaceGetUserCall) DoAndReturn(f func(int, GetUsersOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceGetUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetUserActivities mocks base method.
-func (m *MockUsersServiceInterface) GetUserActivities(opt *gitlab.GetUserActivitiesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.UserActivity, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetUserActivities(opt *GetUserActivitiesOptions, options ...RequestOptionFunc) ([]*UserActivity, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetUserActivities", varargs...)
-	ret0, _ := ret[0].([]*gitlab.UserActivity)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*UserActivity)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1667,33 +1667,33 @@ type MockUsersServiceInterfaceGetUserActivitiesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetUserActivitiesCall) Return(arg0 []*gitlab.UserActivity, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetUserActivitiesCall {
+func (c *MockUsersServiceInterfaceGetUserActivitiesCall) Return(arg0 []*UserActivity, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetUserActivitiesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetUserActivitiesCall) Do(f func(*gitlab.GetUserActivitiesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.UserActivity, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserActivitiesCall {
+func (c *MockUsersServiceInterfaceGetUserActivitiesCall) Do(f func(*GetUserActivitiesOptions, ...RequestOptionFunc) ([]*UserActivity, *Response, error)) *MockUsersServiceInterfaceGetUserActivitiesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetUserActivitiesCall) DoAndReturn(f func(*gitlab.GetUserActivitiesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.UserActivity, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserActivitiesCall {
+func (c *MockUsersServiceInterfaceGetUserActivitiesCall) DoAndReturn(f func(*GetUserActivitiesOptions, ...RequestOptionFunc) ([]*UserActivity, *Response, error)) *MockUsersServiceInterfaceGetUserActivitiesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetUserAssociationsCount mocks base method.
-func (m *MockUsersServiceInterface) GetUserAssociationsCount(user int, options ...gitlab.RequestOptionFunc) (*gitlab.UserAssociationsCount, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetUserAssociationsCount(user int, options ...RequestOptionFunc) (*UserAssociationsCount, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetUserAssociationsCount", varargs...)
-	ret0, _ := ret[0].(*gitlab.UserAssociationsCount)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*UserAssociationsCount)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1712,33 +1712,33 @@ type MockUsersServiceInterfaceGetUserAssociationsCountCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetUserAssociationsCountCall) Return(arg0 *gitlab.UserAssociationsCount, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetUserAssociationsCountCall {
+func (c *MockUsersServiceInterfaceGetUserAssociationsCountCall) Return(arg0 *UserAssociationsCount, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetUserAssociationsCountCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetUserAssociationsCountCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.UserAssociationsCount, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserAssociationsCountCall {
+func (c *MockUsersServiceInterfaceGetUserAssociationsCountCall) Do(f func(int, ...RequestOptionFunc) (*UserAssociationsCount, *Response, error)) *MockUsersServiceInterfaceGetUserAssociationsCountCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetUserAssociationsCountCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.UserAssociationsCount, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserAssociationsCountCall {
+func (c *MockUsersServiceInterfaceGetUserAssociationsCountCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*UserAssociationsCount, *Response, error)) *MockUsersServiceInterfaceGetUserAssociationsCountCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetUserMemberships mocks base method.
-func (m *MockUsersServiceInterface) GetUserMemberships(user int, opt *gitlab.GetUserMembershipOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.UserMembership, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetUserMemberships(user int, opt *GetUserMembershipOptions, options ...RequestOptionFunc) ([]*UserMembership, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetUserMemberships", varargs...)
-	ret0, _ := ret[0].([]*gitlab.UserMembership)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*UserMembership)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1757,33 +1757,33 @@ type MockUsersServiceInterfaceGetUserMembershipsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetUserMembershipsCall) Return(arg0 []*gitlab.UserMembership, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetUserMembershipsCall {
+func (c *MockUsersServiceInterfaceGetUserMembershipsCall) Return(arg0 []*UserMembership, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetUserMembershipsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetUserMembershipsCall) Do(f func(int, *gitlab.GetUserMembershipOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.UserMembership, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserMembershipsCall {
+func (c *MockUsersServiceInterfaceGetUserMembershipsCall) Do(f func(int, *GetUserMembershipOptions, ...RequestOptionFunc) ([]*UserMembership, *Response, error)) *MockUsersServiceInterfaceGetUserMembershipsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetUserMembershipsCall) DoAndReturn(f func(int, *gitlab.GetUserMembershipOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.UserMembership, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserMembershipsCall {
+func (c *MockUsersServiceInterfaceGetUserMembershipsCall) DoAndReturn(f func(int, *GetUserMembershipOptions, ...RequestOptionFunc) ([]*UserMembership, *Response, error)) *MockUsersServiceInterfaceGetUserMembershipsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetUserStatus mocks base method.
-func (m *MockUsersServiceInterface) GetUserStatus(uid any, options ...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) GetUserStatus(uid any, options ...RequestOptionFunc) (*UserStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{uid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetUserStatus", varargs...)
-	ret0, _ := ret[0].(*gitlab.UserStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*UserStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1802,33 +1802,33 @@ type MockUsersServiceInterfaceGetUserStatusCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceGetUserStatusCall) Return(arg0 *gitlab.UserStatus, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceGetUserStatusCall {
+func (c *MockUsersServiceInterfaceGetUserStatusCall) Return(arg0 *UserStatus, arg1 *Response, arg2 error) *MockUsersServiceInterfaceGetUserStatusCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceGetUserStatusCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserStatusCall {
+func (c *MockUsersServiceInterfaceGetUserStatusCall) Do(f func(any, ...RequestOptionFunc) (*UserStatus, *Response, error)) *MockUsersServiceInterfaceGetUserStatusCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceGetUserStatusCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error)) *MockUsersServiceInterfaceGetUserStatusCall {
+func (c *MockUsersServiceInterfaceGetUserStatusCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*UserStatus, *Response, error)) *MockUsersServiceInterfaceGetUserStatusCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListEmails mocks base method.
-func (m *MockUsersServiceInterface) ListEmails(options ...gitlab.RequestOptionFunc) ([]*gitlab.Email, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListEmails(options ...RequestOptionFunc) ([]*Email, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListEmails", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Email)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Email)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1846,33 +1846,33 @@ type MockUsersServiceInterfaceListEmailsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListEmailsCall) Return(arg0 []*gitlab.Email, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListEmailsCall {
+func (c *MockUsersServiceInterfaceListEmailsCall) Return(arg0 []*Email, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListEmailsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListEmailsCall) Do(f func(...gitlab.RequestOptionFunc) ([]*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceListEmailsCall {
+func (c *MockUsersServiceInterfaceListEmailsCall) Do(f func(...RequestOptionFunc) ([]*Email, *Response, error)) *MockUsersServiceInterfaceListEmailsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListEmailsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) ([]*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceListEmailsCall {
+func (c *MockUsersServiceInterfaceListEmailsCall) DoAndReturn(f func(...RequestOptionFunc) ([]*Email, *Response, error)) *MockUsersServiceInterfaceListEmailsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListEmailsForUser mocks base method.
-func (m *MockUsersServiceInterface) ListEmailsForUser(user int, opt *gitlab.ListEmailsForUserOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Email, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListEmailsForUser(user int, opt *ListEmailsForUserOptions, options ...RequestOptionFunc) ([]*Email, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListEmailsForUser", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Email)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Email)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1891,33 +1891,33 @@ type MockUsersServiceInterfaceListEmailsForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListEmailsForUserCall) Return(arg0 []*gitlab.Email, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListEmailsForUserCall {
+func (c *MockUsersServiceInterfaceListEmailsForUserCall) Return(arg0 []*Email, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListEmailsForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListEmailsForUserCall) Do(f func(int, *gitlab.ListEmailsForUserOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceListEmailsForUserCall {
+func (c *MockUsersServiceInterfaceListEmailsForUserCall) Do(f func(int, *ListEmailsForUserOptions, ...RequestOptionFunc) ([]*Email, *Response, error)) *MockUsersServiceInterfaceListEmailsForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListEmailsForUserCall) DoAndReturn(f func(int, *gitlab.ListEmailsForUserOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Email, *gitlab.Response, error)) *MockUsersServiceInterfaceListEmailsForUserCall {
+func (c *MockUsersServiceInterfaceListEmailsForUserCall) DoAndReturn(f func(int, *ListEmailsForUserOptions, ...RequestOptionFunc) ([]*Email, *Response, error)) *MockUsersServiceInterfaceListEmailsForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGPGKeys mocks base method.
-func (m *MockUsersServiceInterface) ListGPGKeys(options ...gitlab.RequestOptionFunc) ([]*gitlab.GPGKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListGPGKeys(options ...RequestOptionFunc) ([]*GPGKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGPGKeys", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GPGKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GPGKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1935,33 +1935,33 @@ type MockUsersServiceInterfaceListGPGKeysCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListGPGKeysCall) Return(arg0 []*gitlab.GPGKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListGPGKeysCall {
+func (c *MockUsersServiceInterfaceListGPGKeysCall) Return(arg0 []*GPGKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListGPGKeysCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListGPGKeysCall) Do(f func(...gitlab.RequestOptionFunc) ([]*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListGPGKeysCall {
+func (c *MockUsersServiceInterfaceListGPGKeysCall) Do(f func(...RequestOptionFunc) ([]*GPGKey, *Response, error)) *MockUsersServiceInterfaceListGPGKeysCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListGPGKeysCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) ([]*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListGPGKeysCall {
+func (c *MockUsersServiceInterfaceListGPGKeysCall) DoAndReturn(f func(...RequestOptionFunc) ([]*GPGKey, *Response, error)) *MockUsersServiceInterfaceListGPGKeysCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGPGKeysForUser mocks base method.
-func (m *MockUsersServiceInterface) ListGPGKeysForUser(user int, options ...gitlab.RequestOptionFunc) ([]*gitlab.GPGKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListGPGKeysForUser(user int, options ...RequestOptionFunc) ([]*GPGKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGPGKeysForUser", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GPGKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GPGKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1980,33 +1980,33 @@ type MockUsersServiceInterfaceListGPGKeysForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListGPGKeysForUserCall) Return(arg0 []*gitlab.GPGKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListGPGKeysForUserCall {
+func (c *MockUsersServiceInterfaceListGPGKeysForUserCall) Return(arg0 []*GPGKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListGPGKeysForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListGPGKeysForUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListGPGKeysForUserCall {
+func (c *MockUsersServiceInterfaceListGPGKeysForUserCall) Do(f func(int, ...RequestOptionFunc) ([]*GPGKey, *Response, error)) *MockUsersServiceInterfaceListGPGKeysForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListGPGKeysForUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.GPGKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListGPGKeysForUserCall {
+func (c *MockUsersServiceInterfaceListGPGKeysForUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) ([]*GPGKey, *Response, error)) *MockUsersServiceInterfaceListGPGKeysForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListSSHKeys mocks base method.
-func (m *MockUsersServiceInterface) ListSSHKeys(opt *gitlab.ListSSHKeysOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.SSHKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListSSHKeys(opt *ListSSHKeysOptions, options ...RequestOptionFunc) ([]*SSHKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListSSHKeys", varargs...)
-	ret0, _ := ret[0].([]*gitlab.SSHKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*SSHKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2025,33 +2025,33 @@ type MockUsersServiceInterfaceListSSHKeysCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListSSHKeysCall) Return(arg0 []*gitlab.SSHKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListSSHKeysCall {
+func (c *MockUsersServiceInterfaceListSSHKeysCall) Return(arg0 []*SSHKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListSSHKeysCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListSSHKeysCall) Do(f func(*gitlab.ListSSHKeysOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListSSHKeysCall {
+func (c *MockUsersServiceInterfaceListSSHKeysCall) Do(f func(*ListSSHKeysOptions, ...RequestOptionFunc) ([]*SSHKey, *Response, error)) *MockUsersServiceInterfaceListSSHKeysCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListSSHKeysCall) DoAndReturn(f func(*gitlab.ListSSHKeysOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListSSHKeysCall {
+func (c *MockUsersServiceInterfaceListSSHKeysCall) DoAndReturn(f func(*ListSSHKeysOptions, ...RequestOptionFunc) ([]*SSHKey, *Response, error)) *MockUsersServiceInterfaceListSSHKeysCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListSSHKeysForUser mocks base method.
-func (m *MockUsersServiceInterface) ListSSHKeysForUser(uid any, opt *gitlab.ListSSHKeysForUserOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.SSHKey, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListSSHKeysForUser(uid any, opt *ListSSHKeysForUserOptions, options ...RequestOptionFunc) ([]*SSHKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{uid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListSSHKeysForUser", varargs...)
-	ret0, _ := ret[0].([]*gitlab.SSHKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*SSHKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2070,33 +2070,33 @@ type MockUsersServiceInterfaceListSSHKeysForUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListSSHKeysForUserCall) Return(arg0 []*gitlab.SSHKey, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListSSHKeysForUserCall {
+func (c *MockUsersServiceInterfaceListSSHKeysForUserCall) Return(arg0 []*SSHKey, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListSSHKeysForUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListSSHKeysForUserCall) Do(f func(any, *gitlab.ListSSHKeysForUserOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListSSHKeysForUserCall {
+func (c *MockUsersServiceInterfaceListSSHKeysForUserCall) Do(f func(any, *ListSSHKeysForUserOptions, ...RequestOptionFunc) ([]*SSHKey, *Response, error)) *MockUsersServiceInterfaceListSSHKeysForUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListSSHKeysForUserCall) DoAndReturn(f func(any, *gitlab.ListSSHKeysForUserOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SSHKey, *gitlab.Response, error)) *MockUsersServiceInterfaceListSSHKeysForUserCall {
+func (c *MockUsersServiceInterfaceListSSHKeysForUserCall) DoAndReturn(f func(any, *ListSSHKeysForUserOptions, ...RequestOptionFunc) ([]*SSHKey, *Response, error)) *MockUsersServiceInterfaceListSSHKeysForUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListServiceAccounts mocks base method.
-func (m *MockUsersServiceInterface) ListServiceAccounts(opt *gitlab.ListServiceAccountsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ServiceAccount, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListServiceAccounts(opt *ListServiceAccountsOptions, options ...RequestOptionFunc) ([]*ServiceAccount, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListServiceAccounts", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ServiceAccount)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ServiceAccount)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2115,33 +2115,33 @@ type MockUsersServiceInterfaceListServiceAccountsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListServiceAccountsCall) Return(arg0 []*gitlab.ServiceAccount, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListServiceAccountsCall {
+func (c *MockUsersServiceInterfaceListServiceAccountsCall) Return(arg0 []*ServiceAccount, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListServiceAccountsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListServiceAccountsCall) Do(f func(*gitlab.ListServiceAccountsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ServiceAccount, *gitlab.Response, error)) *MockUsersServiceInterfaceListServiceAccountsCall {
+func (c *MockUsersServiceInterfaceListServiceAccountsCall) Do(f func(*ListServiceAccountsOptions, ...RequestOptionFunc) ([]*ServiceAccount, *Response, error)) *MockUsersServiceInterfaceListServiceAccountsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListServiceAccountsCall) DoAndReturn(f func(*gitlab.ListServiceAccountsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ServiceAccount, *gitlab.Response, error)) *MockUsersServiceInterfaceListServiceAccountsCall {
+func (c *MockUsersServiceInterfaceListServiceAccountsCall) DoAndReturn(f func(*ListServiceAccountsOptions, ...RequestOptionFunc) ([]*ServiceAccount, *Response, error)) *MockUsersServiceInterfaceListServiceAccountsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListUserContributionEvents mocks base method.
-func (m *MockUsersServiceInterface) ListUserContributionEvents(uid any, opt *gitlab.ListContributionEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ContributionEvent, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListUserContributionEvents(uid any, opt *ListContributionEventsOptions, options ...RequestOptionFunc) ([]*ContributionEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{uid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListUserContributionEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ContributionEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ContributionEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2160,33 +2160,33 @@ type MockUsersServiceInterfaceListUserContributionEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListUserContributionEventsCall) Return(arg0 []*gitlab.ContributionEvent, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListUserContributionEventsCall {
+func (c *MockUsersServiceInterfaceListUserContributionEventsCall) Return(arg0 []*ContributionEvent, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListUserContributionEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListUserContributionEventsCall) Do(f func(any, *gitlab.ListContributionEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ContributionEvent, *gitlab.Response, error)) *MockUsersServiceInterfaceListUserContributionEventsCall {
+func (c *MockUsersServiceInterfaceListUserContributionEventsCall) Do(f func(any, *ListContributionEventsOptions, ...RequestOptionFunc) ([]*ContributionEvent, *Response, error)) *MockUsersServiceInterfaceListUserContributionEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListUserContributionEventsCall) DoAndReturn(f func(any, *gitlab.ListContributionEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ContributionEvent, *gitlab.Response, error)) *MockUsersServiceInterfaceListUserContributionEventsCall {
+func (c *MockUsersServiceInterfaceListUserContributionEventsCall) DoAndReturn(f func(any, *ListContributionEventsOptions, ...RequestOptionFunc) ([]*ContributionEvent, *Response, error)) *MockUsersServiceInterfaceListUserContributionEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListUsers mocks base method.
-func (m *MockUsersServiceInterface) ListUsers(opt *gitlab.ListUsersOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ListUsers(opt *ListUsersOptions, options ...RequestOptionFunc) ([]*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListUsers", varargs...)
-	ret0, _ := ret[0].([]*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2205,33 +2205,33 @@ type MockUsersServiceInterfaceListUsersCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceListUsersCall) Return(arg0 []*gitlab.User, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceListUsersCall {
+func (c *MockUsersServiceInterfaceListUsersCall) Return(arg0 []*User, arg1 *Response, arg2 error) *MockUsersServiceInterfaceListUsersCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceListUsersCall) Do(f func(*gitlab.ListUsersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceListUsersCall {
+func (c *MockUsersServiceInterfaceListUsersCall) Do(f func(*ListUsersOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockUsersServiceInterfaceListUsersCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceListUsersCall) DoAndReturn(f func(*gitlab.ListUsersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceListUsersCall {
+func (c *MockUsersServiceInterfaceListUsersCall) DoAndReturn(f func(*ListUsersOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockUsersServiceInterfaceListUsersCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ModifyUser mocks base method.
-func (m *MockUsersServiceInterface) ModifyUser(user int, opt *gitlab.ModifyUserOptions, options ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) ModifyUser(user int, opt *ModifyUserOptions, options ...RequestOptionFunc) (*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ModifyUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2250,25 +2250,25 @@ type MockUsersServiceInterfaceModifyUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceModifyUserCall) Return(arg0 *gitlab.User, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceModifyUserCall {
+func (c *MockUsersServiceInterfaceModifyUserCall) Return(arg0 *User, arg1 *Response, arg2 error) *MockUsersServiceInterfaceModifyUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceModifyUserCall) Do(f func(int, *gitlab.ModifyUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceModifyUserCall {
+func (c *MockUsersServiceInterfaceModifyUserCall) Do(f func(int, *ModifyUserOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceModifyUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceModifyUserCall) DoAndReturn(f func(int, *gitlab.ModifyUserOptions, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceModifyUserCall {
+func (c *MockUsersServiceInterfaceModifyUserCall) DoAndReturn(f func(int, *ModifyUserOptions, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceModifyUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RejectUser mocks base method.
-func (m *MockUsersServiceInterface) RejectUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) RejectUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -2299,26 +2299,26 @@ func (c *MockUsersServiceInterfaceRejectUserCall) Return(arg0 error) *MockUsersS
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceRejectUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceRejectUserCall {
+func (c *MockUsersServiceInterfaceRejectUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceRejectUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceRejectUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceRejectUserCall {
+func (c *MockUsersServiceInterfaceRejectUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceRejectUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RevokeImpersonationToken mocks base method.
-func (m *MockUsersServiceInterface) RevokeImpersonationToken(user, token int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockUsersServiceInterface) RevokeImpersonationToken(user, token int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, token}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RevokeImpersonationToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -2337,33 +2337,33 @@ type MockUsersServiceInterfaceRevokeImpersonationTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceRevokeImpersonationTokenCall) Return(arg0 *gitlab.Response, arg1 error) *MockUsersServiceInterfaceRevokeImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceRevokeImpersonationTokenCall) Return(arg0 *Response, arg1 error) *MockUsersServiceInterfaceRevokeImpersonationTokenCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceRevokeImpersonationTokenCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceRevokeImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceRevokeImpersonationTokenCall) Do(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceRevokeImpersonationTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceRevokeImpersonationTokenCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockUsersServiceInterfaceRevokeImpersonationTokenCall {
+func (c *MockUsersServiceInterfaceRevokeImpersonationTokenCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*Response, error)) *MockUsersServiceInterfaceRevokeImpersonationTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetUserStatus mocks base method.
-func (m *MockUsersServiceInterface) SetUserStatus(opt *gitlab.UserStatusOptions, options ...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) SetUserStatus(opt *UserStatusOptions, options ...RequestOptionFunc) (*UserStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetUserStatus", varargs...)
-	ret0, _ := ret[0].(*gitlab.UserStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*UserStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2382,25 +2382,25 @@ type MockUsersServiceInterfaceSetUserStatusCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceSetUserStatusCall) Return(arg0 *gitlab.UserStatus, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceSetUserStatusCall {
+func (c *MockUsersServiceInterfaceSetUserStatusCall) Return(arg0 *UserStatus, arg1 *Response, arg2 error) *MockUsersServiceInterfaceSetUserStatusCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceSetUserStatusCall) Do(f func(*gitlab.UserStatusOptions, ...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error)) *MockUsersServiceInterfaceSetUserStatusCall {
+func (c *MockUsersServiceInterfaceSetUserStatusCall) Do(f func(*UserStatusOptions, ...RequestOptionFunc) (*UserStatus, *Response, error)) *MockUsersServiceInterfaceSetUserStatusCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceSetUserStatusCall) DoAndReturn(f func(*gitlab.UserStatusOptions, ...gitlab.RequestOptionFunc) (*gitlab.UserStatus, *gitlab.Response, error)) *MockUsersServiceInterfaceSetUserStatusCall {
+func (c *MockUsersServiceInterfaceSetUserStatusCall) DoAndReturn(f func(*UserStatusOptions, ...RequestOptionFunc) (*UserStatus, *Response, error)) *MockUsersServiceInterfaceSetUserStatusCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UnbanUser mocks base method.
-func (m *MockUsersServiceInterface) UnbanUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) UnbanUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -2431,19 +2431,19 @@ func (c *MockUsersServiceInterfaceUnbanUserCall) Return(arg0 error) *MockUsersSe
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceUnbanUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceUnbanUserCall {
+func (c *MockUsersServiceInterfaceUnbanUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceUnbanUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceUnbanUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceUnbanUserCall {
+func (c *MockUsersServiceInterfaceUnbanUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceUnbanUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UnblockUser mocks base method.
-func (m *MockUsersServiceInterface) UnblockUser(user int, options ...gitlab.RequestOptionFunc) error {
+func (m *MockUsersServiceInterface) UnblockUser(user int, options ...RequestOptionFunc) error {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
@@ -2474,27 +2474,27 @@ func (c *MockUsersServiceInterfaceUnblockUserCall) Return(arg0 error) *MockUsers
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceUnblockUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceUnblockUserCall {
+func (c *MockUsersServiceInterfaceUnblockUserCall) Do(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceUnblockUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceUnblockUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) error) *MockUsersServiceInterfaceUnblockUserCall {
+func (c *MockUsersServiceInterfaceUnblockUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) error) *MockUsersServiceInterfaceUnblockUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UploadAvatar mocks base method.
-func (m *MockUsersServiceInterface) UploadAvatar(avatar io.Reader, filename string, options ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error) {
+func (m *MockUsersServiceInterface) UploadAvatar(avatar io.Reader, filename string, options ...RequestOptionFunc) (*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{avatar, filename}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UploadAvatar", varargs...)
-	ret0, _ := ret[0].(*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2513,19 +2513,19 @@ type MockUsersServiceInterfaceUploadAvatarCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockUsersServiceInterfaceUploadAvatarCall) Return(arg0 *gitlab.User, arg1 *gitlab.Response, arg2 error) *MockUsersServiceInterfaceUploadAvatarCall {
+func (c *MockUsersServiceInterfaceUploadAvatarCall) Return(arg0 *User, arg1 *Response, arg2 error) *MockUsersServiceInterfaceUploadAvatarCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockUsersServiceInterfaceUploadAvatarCall) Do(f func(io.Reader, string, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceUploadAvatarCall {
+func (c *MockUsersServiceInterfaceUploadAvatarCall) Do(f func(io.Reader, string, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceUploadAvatarCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockUsersServiceInterfaceUploadAvatarCall) DoAndReturn(f func(io.Reader, string, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockUsersServiceInterfaceUploadAvatarCall {
+func (c *MockUsersServiceInterfaceUploadAvatarCall) DoAndReturn(f func(io.Reader, string, ...RequestOptionFunc) (*User, *Response, error)) *MockUsersServiceInterfaceUploadAvatarCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

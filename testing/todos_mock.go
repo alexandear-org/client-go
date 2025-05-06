@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockTodosServiceInterface) EXPECT() *MockTodosServiceInterfaceMockRecor
 }
 
 // ListTodos mocks base method.
-func (m *MockTodosServiceInterface) ListTodos(opt *gitlab.ListTodosOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Todo, *gitlab.Response, error) {
+func (m *MockTodosServiceInterface) ListTodos(opt *ListTodosOptions, options ...RequestOptionFunc) ([]*Todo, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListTodos", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Todo)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Todo)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockTodosServiceInterfaceListTodosCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTodosServiceInterfaceListTodosCall) Return(arg0 []*gitlab.Todo, arg1 *gitlab.Response, arg2 error) *MockTodosServiceInterfaceListTodosCall {
+func (c *MockTodosServiceInterfaceListTodosCall) Return(arg0 []*Todo, arg1 *Response, arg2 error) *MockTodosServiceInterfaceListTodosCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTodosServiceInterfaceListTodosCall) Do(f func(*gitlab.ListTodosOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Todo, *gitlab.Response, error)) *MockTodosServiceInterfaceListTodosCall {
+func (c *MockTodosServiceInterfaceListTodosCall) Do(f func(*ListTodosOptions, ...RequestOptionFunc) ([]*Todo, *Response, error)) *MockTodosServiceInterfaceListTodosCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTodosServiceInterfaceListTodosCall) DoAndReturn(f func(*gitlab.ListTodosOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Todo, *gitlab.Response, error)) *MockTodosServiceInterfaceListTodosCall {
+func (c *MockTodosServiceInterfaceListTodosCall) DoAndReturn(f func(*ListTodosOptions, ...RequestOptionFunc) ([]*Todo, *Response, error)) *MockTodosServiceInterfaceListTodosCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MarkAllTodosAsDone mocks base method.
-func (m *MockTodosServiceInterface) MarkAllTodosAsDone(options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockTodosServiceInterface) MarkAllTodosAsDone(options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MarkAllTodosAsDone", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -111,32 +111,32 @@ type MockTodosServiceInterfaceMarkAllTodosAsDoneCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTodosServiceInterfaceMarkAllTodosAsDoneCall) Return(arg0 *gitlab.Response, arg1 error) *MockTodosServiceInterfaceMarkAllTodosAsDoneCall {
+func (c *MockTodosServiceInterfaceMarkAllTodosAsDoneCall) Return(arg0 *Response, arg1 error) *MockTodosServiceInterfaceMarkAllTodosAsDoneCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTodosServiceInterfaceMarkAllTodosAsDoneCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockTodosServiceInterfaceMarkAllTodosAsDoneCall {
+func (c *MockTodosServiceInterfaceMarkAllTodosAsDoneCall) Do(f func(...RequestOptionFunc) (*Response, error)) *MockTodosServiceInterfaceMarkAllTodosAsDoneCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTodosServiceInterfaceMarkAllTodosAsDoneCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockTodosServiceInterfaceMarkAllTodosAsDoneCall {
+func (c *MockTodosServiceInterfaceMarkAllTodosAsDoneCall) DoAndReturn(f func(...RequestOptionFunc) (*Response, error)) *MockTodosServiceInterfaceMarkAllTodosAsDoneCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MarkTodoAsDone mocks base method.
-func (m *MockTodosServiceInterface) MarkTodoAsDone(id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockTodosServiceInterface) MarkTodoAsDone(id int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MarkTodoAsDone", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -155,19 +155,19 @@ type MockTodosServiceInterfaceMarkTodoAsDoneCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTodosServiceInterfaceMarkTodoAsDoneCall) Return(arg0 *gitlab.Response, arg1 error) *MockTodosServiceInterfaceMarkTodoAsDoneCall {
+func (c *MockTodosServiceInterfaceMarkTodoAsDoneCall) Return(arg0 *Response, arg1 error) *MockTodosServiceInterfaceMarkTodoAsDoneCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTodosServiceInterfaceMarkTodoAsDoneCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockTodosServiceInterfaceMarkTodoAsDoneCall {
+func (c *MockTodosServiceInterfaceMarkTodoAsDoneCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockTodosServiceInterfaceMarkTodoAsDoneCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTodosServiceInterfaceMarkTodoAsDoneCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockTodosServiceInterfaceMarkTodoAsDoneCall {
+func (c *MockTodosServiceInterfaceMarkTodoAsDoneCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockTodosServiceInterfaceMarkTodoAsDoneCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

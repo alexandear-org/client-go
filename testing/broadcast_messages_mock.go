@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockBroadcastMessagesServiceInterface) EXPECT() *MockBroadcastMessagesS
 }
 
 // CreateBroadcastMessage mocks base method.
-func (m *MockBroadcastMessagesServiceInterface) CreateBroadcastMessage(opt *gitlab.CreateBroadcastMessageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error) {
+func (m *MockBroadcastMessagesServiceInterface) CreateBroadcastMessage(opt *CreateBroadcastMessageOptions, options ...RequestOptionFunc) (*BroadcastMessage, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateBroadcastMessage", varargs...)
-	ret0, _ := ret[0].(*gitlab.BroadcastMessage)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BroadcastMessage)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall) Return(arg0 *gitlab.BroadcastMessage, arg1 *gitlab.Response, arg2 error) *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall) Return(arg0 *BroadcastMessage, arg1 *Response, arg2 error) *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall) Do(f func(*gitlab.CreateBroadcastMessageOptions, ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall) Do(f func(*CreateBroadcastMessageOptions, ...RequestOptionFunc) (*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall) DoAndReturn(f func(*gitlab.CreateBroadcastMessageOptions, ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall) DoAndReturn(f func(*CreateBroadcastMessageOptions, ...RequestOptionFunc) (*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceCreateBroadcastMessageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteBroadcastMessage mocks base method.
-func (m *MockBroadcastMessagesServiceInterface) DeleteBroadcastMessage(broadcast int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockBroadcastMessagesServiceInterface) DeleteBroadcastMessage(broadcast int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{broadcast}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteBroadcastMessage", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall) Return(arg0 *gitlab.Response, arg1 error) *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall) Return(arg0 *Response, arg1 error) *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockBroadcastMessagesServiceInterfaceDeleteBroadcastMessageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetBroadcastMessage mocks base method.
-func (m *MockBroadcastMessagesServiceInterface) GetBroadcastMessage(broadcast int, options ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error) {
+func (m *MockBroadcastMessagesServiceInterface) GetBroadcastMessage(broadcast int, options ...RequestOptionFunc) (*BroadcastMessage, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{broadcast}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetBroadcastMessage", varargs...)
-	ret0, _ := ret[0].(*gitlab.BroadcastMessage)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BroadcastMessage)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall) Return(arg0 *gitlab.BroadcastMessage, arg1 *gitlab.Response, arg2 error) *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall) Return(arg0 *BroadcastMessage, arg1 *Response, arg2 error) *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall) Do(f func(int, ...RequestOptionFunc) (*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceGetBroadcastMessageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListBroadcastMessages mocks base method.
-func (m *MockBroadcastMessagesServiceInterface) ListBroadcastMessages(opt *gitlab.ListBroadcastMessagesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.BroadcastMessage, *gitlab.Response, error) {
+func (m *MockBroadcastMessagesServiceInterface) ListBroadcastMessages(opt *ListBroadcastMessagesOptions, options ...RequestOptionFunc) ([]*BroadcastMessage, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListBroadcastMessages", varargs...)
-	ret0, _ := ret[0].([]*gitlab.BroadcastMessage)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*BroadcastMessage)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall) Return(arg0 []*gitlab.BroadcastMessage, arg1 *gitlab.Response, arg2 error) *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall {
+func (c *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall) Return(arg0 []*BroadcastMessage, arg1 *Response, arg2 error) *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall) Do(f func(*gitlab.ListBroadcastMessagesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall {
+func (c *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall) Do(f func(*ListBroadcastMessagesOptions, ...RequestOptionFunc) ([]*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall) DoAndReturn(f func(*gitlab.ListBroadcastMessagesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall {
+func (c *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall) DoAndReturn(f func(*ListBroadcastMessagesOptions, ...RequestOptionFunc) ([]*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceListBroadcastMessagesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateBroadcastMessage mocks base method.
-func (m *MockBroadcastMessagesServiceInterface) UpdateBroadcastMessage(broadcast int, opt *gitlab.UpdateBroadcastMessageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error) {
+func (m *MockBroadcastMessagesServiceInterface) UpdateBroadcastMessage(broadcast int, opt *UpdateBroadcastMessageOptions, options ...RequestOptionFunc) (*BroadcastMessage, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{broadcast, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateBroadcastMessage", varargs...)
-	ret0, _ := ret[0].(*gitlab.BroadcastMessage)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BroadcastMessage)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall) Return(arg0 *gitlab.BroadcastMessage, arg1 *gitlab.Response, arg2 error) *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall) Return(arg0 *BroadcastMessage, arg1 *Response, arg2 error) *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall) Do(f func(int, *gitlab.UpdateBroadcastMessageOptions, ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall) Do(f func(int, *UpdateBroadcastMessageOptions, ...RequestOptionFunc) (*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall) DoAndReturn(f func(int, *gitlab.UpdateBroadcastMessageOptions, ...gitlab.RequestOptionFunc) (*gitlab.BroadcastMessage, *gitlab.Response, error)) *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall {
+func (c *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall) DoAndReturn(f func(int, *UpdateBroadcastMessageOptions, ...RequestOptionFunc) (*BroadcastMessage, *Response, error)) *MockBroadcastMessagesServiceInterfaceUpdateBroadcastMessageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

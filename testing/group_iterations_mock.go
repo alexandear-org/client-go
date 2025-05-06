@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupIterationsServiceInterface) EXPECT() *MockGroupIterationsServi
 }
 
 // ListGroupIterations mocks base method.
-func (m *MockGroupIterationsServiceInterface) ListGroupIterations(gid any, opt *gitlab.ListGroupIterationsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupIteration, *gitlab.Response, error) {
+func (m *MockGroupIterationsServiceInterface) ListGroupIterations(gid any, opt *ListGroupIterationsOptions, options ...RequestOptionFunc) ([]*GroupIteration, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupIterations", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupIteration)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupIteration)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockGroupIterationsServiceInterfaceListGroupIterationsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupIterationsServiceInterfaceListGroupIterationsCall) Return(arg0 []*gitlab.GroupIteration, arg1 *gitlab.Response, arg2 error) *MockGroupIterationsServiceInterfaceListGroupIterationsCall {
+func (c *MockGroupIterationsServiceInterfaceListGroupIterationsCall) Return(arg0 []*GroupIteration, arg1 *Response, arg2 error) *MockGroupIterationsServiceInterfaceListGroupIterationsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupIterationsServiceInterfaceListGroupIterationsCall) Do(f func(any, *gitlab.ListGroupIterationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupIteration, *gitlab.Response, error)) *MockGroupIterationsServiceInterfaceListGroupIterationsCall {
+func (c *MockGroupIterationsServiceInterfaceListGroupIterationsCall) Do(f func(any, *ListGroupIterationsOptions, ...RequestOptionFunc) ([]*GroupIteration, *Response, error)) *MockGroupIterationsServiceInterfaceListGroupIterationsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupIterationsServiceInterfaceListGroupIterationsCall) DoAndReturn(f func(any, *gitlab.ListGroupIterationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupIteration, *gitlab.Response, error)) *MockGroupIterationsServiceInterfaceListGroupIterationsCall {
+func (c *MockGroupIterationsServiceInterfaceListGroupIterationsCall) DoAndReturn(f func(any, *ListGroupIterationsOptions, ...RequestOptionFunc) ([]*GroupIteration, *Response, error)) *MockGroupIterationsServiceInterfaceListGroupIterationsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

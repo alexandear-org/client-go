@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockSystemHooksServiceInterface) EXPECT() *MockSystemHooksServiceInterf
 }
 
 // AddHook mocks base method.
-func (m *MockSystemHooksServiceInterface) AddHook(opt *gitlab.AddHookOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Hook, *gitlab.Response, error) {
+func (m *MockSystemHooksServiceInterface) AddHook(opt *AddHookOptions, options ...RequestOptionFunc) (*Hook, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddHook", varargs...)
-	ret0, _ := ret[0].(*gitlab.Hook)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Hook)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockSystemHooksServiceInterfaceAddHookCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSystemHooksServiceInterfaceAddHookCall) Return(arg0 *gitlab.Hook, arg1 *gitlab.Response, arg2 error) *MockSystemHooksServiceInterfaceAddHookCall {
+func (c *MockSystemHooksServiceInterfaceAddHookCall) Return(arg0 *Hook, arg1 *Response, arg2 error) *MockSystemHooksServiceInterfaceAddHookCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSystemHooksServiceInterfaceAddHookCall) Do(f func(*gitlab.AddHookOptions, ...gitlab.RequestOptionFunc) (*gitlab.Hook, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceAddHookCall {
+func (c *MockSystemHooksServiceInterfaceAddHookCall) Do(f func(*AddHookOptions, ...RequestOptionFunc) (*Hook, *Response, error)) *MockSystemHooksServiceInterfaceAddHookCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSystemHooksServiceInterfaceAddHookCall) DoAndReturn(f func(*gitlab.AddHookOptions, ...gitlab.RequestOptionFunc) (*gitlab.Hook, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceAddHookCall {
+func (c *MockSystemHooksServiceInterfaceAddHookCall) DoAndReturn(f func(*AddHookOptions, ...RequestOptionFunc) (*Hook, *Response, error)) *MockSystemHooksServiceInterfaceAddHookCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteHook mocks base method.
-func (m *MockSystemHooksServiceInterface) DeleteHook(hook int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockSystemHooksServiceInterface) DeleteHook(hook int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{hook}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteHook", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockSystemHooksServiceInterfaceDeleteHookCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSystemHooksServiceInterfaceDeleteHookCall) Return(arg0 *gitlab.Response, arg1 error) *MockSystemHooksServiceInterfaceDeleteHookCall {
+func (c *MockSystemHooksServiceInterfaceDeleteHookCall) Return(arg0 *Response, arg1 error) *MockSystemHooksServiceInterfaceDeleteHookCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSystemHooksServiceInterfaceDeleteHookCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockSystemHooksServiceInterfaceDeleteHookCall {
+func (c *MockSystemHooksServiceInterfaceDeleteHookCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockSystemHooksServiceInterfaceDeleteHookCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSystemHooksServiceInterfaceDeleteHookCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockSystemHooksServiceInterfaceDeleteHookCall {
+func (c *MockSystemHooksServiceInterfaceDeleteHookCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockSystemHooksServiceInterfaceDeleteHookCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetHook mocks base method.
-func (m *MockSystemHooksServiceInterface) GetHook(hook int, options ...gitlab.RequestOptionFunc) (*gitlab.Hook, *gitlab.Response, error) {
+func (m *MockSystemHooksServiceInterface) GetHook(hook int, options ...RequestOptionFunc) (*Hook, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{hook}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetHook", varargs...)
-	ret0, _ := ret[0].(*gitlab.Hook)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Hook)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockSystemHooksServiceInterfaceGetHookCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSystemHooksServiceInterfaceGetHookCall) Return(arg0 *gitlab.Hook, arg1 *gitlab.Response, arg2 error) *MockSystemHooksServiceInterfaceGetHookCall {
+func (c *MockSystemHooksServiceInterfaceGetHookCall) Return(arg0 *Hook, arg1 *Response, arg2 error) *MockSystemHooksServiceInterfaceGetHookCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSystemHooksServiceInterfaceGetHookCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Hook, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceGetHookCall {
+func (c *MockSystemHooksServiceInterfaceGetHookCall) Do(f func(int, ...RequestOptionFunc) (*Hook, *Response, error)) *MockSystemHooksServiceInterfaceGetHookCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSystemHooksServiceInterfaceGetHookCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Hook, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceGetHookCall {
+func (c *MockSystemHooksServiceInterfaceGetHookCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Hook, *Response, error)) *MockSystemHooksServiceInterfaceGetHookCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListHooks mocks base method.
-func (m *MockSystemHooksServiceInterface) ListHooks(options ...gitlab.RequestOptionFunc) ([]*gitlab.Hook, *gitlab.Response, error) {
+func (m *MockSystemHooksServiceInterface) ListHooks(options ...RequestOptionFunc) ([]*Hook, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListHooks", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Hook)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Hook)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -201,33 +201,33 @@ type MockSystemHooksServiceInterfaceListHooksCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSystemHooksServiceInterfaceListHooksCall) Return(arg0 []*gitlab.Hook, arg1 *gitlab.Response, arg2 error) *MockSystemHooksServiceInterfaceListHooksCall {
+func (c *MockSystemHooksServiceInterfaceListHooksCall) Return(arg0 []*Hook, arg1 *Response, arg2 error) *MockSystemHooksServiceInterfaceListHooksCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSystemHooksServiceInterfaceListHooksCall) Do(f func(...gitlab.RequestOptionFunc) ([]*gitlab.Hook, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceListHooksCall {
+func (c *MockSystemHooksServiceInterfaceListHooksCall) Do(f func(...RequestOptionFunc) ([]*Hook, *Response, error)) *MockSystemHooksServiceInterfaceListHooksCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSystemHooksServiceInterfaceListHooksCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) ([]*gitlab.Hook, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceListHooksCall {
+func (c *MockSystemHooksServiceInterfaceListHooksCall) DoAndReturn(f func(...RequestOptionFunc) ([]*Hook, *Response, error)) *MockSystemHooksServiceInterfaceListHooksCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // TestHook mocks base method.
-func (m *MockSystemHooksServiceInterface) TestHook(hook int, options ...gitlab.RequestOptionFunc) (*gitlab.HookEvent, *gitlab.Response, error) {
+func (m *MockSystemHooksServiceInterface) TestHook(hook int, options ...RequestOptionFunc) (*HookEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{hook}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "TestHook", varargs...)
-	ret0, _ := ret[0].(*gitlab.HookEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*HookEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -246,19 +246,19 @@ type MockSystemHooksServiceInterfaceTestHookCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSystemHooksServiceInterfaceTestHookCall) Return(arg0 *gitlab.HookEvent, arg1 *gitlab.Response, arg2 error) *MockSystemHooksServiceInterfaceTestHookCall {
+func (c *MockSystemHooksServiceInterfaceTestHookCall) Return(arg0 *HookEvent, arg1 *Response, arg2 error) *MockSystemHooksServiceInterfaceTestHookCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSystemHooksServiceInterfaceTestHookCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.HookEvent, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceTestHookCall {
+func (c *MockSystemHooksServiceInterfaceTestHookCall) Do(f func(int, ...RequestOptionFunc) (*HookEvent, *Response, error)) *MockSystemHooksServiceInterfaceTestHookCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSystemHooksServiceInterfaceTestHookCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.HookEvent, *gitlab.Response, error)) *MockSystemHooksServiceInterfaceTestHookCall {
+func (c *MockSystemHooksServiceInterfaceTestHookCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*HookEvent, *Response, error)) *MockSystemHooksServiceInterfaceTestHookCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

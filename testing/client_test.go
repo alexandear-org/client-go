@@ -2,10 +2,10 @@ package testing
 
 import (
 	"fmt"
+	"gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
 func TestClient_SmokeTestMetadataService(t *testing.T) {

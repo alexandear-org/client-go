@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockEnvironmentsServiceInterface) EXPECT() *MockEnvironmentsServiceInte
 }
 
 // CreateEnvironment mocks base method.
-func (m *MockEnvironmentsServiceInterface) CreateEnvironment(pid any, opt *gitlab.CreateEnvironmentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error) {
+func (m *MockEnvironmentsServiceInterface) CreateEnvironment(pid any, opt *CreateEnvironmentOptions, options ...RequestOptionFunc) (*Environment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Environment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Environment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockEnvironmentsServiceInterfaceCreateEnvironmentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnvironmentsServiceInterfaceCreateEnvironmentCall) Return(arg0 *gitlab.Environment, arg1 *gitlab.Response, arg2 error) *MockEnvironmentsServiceInterfaceCreateEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceCreateEnvironmentCall) Return(arg0 *Environment, arg1 *Response, arg2 error) *MockEnvironmentsServiceInterfaceCreateEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnvironmentsServiceInterfaceCreateEnvironmentCall) Do(f func(any, *gitlab.CreateEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceCreateEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceCreateEnvironmentCall) Do(f func(any, *CreateEnvironmentOptions, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceCreateEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnvironmentsServiceInterfaceCreateEnvironmentCall) DoAndReturn(f func(any, *gitlab.CreateEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceCreateEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceCreateEnvironmentCall) DoAndReturn(f func(any, *CreateEnvironmentOptions, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceCreateEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteEnvironment mocks base method.
-func (m *MockEnvironmentsServiceInterface) DeleteEnvironment(pid any, environment int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockEnvironmentsServiceInterface) DeleteEnvironment(pid any, environment int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, environment}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockEnvironmentsServiceInterfaceDeleteEnvironmentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall) Return(arg0 *gitlab.Response, arg1 error) *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall) Return(arg0 *Response, arg1 error) *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockEnvironmentsServiceInterfaceDeleteEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditEnvironment mocks base method.
-func (m *MockEnvironmentsServiceInterface) EditEnvironment(pid any, environment int, opt *gitlab.EditEnvironmentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error) {
+func (m *MockEnvironmentsServiceInterface) EditEnvironment(pid any, environment int, opt *EditEnvironmentOptions, options ...RequestOptionFunc) (*Environment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, environment, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Environment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Environment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockEnvironmentsServiceInterfaceEditEnvironmentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnvironmentsServiceInterfaceEditEnvironmentCall) Return(arg0 *gitlab.Environment, arg1 *gitlab.Response, arg2 error) *MockEnvironmentsServiceInterfaceEditEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceEditEnvironmentCall) Return(arg0 *Environment, arg1 *Response, arg2 error) *MockEnvironmentsServiceInterfaceEditEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnvironmentsServiceInterfaceEditEnvironmentCall) Do(f func(any, int, *gitlab.EditEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceEditEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceEditEnvironmentCall) Do(f func(any, int, *EditEnvironmentOptions, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceEditEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnvironmentsServiceInterfaceEditEnvironmentCall) DoAndReturn(f func(any, int, *gitlab.EditEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceEditEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceEditEnvironmentCall) DoAndReturn(f func(any, int, *EditEnvironmentOptions, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceEditEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetEnvironment mocks base method.
-func (m *MockEnvironmentsServiceInterface) GetEnvironment(pid any, environment int, options ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error) {
+func (m *MockEnvironmentsServiceInterface) GetEnvironment(pid any, environment int, options ...RequestOptionFunc) (*Environment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, environment}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Environment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Environment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockEnvironmentsServiceInterfaceGetEnvironmentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnvironmentsServiceInterfaceGetEnvironmentCall) Return(arg0 *gitlab.Environment, arg1 *gitlab.Response, arg2 error) *MockEnvironmentsServiceInterfaceGetEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceGetEnvironmentCall) Return(arg0 *Environment, arg1 *Response, arg2 error) *MockEnvironmentsServiceInterfaceGetEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnvironmentsServiceInterfaceGetEnvironmentCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceGetEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceGetEnvironmentCall) Do(f func(any, int, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceGetEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnvironmentsServiceInterfaceGetEnvironmentCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceGetEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceGetEnvironmentCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceGetEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListEnvironments mocks base method.
-func (m *MockEnvironmentsServiceInterface) ListEnvironments(pid any, opts *gitlab.ListEnvironmentsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Environment, *gitlab.Response, error) {
+func (m *MockEnvironmentsServiceInterface) ListEnvironments(pid any, opts *ListEnvironmentsOptions, options ...RequestOptionFunc) ([]*Environment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListEnvironments", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Environment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Environment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockEnvironmentsServiceInterfaceListEnvironmentsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnvironmentsServiceInterfaceListEnvironmentsCall) Return(arg0 []*gitlab.Environment, arg1 *gitlab.Response, arg2 error) *MockEnvironmentsServiceInterfaceListEnvironmentsCall {
+func (c *MockEnvironmentsServiceInterfaceListEnvironmentsCall) Return(arg0 []*Environment, arg1 *Response, arg2 error) *MockEnvironmentsServiceInterfaceListEnvironmentsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnvironmentsServiceInterfaceListEnvironmentsCall) Do(f func(any, *gitlab.ListEnvironmentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceListEnvironmentsCall {
+func (c *MockEnvironmentsServiceInterfaceListEnvironmentsCall) Do(f func(any, *ListEnvironmentsOptions, ...RequestOptionFunc) ([]*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceListEnvironmentsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnvironmentsServiceInterfaceListEnvironmentsCall) DoAndReturn(f func(any, *gitlab.ListEnvironmentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceListEnvironmentsCall {
+func (c *MockEnvironmentsServiceInterfaceListEnvironmentsCall) DoAndReturn(f func(any, *ListEnvironmentsOptions, ...RequestOptionFunc) ([]*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceListEnvironmentsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // StopEnvironment mocks base method.
-func (m *MockEnvironmentsServiceInterface) StopEnvironment(pid any, environmentID int, opt *gitlab.StopEnvironmentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error) {
+func (m *MockEnvironmentsServiceInterface) StopEnvironment(pid any, environmentID int, opt *StopEnvironmentOptions, options ...RequestOptionFunc) (*Environment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, environmentID, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "StopEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Environment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Environment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockEnvironmentsServiceInterfaceStopEnvironmentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnvironmentsServiceInterfaceStopEnvironmentCall) Return(arg0 *gitlab.Environment, arg1 *gitlab.Response, arg2 error) *MockEnvironmentsServiceInterfaceStopEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceStopEnvironmentCall) Return(arg0 *Environment, arg1 *Response, arg2 error) *MockEnvironmentsServiceInterfaceStopEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnvironmentsServiceInterfaceStopEnvironmentCall) Do(f func(any, int, *gitlab.StopEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceStopEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceStopEnvironmentCall) Do(f func(any, int, *StopEnvironmentOptions, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceStopEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnvironmentsServiceInterfaceStopEnvironmentCall) DoAndReturn(f func(any, int, *gitlab.StopEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Environment, *gitlab.Response, error)) *MockEnvironmentsServiceInterfaceStopEnvironmentCall {
+func (c *MockEnvironmentsServiceInterfaceStopEnvironmentCall) DoAndReturn(f func(any, int, *StopEnvironmentOptions, ...RequestOptionFunc) (*Environment, *Response, error)) *MockEnvironmentsServiceInterfaceStopEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,14 +41,14 @@ func (m *MockDeploymentsServiceInterface) EXPECT() *MockDeploymentsServiceInterf
 }
 
 // ApproveOrRejectProjectDeployment mocks base method.
-func (m *MockDeploymentsServiceInterface) ApproveOrRejectProjectDeployment(pid any, deployment int, opt *gitlab.ApproveOrRejectProjectDeploymentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDeploymentsServiceInterface) ApproveOrRejectProjectDeployment(pid any, deployment int, opt *ApproveOrRejectProjectDeploymentOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, deployment, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ApproveOrRejectProjectDeployment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -67,33 +67,33 @@ type MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall) Return(arg0 *gitlab.Response, arg1 error) *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall) Return(arg0 *Response, arg1 error) *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall) Do(f func(any, int, *gitlab.ApproveOrRejectProjectDeploymentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall) Do(f func(any, int, *ApproveOrRejectProjectDeploymentOptions, ...RequestOptionFunc) (*Response, error)) *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall) DoAndReturn(f func(any, int, *gitlab.ApproveOrRejectProjectDeploymentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall) DoAndReturn(f func(any, int, *ApproveOrRejectProjectDeploymentOptions, ...RequestOptionFunc) (*Response, error)) *MockDeploymentsServiceInterfaceApproveOrRejectProjectDeploymentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateProjectDeployment mocks base method.
-func (m *MockDeploymentsServiceInterface) CreateProjectDeployment(pid any, opt *gitlab.CreateProjectDeploymentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error) {
+func (m *MockDeploymentsServiceInterface) CreateProjectDeployment(pid any, opt *CreateProjectDeploymentOptions, options ...RequestOptionFunc) (*Deployment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateProjectDeployment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Deployment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Deployment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -112,32 +112,32 @@ type MockDeploymentsServiceInterfaceCreateProjectDeploymentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall) Return(arg0 *gitlab.Deployment, arg1 *gitlab.Response, arg2 error) *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall) Return(arg0 *Deployment, arg1 *Response, arg2 error) *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall) Do(f func(any, *gitlab.CreateProjectDeploymentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall) Do(f func(any, *CreateProjectDeploymentOptions, ...RequestOptionFunc) (*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall) DoAndReturn(f func(any, *gitlab.CreateProjectDeploymentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall) DoAndReturn(f func(any, *CreateProjectDeploymentOptions, ...RequestOptionFunc) (*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceCreateProjectDeploymentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteProjectDeployment mocks base method.
-func (m *MockDeploymentsServiceInterface) DeleteProjectDeployment(pid any, deployment int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDeploymentsServiceInterface) DeleteProjectDeployment(pid any, deployment int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, deployment}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteProjectDeployment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -156,33 +156,33 @@ type MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall) Return(arg0 *gitlab.Response, arg1 error) *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall) Return(arg0 *Response, arg1 error) *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockDeploymentsServiceInterfaceDeleteProjectDeploymentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectDeployment mocks base method.
-func (m *MockDeploymentsServiceInterface) GetProjectDeployment(pid any, deployment int, options ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error) {
+func (m *MockDeploymentsServiceInterface) GetProjectDeployment(pid any, deployment int, options ...RequestOptionFunc) (*Deployment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, deployment}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectDeployment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Deployment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Deployment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -201,33 +201,33 @@ type MockDeploymentsServiceInterfaceGetProjectDeploymentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeploymentsServiceInterfaceGetProjectDeploymentCall) Return(arg0 *gitlab.Deployment, arg1 *gitlab.Response, arg2 error) *MockDeploymentsServiceInterfaceGetProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceGetProjectDeploymentCall) Return(arg0 *Deployment, arg1 *Response, arg2 error) *MockDeploymentsServiceInterfaceGetProjectDeploymentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeploymentsServiceInterfaceGetProjectDeploymentCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceGetProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceGetProjectDeploymentCall) Do(f func(any, int, ...RequestOptionFunc) (*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceGetProjectDeploymentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeploymentsServiceInterfaceGetProjectDeploymentCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceGetProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceGetProjectDeploymentCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceGetProjectDeploymentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectDeployments mocks base method.
-func (m *MockDeploymentsServiceInterface) ListProjectDeployments(pid any, opts *gitlab.ListProjectDeploymentsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Deployment, *gitlab.Response, error) {
+func (m *MockDeploymentsServiceInterface) ListProjectDeployments(pid any, opts *ListProjectDeploymentsOptions, options ...RequestOptionFunc) ([]*Deployment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectDeployments", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Deployment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Deployment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -246,33 +246,33 @@ type MockDeploymentsServiceInterfaceListProjectDeploymentsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeploymentsServiceInterfaceListProjectDeploymentsCall) Return(arg0 []*gitlab.Deployment, arg1 *gitlab.Response, arg2 error) *MockDeploymentsServiceInterfaceListProjectDeploymentsCall {
+func (c *MockDeploymentsServiceInterfaceListProjectDeploymentsCall) Return(arg0 []*Deployment, arg1 *Response, arg2 error) *MockDeploymentsServiceInterfaceListProjectDeploymentsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeploymentsServiceInterfaceListProjectDeploymentsCall) Do(f func(any, *gitlab.ListProjectDeploymentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceListProjectDeploymentsCall {
+func (c *MockDeploymentsServiceInterfaceListProjectDeploymentsCall) Do(f func(any, *ListProjectDeploymentsOptions, ...RequestOptionFunc) ([]*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceListProjectDeploymentsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeploymentsServiceInterfaceListProjectDeploymentsCall) DoAndReturn(f func(any, *gitlab.ListProjectDeploymentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceListProjectDeploymentsCall {
+func (c *MockDeploymentsServiceInterfaceListProjectDeploymentsCall) DoAndReturn(f func(any, *ListProjectDeploymentsOptions, ...RequestOptionFunc) ([]*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceListProjectDeploymentsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateProjectDeployment mocks base method.
-func (m *MockDeploymentsServiceInterface) UpdateProjectDeployment(pid any, deployment int, opt *gitlab.UpdateProjectDeploymentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error) {
+func (m *MockDeploymentsServiceInterface) UpdateProjectDeployment(pid any, deployment int, opt *UpdateProjectDeploymentOptions, options ...RequestOptionFunc) (*Deployment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, deployment, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateProjectDeployment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Deployment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Deployment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -291,19 +291,19 @@ type MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall) Return(arg0 *gitlab.Deployment, arg1 *gitlab.Response, arg2 error) *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall) Return(arg0 *Deployment, arg1 *Response, arg2 error) *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall) Do(f func(any, int, *gitlab.UpdateProjectDeploymentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall) Do(f func(any, int, *UpdateProjectDeploymentOptions, ...RequestOptionFunc) (*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall) DoAndReturn(f func(any, int, *gitlab.UpdateProjectDeploymentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Deployment, *gitlab.Response, error)) *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall {
+func (c *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall) DoAndReturn(f func(any, int, *UpdateProjectDeploymentOptions, ...RequestOptionFunc) (*Deployment, *Response, error)) *MockDeploymentsServiceInterfaceUpdateProjectDeploymentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockReleasesServiceInterface) EXPECT() *MockReleasesServiceInterfaceMoc
 }
 
 // CreateRelease mocks base method.
-func (m *MockReleasesServiceInterface) CreateRelease(pid any, opts *gitlab.CreateReleaseOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error) {
+func (m *MockReleasesServiceInterface) CreateRelease(pid any, opts *CreateReleaseOptions, options ...RequestOptionFunc) (*Release, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateRelease", varargs...)
-	ret0, _ := ret[0].(*gitlab.Release)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Release)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockReleasesServiceInterfaceCreateReleaseCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleasesServiceInterfaceCreateReleaseCall) Return(arg0 *gitlab.Release, arg1 *gitlab.Response, arg2 error) *MockReleasesServiceInterfaceCreateReleaseCall {
+func (c *MockReleasesServiceInterfaceCreateReleaseCall) Return(arg0 *Release, arg1 *Response, arg2 error) *MockReleasesServiceInterfaceCreateReleaseCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleasesServiceInterfaceCreateReleaseCall) Do(f func(any, *gitlab.CreateReleaseOptions, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceCreateReleaseCall {
+func (c *MockReleasesServiceInterfaceCreateReleaseCall) Do(f func(any, *CreateReleaseOptions, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceCreateReleaseCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleasesServiceInterfaceCreateReleaseCall) DoAndReturn(f func(any, *gitlab.CreateReleaseOptions, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceCreateReleaseCall {
+func (c *MockReleasesServiceInterfaceCreateReleaseCall) DoAndReturn(f func(any, *CreateReleaseOptions, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceCreateReleaseCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteRelease mocks base method.
-func (m *MockReleasesServiceInterface) DeleteRelease(pid any, tagName string, options ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error) {
+func (m *MockReleasesServiceInterface) DeleteRelease(pid any, tagName string, options ...RequestOptionFunc) (*Release, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteRelease", varargs...)
-	ret0, _ := ret[0].(*gitlab.Release)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Release)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockReleasesServiceInterfaceDeleteReleaseCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleasesServiceInterfaceDeleteReleaseCall) Return(arg0 *gitlab.Release, arg1 *gitlab.Response, arg2 error) *MockReleasesServiceInterfaceDeleteReleaseCall {
+func (c *MockReleasesServiceInterfaceDeleteReleaseCall) Return(arg0 *Release, arg1 *Response, arg2 error) *MockReleasesServiceInterfaceDeleteReleaseCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleasesServiceInterfaceDeleteReleaseCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceDeleteReleaseCall {
+func (c *MockReleasesServiceInterfaceDeleteReleaseCall) Do(f func(any, string, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceDeleteReleaseCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleasesServiceInterfaceDeleteReleaseCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceDeleteReleaseCall {
+func (c *MockReleasesServiceInterfaceDeleteReleaseCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceDeleteReleaseCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetLatestRelease mocks base method.
-func (m *MockReleasesServiceInterface) GetLatestRelease(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error) {
+func (m *MockReleasesServiceInterface) GetLatestRelease(pid any, options ...RequestOptionFunc) (*Release, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetLatestRelease", varargs...)
-	ret0, _ := ret[0].(*gitlab.Release)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Release)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockReleasesServiceInterfaceGetLatestReleaseCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleasesServiceInterfaceGetLatestReleaseCall) Return(arg0 *gitlab.Release, arg1 *gitlab.Response, arg2 error) *MockReleasesServiceInterfaceGetLatestReleaseCall {
+func (c *MockReleasesServiceInterfaceGetLatestReleaseCall) Return(arg0 *Release, arg1 *Response, arg2 error) *MockReleasesServiceInterfaceGetLatestReleaseCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleasesServiceInterfaceGetLatestReleaseCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceGetLatestReleaseCall {
+func (c *MockReleasesServiceInterfaceGetLatestReleaseCall) Do(f func(any, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceGetLatestReleaseCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleasesServiceInterfaceGetLatestReleaseCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceGetLatestReleaseCall {
+func (c *MockReleasesServiceInterfaceGetLatestReleaseCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceGetLatestReleaseCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetRelease mocks base method.
-func (m *MockReleasesServiceInterface) GetRelease(pid any, tagName string, options ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error) {
+func (m *MockReleasesServiceInterface) GetRelease(pid any, tagName string, options ...RequestOptionFunc) (*Release, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetRelease", varargs...)
-	ret0, _ := ret[0].(*gitlab.Release)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Release)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockReleasesServiceInterfaceGetReleaseCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleasesServiceInterfaceGetReleaseCall) Return(arg0 *gitlab.Release, arg1 *gitlab.Response, arg2 error) *MockReleasesServiceInterfaceGetReleaseCall {
+func (c *MockReleasesServiceInterfaceGetReleaseCall) Return(arg0 *Release, arg1 *Response, arg2 error) *MockReleasesServiceInterfaceGetReleaseCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleasesServiceInterfaceGetReleaseCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceGetReleaseCall {
+func (c *MockReleasesServiceInterfaceGetReleaseCall) Do(f func(any, string, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceGetReleaseCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleasesServiceInterfaceGetReleaseCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceGetReleaseCall {
+func (c *MockReleasesServiceInterfaceGetReleaseCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceGetReleaseCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListReleases mocks base method.
-func (m *MockReleasesServiceInterface) ListReleases(pid any, opt *gitlab.ListReleasesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Release, *gitlab.Response, error) {
+func (m *MockReleasesServiceInterface) ListReleases(pid any, opt *ListReleasesOptions, options ...RequestOptionFunc) ([]*Release, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListReleases", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Release)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Release)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,33 +248,33 @@ type MockReleasesServiceInterfaceListReleasesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleasesServiceInterfaceListReleasesCall) Return(arg0 []*gitlab.Release, arg1 *gitlab.Response, arg2 error) *MockReleasesServiceInterfaceListReleasesCall {
+func (c *MockReleasesServiceInterfaceListReleasesCall) Return(arg0 []*Release, arg1 *Response, arg2 error) *MockReleasesServiceInterfaceListReleasesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleasesServiceInterfaceListReleasesCall) Do(f func(any, *gitlab.ListReleasesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceListReleasesCall {
+func (c *MockReleasesServiceInterfaceListReleasesCall) Do(f func(any, *ListReleasesOptions, ...RequestOptionFunc) ([]*Release, *Response, error)) *MockReleasesServiceInterfaceListReleasesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleasesServiceInterfaceListReleasesCall) DoAndReturn(f func(any, *gitlab.ListReleasesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceListReleasesCall {
+func (c *MockReleasesServiceInterfaceListReleasesCall) DoAndReturn(f func(any, *ListReleasesOptions, ...RequestOptionFunc) ([]*Release, *Response, error)) *MockReleasesServiceInterfaceListReleasesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateRelease mocks base method.
-func (m *MockReleasesServiceInterface) UpdateRelease(pid any, tagName string, opts *gitlab.UpdateReleaseOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error) {
+func (m *MockReleasesServiceInterface) UpdateRelease(pid any, tagName string, opts *UpdateReleaseOptions, options ...RequestOptionFunc) (*Release, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateRelease", varargs...)
-	ret0, _ := ret[0].(*gitlab.Release)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Release)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -293,19 +293,19 @@ type MockReleasesServiceInterfaceUpdateReleaseCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleasesServiceInterfaceUpdateReleaseCall) Return(arg0 *gitlab.Release, arg1 *gitlab.Response, arg2 error) *MockReleasesServiceInterfaceUpdateReleaseCall {
+func (c *MockReleasesServiceInterfaceUpdateReleaseCall) Return(arg0 *Release, arg1 *Response, arg2 error) *MockReleasesServiceInterfaceUpdateReleaseCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleasesServiceInterfaceUpdateReleaseCall) Do(f func(any, string, *gitlab.UpdateReleaseOptions, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceUpdateReleaseCall {
+func (c *MockReleasesServiceInterfaceUpdateReleaseCall) Do(f func(any, string, *UpdateReleaseOptions, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceUpdateReleaseCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleasesServiceInterfaceUpdateReleaseCall) DoAndReturn(f func(any, string, *gitlab.UpdateReleaseOptions, ...gitlab.RequestOptionFunc) (*gitlab.Release, *gitlab.Response, error)) *MockReleasesServiceInterfaceUpdateReleaseCall {
+func (c *MockReleasesServiceInterfaceUpdateReleaseCall) DoAndReturn(f func(any, string, *UpdateReleaseOptions, ...RequestOptionFunc) (*Release, *Response, error)) *MockReleasesServiceInterfaceUpdateReleaseCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

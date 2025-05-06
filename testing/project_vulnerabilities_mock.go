@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectVulnerabilitiesServiceInterface) EXPECT() *MockProjectVulner
 }
 
 // CreateVulnerability mocks base method.
-func (m *MockProjectVulnerabilitiesServiceInterface) CreateVulnerability(pid any, opt *gitlab.CreateVulnerabilityOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectVulnerability, *gitlab.Response, error) {
+func (m *MockProjectVulnerabilitiesServiceInterface) CreateVulnerability(pid any, opt *CreateVulnerabilityOptions, options ...RequestOptionFunc) (*ProjectVulnerability, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateVulnerability", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectVulnerability)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectVulnerability)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall) Return(arg0 *gitlab.ProjectVulnerability, arg1 *gitlab.Response, arg2 error) *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall {
+func (c *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall) Return(arg0 *ProjectVulnerability, arg1 *Response, arg2 error) *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall) Do(f func(any, *gitlab.CreateVulnerabilityOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVulnerability, *gitlab.Response, error)) *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall {
+func (c *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall) Do(f func(any, *CreateVulnerabilityOptions, ...RequestOptionFunc) (*ProjectVulnerability, *Response, error)) *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall) DoAndReturn(f func(any, *gitlab.CreateVulnerabilityOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVulnerability, *gitlab.Response, error)) *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall {
+func (c *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall) DoAndReturn(f func(any, *CreateVulnerabilityOptions, ...RequestOptionFunc) (*ProjectVulnerability, *Response, error)) *MockProjectVulnerabilitiesServiceInterfaceCreateVulnerabilityCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectVulnerabilities mocks base method.
-func (m *MockProjectVulnerabilitiesServiceInterface) ListProjectVulnerabilities(pid any, opt *gitlab.ListProjectVulnerabilitiesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectVulnerability, *gitlab.Response, error) {
+func (m *MockProjectVulnerabilitiesServiceInterface) ListProjectVulnerabilities(pid any, opt *ListProjectVulnerabilitiesOptions, options ...RequestOptionFunc) ([]*ProjectVulnerability, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectVulnerabilities", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectVulnerability)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectVulnerability)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall st
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall) Return(arg0 []*gitlab.ProjectVulnerability, arg1 *gitlab.Response, arg2 error) *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall {
+func (c *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall) Return(arg0 []*ProjectVulnerability, arg1 *Response, arg2 error) *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall) Do(f func(any, *gitlab.ListProjectVulnerabilitiesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectVulnerability, *gitlab.Response, error)) *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall {
+func (c *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall) Do(f func(any, *ListProjectVulnerabilitiesOptions, ...RequestOptionFunc) ([]*ProjectVulnerability, *Response, error)) *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall) DoAndReturn(f func(any, *gitlab.ListProjectVulnerabilitiesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectVulnerability, *gitlab.Response, error)) *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall {
+func (c *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall) DoAndReturn(f func(any, *ListProjectVulnerabilitiesOptions, ...RequestOptionFunc) ([]*ProjectVulnerability, *Response, error)) *MockProjectVulnerabilitiesServiceInterfaceListProjectVulnerabilitiesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

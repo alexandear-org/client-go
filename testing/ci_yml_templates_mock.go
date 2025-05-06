@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockCIYMLTemplatesServiceInterface) EXPECT() *MockCIYMLTemplatesService
 }
 
 // GetTemplate mocks base method.
-func (m *MockCIYMLTemplatesServiceInterface) GetTemplate(key string, options ...gitlab.RequestOptionFunc) (*gitlab.CIYMLTemplate, *gitlab.Response, error) {
+func (m *MockCIYMLTemplatesServiceInterface) GetTemplate(key string, options ...RequestOptionFunc) (*CIYMLTemplate, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetTemplate", varargs...)
-	ret0, _ := ret[0].(*gitlab.CIYMLTemplate)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CIYMLTemplate)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockCIYMLTemplatesServiceInterfaceGetTemplateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCIYMLTemplatesServiceInterfaceGetTemplateCall) Return(arg0 *gitlab.CIYMLTemplate, arg1 *gitlab.Response, arg2 error) *MockCIYMLTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockCIYMLTemplatesServiceInterfaceGetTemplateCall) Return(arg0 *CIYMLTemplate, arg1 *Response, arg2 error) *MockCIYMLTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCIYMLTemplatesServiceInterfaceGetTemplateCall) Do(f func(string, ...gitlab.RequestOptionFunc) (*gitlab.CIYMLTemplate, *gitlab.Response, error)) *MockCIYMLTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockCIYMLTemplatesServiceInterfaceGetTemplateCall) Do(f func(string, ...RequestOptionFunc) (*CIYMLTemplate, *Response, error)) *MockCIYMLTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCIYMLTemplatesServiceInterfaceGetTemplateCall) DoAndReturn(f func(string, ...gitlab.RequestOptionFunc) (*gitlab.CIYMLTemplate, *gitlab.Response, error)) *MockCIYMLTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockCIYMLTemplatesServiceInterfaceGetTemplateCall) DoAndReturn(f func(string, ...RequestOptionFunc) (*CIYMLTemplate, *Response, error)) *MockCIYMLTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListAllTemplates mocks base method.
-func (m *MockCIYMLTemplatesServiceInterface) ListAllTemplates(opt *gitlab.ListCIYMLTemplatesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.CIYMLTemplateListItem, *gitlab.Response, error) {
+func (m *MockCIYMLTemplatesServiceInterface) ListAllTemplates(opt *ListCIYMLTemplatesOptions, options ...RequestOptionFunc) ([]*CIYMLTemplateListItem, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAllTemplates", varargs...)
-	ret0, _ := ret[0].([]*gitlab.CIYMLTemplateListItem)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*CIYMLTemplateListItem)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall) Return(arg0 []*gitlab.CIYMLTemplateListItem, arg1 *gitlab.Response, arg2 error) *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall {
+func (c *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall) Return(arg0 []*CIYMLTemplateListItem, arg1 *Response, arg2 error) *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall) Do(f func(*gitlab.ListCIYMLTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CIYMLTemplateListItem, *gitlab.Response, error)) *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall {
+func (c *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall) Do(f func(*ListCIYMLTemplatesOptions, ...RequestOptionFunc) ([]*CIYMLTemplateListItem, *Response, error)) *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall) DoAndReturn(f func(*gitlab.ListCIYMLTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CIYMLTemplateListItem, *gitlab.Response, error)) *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall {
+func (c *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall) DoAndReturn(f func(*ListCIYMLTemplatesOptions, ...RequestOptionFunc) ([]*CIYMLTemplateListItem, *Response, error)) *MockCIYMLTemplatesServiceInterfaceListAllTemplatesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

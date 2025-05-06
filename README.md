@@ -47,7 +47,7 @@ projects, _, err := git.Projects.ListProjects(opt)
 
 ### Examples
 
-The [examples](/examples) directory
+The [examples](/pkg/gitlab/examples) directory
 contains a couple for clear examples, of which one is partially listed here as well:
 
 ```go

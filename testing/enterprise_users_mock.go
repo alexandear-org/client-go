@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,14 +41,14 @@ func (m *MockEnterpriseUsersServiceInterface) EXPECT() *MockEnterpriseUsersServi
 }
 
 // Disable2FAForEnterpriseUser mocks base method.
-func (m *MockEnterpriseUsersServiceInterface) Disable2FAForEnterpriseUser(gid any, uid int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockEnterpriseUsersServiceInterface) Disable2FAForEnterpriseUser(gid any, uid int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, uid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Disable2FAForEnterpriseUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -67,33 +67,33 @@ type MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall) Return(arg0 *gitlab.Response, arg1 error) *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall {
+func (c *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall) Return(arg0 *Response, arg1 error) *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall {
+func (c *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall {
+func (c *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockEnterpriseUsersServiceInterfaceDisable2FAForEnterpriseUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetEnterpriseUser mocks base method.
-func (m *MockEnterpriseUsersServiceInterface) GetEnterpriseUser(gid any, uid int, options ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error) {
+func (m *MockEnterpriseUsersServiceInterface) GetEnterpriseUser(gid any, uid int, options ...RequestOptionFunc) (*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, uid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetEnterpriseUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -112,33 +112,33 @@ type MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall) Return(arg0 *gitlab.User, arg1 *gitlab.Response, arg2 error) *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall {
+func (c *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall) Return(arg0 *User, arg1 *Response, arg2 error) *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall {
+func (c *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall) Do(f func(any, int, ...RequestOptionFunc) (*User, *Response, error)) *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.User, *gitlab.Response, error)) *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall {
+func (c *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*User, *Response, error)) *MockEnterpriseUsersServiceInterfaceGetEnterpriseUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListEnterpriseUsers mocks base method.
-func (m *MockEnterpriseUsersServiceInterface) ListEnterpriseUsers(gid any, opt *gitlab.ListEnterpriseUsersOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error) {
+func (m *MockEnterpriseUsersServiceInterface) ListEnterpriseUsers(gid any, opt *ListEnterpriseUsersOptions, options ...RequestOptionFunc) ([]*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListEnterpriseUsers", varargs...)
-	ret0, _ := ret[0].([]*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,19 +157,19 @@ type MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall) Return(arg0 []*gitlab.User, arg1 *gitlab.Response, arg2 error) *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall {
+func (c *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall) Return(arg0 []*User, arg1 *Response, arg2 error) *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall) Do(f func(any, *gitlab.ListEnterpriseUsersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall {
+func (c *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall) Do(f func(any, *ListEnterpriseUsersOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall) DoAndReturn(f func(any, *gitlab.ListEnterpriseUsersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall {
+func (c *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall) DoAndReturn(f func(any, *ListEnterpriseUsersOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockEnterpriseUsersServiceInterfaceListEnterpriseUsersCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,14 +42,14 @@ func (m *MockRepositoriesServiceInterface) EXPECT() *MockRepositoriesServiceInte
 }
 
 // AddChangelog mocks base method.
-func (m *MockRepositoriesServiceInterface) AddChangelog(pid any, opt *gitlab.AddChangelogOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) AddChangelog(pid any, opt *AddChangelogOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddChangelog", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -68,25 +68,25 @@ type MockRepositoriesServiceInterfaceAddChangelogCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceAddChangelogCall) Return(arg0 *gitlab.Response, arg1 error) *MockRepositoriesServiceInterfaceAddChangelogCall {
+func (c *MockRepositoriesServiceInterfaceAddChangelogCall) Return(arg0 *Response, arg1 error) *MockRepositoriesServiceInterfaceAddChangelogCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceAddChangelogCall) Do(f func(any, *gitlab.AddChangelogOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockRepositoriesServiceInterfaceAddChangelogCall {
+func (c *MockRepositoriesServiceInterfaceAddChangelogCall) Do(f func(any, *AddChangelogOptions, ...RequestOptionFunc) (*Response, error)) *MockRepositoriesServiceInterfaceAddChangelogCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceAddChangelogCall) DoAndReturn(f func(any, *gitlab.AddChangelogOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockRepositoriesServiceInterfaceAddChangelogCall {
+func (c *MockRepositoriesServiceInterfaceAddChangelogCall) DoAndReturn(f func(any, *AddChangelogOptions, ...RequestOptionFunc) (*Response, error)) *MockRepositoriesServiceInterfaceAddChangelogCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Archive mocks base method.
-func (m *MockRepositoriesServiceInterface) Archive(pid any, opt *gitlab.ArchiveOptions, options ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) Archive(pid any, opt *ArchiveOptions, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
@@ -94,7 +94,7 @@ func (m *MockRepositoriesServiceInterface) Archive(pid any, opt *gitlab.ArchiveO
 	}
 	ret := m.ctrl.Call(m, "Archive", varargs...)
 	ret0, _ := ret[0].([]byte)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,25 +113,25 @@ type MockRepositoriesServiceInterfaceArchiveCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceArchiveCall) Return(arg0 []byte, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceArchiveCall {
+func (c *MockRepositoriesServiceInterfaceArchiveCall) Return(arg0 []byte, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceArchiveCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceArchiveCall) Do(f func(any, *gitlab.ArchiveOptions, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceArchiveCall {
+func (c *MockRepositoriesServiceInterfaceArchiveCall) Do(f func(any, *ArchiveOptions, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoriesServiceInterfaceArchiveCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceArchiveCall) DoAndReturn(f func(any, *gitlab.ArchiveOptions, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceArchiveCall {
+func (c *MockRepositoriesServiceInterfaceArchiveCall) DoAndReturn(f func(any, *ArchiveOptions, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoriesServiceInterfaceArchiveCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Blob mocks base method.
-func (m *MockRepositoriesServiceInterface) Blob(pid any, sha string, options ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) Blob(pid any, sha string, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha}
 	for _, a := range options {
@@ -139,7 +139,7 @@ func (m *MockRepositoriesServiceInterface) Blob(pid any, sha string, options ...
 	}
 	ret := m.ctrl.Call(m, "Blob", varargs...)
 	ret0, _ := ret[0].([]byte)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockRepositoriesServiceInterfaceBlobCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceBlobCall) Return(arg0 []byte, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceBlobCall {
+func (c *MockRepositoriesServiceInterfaceBlobCall) Return(arg0 []byte, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceBlobCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceBlobCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceBlobCall {
+func (c *MockRepositoriesServiceInterfaceBlobCall) Do(f func(any, string, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoriesServiceInterfaceBlobCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceBlobCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceBlobCall {
+func (c *MockRepositoriesServiceInterfaceBlobCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoriesServiceInterfaceBlobCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Compare mocks base method.
-func (m *MockRepositoriesServiceInterface) Compare(pid any, opt *gitlab.CompareOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Compare, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) Compare(pid any, opt *CompareOptions, options ...RequestOptionFunc) (*Compare, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Compare", varargs...)
-	ret0, _ := ret[0].(*gitlab.Compare)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Compare)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockRepositoriesServiceInterfaceCompareCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceCompareCall) Return(arg0 *gitlab.Compare, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceCompareCall {
+func (c *MockRepositoriesServiceInterfaceCompareCall) Return(arg0 *Compare, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceCompareCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceCompareCall) Do(f func(any, *gitlab.CompareOptions, ...gitlab.RequestOptionFunc) (*gitlab.Compare, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceCompareCall {
+func (c *MockRepositoriesServiceInterfaceCompareCall) Do(f func(any, *CompareOptions, ...RequestOptionFunc) (*Compare, *Response, error)) *MockRepositoriesServiceInterfaceCompareCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceCompareCall) DoAndReturn(f func(any, *gitlab.CompareOptions, ...gitlab.RequestOptionFunc) (*gitlab.Compare, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceCompareCall {
+func (c *MockRepositoriesServiceInterfaceCompareCall) DoAndReturn(f func(any, *CompareOptions, ...RequestOptionFunc) (*Compare, *Response, error)) *MockRepositoriesServiceInterfaceCompareCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Contributors mocks base method.
-func (m *MockRepositoriesServiceInterface) Contributors(pid any, opt *gitlab.ListContributorsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Contributor, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) Contributors(pid any, opt *ListContributorsOptions, options ...RequestOptionFunc) ([]*Contributor, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Contributors", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Contributor)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Contributor)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,33 +248,33 @@ type MockRepositoriesServiceInterfaceContributorsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceContributorsCall) Return(arg0 []*gitlab.Contributor, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceContributorsCall {
+func (c *MockRepositoriesServiceInterfaceContributorsCall) Return(arg0 []*Contributor, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceContributorsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceContributorsCall) Do(f func(any, *gitlab.ListContributorsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Contributor, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceContributorsCall {
+func (c *MockRepositoriesServiceInterfaceContributorsCall) Do(f func(any, *ListContributorsOptions, ...RequestOptionFunc) ([]*Contributor, *Response, error)) *MockRepositoriesServiceInterfaceContributorsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceContributorsCall) DoAndReturn(f func(any, *gitlab.ListContributorsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Contributor, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceContributorsCall {
+func (c *MockRepositoriesServiceInterfaceContributorsCall) DoAndReturn(f func(any, *ListContributorsOptions, ...RequestOptionFunc) ([]*Contributor, *Response, error)) *MockRepositoriesServiceInterfaceContributorsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GenerateChangelogData mocks base method.
-func (m *MockRepositoriesServiceInterface) GenerateChangelogData(pid any, opt gitlab.GenerateChangelogDataOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ChangelogData, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) GenerateChangelogData(pid any, opt GenerateChangelogDataOptions, options ...RequestOptionFunc) (*ChangelogData, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GenerateChangelogData", varargs...)
-	ret0, _ := ret[0].(*gitlab.ChangelogData)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ChangelogData)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -293,33 +293,33 @@ type MockRepositoriesServiceInterfaceGenerateChangelogDataCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceGenerateChangelogDataCall) Return(arg0 *gitlab.ChangelogData, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceGenerateChangelogDataCall {
+func (c *MockRepositoriesServiceInterfaceGenerateChangelogDataCall) Return(arg0 *ChangelogData, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceGenerateChangelogDataCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceGenerateChangelogDataCall) Do(f func(any, gitlab.GenerateChangelogDataOptions, ...gitlab.RequestOptionFunc) (*gitlab.ChangelogData, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceGenerateChangelogDataCall {
+func (c *MockRepositoriesServiceInterfaceGenerateChangelogDataCall) Do(f func(any, GenerateChangelogDataOptions, ...RequestOptionFunc) (*ChangelogData, *Response, error)) *MockRepositoriesServiceInterfaceGenerateChangelogDataCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceGenerateChangelogDataCall) DoAndReturn(f func(any, gitlab.GenerateChangelogDataOptions, ...gitlab.RequestOptionFunc) (*gitlab.ChangelogData, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceGenerateChangelogDataCall {
+func (c *MockRepositoriesServiceInterfaceGenerateChangelogDataCall) DoAndReturn(f func(any, GenerateChangelogDataOptions, ...RequestOptionFunc) (*ChangelogData, *Response, error)) *MockRepositoriesServiceInterfaceGenerateChangelogDataCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListTree mocks base method.
-func (m *MockRepositoriesServiceInterface) ListTree(pid any, opt *gitlab.ListTreeOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.TreeNode, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) ListTree(pid any, opt *ListTreeOptions, options ...RequestOptionFunc) ([]*TreeNode, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListTree", varargs...)
-	ret0, _ := ret[0].([]*gitlab.TreeNode)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*TreeNode)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -338,33 +338,33 @@ type MockRepositoriesServiceInterfaceListTreeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceListTreeCall) Return(arg0 []*gitlab.TreeNode, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceListTreeCall {
+func (c *MockRepositoriesServiceInterfaceListTreeCall) Return(arg0 []*TreeNode, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceListTreeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceListTreeCall) Do(f func(any, *gitlab.ListTreeOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.TreeNode, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceListTreeCall {
+func (c *MockRepositoriesServiceInterfaceListTreeCall) Do(f func(any, *ListTreeOptions, ...RequestOptionFunc) ([]*TreeNode, *Response, error)) *MockRepositoriesServiceInterfaceListTreeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceListTreeCall) DoAndReturn(f func(any, *gitlab.ListTreeOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.TreeNode, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceListTreeCall {
+func (c *MockRepositoriesServiceInterfaceListTreeCall) DoAndReturn(f func(any, *ListTreeOptions, ...RequestOptionFunc) ([]*TreeNode, *Response, error)) *MockRepositoriesServiceInterfaceListTreeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MergeBase mocks base method.
-func (m *MockRepositoriesServiceInterface) MergeBase(pid any, opt *gitlab.MergeBaseOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) MergeBase(pid any, opt *MergeBaseOptions, options ...RequestOptionFunc) (*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MergeBase", varargs...)
-	ret0, _ := ret[0].(*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -383,25 +383,25 @@ type MockRepositoriesServiceInterfaceMergeBaseCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceMergeBaseCall) Return(arg0 *gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceMergeBaseCall {
+func (c *MockRepositoriesServiceInterfaceMergeBaseCall) Return(arg0 *Commit, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceMergeBaseCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceMergeBaseCall) Do(f func(any, *gitlab.MergeBaseOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceMergeBaseCall {
+func (c *MockRepositoriesServiceInterfaceMergeBaseCall) Do(f func(any, *MergeBaseOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockRepositoriesServiceInterfaceMergeBaseCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceMergeBaseCall) DoAndReturn(f func(any, *gitlab.MergeBaseOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceMergeBaseCall {
+func (c *MockRepositoriesServiceInterfaceMergeBaseCall) DoAndReturn(f func(any, *MergeBaseOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockRepositoriesServiceInterfaceMergeBaseCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RawBlobContent mocks base method.
-func (m *MockRepositoriesServiceInterface) RawBlobContent(pid any, sha string, options ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) RawBlobContent(pid any, sha string, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha}
 	for _, a := range options {
@@ -409,7 +409,7 @@ func (m *MockRepositoriesServiceInterface) RawBlobContent(pid any, sha string, o
 	}
 	ret := m.ctrl.Call(m, "RawBlobContent", varargs...)
 	ret0, _ := ret[0].([]byte)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -428,32 +428,32 @@ type MockRepositoriesServiceInterfaceRawBlobContentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceRawBlobContentCall) Return(arg0 []byte, arg1 *gitlab.Response, arg2 error) *MockRepositoriesServiceInterfaceRawBlobContentCall {
+func (c *MockRepositoriesServiceInterfaceRawBlobContentCall) Return(arg0 []byte, arg1 *Response, arg2 error) *MockRepositoriesServiceInterfaceRawBlobContentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceRawBlobContentCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceRawBlobContentCall {
+func (c *MockRepositoriesServiceInterfaceRawBlobContentCall) Do(f func(any, string, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoriesServiceInterfaceRawBlobContentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceRawBlobContentCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoriesServiceInterfaceRawBlobContentCall {
+func (c *MockRepositoriesServiceInterfaceRawBlobContentCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoriesServiceInterfaceRawBlobContentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // StreamArchive mocks base method.
-func (m *MockRepositoriesServiceInterface) StreamArchive(pid any, w io.Writer, opt *gitlab.ArchiveOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockRepositoriesServiceInterface) StreamArchive(pid any, w io.Writer, opt *ArchiveOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, w, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "StreamArchive", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -472,19 +472,19 @@ type MockRepositoriesServiceInterfaceStreamArchiveCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoriesServiceInterfaceStreamArchiveCall) Return(arg0 *gitlab.Response, arg1 error) *MockRepositoriesServiceInterfaceStreamArchiveCall {
+func (c *MockRepositoriesServiceInterfaceStreamArchiveCall) Return(arg0 *Response, arg1 error) *MockRepositoriesServiceInterfaceStreamArchiveCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoriesServiceInterfaceStreamArchiveCall) Do(f func(any, io.Writer, *gitlab.ArchiveOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockRepositoriesServiceInterfaceStreamArchiveCall {
+func (c *MockRepositoriesServiceInterfaceStreamArchiveCall) Do(f func(any, io.Writer, *ArchiveOptions, ...RequestOptionFunc) (*Response, error)) *MockRepositoriesServiceInterfaceStreamArchiveCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoriesServiceInterfaceStreamArchiveCall) DoAndReturn(f func(any, io.Writer, *gitlab.ArchiveOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockRepositoriesServiceInterfaceStreamArchiveCall {
+func (c *MockRepositoriesServiceInterfaceStreamArchiveCall) DoAndReturn(f func(any, io.Writer, *ArchiveOptions, ...RequestOptionFunc) (*Response, error)) *MockRepositoriesServiceInterfaceStreamArchiveCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

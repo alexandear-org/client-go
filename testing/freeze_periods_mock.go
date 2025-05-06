@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockFreezePeriodsServiceInterface) EXPECT() *MockFreezePeriodsServiceIn
 }
 
 // CreateFreezePeriodOptions mocks base method.
-func (m *MockFreezePeriodsServiceInterface) CreateFreezePeriodOptions(pid any, opt *gitlab.CreateFreezePeriodOptions, options ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error) {
+func (m *MockFreezePeriodsServiceInterface) CreateFreezePeriodOptions(pid any, opt *CreateFreezePeriodOptions, options ...RequestOptionFunc) (*FreezePeriod, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateFreezePeriodOptions", varargs...)
-	ret0, _ := ret[0].(*gitlab.FreezePeriod)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*FreezePeriod)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall) Return(arg0 *gitlab.FreezePeriod, arg1 *gitlab.Response, arg2 error) *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall {
+func (c *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall) Return(arg0 *FreezePeriod, arg1 *Response, arg2 error) *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall) Do(f func(any, *gitlab.CreateFreezePeriodOptions, ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall {
+func (c *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall) Do(f func(any, *CreateFreezePeriodOptions, ...RequestOptionFunc) (*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall) DoAndReturn(f func(any, *gitlab.CreateFreezePeriodOptions, ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall {
+func (c *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall) DoAndReturn(f func(any, *CreateFreezePeriodOptions, ...RequestOptionFunc) (*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceCreateFreezePeriodOptionsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteFreezePeriod mocks base method.
-func (m *MockFreezePeriodsServiceInterface) DeleteFreezePeriod(pid any, freezePeriod int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockFreezePeriodsServiceInterface) DeleteFreezePeriod(pid any, freezePeriod int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, freezePeriod}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteFreezePeriod", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall) Return(arg0 *gitlab.Response, arg1 error) *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall {
+func (c *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall) Return(arg0 *Response, arg1 error) *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall {
+func (c *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall {
+func (c *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockFreezePeriodsServiceInterfaceDeleteFreezePeriodCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetFreezePeriod mocks base method.
-func (m *MockFreezePeriodsServiceInterface) GetFreezePeriod(pid any, freezePeriod int, options ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error) {
+func (m *MockFreezePeriodsServiceInterface) GetFreezePeriod(pid any, freezePeriod int, options ...RequestOptionFunc) (*FreezePeriod, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, freezePeriod}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetFreezePeriod", varargs...)
-	ret0, _ := ret[0].(*gitlab.FreezePeriod)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*FreezePeriod)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockFreezePeriodsServiceInterfaceGetFreezePeriodCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall) Return(arg0 *gitlab.FreezePeriod, arg1 *gitlab.Response, arg2 error) *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall {
+func (c *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall) Return(arg0 *FreezePeriod, arg1 *Response, arg2 error) *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall {
+func (c *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall) Do(f func(any, int, ...RequestOptionFunc) (*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall {
+func (c *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceGetFreezePeriodCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListFreezePeriods mocks base method.
-func (m *MockFreezePeriodsServiceInterface) ListFreezePeriods(pid any, opt *gitlab.ListFreezePeriodsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.FreezePeriod, *gitlab.Response, error) {
+func (m *MockFreezePeriodsServiceInterface) ListFreezePeriods(pid any, opt *ListFreezePeriodsOptions, options ...RequestOptionFunc) ([]*FreezePeriod, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListFreezePeriods", varargs...)
-	ret0, _ := ret[0].([]*gitlab.FreezePeriod)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*FreezePeriod)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockFreezePeriodsServiceInterfaceListFreezePeriodsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall) Return(arg0 []*gitlab.FreezePeriod, arg1 *gitlab.Response, arg2 error) *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall {
+func (c *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall) Return(arg0 []*FreezePeriod, arg1 *Response, arg2 error) *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall) Do(f func(any, *gitlab.ListFreezePeriodsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall {
+func (c *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall) Do(f func(any, *ListFreezePeriodsOptions, ...RequestOptionFunc) ([]*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall) DoAndReturn(f func(any, *gitlab.ListFreezePeriodsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall {
+func (c *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall) DoAndReturn(f func(any, *ListFreezePeriodsOptions, ...RequestOptionFunc) ([]*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceListFreezePeriodsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateFreezePeriodOptions mocks base method.
-func (m *MockFreezePeriodsServiceInterface) UpdateFreezePeriodOptions(pid any, freezePeriod int, opt *gitlab.UpdateFreezePeriodOptions, options ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error) {
+func (m *MockFreezePeriodsServiceInterface) UpdateFreezePeriodOptions(pid any, freezePeriod int, opt *UpdateFreezePeriodOptions, options ...RequestOptionFunc) (*FreezePeriod, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, freezePeriod, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateFreezePeriodOptions", varargs...)
-	ret0, _ := ret[0].(*gitlab.FreezePeriod)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*FreezePeriod)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall) Return(arg0 *gitlab.FreezePeriod, arg1 *gitlab.Response, arg2 error) *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall {
+func (c *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall) Return(arg0 *FreezePeriod, arg1 *Response, arg2 error) *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall) Do(f func(any, int, *gitlab.UpdateFreezePeriodOptions, ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall {
+func (c *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall) Do(f func(any, int, *UpdateFreezePeriodOptions, ...RequestOptionFunc) (*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall) DoAndReturn(f func(any, int, *gitlab.UpdateFreezePeriodOptions, ...gitlab.RequestOptionFunc) (*gitlab.FreezePeriod, *gitlab.Response, error)) *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall {
+func (c *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall) DoAndReturn(f func(any, int, *UpdateFreezePeriodOptions, ...RequestOptionFunc) (*FreezePeriod, *Response, error)) *MockFreezePeriodsServiceInterfaceUpdateFreezePeriodOptionsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

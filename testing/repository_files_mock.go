@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockRepositoryFilesServiceInterface) EXPECT() *MockRepositoryFilesServi
 }
 
 // CreateFile mocks base method.
-func (m *MockRepositoryFilesServiceInterface) CreateFile(pid any, fileName string, opt *gitlab.CreateFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.FileInfo, *gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) CreateFile(pid any, fileName string, opt *CreateFileOptions, options ...RequestOptionFunc) (*FileInfo, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, fileName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.FileInfo)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*FileInfo)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockRepositoryFilesServiceInterfaceCreateFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceCreateFileCall) Return(arg0 *gitlab.FileInfo, arg1 *gitlab.Response, arg2 error) *MockRepositoryFilesServiceInterfaceCreateFileCall {
+func (c *MockRepositoryFilesServiceInterfaceCreateFileCall) Return(arg0 *FileInfo, arg1 *Response, arg2 error) *MockRepositoryFilesServiceInterfaceCreateFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceCreateFileCall) Do(f func(any, string, *gitlab.CreateFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.FileInfo, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceCreateFileCall {
+func (c *MockRepositoryFilesServiceInterfaceCreateFileCall) Do(f func(any, string, *CreateFileOptions, ...RequestOptionFunc) (*FileInfo, *Response, error)) *MockRepositoryFilesServiceInterfaceCreateFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceCreateFileCall) DoAndReturn(f func(any, string, *gitlab.CreateFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.FileInfo, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceCreateFileCall {
+func (c *MockRepositoryFilesServiceInterfaceCreateFileCall) DoAndReturn(f func(any, string, *CreateFileOptions, ...RequestOptionFunc) (*FileInfo, *Response, error)) *MockRepositoryFilesServiceInterfaceCreateFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteFile mocks base method.
-func (m *MockRepositoryFilesServiceInterface) DeleteFile(pid any, fileName string, opt *gitlab.DeleteFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) DeleteFile(pid any, fileName string, opt *DeleteFileOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, fileName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockRepositoryFilesServiceInterfaceDeleteFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceDeleteFileCall) Return(arg0 *gitlab.Response, arg1 error) *MockRepositoryFilesServiceInterfaceDeleteFileCall {
+func (c *MockRepositoryFilesServiceInterfaceDeleteFileCall) Return(arg0 *Response, arg1 error) *MockRepositoryFilesServiceInterfaceDeleteFileCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceDeleteFileCall) Do(f func(any, string, *gitlab.DeleteFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceDeleteFileCall {
+func (c *MockRepositoryFilesServiceInterfaceDeleteFileCall) Do(f func(any, string, *DeleteFileOptions, ...RequestOptionFunc) (*Response, error)) *MockRepositoryFilesServiceInterfaceDeleteFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceDeleteFileCall) DoAndReturn(f func(any, string, *gitlab.DeleteFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceDeleteFileCall {
+func (c *MockRepositoryFilesServiceInterfaceDeleteFileCall) DoAndReturn(f func(any, string, *DeleteFileOptions, ...RequestOptionFunc) (*Response, error)) *MockRepositoryFilesServiceInterfaceDeleteFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetFile mocks base method.
-func (m *MockRepositoryFilesServiceInterface) GetFile(pid any, fileName string, opt *gitlab.GetFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) GetFile(pid any, fileName string, opt *GetFileOptions, options ...RequestOptionFunc) (*File, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, fileName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.File)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*File)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockRepositoryFilesServiceInterfaceGetFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceGetFileCall) Return(arg0 *gitlab.File, arg1 *gitlab.Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetFileCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileCall) Return(arg0 *File, arg1 *Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceGetFileCall) Do(f func(any, string, *gitlab.GetFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetFileCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileCall) Do(f func(any, string, *GetFileOptions, ...RequestOptionFunc) (*File, *Response, error)) *MockRepositoryFilesServiceInterfaceGetFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceGetFileCall) DoAndReturn(f func(any, string, *gitlab.GetFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetFileCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileCall) DoAndReturn(f func(any, string, *GetFileOptions, ...RequestOptionFunc) (*File, *Response, error)) *MockRepositoryFilesServiceInterfaceGetFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetFileBlame mocks base method.
-func (m *MockRepositoryFilesServiceInterface) GetFileBlame(pid any, file string, opt *gitlab.GetFileBlameOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.FileBlameRange, *gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) GetFileBlame(pid any, file string, opt *GetFileBlameOptions, options ...RequestOptionFunc) ([]*FileBlameRange, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, file, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetFileBlame", varargs...)
-	ret0, _ := ret[0].([]*gitlab.FileBlameRange)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*FileBlameRange)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockRepositoryFilesServiceInterfaceGetFileBlameCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceGetFileBlameCall) Return(arg0 []*gitlab.FileBlameRange, arg1 *gitlab.Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetFileBlameCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileBlameCall) Return(arg0 []*FileBlameRange, arg1 *Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetFileBlameCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceGetFileBlameCall) Do(f func(any, string, *gitlab.GetFileBlameOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.FileBlameRange, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetFileBlameCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileBlameCall) Do(f func(any, string, *GetFileBlameOptions, ...RequestOptionFunc) ([]*FileBlameRange, *Response, error)) *MockRepositoryFilesServiceInterfaceGetFileBlameCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceGetFileBlameCall) DoAndReturn(f func(any, string, *gitlab.GetFileBlameOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.FileBlameRange, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetFileBlameCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileBlameCall) DoAndReturn(f func(any, string, *GetFileBlameOptions, ...RequestOptionFunc) ([]*FileBlameRange, *Response, error)) *MockRepositoryFilesServiceInterfaceGetFileBlameCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetFileMetaData mocks base method.
-func (m *MockRepositoryFilesServiceInterface) GetFileMetaData(pid any, fileName string, opt *gitlab.GetFileMetaDataOptions, options ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) GetFileMetaData(pid any, fileName string, opt *GetFileMetaDataOptions, options ...RequestOptionFunc) (*File, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, fileName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetFileMetaData", varargs...)
-	ret0, _ := ret[0].(*gitlab.File)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*File)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,25 +247,25 @@ type MockRepositoryFilesServiceInterfaceGetFileMetaDataCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall) Return(arg0 *gitlab.File, arg1 *gitlab.Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall) Return(arg0 *File, arg1 *Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall) Do(f func(any, string, *gitlab.GetFileMetaDataOptions, ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall) Do(f func(any, string, *GetFileMetaDataOptions, ...RequestOptionFunc) (*File, *Response, error)) *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall) DoAndReturn(f func(any, string, *gitlab.GetFileMetaDataOptions, ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall {
+func (c *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall) DoAndReturn(f func(any, string, *GetFileMetaDataOptions, ...RequestOptionFunc) (*File, *Response, error)) *MockRepositoryFilesServiceInterfaceGetFileMetaDataCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetRawFile mocks base method.
-func (m *MockRepositoryFilesServiceInterface) GetRawFile(pid any, fileName string, opt *gitlab.GetRawFileOptions, options ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) GetRawFile(pid any, fileName string, opt *GetRawFileOptions, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, fileName, opt}
 	for _, a := range options {
@@ -273,7 +273,7 @@ func (m *MockRepositoryFilesServiceInterface) GetRawFile(pid any, fileName strin
 	}
 	ret := m.ctrl.Call(m, "GetRawFile", varargs...)
 	ret0, _ := ret[0].([]byte)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockRepositoryFilesServiceInterfaceGetRawFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceGetRawFileCall) Return(arg0 []byte, arg1 *gitlab.Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetRawFileCall {
+func (c *MockRepositoryFilesServiceInterfaceGetRawFileCall) Return(arg0 []byte, arg1 *Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetRawFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceGetRawFileCall) Do(f func(any, string, *gitlab.GetRawFileOptions, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileCall {
+func (c *MockRepositoryFilesServiceInterfaceGetRawFileCall) Do(f func(any, string, *GetRawFileOptions, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceGetRawFileCall) DoAndReturn(f func(any, string, *gitlab.GetRawFileOptions, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileCall {
+func (c *MockRepositoryFilesServiceInterfaceGetRawFileCall) DoAndReturn(f func(any, string, *GetRawFileOptions, ...RequestOptionFunc) ([]byte, *Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetRawFileMetaData mocks base method.
-func (m *MockRepositoryFilesServiceInterface) GetRawFileMetaData(pid any, fileName string, opt *gitlab.GetRawFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) GetRawFileMetaData(pid any, fileName string, opt *GetRawFileOptions, options ...RequestOptionFunc) (*File, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, fileName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetRawFileMetaData", varargs...)
-	ret0, _ := ret[0].(*gitlab.File)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*File)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,33 +337,33 @@ type MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall) Return(arg0 *gitlab.File, arg1 *gitlab.Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall {
+func (c *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall) Return(arg0 *File, arg1 *Response, arg2 error) *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall) Do(f func(any, string, *gitlab.GetRawFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall {
+func (c *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall) Do(f func(any, string, *GetRawFileOptions, ...RequestOptionFunc) (*File, *Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall) DoAndReturn(f func(any, string, *gitlab.GetRawFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.File, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall {
+func (c *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall) DoAndReturn(f func(any, string, *GetRawFileOptions, ...RequestOptionFunc) (*File, *Response, error)) *MockRepositoryFilesServiceInterfaceGetRawFileMetaDataCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateFile mocks base method.
-func (m *MockRepositoryFilesServiceInterface) UpdateFile(pid any, fileName string, opt *gitlab.UpdateFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.FileInfo, *gitlab.Response, error) {
+func (m *MockRepositoryFilesServiceInterface) UpdateFile(pid any, fileName string, opt *UpdateFileOptions, options ...RequestOptionFunc) (*FileInfo, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, fileName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.FileInfo)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*FileInfo)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -382,19 +382,19 @@ type MockRepositoryFilesServiceInterfaceUpdateFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositoryFilesServiceInterfaceUpdateFileCall) Return(arg0 *gitlab.FileInfo, arg1 *gitlab.Response, arg2 error) *MockRepositoryFilesServiceInterfaceUpdateFileCall {
+func (c *MockRepositoryFilesServiceInterfaceUpdateFileCall) Return(arg0 *FileInfo, arg1 *Response, arg2 error) *MockRepositoryFilesServiceInterfaceUpdateFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositoryFilesServiceInterfaceUpdateFileCall) Do(f func(any, string, *gitlab.UpdateFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.FileInfo, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceUpdateFileCall {
+func (c *MockRepositoryFilesServiceInterfaceUpdateFileCall) Do(f func(any, string, *UpdateFileOptions, ...RequestOptionFunc) (*FileInfo, *Response, error)) *MockRepositoryFilesServiceInterfaceUpdateFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositoryFilesServiceInterfaceUpdateFileCall) DoAndReturn(f func(any, string, *gitlab.UpdateFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.FileInfo, *gitlab.Response, error)) *MockRepositoryFilesServiceInterfaceUpdateFileCall {
+func (c *MockRepositoryFilesServiceInterfaceUpdateFileCall) DoAndReturn(f func(any, string, *UpdateFileOptions, ...RequestOptionFunc) (*FileInfo, *Response, error)) *MockRepositoryFilesServiceInterfaceUpdateFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

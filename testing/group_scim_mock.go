@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,14 +41,14 @@ func (m *MockGroupSCIMServiceInterface) EXPECT() *MockGroupSCIMServiceInterfaceM
 }
 
 // DeleteSCIMIdentity mocks base method.
-func (m *MockGroupSCIMServiceInterface) DeleteSCIMIdentity(gid any, uid string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupSCIMServiceInterface) DeleteSCIMIdentity(gid any, uid string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, uid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteSCIMIdentity", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -67,33 +67,33 @@ type MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall) Return(arg0 *Response, arg1 error) *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockGroupSCIMServiceInterfaceDeleteSCIMIdentityCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSCIMIdentitiesForGroup mocks base method.
-func (m *MockGroupSCIMServiceInterface) GetSCIMIdentitiesForGroup(gid any, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupSCIMIdentity, *gitlab.Response, error) {
+func (m *MockGroupSCIMServiceInterface) GetSCIMIdentitiesForGroup(gid any, options ...RequestOptionFunc) ([]*GroupSCIMIdentity, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSCIMIdentitiesForGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupSCIMIdentity)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupSCIMIdentity)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -112,33 +112,33 @@ type MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall) Return(arg0 []*gitlab.GroupSCIMIdentity, arg1 *gitlab.Response, arg2 error) *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall {
+func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall) Return(arg0 []*GroupSCIMIdentity, arg1 *Response, arg2 error) *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall) Do(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupSCIMIdentity, *gitlab.Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall {
+func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall) Do(f func(any, ...RequestOptionFunc) ([]*GroupSCIMIdentity, *Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupSCIMIdentity, *gitlab.Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall {
+func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall) DoAndReturn(f func(any, ...RequestOptionFunc) ([]*GroupSCIMIdentity, *Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentitiesForGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSCIMIdentity mocks base method.
-func (m *MockGroupSCIMServiceInterface) GetSCIMIdentity(gid any, uid string, options ...gitlab.RequestOptionFunc) (*gitlab.GroupSCIMIdentity, *gitlab.Response, error) {
+func (m *MockGroupSCIMServiceInterface) GetSCIMIdentity(gid any, uid string, options ...RequestOptionFunc) (*GroupSCIMIdentity, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, uid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSCIMIdentity", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupSCIMIdentity)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupSCIMIdentity)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,32 +157,32 @@ type MockGroupSCIMServiceInterfaceGetSCIMIdentityCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall) Return(arg0 *gitlab.GroupSCIMIdentity, arg1 *gitlab.Response, arg2 error) *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall) Return(arg0 *GroupSCIMIdentity, arg1 *Response, arg2 error) *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.GroupSCIMIdentity, *gitlab.Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall) Do(f func(any, string, ...RequestOptionFunc) (*GroupSCIMIdentity, *Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.GroupSCIMIdentity, *gitlab.Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*GroupSCIMIdentity, *Response, error)) *MockGroupSCIMServiceInterfaceGetSCIMIdentityCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateSCIMIdentity mocks base method.
-func (m *MockGroupSCIMServiceInterface) UpdateSCIMIdentity(gid any, uid string, opt *gitlab.UpdateSCIMIdentityOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupSCIMServiceInterface) UpdateSCIMIdentity(gid any, uid string, opt *UpdateSCIMIdentityOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, uid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSCIMIdentity", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -201,19 +201,19 @@ type MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall) Return(arg0 *Response, arg1 error) *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall) Do(f func(any, string, *gitlab.UpdateSCIMIdentityOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall) Do(f func(any, string, *UpdateSCIMIdentityOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall) DoAndReturn(f func(any, string, *gitlab.UpdateSCIMIdentityOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall {
+func (c *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall) DoAndReturn(f func(any, string, *UpdateSCIMIdentityOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupSCIMServiceInterfaceUpdateSCIMIdentityCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

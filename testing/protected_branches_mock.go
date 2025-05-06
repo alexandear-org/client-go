@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProtectedBranchesServiceInterface) EXPECT() *MockProtectedBranchesS
 }
 
 // GetProtectedBranch mocks base method.
-func (m *MockProtectedBranchesServiceInterface) GetProtectedBranch(pid any, branch string, options ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error) {
+func (m *MockProtectedBranchesServiceInterface) GetProtectedBranch(pid any, branch string, options ...RequestOptionFunc) (*ProtectedBranch, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, branch}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProtectedBranch", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProtectedBranch)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProtectedBranch)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockProtectedBranchesServiceInterfaceGetProtectedBranchCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall) Return(arg0 *gitlab.ProtectedBranch, arg1 *gitlab.Response, arg2 error) *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall {
+func (c *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall) Return(arg0 *ProtectedBranch, arg1 *Response, arg2 error) *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall {
+func (c *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall) Do(f func(any, string, ...RequestOptionFunc) (*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall {
+func (c *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceGetProtectedBranchCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProtectedBranches mocks base method.
-func (m *MockProtectedBranchesServiceInterface) ListProtectedBranches(pid any, opt *gitlab.ListProtectedBranchesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProtectedBranch, *gitlab.Response, error) {
+func (m *MockProtectedBranchesServiceInterface) ListProtectedBranches(pid any, opt *ListProtectedBranchesOptions, options ...RequestOptionFunc) ([]*ProtectedBranch, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProtectedBranches", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProtectedBranch)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProtectedBranch)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockProtectedBranchesServiceInterfaceListProtectedBranchesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall) Return(arg0 []*gitlab.ProtectedBranch, arg1 *gitlab.Response, arg2 error) *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall) Return(arg0 []*ProtectedBranch, arg1 *Response, arg2 error) *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall) Do(f func(any, *gitlab.ListProtectedBranchesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall) Do(f func(any, *ListProtectedBranchesOptions, ...RequestOptionFunc) ([]*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall) DoAndReturn(f func(any, *gitlab.ListProtectedBranchesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall) DoAndReturn(f func(any, *ListProtectedBranchesOptions, ...RequestOptionFunc) ([]*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceListProtectedBranchesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ProtectRepositoryBranches mocks base method.
-func (m *MockProtectedBranchesServiceInterface) ProtectRepositoryBranches(pid any, opt *gitlab.ProtectRepositoryBranchesOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error) {
+func (m *MockProtectedBranchesServiceInterface) ProtectRepositoryBranches(pid any, opt *ProtectRepositoryBranchesOptions, options ...RequestOptionFunc) (*ProtectedBranch, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ProtectRepositoryBranches", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProtectedBranch)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProtectedBranch)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,32 +158,32 @@ type MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall) Return(arg0 *gitlab.ProtectedBranch, arg1 *gitlab.Response, arg2 error) *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall) Return(arg0 *ProtectedBranch, arg1 *Response, arg2 error) *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall) Do(f func(any, *gitlab.ProtectRepositoryBranchesOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall) Do(f func(any, *ProtectRepositoryBranchesOptions, ...RequestOptionFunc) (*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall) DoAndReturn(f func(any, *gitlab.ProtectRepositoryBranchesOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall) DoAndReturn(f func(any, *ProtectRepositoryBranchesOptions, ...RequestOptionFunc) (*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceProtectRepositoryBranchesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RequireCodeOwnerApprovals mocks base method.
-func (m *MockProtectedBranchesServiceInterface) RequireCodeOwnerApprovals(pid any, branch string, opt *gitlab.RequireCodeOwnerApprovalsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProtectedBranchesServiceInterface) RequireCodeOwnerApprovals(pid any, branch string, opt *RequireCodeOwnerApprovalsOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, branch, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RequireCodeOwnerApprovals", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -202,32 +202,32 @@ type MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall) Return(arg0 *gitlab.Response, arg1 error) *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall {
+func (c *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall) Return(arg0 *Response, arg1 error) *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall) Do(f func(any, string, *gitlab.RequireCodeOwnerApprovalsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall {
+func (c *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall) Do(f func(any, string, *RequireCodeOwnerApprovalsOptions, ...RequestOptionFunc) (*Response, error)) *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall) DoAndReturn(f func(any, string, *gitlab.RequireCodeOwnerApprovalsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall {
+func (c *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall) DoAndReturn(f func(any, string, *RequireCodeOwnerApprovalsOptions, ...RequestOptionFunc) (*Response, error)) *MockProtectedBranchesServiceInterfaceRequireCodeOwnerApprovalsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UnprotectRepositoryBranches mocks base method.
-func (m *MockProtectedBranchesServiceInterface) UnprotectRepositoryBranches(pid any, branch string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProtectedBranchesServiceInterface) UnprotectRepositoryBranches(pid any, branch string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, branch}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UnprotectRepositoryBranches", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -246,33 +246,33 @@ type MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall) Return(arg0 *gitlab.Response, arg1 error) *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall) Return(arg0 *Response, arg1 error) *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall {
+func (c *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockProtectedBranchesServiceInterfaceUnprotectRepositoryBranchesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateProtectedBranch mocks base method.
-func (m *MockProtectedBranchesServiceInterface) UpdateProtectedBranch(pid any, branch string, opt *gitlab.UpdateProtectedBranchOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error) {
+func (m *MockProtectedBranchesServiceInterface) UpdateProtectedBranch(pid any, branch string, opt *UpdateProtectedBranchOptions, options ...RequestOptionFunc) (*ProtectedBranch, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, branch, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateProtectedBranch", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProtectedBranch)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProtectedBranch)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -291,19 +291,19 @@ type MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall) Return(arg0 *gitlab.ProtectedBranch, arg1 *gitlab.Response, arg2 error) *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall {
+func (c *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall) Return(arg0 *ProtectedBranch, arg1 *Response, arg2 error) *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall) Do(f func(any, string, *gitlab.UpdateProtectedBranchOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall {
+func (c *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall) Do(f func(any, string, *UpdateProtectedBranchOptions, ...RequestOptionFunc) (*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall) DoAndReturn(f func(any, string, *gitlab.UpdateProtectedBranchOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProtectedBranch, *gitlab.Response, error)) *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall {
+func (c *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall) DoAndReturn(f func(any, string, *UpdateProtectedBranchOptions, ...RequestOptionFunc) (*ProtectedBranch, *Response, error)) *MockProtectedBranchesServiceInterfaceUpdateProtectedBranchCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

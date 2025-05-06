@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockPipelineSchedulesServiceInterface) EXPECT() *MockPipelineSchedulesS
 }
 
 // CreatePipelineSchedule mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) CreatePipelineSchedule(pid any, opt *gitlab.CreatePipelineScheduleOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) CreatePipelineSchedule(pid any, opt *CreatePipelineScheduleOptions, options ...RequestOptionFunc) (*PipelineSchedule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreatePipelineSchedule", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineSchedule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineSchedule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall) Return(arg0 *gitlab.PipelineSchedule, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall) Return(arg0 *PipelineSchedule, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall) Do(f func(any, *gitlab.CreatePipelineScheduleOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall) Do(f func(any, *CreatePipelineScheduleOptions, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall) DoAndReturn(f func(any, *gitlab.CreatePipelineScheduleOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall) DoAndReturn(f func(any, *CreatePipelineScheduleOptions, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreatePipelineScheduleVariable mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) CreatePipelineScheduleVariable(pid any, schedule int, opt *gitlab.CreatePipelineScheduleVariableOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) CreatePipelineScheduleVariable(pid any, schedule int, opt *CreatePipelineScheduleVariableOptions, options ...RequestOptionFunc) (*PipelineVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreatePipelineScheduleVariable", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,32 +113,32 @@ type MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall str
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall) Return(arg0 *gitlab.PipelineVariable, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall) Return(arg0 *PipelineVariable, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall) Do(f func(any, int, *gitlab.CreatePipelineScheduleVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall) Do(f func(any, int, *CreatePipelineScheduleVariableOptions, ...RequestOptionFunc) (*PipelineVariable, *Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall) DoAndReturn(f func(any, int, *gitlab.CreatePipelineScheduleVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall) DoAndReturn(f func(any, int, *CreatePipelineScheduleVariableOptions, ...RequestOptionFunc) (*PipelineVariable, *Response, error)) *MockPipelineSchedulesServiceInterfaceCreatePipelineScheduleVariableCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeletePipelineSchedule mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) DeletePipelineSchedule(pid any, schedule int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) DeletePipelineSchedule(pid any, schedule int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeletePipelineSchedule", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -157,33 +157,33 @@ type MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall) Return(arg0 *gitlab.Response, arg1 error) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall) Return(arg0 *Response, arg1 error) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeletePipelineScheduleVariable mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) DeletePipelineScheduleVariable(pid any, schedule int, key string, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) DeletePipelineScheduleVariable(pid any, schedule int, key string, options ...RequestOptionFunc) (*PipelineVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeletePipelineScheduleVariable", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall str
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall) Return(arg0 *gitlab.PipelineVariable, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall) Return(arg0 *PipelineVariable, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall) Do(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall) Do(f func(any, int, string, ...RequestOptionFunc) (*PipelineVariable, *Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall) DoAndReturn(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall) DoAndReturn(f func(any, int, string, ...RequestOptionFunc) (*PipelineVariable, *Response, error)) *MockPipelineSchedulesServiceInterfaceDeletePipelineScheduleVariableCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditPipelineSchedule mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) EditPipelineSchedule(pid any, schedule int, opt *gitlab.EditPipelineScheduleOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) EditPipelineSchedule(pid any, schedule int, opt *EditPipelineScheduleOptions, options ...RequestOptionFunc) (*PipelineSchedule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditPipelineSchedule", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineSchedule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineSchedule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall) Return(arg0 *gitlab.PipelineSchedule, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall) Return(arg0 *PipelineSchedule, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall) Do(f func(any, int, *gitlab.EditPipelineScheduleOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall) Do(f func(any, int, *EditPipelineScheduleOptions, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall) DoAndReturn(f func(any, int, *gitlab.EditPipelineScheduleOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall) DoAndReturn(f func(any, int, *EditPipelineScheduleOptions, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditPipelineScheduleVariable mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) EditPipelineScheduleVariable(pid any, schedule int, key string, opt *gitlab.EditPipelineScheduleVariableOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) EditPipelineScheduleVariable(pid any, schedule int, key string, opt *EditPipelineScheduleVariableOptions, options ...RequestOptionFunc) (*PipelineVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule, key, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditPipelineScheduleVariable", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall struc
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall) Return(arg0 *gitlab.PipelineVariable, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall) Return(arg0 *PipelineVariable, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall) Do(f func(any, int, string, *gitlab.EditPipelineScheduleVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall) Do(f func(any, int, string, *EditPipelineScheduleVariableOptions, ...RequestOptionFunc) (*PipelineVariable, *Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall) DoAndReturn(f func(any, int, string, *gitlab.EditPipelineScheduleVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelineVariable, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall {
+func (c *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall) DoAndReturn(f func(any, int, string, *EditPipelineScheduleVariableOptions, ...RequestOptionFunc) (*PipelineVariable, *Response, error)) *MockPipelineSchedulesServiceInterfaceEditPipelineScheduleVariableCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetPipelineSchedule mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) GetPipelineSchedule(pid any, schedule int, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) GetPipelineSchedule(pid any, schedule int, options ...RequestOptionFunc) (*PipelineSchedule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetPipelineSchedule", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineSchedule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineSchedule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,33 +337,33 @@ type MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall) Return(arg0 *gitlab.PipelineSchedule, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall) Return(arg0 *PipelineSchedule, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall) Do(f func(any, int, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceGetPipelineScheduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListPipelineSchedules mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) ListPipelineSchedules(pid any, opt *gitlab.ListPipelineSchedulesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineSchedule, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) ListPipelineSchedules(pid any, opt *ListPipelineSchedulesOptions, options ...RequestOptionFunc) ([]*PipelineSchedule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListPipelineSchedules", varargs...)
-	ret0, _ := ret[0].([]*gitlab.PipelineSchedule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*PipelineSchedule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -382,33 +382,33 @@ type MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall) Return(arg0 []*gitlab.PipelineSchedule, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall {
+func (c *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall) Return(arg0 []*PipelineSchedule, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall) Do(f func(any, *gitlab.ListPipelineSchedulesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall {
+func (c *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall) Do(f func(any, *ListPipelineSchedulesOptions, ...RequestOptionFunc) ([]*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall) DoAndReturn(f func(any, *gitlab.ListPipelineSchedulesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall {
+func (c *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall) DoAndReturn(f func(any, *ListPipelineSchedulesOptions, ...RequestOptionFunc) ([]*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelineSchedulesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListPipelinesTriggeredBySchedule mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) ListPipelinesTriggeredBySchedule(pid any, schedule int, opt *gitlab.ListPipelinesTriggeredByScheduleOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Pipeline, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) ListPipelinesTriggeredBySchedule(pid any, schedule int, opt *ListPipelinesTriggeredByScheduleOptions, options ...RequestOptionFunc) ([]*Pipeline, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListPipelinesTriggeredBySchedule", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Pipeline)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Pipeline)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -427,32 +427,32 @@ type MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall s
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall) Return(arg0 []*gitlab.Pipeline, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall) Return(arg0 []*Pipeline, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall) Do(f func(any, int, *gitlab.ListPipelinesTriggeredByScheduleOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall) Do(f func(any, int, *ListPipelinesTriggeredByScheduleOptions, ...RequestOptionFunc) ([]*Pipeline, *Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall) DoAndReturn(f func(any, int, *gitlab.ListPipelinesTriggeredByScheduleOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Pipeline, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall) DoAndReturn(f func(any, int, *ListPipelinesTriggeredByScheduleOptions, ...RequestOptionFunc) ([]*Pipeline, *Response, error)) *MockPipelineSchedulesServiceInterfaceListPipelinesTriggeredByScheduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RunPipelineSchedule mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) RunPipelineSchedule(pid any, schedule int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) RunPipelineSchedule(pid any, schedule int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RunPipelineSchedule", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -471,33 +471,33 @@ type MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall) Return(arg0 *gitlab.Response, arg1 error) *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall) Return(arg0 *Response, arg1 error) *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockPipelineSchedulesServiceInterfaceRunPipelineScheduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // TakeOwnershipOfPipelineSchedule mocks base method.
-func (m *MockPipelineSchedulesServiceInterface) TakeOwnershipOfPipelineSchedule(pid any, schedule int, options ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error) {
+func (m *MockPipelineSchedulesServiceInterface) TakeOwnershipOfPipelineSchedule(pid any, schedule int, options ...RequestOptionFunc) (*PipelineSchedule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, schedule}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "TakeOwnershipOfPipelineSchedule", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelineSchedule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelineSchedule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -516,19 +516,19 @@ type MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall st
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall) Return(arg0 *gitlab.PipelineSchedule, arg1 *gitlab.Response, arg2 error) *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall) Return(arg0 *PipelineSchedule, arg1 *Response, arg2 error) *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall) Do(f func(any, int, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.PipelineSchedule, *gitlab.Response, error)) *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall {
+func (c *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*PipelineSchedule, *Response, error)) *MockPipelineSchedulesServiceInterfaceTakeOwnershipOfPipelineScheduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

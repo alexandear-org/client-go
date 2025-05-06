@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockDockerfileTemplatesServiceInterface) EXPECT() *MockDockerfileTempla
 }
 
 // GetTemplate mocks base method.
-func (m *MockDockerfileTemplatesServiceInterface) GetTemplate(key string, options ...gitlab.RequestOptionFunc) (*gitlab.DockerfileTemplate, *gitlab.Response, error) {
+func (m *MockDockerfileTemplatesServiceInterface) GetTemplate(key string, options ...RequestOptionFunc) (*DockerfileTemplate, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetTemplate", varargs...)
-	ret0, _ := ret[0].(*gitlab.DockerfileTemplate)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DockerfileTemplate)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockDockerfileTemplatesServiceInterfaceGetTemplateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDockerfileTemplatesServiceInterfaceGetTemplateCall) Return(arg0 *gitlab.DockerfileTemplate, arg1 *gitlab.Response, arg2 error) *MockDockerfileTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockDockerfileTemplatesServiceInterfaceGetTemplateCall) Return(arg0 *DockerfileTemplate, arg1 *Response, arg2 error) *MockDockerfileTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDockerfileTemplatesServiceInterfaceGetTemplateCall) Do(f func(string, ...gitlab.RequestOptionFunc) (*gitlab.DockerfileTemplate, *gitlab.Response, error)) *MockDockerfileTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockDockerfileTemplatesServiceInterfaceGetTemplateCall) Do(f func(string, ...RequestOptionFunc) (*DockerfileTemplate, *Response, error)) *MockDockerfileTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDockerfileTemplatesServiceInterfaceGetTemplateCall) DoAndReturn(f func(string, ...gitlab.RequestOptionFunc) (*gitlab.DockerfileTemplate, *gitlab.Response, error)) *MockDockerfileTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockDockerfileTemplatesServiceInterfaceGetTemplateCall) DoAndReturn(f func(string, ...RequestOptionFunc) (*DockerfileTemplate, *Response, error)) *MockDockerfileTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListTemplates mocks base method.
-func (m *MockDockerfileTemplatesServiceInterface) ListTemplates(opt *gitlab.ListDockerfileTemplatesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.DockerfileTemplateListItem, *gitlab.Response, error) {
+func (m *MockDockerfileTemplatesServiceInterface) ListTemplates(opt *ListDockerfileTemplatesOptions, options ...RequestOptionFunc) ([]*DockerfileTemplateListItem, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListTemplates", varargs...)
-	ret0, _ := ret[0].([]*gitlab.DockerfileTemplateListItem)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*DockerfileTemplateListItem)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockDockerfileTemplatesServiceInterfaceListTemplatesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDockerfileTemplatesServiceInterfaceListTemplatesCall) Return(arg0 []*gitlab.DockerfileTemplateListItem, arg1 *gitlab.Response, arg2 error) *MockDockerfileTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockDockerfileTemplatesServiceInterfaceListTemplatesCall) Return(arg0 []*DockerfileTemplateListItem, arg1 *Response, arg2 error) *MockDockerfileTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDockerfileTemplatesServiceInterfaceListTemplatesCall) Do(f func(*gitlab.ListDockerfileTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.DockerfileTemplateListItem, *gitlab.Response, error)) *MockDockerfileTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockDockerfileTemplatesServiceInterfaceListTemplatesCall) Do(f func(*ListDockerfileTemplatesOptions, ...RequestOptionFunc) ([]*DockerfileTemplateListItem, *Response, error)) *MockDockerfileTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDockerfileTemplatesServiceInterfaceListTemplatesCall) DoAndReturn(f func(*gitlab.ListDockerfileTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.DockerfileTemplateListItem, *gitlab.Response, error)) *MockDockerfileTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockDockerfileTemplatesServiceInterfaceListTemplatesCall) DoAndReturn(f func(*ListDockerfileTemplatesOptions, ...RequestOptionFunc) ([]*DockerfileTemplateListItem, *Response, error)) *MockDockerfileTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

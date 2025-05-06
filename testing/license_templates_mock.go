@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockLicenseTemplatesServiceInterface) EXPECT() *MockLicenseTemplatesSer
 }
 
 // GetLicenseTemplate mocks base method.
-func (m *MockLicenseTemplatesServiceInterface) GetLicenseTemplate(template string, opt *gitlab.GetLicenseTemplateOptions, options ...gitlab.RequestOptionFunc) (*gitlab.LicenseTemplate, *gitlab.Response, error) {
+func (m *MockLicenseTemplatesServiceInterface) GetLicenseTemplate(template string, opt *GetLicenseTemplateOptions, options ...RequestOptionFunc) (*LicenseTemplate, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{template, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetLicenseTemplate", varargs...)
-	ret0, _ := ret[0].(*gitlab.LicenseTemplate)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*LicenseTemplate)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall) Return(arg0 *gitlab.LicenseTemplate, arg1 *gitlab.Response, arg2 error) *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall {
+func (c *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall) Return(arg0 *LicenseTemplate, arg1 *Response, arg2 error) *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall) Do(f func(string, *gitlab.GetLicenseTemplateOptions, ...gitlab.RequestOptionFunc) (*gitlab.LicenseTemplate, *gitlab.Response, error)) *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall {
+func (c *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall) Do(f func(string, *GetLicenseTemplateOptions, ...RequestOptionFunc) (*LicenseTemplate, *Response, error)) *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall) DoAndReturn(f func(string, *gitlab.GetLicenseTemplateOptions, ...gitlab.RequestOptionFunc) (*gitlab.LicenseTemplate, *gitlab.Response, error)) *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall {
+func (c *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall) DoAndReturn(f func(string, *GetLicenseTemplateOptions, ...RequestOptionFunc) (*LicenseTemplate, *Response, error)) *MockLicenseTemplatesServiceInterfaceGetLicenseTemplateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListLicenseTemplates mocks base method.
-func (m *MockLicenseTemplatesServiceInterface) ListLicenseTemplates(opt *gitlab.ListLicenseTemplatesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.LicenseTemplate, *gitlab.Response, error) {
+func (m *MockLicenseTemplatesServiceInterface) ListLicenseTemplates(opt *ListLicenseTemplatesOptions, options ...RequestOptionFunc) ([]*LicenseTemplate, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListLicenseTemplates", varargs...)
-	ret0, _ := ret[0].([]*gitlab.LicenseTemplate)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*LicenseTemplate)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall) Return(arg0 []*gitlab.LicenseTemplate, arg1 *gitlab.Response, arg2 error) *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall {
+func (c *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall) Return(arg0 []*LicenseTemplate, arg1 *Response, arg2 error) *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall) Do(f func(*gitlab.ListLicenseTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.LicenseTemplate, *gitlab.Response, error)) *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall {
+func (c *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall) Do(f func(*ListLicenseTemplatesOptions, ...RequestOptionFunc) ([]*LicenseTemplate, *Response, error)) *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall) DoAndReturn(f func(*gitlab.ListLicenseTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.LicenseTemplate, *gitlab.Response, error)) *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall {
+func (c *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall) DoAndReturn(f func(*ListLicenseTemplatesOptions, ...RequestOptionFunc) ([]*LicenseTemplate, *Response, error)) *MockLicenseTemplatesServiceInterfaceListLicenseTemplatesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

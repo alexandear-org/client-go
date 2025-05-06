@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockApplicationStatisticsServiceInterface) EXPECT() *MockApplicationSta
 }
 
 // GetApplicationStatistics mocks base method.
-func (m *MockApplicationStatisticsServiceInterface) GetApplicationStatistics(options ...gitlab.RequestOptionFunc) (*gitlab.ApplicationStatistics, *gitlab.Response, error) {
+func (m *MockApplicationStatisticsServiceInterface) GetApplicationStatistics(options ...RequestOptionFunc) (*ApplicationStatistics, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetApplicationStatistics", varargs...)
-	ret0, _ := ret[0].(*gitlab.ApplicationStatistics)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ApplicationStatistics)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -67,19 +67,19 @@ type MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall struc
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall) Return(arg0 *gitlab.ApplicationStatistics, arg1 *gitlab.Response, arg2 error) *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall {
+func (c *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall) Return(arg0 *ApplicationStatistics, arg1 *Response, arg2 error) *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.ApplicationStatistics, *gitlab.Response, error)) *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall {
+func (c *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall) Do(f func(...RequestOptionFunc) (*ApplicationStatistics, *Response, error)) *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.ApplicationStatistics, *gitlab.Response, error)) *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall {
+func (c *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall) DoAndReturn(f func(...RequestOptionFunc) (*ApplicationStatistics, *Response, error)) *MockApplicationStatisticsServiceInterfaceGetApplicationStatisticsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockClusterAgentsServiceInterface) EXPECT() *MockClusterAgentsServiceIn
 }
 
 // CreateAgentToken mocks base method.
-func (m *MockClusterAgentsServiceInterface) CreateAgentToken(pid any, aid int, opt *gitlab.CreateAgentTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.AgentToken, *gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) CreateAgentToken(pid any, aid int, opt *CreateAgentTokenOptions, options ...RequestOptionFunc) (*AgentToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, aid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateAgentToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.AgentToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AgentToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockClusterAgentsServiceInterfaceCreateAgentTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceCreateAgentTokenCall) Return(arg0 *gitlab.AgentToken, arg1 *gitlab.Response, arg2 error) *MockClusterAgentsServiceInterfaceCreateAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceCreateAgentTokenCall) Return(arg0 *AgentToken, arg1 *Response, arg2 error) *MockClusterAgentsServiceInterfaceCreateAgentTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceCreateAgentTokenCall) Do(f func(any, int, *gitlab.CreateAgentTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.AgentToken, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceCreateAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceCreateAgentTokenCall) Do(f func(any, int, *CreateAgentTokenOptions, ...RequestOptionFunc) (*AgentToken, *Response, error)) *MockClusterAgentsServiceInterfaceCreateAgentTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceCreateAgentTokenCall) DoAndReturn(f func(any, int, *gitlab.CreateAgentTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.AgentToken, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceCreateAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceCreateAgentTokenCall) DoAndReturn(f func(any, int, *CreateAgentTokenOptions, ...RequestOptionFunc) (*AgentToken, *Response, error)) *MockClusterAgentsServiceInterfaceCreateAgentTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteAgent mocks base method.
-func (m *MockClusterAgentsServiceInterface) DeleteAgent(pid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) DeleteAgent(pid any, id int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteAgent", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockClusterAgentsServiceInterfaceDeleteAgentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceDeleteAgentCall) Return(arg0 *gitlab.Response, arg1 error) *MockClusterAgentsServiceInterfaceDeleteAgentCall {
+func (c *MockClusterAgentsServiceInterfaceDeleteAgentCall) Return(arg0 *Response, arg1 error) *MockClusterAgentsServiceInterfaceDeleteAgentCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceDeleteAgentCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockClusterAgentsServiceInterfaceDeleteAgentCall {
+func (c *MockClusterAgentsServiceInterfaceDeleteAgentCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockClusterAgentsServiceInterfaceDeleteAgentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceDeleteAgentCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockClusterAgentsServiceInterfaceDeleteAgentCall {
+func (c *MockClusterAgentsServiceInterfaceDeleteAgentCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockClusterAgentsServiceInterfaceDeleteAgentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetAgent mocks base method.
-func (m *MockClusterAgentsServiceInterface) GetAgent(pid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Agent, *gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) GetAgent(pid any, id int, options ...RequestOptionFunc) (*Agent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetAgent", varargs...)
-	ret0, _ := ret[0].(*gitlab.Agent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Agent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockClusterAgentsServiceInterfaceGetAgentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceGetAgentCall) Return(arg0 *gitlab.Agent, arg1 *gitlab.Response, arg2 error) *MockClusterAgentsServiceInterfaceGetAgentCall {
+func (c *MockClusterAgentsServiceInterfaceGetAgentCall) Return(arg0 *Agent, arg1 *Response, arg2 error) *MockClusterAgentsServiceInterfaceGetAgentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceGetAgentCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Agent, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceGetAgentCall {
+func (c *MockClusterAgentsServiceInterfaceGetAgentCall) Do(f func(any, int, ...RequestOptionFunc) (*Agent, *Response, error)) *MockClusterAgentsServiceInterfaceGetAgentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceGetAgentCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Agent, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceGetAgentCall {
+func (c *MockClusterAgentsServiceInterfaceGetAgentCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Agent, *Response, error)) *MockClusterAgentsServiceInterfaceGetAgentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetAgentToken mocks base method.
-func (m *MockClusterAgentsServiceInterface) GetAgentToken(pid any, aid, id int, options ...gitlab.RequestOptionFunc) (*gitlab.AgentToken, *gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) GetAgentToken(pid any, aid, id int, options ...RequestOptionFunc) (*AgentToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, aid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetAgentToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.AgentToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AgentToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockClusterAgentsServiceInterfaceGetAgentTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceGetAgentTokenCall) Return(arg0 *gitlab.AgentToken, arg1 *gitlab.Response, arg2 error) *MockClusterAgentsServiceInterfaceGetAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceGetAgentTokenCall) Return(arg0 *AgentToken, arg1 *Response, arg2 error) *MockClusterAgentsServiceInterfaceGetAgentTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceGetAgentTokenCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.AgentToken, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceGetAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceGetAgentTokenCall) Do(f func(any, int, int, ...RequestOptionFunc) (*AgentToken, *Response, error)) *MockClusterAgentsServiceInterfaceGetAgentTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceGetAgentTokenCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.AgentToken, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceGetAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceGetAgentTokenCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*AgentToken, *Response, error)) *MockClusterAgentsServiceInterfaceGetAgentTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListAgentTokens mocks base method.
-func (m *MockClusterAgentsServiceInterface) ListAgentTokens(pid any, aid int, opt *gitlab.ListAgentTokensOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.AgentToken, *gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) ListAgentTokens(pid any, aid int, opt *ListAgentTokensOptions, options ...RequestOptionFunc) ([]*AgentToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, aid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAgentTokens", varargs...)
-	ret0, _ := ret[0].([]*gitlab.AgentToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*AgentToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockClusterAgentsServiceInterfaceListAgentTokensCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceListAgentTokensCall) Return(arg0 []*gitlab.AgentToken, arg1 *gitlab.Response, arg2 error) *MockClusterAgentsServiceInterfaceListAgentTokensCall {
+func (c *MockClusterAgentsServiceInterfaceListAgentTokensCall) Return(arg0 []*AgentToken, arg1 *Response, arg2 error) *MockClusterAgentsServiceInterfaceListAgentTokensCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceListAgentTokensCall) Do(f func(any, int, *gitlab.ListAgentTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AgentToken, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceListAgentTokensCall {
+func (c *MockClusterAgentsServiceInterfaceListAgentTokensCall) Do(f func(any, int, *ListAgentTokensOptions, ...RequestOptionFunc) ([]*AgentToken, *Response, error)) *MockClusterAgentsServiceInterfaceListAgentTokensCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceListAgentTokensCall) DoAndReturn(f func(any, int, *gitlab.ListAgentTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AgentToken, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceListAgentTokensCall {
+func (c *MockClusterAgentsServiceInterfaceListAgentTokensCall) DoAndReturn(f func(any, int, *ListAgentTokensOptions, ...RequestOptionFunc) ([]*AgentToken, *Response, error)) *MockClusterAgentsServiceInterfaceListAgentTokensCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListAgents mocks base method.
-func (m *MockClusterAgentsServiceInterface) ListAgents(pid any, opt *gitlab.ListAgentsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Agent, *gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) ListAgents(pid any, opt *ListAgentsOptions, options ...RequestOptionFunc) ([]*Agent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAgents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Agent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Agent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockClusterAgentsServiceInterfaceListAgentsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceListAgentsCall) Return(arg0 []*gitlab.Agent, arg1 *gitlab.Response, arg2 error) *MockClusterAgentsServiceInterfaceListAgentsCall {
+func (c *MockClusterAgentsServiceInterfaceListAgentsCall) Return(arg0 []*Agent, arg1 *Response, arg2 error) *MockClusterAgentsServiceInterfaceListAgentsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceListAgentsCall) Do(f func(any, *gitlab.ListAgentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Agent, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceListAgentsCall {
+func (c *MockClusterAgentsServiceInterfaceListAgentsCall) Do(f func(any, *ListAgentsOptions, ...RequestOptionFunc) ([]*Agent, *Response, error)) *MockClusterAgentsServiceInterfaceListAgentsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceListAgentsCall) DoAndReturn(f func(any, *gitlab.ListAgentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Agent, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceListAgentsCall {
+func (c *MockClusterAgentsServiceInterfaceListAgentsCall) DoAndReturn(f func(any, *ListAgentsOptions, ...RequestOptionFunc) ([]*Agent, *Response, error)) *MockClusterAgentsServiceInterfaceListAgentsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RegisterAgent mocks base method.
-func (m *MockClusterAgentsServiceInterface) RegisterAgent(pid any, opt *gitlab.RegisterAgentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Agent, *gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) RegisterAgent(pid any, opt *RegisterAgentOptions, options ...RequestOptionFunc) (*Agent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RegisterAgent", varargs...)
-	ret0, _ := ret[0].(*gitlab.Agent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Agent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,32 +337,32 @@ type MockClusterAgentsServiceInterfaceRegisterAgentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceRegisterAgentCall) Return(arg0 *gitlab.Agent, arg1 *gitlab.Response, arg2 error) *MockClusterAgentsServiceInterfaceRegisterAgentCall {
+func (c *MockClusterAgentsServiceInterfaceRegisterAgentCall) Return(arg0 *Agent, arg1 *Response, arg2 error) *MockClusterAgentsServiceInterfaceRegisterAgentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceRegisterAgentCall) Do(f func(any, *gitlab.RegisterAgentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Agent, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceRegisterAgentCall {
+func (c *MockClusterAgentsServiceInterfaceRegisterAgentCall) Do(f func(any, *RegisterAgentOptions, ...RequestOptionFunc) (*Agent, *Response, error)) *MockClusterAgentsServiceInterfaceRegisterAgentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceRegisterAgentCall) DoAndReturn(f func(any, *gitlab.RegisterAgentOptions, ...gitlab.RequestOptionFunc) (*gitlab.Agent, *gitlab.Response, error)) *MockClusterAgentsServiceInterfaceRegisterAgentCall {
+func (c *MockClusterAgentsServiceInterfaceRegisterAgentCall) DoAndReturn(f func(any, *RegisterAgentOptions, ...RequestOptionFunc) (*Agent, *Response, error)) *MockClusterAgentsServiceInterfaceRegisterAgentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RevokeAgentToken mocks base method.
-func (m *MockClusterAgentsServiceInterface) RevokeAgentToken(pid any, aid, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockClusterAgentsServiceInterface) RevokeAgentToken(pid any, aid, id int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, aid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RevokeAgentToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -381,19 +381,19 @@ type MockClusterAgentsServiceInterfaceRevokeAgentTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall) Return(arg0 *gitlab.Response, arg1 error) *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall) Return(arg0 *Response, arg1 error) *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall) Do(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall {
+func (c *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockClusterAgentsServiceInterfaceRevokeAgentTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

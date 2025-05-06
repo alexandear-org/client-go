@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockImportServiceInterface) EXPECT() *MockImportServiceInterfaceMockRec
 }
 
 // CancelGitHubProjectImport mocks base method.
-func (m *MockImportServiceInterface) CancelGitHubProjectImport(opt *gitlab.CancelGitHubProjectImportOptions, options ...gitlab.RequestOptionFunc) (*gitlab.CancelledGitHubImport, *gitlab.Response, error) {
+func (m *MockImportServiceInterface) CancelGitHubProjectImport(opt *CancelGitHubProjectImportOptions, options ...RequestOptionFunc) (*CancelledGitHubImport, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CancelGitHubProjectImport", varargs...)
-	ret0, _ := ret[0].(*gitlab.CancelledGitHubImport)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CancelledGitHubImport)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockImportServiceInterfaceCancelGitHubProjectImportCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockImportServiceInterfaceCancelGitHubProjectImportCall) Return(arg0 *gitlab.CancelledGitHubImport, arg1 *gitlab.Response, arg2 error) *MockImportServiceInterfaceCancelGitHubProjectImportCall {
+func (c *MockImportServiceInterfaceCancelGitHubProjectImportCall) Return(arg0 *CancelledGitHubImport, arg1 *Response, arg2 error) *MockImportServiceInterfaceCancelGitHubProjectImportCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockImportServiceInterfaceCancelGitHubProjectImportCall) Do(f func(*gitlab.CancelGitHubProjectImportOptions, ...gitlab.RequestOptionFunc) (*gitlab.CancelledGitHubImport, *gitlab.Response, error)) *MockImportServiceInterfaceCancelGitHubProjectImportCall {
+func (c *MockImportServiceInterfaceCancelGitHubProjectImportCall) Do(f func(*CancelGitHubProjectImportOptions, ...RequestOptionFunc) (*CancelledGitHubImport, *Response, error)) *MockImportServiceInterfaceCancelGitHubProjectImportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockImportServiceInterfaceCancelGitHubProjectImportCall) DoAndReturn(f func(*gitlab.CancelGitHubProjectImportOptions, ...gitlab.RequestOptionFunc) (*gitlab.CancelledGitHubImport, *gitlab.Response, error)) *MockImportServiceInterfaceCancelGitHubProjectImportCall {
+func (c *MockImportServiceInterfaceCancelGitHubProjectImportCall) DoAndReturn(f func(*CancelGitHubProjectImportOptions, ...RequestOptionFunc) (*CancelledGitHubImport, *Response, error)) *MockImportServiceInterfaceCancelGitHubProjectImportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ImportGitHubGistsIntoGitLabSnippets mocks base method.
-func (m *MockImportServiceInterface) ImportGitHubGistsIntoGitLabSnippets(opt *gitlab.ImportGitHubGistsIntoGitLabSnippetsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockImportServiceInterface) ImportGitHubGistsIntoGitLabSnippets(opt *ImportGitHubGistsIntoGitLabSnippetsOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ImportGitHubGistsIntoGitLabSnippets", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall) Return(arg0 *gitlab.Response, arg1 error) *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall {
+func (c *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall) Return(arg0 *Response, arg1 error) *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall) Do(f func(*gitlab.ImportGitHubGistsIntoGitLabSnippetsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall {
+func (c *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall) Do(f func(*ImportGitHubGistsIntoGitLabSnippetsOptions, ...RequestOptionFunc) (*Response, error)) *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall) DoAndReturn(f func(*gitlab.ImportGitHubGistsIntoGitLabSnippetsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall {
+func (c *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall) DoAndReturn(f func(*ImportGitHubGistsIntoGitLabSnippetsOptions, ...RequestOptionFunc) (*Response, error)) *MockImportServiceInterfaceImportGitHubGistsIntoGitLabSnippetsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ImportRepositoryFromBitbucketCloud mocks base method.
-func (m *MockImportServiceInterface) ImportRepositoryFromBitbucketCloud(opt *gitlab.ImportRepositoryFromBitbucketCloudOptions, options ...gitlab.RequestOptionFunc) (*gitlab.BitbucketCloudImport, *gitlab.Response, error) {
+func (m *MockImportServiceInterface) ImportRepositoryFromBitbucketCloud(opt *ImportRepositoryFromBitbucketCloudOptions, options ...RequestOptionFunc) (*BitbucketCloudImport, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ImportRepositoryFromBitbucketCloud", varargs...)
-	ret0, _ := ret[0].(*gitlab.BitbucketCloudImport)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BitbucketCloudImport)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall) Return(arg0 *gitlab.BitbucketCloudImport, arg1 *gitlab.Response, arg2 error) *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall) Return(arg0 *BitbucketCloudImport, arg1 *Response, arg2 error) *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall) Do(f func(*gitlab.ImportRepositoryFromBitbucketCloudOptions, ...gitlab.RequestOptionFunc) (*gitlab.BitbucketCloudImport, *gitlab.Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall) Do(f func(*ImportRepositoryFromBitbucketCloudOptions, ...RequestOptionFunc) (*BitbucketCloudImport, *Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall) DoAndReturn(f func(*gitlab.ImportRepositoryFromBitbucketCloudOptions, ...gitlab.RequestOptionFunc) (*gitlab.BitbucketCloudImport, *gitlab.Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall) DoAndReturn(f func(*ImportRepositoryFromBitbucketCloudOptions, ...RequestOptionFunc) (*BitbucketCloudImport, *Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketCloudCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ImportRepositoryFromBitbucketServer mocks base method.
-func (m *MockImportServiceInterface) ImportRepositoryFromBitbucketServer(opt *gitlab.ImportRepositoryFromBitbucketServerOptions, options ...gitlab.RequestOptionFunc) (*gitlab.BitbucketServerImport, *gitlab.Response, error) {
+func (m *MockImportServiceInterface) ImportRepositoryFromBitbucketServer(opt *ImportRepositoryFromBitbucketServerOptions, options ...RequestOptionFunc) (*BitbucketServerImport, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ImportRepositoryFromBitbucketServer", varargs...)
-	ret0, _ := ret[0].(*gitlab.BitbucketServerImport)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BitbucketServerImport)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall) Return(arg0 *gitlab.BitbucketServerImport, arg1 *gitlab.Response, arg2 error) *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall) Return(arg0 *BitbucketServerImport, arg1 *Response, arg2 error) *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall) Do(f func(*gitlab.ImportRepositoryFromBitbucketServerOptions, ...gitlab.RequestOptionFunc) (*gitlab.BitbucketServerImport, *gitlab.Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall) Do(f func(*ImportRepositoryFromBitbucketServerOptions, ...RequestOptionFunc) (*BitbucketServerImport, *Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall) DoAndReturn(f func(*gitlab.ImportRepositoryFromBitbucketServerOptions, ...gitlab.RequestOptionFunc) (*gitlab.BitbucketServerImport, *gitlab.Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall) DoAndReturn(f func(*ImportRepositoryFromBitbucketServerOptions, ...RequestOptionFunc) (*BitbucketServerImport, *Response, error)) *MockImportServiceInterfaceImportRepositoryFromBitbucketServerCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ImportRepositoryFromGitHub mocks base method.
-func (m *MockImportServiceInterface) ImportRepositoryFromGitHub(opt *gitlab.ImportRepositoryFromGitHubOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GitHubImport, *gitlab.Response, error) {
+func (m *MockImportServiceInterface) ImportRepositoryFromGitHub(opt *ImportRepositoryFromGitHubOptions, options ...RequestOptionFunc) (*GitHubImport, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ImportRepositoryFromGitHub", varargs...)
-	ret0, _ := ret[0].(*gitlab.GitHubImport)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GitHubImport)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockImportServiceInterfaceImportRepositoryFromGitHubCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockImportServiceInterfaceImportRepositoryFromGitHubCall) Return(arg0 *gitlab.GitHubImport, arg1 *gitlab.Response, arg2 error) *MockImportServiceInterfaceImportRepositoryFromGitHubCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromGitHubCall) Return(arg0 *GitHubImport, arg1 *Response, arg2 error) *MockImportServiceInterfaceImportRepositoryFromGitHubCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockImportServiceInterfaceImportRepositoryFromGitHubCall) Do(f func(*gitlab.ImportRepositoryFromGitHubOptions, ...gitlab.RequestOptionFunc) (*gitlab.GitHubImport, *gitlab.Response, error)) *MockImportServiceInterfaceImportRepositoryFromGitHubCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromGitHubCall) Do(f func(*ImportRepositoryFromGitHubOptions, ...RequestOptionFunc) (*GitHubImport, *Response, error)) *MockImportServiceInterfaceImportRepositoryFromGitHubCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockImportServiceInterfaceImportRepositoryFromGitHubCall) DoAndReturn(f func(*gitlab.ImportRepositoryFromGitHubOptions, ...gitlab.RequestOptionFunc) (*gitlab.GitHubImport, *gitlab.Response, error)) *MockImportServiceInterfaceImportRepositoryFromGitHubCall {
+func (c *MockImportServiceInterfaceImportRepositoryFromGitHubCall) DoAndReturn(f func(*ImportRepositoryFromGitHubOptions, ...RequestOptionFunc) (*GitHubImport, *Response, error)) *MockImportServiceInterfaceImportRepositoryFromGitHubCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

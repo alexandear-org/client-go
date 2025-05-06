@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockPagesDomainsServiceInterface) EXPECT() *MockPagesDomainsServiceInte
 }
 
 // CreatePagesDomain mocks base method.
-func (m *MockPagesDomainsServiceInterface) CreatePagesDomain(pid any, opt *gitlab.CreatePagesDomainOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error) {
+func (m *MockPagesDomainsServiceInterface) CreatePagesDomain(pid any, opt *CreatePagesDomainOptions, options ...RequestOptionFunc) (*PagesDomain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreatePagesDomain", varargs...)
-	ret0, _ := ret[0].(*gitlab.PagesDomain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PagesDomain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockPagesDomainsServiceInterfaceCreatePagesDomainCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPagesDomainsServiceInterfaceCreatePagesDomainCall) Return(arg0 *gitlab.PagesDomain, arg1 *gitlab.Response, arg2 error) *MockPagesDomainsServiceInterfaceCreatePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceCreatePagesDomainCall) Return(arg0 *PagesDomain, arg1 *Response, arg2 error) *MockPagesDomainsServiceInterfaceCreatePagesDomainCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPagesDomainsServiceInterfaceCreatePagesDomainCall) Do(f func(any, *gitlab.CreatePagesDomainOptions, ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceCreatePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceCreatePagesDomainCall) Do(f func(any, *CreatePagesDomainOptions, ...RequestOptionFunc) (*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceCreatePagesDomainCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPagesDomainsServiceInterfaceCreatePagesDomainCall) DoAndReturn(f func(any, *gitlab.CreatePagesDomainOptions, ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceCreatePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceCreatePagesDomainCall) DoAndReturn(f func(any, *CreatePagesDomainOptions, ...RequestOptionFunc) (*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceCreatePagesDomainCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeletePagesDomain mocks base method.
-func (m *MockPagesDomainsServiceInterface) DeletePagesDomain(pid any, domain string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockPagesDomainsServiceInterface) DeletePagesDomain(pid any, domain string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, domain}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeletePagesDomain", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockPagesDomainsServiceInterfaceDeletePagesDomainCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPagesDomainsServiceInterfaceDeletePagesDomainCall) Return(arg0 *gitlab.Response, arg1 error) *MockPagesDomainsServiceInterfaceDeletePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceDeletePagesDomainCall) Return(arg0 *Response, arg1 error) *MockPagesDomainsServiceInterfaceDeletePagesDomainCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPagesDomainsServiceInterfaceDeletePagesDomainCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPagesDomainsServiceInterfaceDeletePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceDeletePagesDomainCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockPagesDomainsServiceInterfaceDeletePagesDomainCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPagesDomainsServiceInterfaceDeletePagesDomainCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockPagesDomainsServiceInterfaceDeletePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceDeletePagesDomainCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockPagesDomainsServiceInterfaceDeletePagesDomainCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetPagesDomain mocks base method.
-func (m *MockPagesDomainsServiceInterface) GetPagesDomain(pid any, domain string, options ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error) {
+func (m *MockPagesDomainsServiceInterface) GetPagesDomain(pid any, domain string, options ...RequestOptionFunc) (*PagesDomain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, domain}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetPagesDomain", varargs...)
-	ret0, _ := ret[0].(*gitlab.PagesDomain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PagesDomain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockPagesDomainsServiceInterfaceGetPagesDomainCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPagesDomainsServiceInterfaceGetPagesDomainCall) Return(arg0 *gitlab.PagesDomain, arg1 *gitlab.Response, arg2 error) *MockPagesDomainsServiceInterfaceGetPagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceGetPagesDomainCall) Return(arg0 *PagesDomain, arg1 *Response, arg2 error) *MockPagesDomainsServiceInterfaceGetPagesDomainCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPagesDomainsServiceInterfaceGetPagesDomainCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceGetPagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceGetPagesDomainCall) Do(f func(any, string, ...RequestOptionFunc) (*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceGetPagesDomainCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPagesDomainsServiceInterfaceGetPagesDomainCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceGetPagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceGetPagesDomainCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceGetPagesDomainCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListAllPagesDomains mocks base method.
-func (m *MockPagesDomainsServiceInterface) ListAllPagesDomains(options ...gitlab.RequestOptionFunc) ([]*gitlab.PagesDomain, *gitlab.Response, error) {
+func (m *MockPagesDomainsServiceInterface) ListAllPagesDomains(options ...RequestOptionFunc) ([]*PagesDomain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAllPagesDomains", varargs...)
-	ret0, _ := ret[0].([]*gitlab.PagesDomain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*PagesDomain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -201,33 +201,33 @@ type MockPagesDomainsServiceInterfaceListAllPagesDomainsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall) Return(arg0 []*gitlab.PagesDomain, arg1 *gitlab.Response, arg2 error) *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall {
+func (c *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall) Return(arg0 []*PagesDomain, arg1 *Response, arg2 error) *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall) Do(f func(...gitlab.RequestOptionFunc) ([]*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall {
+func (c *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall) Do(f func(...RequestOptionFunc) ([]*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) ([]*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall {
+func (c *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall) DoAndReturn(f func(...RequestOptionFunc) ([]*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceListAllPagesDomainsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListPagesDomains mocks base method.
-func (m *MockPagesDomainsServiceInterface) ListPagesDomains(pid any, opt *gitlab.ListPagesDomainsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.PagesDomain, *gitlab.Response, error) {
+func (m *MockPagesDomainsServiceInterface) ListPagesDomains(pid any, opt *ListPagesDomainsOptions, options ...RequestOptionFunc) ([]*PagesDomain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListPagesDomains", varargs...)
-	ret0, _ := ret[0].([]*gitlab.PagesDomain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*PagesDomain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -246,33 +246,33 @@ type MockPagesDomainsServiceInterfaceListPagesDomainsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPagesDomainsServiceInterfaceListPagesDomainsCall) Return(arg0 []*gitlab.PagesDomain, arg1 *gitlab.Response, arg2 error) *MockPagesDomainsServiceInterfaceListPagesDomainsCall {
+func (c *MockPagesDomainsServiceInterfaceListPagesDomainsCall) Return(arg0 []*PagesDomain, arg1 *Response, arg2 error) *MockPagesDomainsServiceInterfaceListPagesDomainsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPagesDomainsServiceInterfaceListPagesDomainsCall) Do(f func(any, *gitlab.ListPagesDomainsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceListPagesDomainsCall {
+func (c *MockPagesDomainsServiceInterfaceListPagesDomainsCall) Do(f func(any, *ListPagesDomainsOptions, ...RequestOptionFunc) ([]*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceListPagesDomainsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPagesDomainsServiceInterfaceListPagesDomainsCall) DoAndReturn(f func(any, *gitlab.ListPagesDomainsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceListPagesDomainsCall {
+func (c *MockPagesDomainsServiceInterfaceListPagesDomainsCall) DoAndReturn(f func(any, *ListPagesDomainsOptions, ...RequestOptionFunc) ([]*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceListPagesDomainsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdatePagesDomain mocks base method.
-func (m *MockPagesDomainsServiceInterface) UpdatePagesDomain(pid any, domain string, opt *gitlab.UpdatePagesDomainOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error) {
+func (m *MockPagesDomainsServiceInterface) UpdatePagesDomain(pid any, domain string, opt *UpdatePagesDomainOptions, options ...RequestOptionFunc) (*PagesDomain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, domain, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdatePagesDomain", varargs...)
-	ret0, _ := ret[0].(*gitlab.PagesDomain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PagesDomain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -291,19 +291,19 @@ type MockPagesDomainsServiceInterfaceUpdatePagesDomainCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall) Return(arg0 *gitlab.PagesDomain, arg1 *gitlab.Response, arg2 error) *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall) Return(arg0 *PagesDomain, arg1 *Response, arg2 error) *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall) Do(f func(any, string, *gitlab.UpdatePagesDomainOptions, ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall) Do(f func(any, string, *UpdatePagesDomainOptions, ...RequestOptionFunc) (*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall) DoAndReturn(f func(any, string, *gitlab.UpdatePagesDomainOptions, ...gitlab.RequestOptionFunc) (*gitlab.PagesDomain, *gitlab.Response, error)) *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall {
+func (c *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall) DoAndReturn(f func(any, string, *UpdatePagesDomainOptions, ...RequestOptionFunc) (*PagesDomain, *Response, error)) *MockPagesDomainsServiceInterfaceUpdatePagesDomainCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

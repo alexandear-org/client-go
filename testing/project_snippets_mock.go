@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectSnippetsServiceInterface) EXPECT() *MockProjectSnippetsServi
 }
 
 // CreateSnippet mocks base method.
-func (m *MockProjectSnippetsServiceInterface) CreateSnippet(pid any, opt *gitlab.CreateProjectSnippetOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error) {
+func (m *MockProjectSnippetsServiceInterface) CreateSnippet(pid any, opt *CreateProjectSnippetOptions, options ...RequestOptionFunc) (*Snippet, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateSnippet", varargs...)
-	ret0, _ := ret[0].(*gitlab.Snippet)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Snippet)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockProjectSnippetsServiceInterfaceCreateSnippetCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSnippetsServiceInterfaceCreateSnippetCall) Return(arg0 *gitlab.Snippet, arg1 *gitlab.Response, arg2 error) *MockProjectSnippetsServiceInterfaceCreateSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceCreateSnippetCall) Return(arg0 *Snippet, arg1 *Response, arg2 error) *MockProjectSnippetsServiceInterfaceCreateSnippetCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSnippetsServiceInterfaceCreateSnippetCall) Do(f func(any, *gitlab.CreateProjectSnippetOptions, ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceCreateSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceCreateSnippetCall) Do(f func(any, *CreateProjectSnippetOptions, ...RequestOptionFunc) (*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceCreateSnippetCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSnippetsServiceInterfaceCreateSnippetCall) DoAndReturn(f func(any, *gitlab.CreateProjectSnippetOptions, ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceCreateSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceCreateSnippetCall) DoAndReturn(f func(any, *CreateProjectSnippetOptions, ...RequestOptionFunc) (*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceCreateSnippetCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteSnippet mocks base method.
-func (m *MockProjectSnippetsServiceInterface) DeleteSnippet(pid any, snippet int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProjectSnippetsServiceInterface) DeleteSnippet(pid any, snippet int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteSnippet", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockProjectSnippetsServiceInterfaceDeleteSnippetCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSnippetsServiceInterfaceDeleteSnippetCall) Return(arg0 *gitlab.Response, arg1 error) *MockProjectSnippetsServiceInterfaceDeleteSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceDeleteSnippetCall) Return(arg0 *Response, arg1 error) *MockProjectSnippetsServiceInterfaceDeleteSnippetCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSnippetsServiceInterfaceDeleteSnippetCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceDeleteSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceDeleteSnippetCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockProjectSnippetsServiceInterfaceDeleteSnippetCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSnippetsServiceInterfaceDeleteSnippetCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceDeleteSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceDeleteSnippetCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockProjectSnippetsServiceInterfaceDeleteSnippetCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSnippet mocks base method.
-func (m *MockProjectSnippetsServiceInterface) GetSnippet(pid any, snippet int, options ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error) {
+func (m *MockProjectSnippetsServiceInterface) GetSnippet(pid any, snippet int, options ...RequestOptionFunc) (*Snippet, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSnippet", varargs...)
-	ret0, _ := ret[0].(*gitlab.Snippet)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Snippet)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockProjectSnippetsServiceInterfaceGetSnippetCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSnippetsServiceInterfaceGetSnippetCall) Return(arg0 *gitlab.Snippet, arg1 *gitlab.Response, arg2 error) *MockProjectSnippetsServiceInterfaceGetSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceGetSnippetCall) Return(arg0 *Snippet, arg1 *Response, arg2 error) *MockProjectSnippetsServiceInterfaceGetSnippetCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSnippetsServiceInterfaceGetSnippetCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceGetSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceGetSnippetCall) Do(f func(any, int, ...RequestOptionFunc) (*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceGetSnippetCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSnippetsServiceInterfaceGetSnippetCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceGetSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceGetSnippetCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceGetSnippetCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListSnippets mocks base method.
-func (m *MockProjectSnippetsServiceInterface) ListSnippets(pid any, opt *gitlab.ListProjectSnippetsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error) {
+func (m *MockProjectSnippetsServiceInterface) ListSnippets(pid any, opt *ListProjectSnippetsOptions, options ...RequestOptionFunc) ([]*Snippet, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListSnippets", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Snippet)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Snippet)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,25 +202,25 @@ type MockProjectSnippetsServiceInterfaceListSnippetsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSnippetsServiceInterfaceListSnippetsCall) Return(arg0 []*gitlab.Snippet, arg1 *gitlab.Response, arg2 error) *MockProjectSnippetsServiceInterfaceListSnippetsCall {
+func (c *MockProjectSnippetsServiceInterfaceListSnippetsCall) Return(arg0 []*Snippet, arg1 *Response, arg2 error) *MockProjectSnippetsServiceInterfaceListSnippetsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSnippetsServiceInterfaceListSnippetsCall) Do(f func(any, *gitlab.ListProjectSnippetsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceListSnippetsCall {
+func (c *MockProjectSnippetsServiceInterfaceListSnippetsCall) Do(f func(any, *ListProjectSnippetsOptions, ...RequestOptionFunc) ([]*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceListSnippetsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSnippetsServiceInterfaceListSnippetsCall) DoAndReturn(f func(any, *gitlab.ListProjectSnippetsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceListSnippetsCall {
+func (c *MockProjectSnippetsServiceInterfaceListSnippetsCall) DoAndReturn(f func(any, *ListProjectSnippetsOptions, ...RequestOptionFunc) ([]*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceListSnippetsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SnippetContent mocks base method.
-func (m *MockProjectSnippetsServiceInterface) SnippetContent(pid any, snippet int, options ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error) {
+func (m *MockProjectSnippetsServiceInterface) SnippetContent(pid any, snippet int, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet}
 	for _, a := range options {
@@ -228,7 +228,7 @@ func (m *MockProjectSnippetsServiceInterface) SnippetContent(pid any, snippet in
 	}
 	ret := m.ctrl.Call(m, "SnippetContent", varargs...)
 	ret0, _ := ret[0].([]byte)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockProjectSnippetsServiceInterfaceSnippetContentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSnippetsServiceInterfaceSnippetContentCall) Return(arg0 []byte, arg1 *gitlab.Response, arg2 error) *MockProjectSnippetsServiceInterfaceSnippetContentCall {
+func (c *MockProjectSnippetsServiceInterfaceSnippetContentCall) Return(arg0 []byte, arg1 *Response, arg2 error) *MockProjectSnippetsServiceInterfaceSnippetContentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSnippetsServiceInterfaceSnippetContentCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceSnippetContentCall {
+func (c *MockProjectSnippetsServiceInterfaceSnippetContentCall) Do(f func(any, int, ...RequestOptionFunc) ([]byte, *Response, error)) *MockProjectSnippetsServiceInterfaceSnippetContentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSnippetsServiceInterfaceSnippetContentCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceSnippetContentCall {
+func (c *MockProjectSnippetsServiceInterfaceSnippetContentCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) ([]byte, *Response, error)) *MockProjectSnippetsServiceInterfaceSnippetContentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateSnippet mocks base method.
-func (m *MockProjectSnippetsServiceInterface) UpdateSnippet(pid any, snippet int, opt *gitlab.UpdateProjectSnippetOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error) {
+func (m *MockProjectSnippetsServiceInterface) UpdateSnippet(pid any, snippet int, opt *UpdateProjectSnippetOptions, options ...RequestOptionFunc) (*Snippet, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSnippet", varargs...)
-	ret0, _ := ret[0].(*gitlab.Snippet)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Snippet)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockProjectSnippetsServiceInterfaceUpdateSnippetCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSnippetsServiceInterfaceUpdateSnippetCall) Return(arg0 *gitlab.Snippet, arg1 *gitlab.Response, arg2 error) *MockProjectSnippetsServiceInterfaceUpdateSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceUpdateSnippetCall) Return(arg0 *Snippet, arg1 *Response, arg2 error) *MockProjectSnippetsServiceInterfaceUpdateSnippetCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSnippetsServiceInterfaceUpdateSnippetCall) Do(f func(any, int, *gitlab.UpdateProjectSnippetOptions, ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceUpdateSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceUpdateSnippetCall) Do(f func(any, int, *UpdateProjectSnippetOptions, ...RequestOptionFunc) (*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceUpdateSnippetCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSnippetsServiceInterfaceUpdateSnippetCall) DoAndReturn(f func(any, int, *gitlab.UpdateProjectSnippetOptions, ...gitlab.RequestOptionFunc) (*gitlab.Snippet, *gitlab.Response, error)) *MockProjectSnippetsServiceInterfaceUpdateSnippetCall {
+func (c *MockProjectSnippetsServiceInterfaceUpdateSnippetCall) DoAndReturn(f func(any, int, *UpdateProjectSnippetOptions, ...RequestOptionFunc) (*Snippet, *Response, error)) *MockProjectSnippetsServiceInterfaceUpdateSnippetCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

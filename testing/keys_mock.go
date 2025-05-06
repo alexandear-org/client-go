@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockKeysServiceInterface) EXPECT() *MockKeysServiceInterfaceMockRecorde
 }
 
 // GetKeyByFingerprint mocks base method.
-func (m *MockKeysServiceInterface) GetKeyByFingerprint(opt *gitlab.GetKeyByFingerprintOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Key, *gitlab.Response, error) {
+func (m *MockKeysServiceInterface) GetKeyByFingerprint(opt *GetKeyByFingerprintOptions, options ...RequestOptionFunc) (*Key, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetKeyByFingerprint", varargs...)
-	ret0, _ := ret[0].(*gitlab.Key)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Key)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockKeysServiceInterfaceGetKeyByFingerprintCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockKeysServiceInterfaceGetKeyByFingerprintCall) Return(arg0 *gitlab.Key, arg1 *gitlab.Response, arg2 error) *MockKeysServiceInterfaceGetKeyByFingerprintCall {
+func (c *MockKeysServiceInterfaceGetKeyByFingerprintCall) Return(arg0 *Key, arg1 *Response, arg2 error) *MockKeysServiceInterfaceGetKeyByFingerprintCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockKeysServiceInterfaceGetKeyByFingerprintCall) Do(f func(*gitlab.GetKeyByFingerprintOptions, ...gitlab.RequestOptionFunc) (*gitlab.Key, *gitlab.Response, error)) *MockKeysServiceInterfaceGetKeyByFingerprintCall {
+func (c *MockKeysServiceInterfaceGetKeyByFingerprintCall) Do(f func(*GetKeyByFingerprintOptions, ...RequestOptionFunc) (*Key, *Response, error)) *MockKeysServiceInterfaceGetKeyByFingerprintCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockKeysServiceInterfaceGetKeyByFingerprintCall) DoAndReturn(f func(*gitlab.GetKeyByFingerprintOptions, ...gitlab.RequestOptionFunc) (*gitlab.Key, *gitlab.Response, error)) *MockKeysServiceInterfaceGetKeyByFingerprintCall {
+func (c *MockKeysServiceInterfaceGetKeyByFingerprintCall) DoAndReturn(f func(*GetKeyByFingerprintOptions, ...RequestOptionFunc) (*Key, *Response, error)) *MockKeysServiceInterfaceGetKeyByFingerprintCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetKeyWithUser mocks base method.
-func (m *MockKeysServiceInterface) GetKeyWithUser(key int, options ...gitlab.RequestOptionFunc) (*gitlab.Key, *gitlab.Response, error) {
+func (m *MockKeysServiceInterface) GetKeyWithUser(key int, options ...RequestOptionFunc) (*Key, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetKeyWithUser", varargs...)
-	ret0, _ := ret[0].(*gitlab.Key)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Key)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockKeysServiceInterfaceGetKeyWithUserCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockKeysServiceInterfaceGetKeyWithUserCall) Return(arg0 *gitlab.Key, arg1 *gitlab.Response, arg2 error) *MockKeysServiceInterfaceGetKeyWithUserCall {
+func (c *MockKeysServiceInterfaceGetKeyWithUserCall) Return(arg0 *Key, arg1 *Response, arg2 error) *MockKeysServiceInterfaceGetKeyWithUserCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockKeysServiceInterfaceGetKeyWithUserCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Key, *gitlab.Response, error)) *MockKeysServiceInterfaceGetKeyWithUserCall {
+func (c *MockKeysServiceInterfaceGetKeyWithUserCall) Do(f func(int, ...RequestOptionFunc) (*Key, *Response, error)) *MockKeysServiceInterfaceGetKeyWithUserCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockKeysServiceInterfaceGetKeyWithUserCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Key, *gitlab.Response, error)) *MockKeysServiceInterfaceGetKeyWithUserCall {
+func (c *MockKeysServiceInterfaceGetKeyWithUserCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Key, *Response, error)) *MockKeysServiceInterfaceGetKeyWithUserCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

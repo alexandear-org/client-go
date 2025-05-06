@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupClustersServiceInterface) EXPECT() *MockGroupClustersServiceIn
 }
 
 // AddCluster mocks base method.
-func (m *MockGroupClustersServiceInterface) AddCluster(pid any, opt *gitlab.AddGroupClusterOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error) {
+func (m *MockGroupClustersServiceInterface) AddCluster(pid any, opt *AddGroupClusterOptions, options ...RequestOptionFunc) (*GroupCluster, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddCluster", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupCluster)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupCluster)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockGroupClustersServiceInterfaceAddClusterCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupClustersServiceInterfaceAddClusterCall) Return(arg0 *gitlab.GroupCluster, arg1 *gitlab.Response, arg2 error) *MockGroupClustersServiceInterfaceAddClusterCall {
+func (c *MockGroupClustersServiceInterfaceAddClusterCall) Return(arg0 *GroupCluster, arg1 *Response, arg2 error) *MockGroupClustersServiceInterfaceAddClusterCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupClustersServiceInterfaceAddClusterCall) Do(f func(any, *gitlab.AddGroupClusterOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceAddClusterCall {
+func (c *MockGroupClustersServiceInterfaceAddClusterCall) Do(f func(any, *AddGroupClusterOptions, ...RequestOptionFunc) (*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceAddClusterCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupClustersServiceInterfaceAddClusterCall) DoAndReturn(f func(any, *gitlab.AddGroupClusterOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceAddClusterCall {
+func (c *MockGroupClustersServiceInterfaceAddClusterCall) DoAndReturn(f func(any, *AddGroupClusterOptions, ...RequestOptionFunc) (*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceAddClusterCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteCluster mocks base method.
-func (m *MockGroupClustersServiceInterface) DeleteCluster(pid any, cluster int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupClustersServiceInterface) DeleteCluster(pid any, cluster int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, cluster}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteCluster", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockGroupClustersServiceInterfaceDeleteClusterCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupClustersServiceInterfaceDeleteClusterCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupClustersServiceInterfaceDeleteClusterCall {
+func (c *MockGroupClustersServiceInterfaceDeleteClusterCall) Return(arg0 *Response, arg1 error) *MockGroupClustersServiceInterfaceDeleteClusterCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupClustersServiceInterfaceDeleteClusterCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupClustersServiceInterfaceDeleteClusterCall {
+func (c *MockGroupClustersServiceInterfaceDeleteClusterCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupClustersServiceInterfaceDeleteClusterCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupClustersServiceInterfaceDeleteClusterCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupClustersServiceInterfaceDeleteClusterCall {
+func (c *MockGroupClustersServiceInterfaceDeleteClusterCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupClustersServiceInterfaceDeleteClusterCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditCluster mocks base method.
-func (m *MockGroupClustersServiceInterface) EditCluster(pid any, cluster int, opt *gitlab.EditGroupClusterOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error) {
+func (m *MockGroupClustersServiceInterface) EditCluster(pid any, cluster int, opt *EditGroupClusterOptions, options ...RequestOptionFunc) (*GroupCluster, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, cluster, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditCluster", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupCluster)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupCluster)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockGroupClustersServiceInterfaceEditClusterCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupClustersServiceInterfaceEditClusterCall) Return(arg0 *gitlab.GroupCluster, arg1 *gitlab.Response, arg2 error) *MockGroupClustersServiceInterfaceEditClusterCall {
+func (c *MockGroupClustersServiceInterfaceEditClusterCall) Return(arg0 *GroupCluster, arg1 *Response, arg2 error) *MockGroupClustersServiceInterfaceEditClusterCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupClustersServiceInterfaceEditClusterCall) Do(f func(any, int, *gitlab.EditGroupClusterOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceEditClusterCall {
+func (c *MockGroupClustersServiceInterfaceEditClusterCall) Do(f func(any, int, *EditGroupClusterOptions, ...RequestOptionFunc) (*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceEditClusterCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupClustersServiceInterfaceEditClusterCall) DoAndReturn(f func(any, int, *gitlab.EditGroupClusterOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceEditClusterCall {
+func (c *MockGroupClustersServiceInterfaceEditClusterCall) DoAndReturn(f func(any, int, *EditGroupClusterOptions, ...RequestOptionFunc) (*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceEditClusterCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCluster mocks base method.
-func (m *MockGroupClustersServiceInterface) GetCluster(pid any, cluster int, options ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error) {
+func (m *MockGroupClustersServiceInterface) GetCluster(pid any, cluster int, options ...RequestOptionFunc) (*GroupCluster, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, cluster}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCluster", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupCluster)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupCluster)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockGroupClustersServiceInterfaceGetClusterCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupClustersServiceInterfaceGetClusterCall) Return(arg0 *gitlab.GroupCluster, arg1 *gitlab.Response, arg2 error) *MockGroupClustersServiceInterfaceGetClusterCall {
+func (c *MockGroupClustersServiceInterfaceGetClusterCall) Return(arg0 *GroupCluster, arg1 *Response, arg2 error) *MockGroupClustersServiceInterfaceGetClusterCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupClustersServiceInterfaceGetClusterCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceGetClusterCall {
+func (c *MockGroupClustersServiceInterfaceGetClusterCall) Do(f func(any, int, ...RequestOptionFunc) (*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceGetClusterCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupClustersServiceInterfaceGetClusterCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceGetClusterCall {
+func (c *MockGroupClustersServiceInterfaceGetClusterCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceGetClusterCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListClusters mocks base method.
-func (m *MockGroupClustersServiceInterface) ListClusters(pid any, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupCluster, *gitlab.Response, error) {
+func (m *MockGroupClustersServiceInterface) ListClusters(pid any, options ...RequestOptionFunc) ([]*GroupCluster, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListClusters", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupCluster)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupCluster)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockGroupClustersServiceInterfaceListClustersCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupClustersServiceInterfaceListClustersCall) Return(arg0 []*gitlab.GroupCluster, arg1 *gitlab.Response, arg2 error) *MockGroupClustersServiceInterfaceListClustersCall {
+func (c *MockGroupClustersServiceInterfaceListClustersCall) Return(arg0 []*GroupCluster, arg1 *Response, arg2 error) *MockGroupClustersServiceInterfaceListClustersCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupClustersServiceInterfaceListClustersCall) Do(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceListClustersCall {
+func (c *MockGroupClustersServiceInterfaceListClustersCall) Do(f func(any, ...RequestOptionFunc) ([]*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceListClustersCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupClustersServiceInterfaceListClustersCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupCluster, *gitlab.Response, error)) *MockGroupClustersServiceInterfaceListClustersCall {
+func (c *MockGroupClustersServiceInterfaceListClustersCall) DoAndReturn(f func(any, ...RequestOptionFunc) ([]*GroupCluster, *Response, error)) *MockGroupClustersServiceInterfaceListClustersCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

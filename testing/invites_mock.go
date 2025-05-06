@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockInvitesServiceInterface) EXPECT() *MockInvitesServiceInterfaceMockR
 }
 
 // GroupInvites mocks base method.
-func (m *MockInvitesServiceInterface) GroupInvites(gid any, opt *gitlab.InvitesOptions, options ...gitlab.RequestOptionFunc) (*gitlab.InvitesResult, *gitlab.Response, error) {
+func (m *MockInvitesServiceInterface) GroupInvites(gid any, opt *InvitesOptions, options ...RequestOptionFunc) (*InvitesResult, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GroupInvites", varargs...)
-	ret0, _ := ret[0].(*gitlab.InvitesResult)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*InvitesResult)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockInvitesServiceInterfaceGroupInvitesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockInvitesServiceInterfaceGroupInvitesCall) Return(arg0 *gitlab.InvitesResult, arg1 *gitlab.Response, arg2 error) *MockInvitesServiceInterfaceGroupInvitesCall {
+func (c *MockInvitesServiceInterfaceGroupInvitesCall) Return(arg0 *InvitesResult, arg1 *Response, arg2 error) *MockInvitesServiceInterfaceGroupInvitesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockInvitesServiceInterfaceGroupInvitesCall) Do(f func(any, *gitlab.InvitesOptions, ...gitlab.RequestOptionFunc) (*gitlab.InvitesResult, *gitlab.Response, error)) *MockInvitesServiceInterfaceGroupInvitesCall {
+func (c *MockInvitesServiceInterfaceGroupInvitesCall) Do(f func(any, *InvitesOptions, ...RequestOptionFunc) (*InvitesResult, *Response, error)) *MockInvitesServiceInterfaceGroupInvitesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockInvitesServiceInterfaceGroupInvitesCall) DoAndReturn(f func(any, *gitlab.InvitesOptions, ...gitlab.RequestOptionFunc) (*gitlab.InvitesResult, *gitlab.Response, error)) *MockInvitesServiceInterfaceGroupInvitesCall {
+func (c *MockInvitesServiceInterfaceGroupInvitesCall) DoAndReturn(f func(any, *InvitesOptions, ...RequestOptionFunc) (*InvitesResult, *Response, error)) *MockInvitesServiceInterfaceGroupInvitesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListPendingGroupInvitations mocks base method.
-func (m *MockInvitesServiceInterface) ListPendingGroupInvitations(gid any, opt *gitlab.ListPendingInvitationsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.PendingInvite, *gitlab.Response, error) {
+func (m *MockInvitesServiceInterface) ListPendingGroupInvitations(gid any, opt *ListPendingInvitationsOptions, options ...RequestOptionFunc) ([]*PendingInvite, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListPendingGroupInvitations", varargs...)
-	ret0, _ := ret[0].([]*gitlab.PendingInvite)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*PendingInvite)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockInvitesServiceInterfaceListPendingGroupInvitationsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockInvitesServiceInterfaceListPendingGroupInvitationsCall) Return(arg0 []*gitlab.PendingInvite, arg1 *gitlab.Response, arg2 error) *MockInvitesServiceInterfaceListPendingGroupInvitationsCall {
+func (c *MockInvitesServiceInterfaceListPendingGroupInvitationsCall) Return(arg0 []*PendingInvite, arg1 *Response, arg2 error) *MockInvitesServiceInterfaceListPendingGroupInvitationsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockInvitesServiceInterfaceListPendingGroupInvitationsCall) Do(f func(any, *gitlab.ListPendingInvitationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PendingInvite, *gitlab.Response, error)) *MockInvitesServiceInterfaceListPendingGroupInvitationsCall {
+func (c *MockInvitesServiceInterfaceListPendingGroupInvitationsCall) Do(f func(any, *ListPendingInvitationsOptions, ...RequestOptionFunc) ([]*PendingInvite, *Response, error)) *MockInvitesServiceInterfaceListPendingGroupInvitationsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockInvitesServiceInterfaceListPendingGroupInvitationsCall) DoAndReturn(f func(any, *gitlab.ListPendingInvitationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PendingInvite, *gitlab.Response, error)) *MockInvitesServiceInterfaceListPendingGroupInvitationsCall {
+func (c *MockInvitesServiceInterfaceListPendingGroupInvitationsCall) DoAndReturn(f func(any, *ListPendingInvitationsOptions, ...RequestOptionFunc) ([]*PendingInvite, *Response, error)) *MockInvitesServiceInterfaceListPendingGroupInvitationsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListPendingProjectInvitations mocks base method.
-func (m *MockInvitesServiceInterface) ListPendingProjectInvitations(pid any, opt *gitlab.ListPendingInvitationsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.PendingInvite, *gitlab.Response, error) {
+func (m *MockInvitesServiceInterface) ListPendingProjectInvitations(pid any, opt *ListPendingInvitationsOptions, options ...RequestOptionFunc) ([]*PendingInvite, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListPendingProjectInvitations", varargs...)
-	ret0, _ := ret[0].([]*gitlab.PendingInvite)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*PendingInvite)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockInvitesServiceInterfaceListPendingProjectInvitationsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockInvitesServiceInterfaceListPendingProjectInvitationsCall) Return(arg0 []*gitlab.PendingInvite, arg1 *gitlab.Response, arg2 error) *MockInvitesServiceInterfaceListPendingProjectInvitationsCall {
+func (c *MockInvitesServiceInterfaceListPendingProjectInvitationsCall) Return(arg0 []*PendingInvite, arg1 *Response, arg2 error) *MockInvitesServiceInterfaceListPendingProjectInvitationsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockInvitesServiceInterfaceListPendingProjectInvitationsCall) Do(f func(any, *gitlab.ListPendingInvitationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PendingInvite, *gitlab.Response, error)) *MockInvitesServiceInterfaceListPendingProjectInvitationsCall {
+func (c *MockInvitesServiceInterfaceListPendingProjectInvitationsCall) Do(f func(any, *ListPendingInvitationsOptions, ...RequestOptionFunc) ([]*PendingInvite, *Response, error)) *MockInvitesServiceInterfaceListPendingProjectInvitationsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockInvitesServiceInterfaceListPendingProjectInvitationsCall) DoAndReturn(f func(any, *gitlab.ListPendingInvitationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.PendingInvite, *gitlab.Response, error)) *MockInvitesServiceInterfaceListPendingProjectInvitationsCall {
+func (c *MockInvitesServiceInterfaceListPendingProjectInvitationsCall) DoAndReturn(f func(any, *ListPendingInvitationsOptions, ...RequestOptionFunc) ([]*PendingInvite, *Response, error)) *MockInvitesServiceInterfaceListPendingProjectInvitationsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ProjectInvites mocks base method.
-func (m *MockInvitesServiceInterface) ProjectInvites(pid any, opt *gitlab.InvitesOptions, options ...gitlab.RequestOptionFunc) (*gitlab.InvitesResult, *gitlab.Response, error) {
+func (m *MockInvitesServiceInterface) ProjectInvites(pid any, opt *InvitesOptions, options ...RequestOptionFunc) (*InvitesResult, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ProjectInvites", varargs...)
-	ret0, _ := ret[0].(*gitlab.InvitesResult)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*InvitesResult)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockInvitesServiceInterfaceProjectInvitesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockInvitesServiceInterfaceProjectInvitesCall) Return(arg0 *gitlab.InvitesResult, arg1 *gitlab.Response, arg2 error) *MockInvitesServiceInterfaceProjectInvitesCall {
+func (c *MockInvitesServiceInterfaceProjectInvitesCall) Return(arg0 *InvitesResult, arg1 *Response, arg2 error) *MockInvitesServiceInterfaceProjectInvitesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockInvitesServiceInterfaceProjectInvitesCall) Do(f func(any, *gitlab.InvitesOptions, ...gitlab.RequestOptionFunc) (*gitlab.InvitesResult, *gitlab.Response, error)) *MockInvitesServiceInterfaceProjectInvitesCall {
+func (c *MockInvitesServiceInterfaceProjectInvitesCall) Do(f func(any, *InvitesOptions, ...RequestOptionFunc) (*InvitesResult, *Response, error)) *MockInvitesServiceInterfaceProjectInvitesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockInvitesServiceInterfaceProjectInvitesCall) DoAndReturn(f func(any, *gitlab.InvitesOptions, ...gitlab.RequestOptionFunc) (*gitlab.InvitesResult, *gitlab.Response, error)) *MockInvitesServiceInterfaceProjectInvitesCall {
+func (c *MockInvitesServiceInterfaceProjectInvitesCall) DoAndReturn(f func(any, *InvitesOptions, ...RequestOptionFunc) (*InvitesResult, *Response, error)) *MockInvitesServiceInterfaceProjectInvitesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

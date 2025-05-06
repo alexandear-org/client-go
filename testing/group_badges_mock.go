@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupBadgesServiceInterface) EXPECT() *MockGroupBadgesServiceInterf
 }
 
 // AddGroupBadge mocks base method.
-func (m *MockGroupBadgesServiceInterface) AddGroupBadge(gid any, opt *gitlab.AddGroupBadgeOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error) {
+func (m *MockGroupBadgesServiceInterface) AddGroupBadge(gid any, opt *AddGroupBadgeOptions, options ...RequestOptionFunc) (*GroupBadge, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddGroupBadge", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupBadge)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupBadge)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockGroupBadgesServiceInterfaceAddGroupBadgeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupBadgesServiceInterfaceAddGroupBadgeCall) Return(arg0 *gitlab.GroupBadge, arg1 *gitlab.Response, arg2 error) *MockGroupBadgesServiceInterfaceAddGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceAddGroupBadgeCall) Return(arg0 *GroupBadge, arg1 *Response, arg2 error) *MockGroupBadgesServiceInterfaceAddGroupBadgeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupBadgesServiceInterfaceAddGroupBadgeCall) Do(f func(any, *gitlab.AddGroupBadgeOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceAddGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceAddGroupBadgeCall) Do(f func(any, *AddGroupBadgeOptions, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceAddGroupBadgeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupBadgesServiceInterfaceAddGroupBadgeCall) DoAndReturn(f func(any, *gitlab.AddGroupBadgeOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceAddGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceAddGroupBadgeCall) DoAndReturn(f func(any, *AddGroupBadgeOptions, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceAddGroupBadgeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGroupBadge mocks base method.
-func (m *MockGroupBadgesServiceInterface) DeleteGroupBadge(gid any, badge int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupBadgesServiceInterface) DeleteGroupBadge(gid any, badge int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, badge}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGroupBadge", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall) Return(arg0 *Response, arg1 error) *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupBadgesServiceInterfaceDeleteGroupBadgeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditGroupBadge mocks base method.
-func (m *MockGroupBadgesServiceInterface) EditGroupBadge(gid any, badge int, opt *gitlab.EditGroupBadgeOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error) {
+func (m *MockGroupBadgesServiceInterface) EditGroupBadge(gid any, badge int, opt *EditGroupBadgeOptions, options ...RequestOptionFunc) (*GroupBadge, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, badge, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditGroupBadge", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupBadge)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupBadge)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockGroupBadgesServiceInterfaceEditGroupBadgeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupBadgesServiceInterfaceEditGroupBadgeCall) Return(arg0 *gitlab.GroupBadge, arg1 *gitlab.Response, arg2 error) *MockGroupBadgesServiceInterfaceEditGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceEditGroupBadgeCall) Return(arg0 *GroupBadge, arg1 *Response, arg2 error) *MockGroupBadgesServiceInterfaceEditGroupBadgeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupBadgesServiceInterfaceEditGroupBadgeCall) Do(f func(any, int, *gitlab.EditGroupBadgeOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceEditGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceEditGroupBadgeCall) Do(f func(any, int, *EditGroupBadgeOptions, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceEditGroupBadgeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupBadgesServiceInterfaceEditGroupBadgeCall) DoAndReturn(f func(any, int, *gitlab.EditGroupBadgeOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceEditGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceEditGroupBadgeCall) DoAndReturn(f func(any, int, *EditGroupBadgeOptions, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceEditGroupBadgeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupBadge mocks base method.
-func (m *MockGroupBadgesServiceInterface) GetGroupBadge(gid any, badge int, options ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error) {
+func (m *MockGroupBadgesServiceInterface) GetGroupBadge(gid any, badge int, options ...RequestOptionFunc) (*GroupBadge, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, badge}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupBadge", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupBadge)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupBadge)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockGroupBadgesServiceInterfaceGetGroupBadgeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupBadgesServiceInterfaceGetGroupBadgeCall) Return(arg0 *gitlab.GroupBadge, arg1 *gitlab.Response, arg2 error) *MockGroupBadgesServiceInterfaceGetGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceGetGroupBadgeCall) Return(arg0 *GroupBadge, arg1 *Response, arg2 error) *MockGroupBadgesServiceInterfaceGetGroupBadgeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupBadgesServiceInterfaceGetGroupBadgeCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceGetGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceGetGroupBadgeCall) Do(f func(any, int, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceGetGroupBadgeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupBadgesServiceInterfaceGetGroupBadgeCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceGetGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfaceGetGroupBadgeCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceGetGroupBadgeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupBadges mocks base method.
-func (m *MockGroupBadgesServiceInterface) ListGroupBadges(gid any, opt *gitlab.ListGroupBadgesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupBadge, *gitlab.Response, error) {
+func (m *MockGroupBadgesServiceInterface) ListGroupBadges(gid any, opt *ListGroupBadgesOptions, options ...RequestOptionFunc) ([]*GroupBadge, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupBadges", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupBadge)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupBadge)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockGroupBadgesServiceInterfaceListGroupBadgesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupBadgesServiceInterfaceListGroupBadgesCall) Return(arg0 []*gitlab.GroupBadge, arg1 *gitlab.Response, arg2 error) *MockGroupBadgesServiceInterfaceListGroupBadgesCall {
+func (c *MockGroupBadgesServiceInterfaceListGroupBadgesCall) Return(arg0 []*GroupBadge, arg1 *Response, arg2 error) *MockGroupBadgesServiceInterfaceListGroupBadgesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupBadgesServiceInterfaceListGroupBadgesCall) Do(f func(any, *gitlab.ListGroupBadgesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceListGroupBadgesCall {
+func (c *MockGroupBadgesServiceInterfaceListGroupBadgesCall) Do(f func(any, *ListGroupBadgesOptions, ...RequestOptionFunc) ([]*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceListGroupBadgesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupBadgesServiceInterfaceListGroupBadgesCall) DoAndReturn(f func(any, *gitlab.ListGroupBadgesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfaceListGroupBadgesCall {
+func (c *MockGroupBadgesServiceInterfaceListGroupBadgesCall) DoAndReturn(f func(any, *ListGroupBadgesOptions, ...RequestOptionFunc) ([]*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfaceListGroupBadgesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // PreviewGroupBadge mocks base method.
-func (m *MockGroupBadgesServiceInterface) PreviewGroupBadge(gid any, opt *gitlab.GroupBadgePreviewOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error) {
+func (m *MockGroupBadgesServiceInterface) PreviewGroupBadge(gid any, opt *GroupBadgePreviewOptions, options ...RequestOptionFunc) (*GroupBadge, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "PreviewGroupBadge", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupBadge)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupBadge)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockGroupBadgesServiceInterfacePreviewGroupBadgeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall) Return(arg0 *gitlab.GroupBadge, arg1 *gitlab.Response, arg2 error) *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall) Return(arg0 *GroupBadge, arg1 *Response, arg2 error) *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall) Do(f func(any, *gitlab.GroupBadgePreviewOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall) Do(f func(any, *GroupBadgePreviewOptions, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall) DoAndReturn(f func(any, *gitlab.GroupBadgePreviewOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupBadge, *gitlab.Response, error)) *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall {
+func (c *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall) DoAndReturn(f func(any, *GroupBadgePreviewOptions, ...RequestOptionFunc) (*GroupBadge, *Response, error)) *MockGroupBadgesServiceInterfacePreviewGroupBadgeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

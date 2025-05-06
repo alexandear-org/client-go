@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockErrorTrackingServiceInterface) EXPECT() *MockErrorTrackingServiceIn
 }
 
 // CreateClientKey mocks base method.
-func (m *MockErrorTrackingServiceInterface) CreateClientKey(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingClientKey, *gitlab.Response, error) {
+func (m *MockErrorTrackingServiceInterface) CreateClientKey(pid any, options ...RequestOptionFunc) (*ErrorTrackingClientKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateClientKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.ErrorTrackingClientKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ErrorTrackingClientKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockErrorTrackingServiceInterfaceCreateClientKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockErrorTrackingServiceInterfaceCreateClientKeyCall) Return(arg0 *gitlab.ErrorTrackingClientKey, arg1 *gitlab.Response, arg2 error) *MockErrorTrackingServiceInterfaceCreateClientKeyCall {
+func (c *MockErrorTrackingServiceInterfaceCreateClientKeyCall) Return(arg0 *ErrorTrackingClientKey, arg1 *Response, arg2 error) *MockErrorTrackingServiceInterfaceCreateClientKeyCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockErrorTrackingServiceInterfaceCreateClientKeyCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingClientKey, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceCreateClientKeyCall {
+func (c *MockErrorTrackingServiceInterfaceCreateClientKeyCall) Do(f func(any, ...RequestOptionFunc) (*ErrorTrackingClientKey, *Response, error)) *MockErrorTrackingServiceInterfaceCreateClientKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockErrorTrackingServiceInterfaceCreateClientKeyCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingClientKey, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceCreateClientKeyCall {
+func (c *MockErrorTrackingServiceInterfaceCreateClientKeyCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*ErrorTrackingClientKey, *Response, error)) *MockErrorTrackingServiceInterfaceCreateClientKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteClientKey mocks base method.
-func (m *MockErrorTrackingServiceInterface) DeleteClientKey(pid any, keyID int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockErrorTrackingServiceInterface) DeleteClientKey(pid any, keyID int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, keyID}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteClientKey", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockErrorTrackingServiceInterfaceDeleteClientKeyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockErrorTrackingServiceInterfaceDeleteClientKeyCall) Return(arg0 *gitlab.Response, arg1 error) *MockErrorTrackingServiceInterfaceDeleteClientKeyCall {
+func (c *MockErrorTrackingServiceInterfaceDeleteClientKeyCall) Return(arg0 *Response, arg1 error) *MockErrorTrackingServiceInterfaceDeleteClientKeyCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockErrorTrackingServiceInterfaceDeleteClientKeyCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockErrorTrackingServiceInterfaceDeleteClientKeyCall {
+func (c *MockErrorTrackingServiceInterfaceDeleteClientKeyCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockErrorTrackingServiceInterfaceDeleteClientKeyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockErrorTrackingServiceInterfaceDeleteClientKeyCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockErrorTrackingServiceInterfaceDeleteClientKeyCall {
+func (c *MockErrorTrackingServiceInterfaceDeleteClientKeyCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockErrorTrackingServiceInterfaceDeleteClientKeyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EnableDisableErrorTracking mocks base method.
-func (m *MockErrorTrackingServiceInterface) EnableDisableErrorTracking(pid any, opt *gitlab.EnableDisableErrorTrackingOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingSettings, *gitlab.Response, error) {
+func (m *MockErrorTrackingServiceInterface) EnableDisableErrorTracking(pid any, opt *EnableDisableErrorTrackingOptions, options ...RequestOptionFunc) (*ErrorTrackingSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EnableDisableErrorTracking", varargs...)
-	ret0, _ := ret[0].(*gitlab.ErrorTrackingSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ErrorTrackingSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall) Return(arg0 *gitlab.ErrorTrackingSettings, arg1 *gitlab.Response, arg2 error) *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall {
+func (c *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall) Return(arg0 *ErrorTrackingSettings, arg1 *Response, arg2 error) *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall) Do(f func(any, *gitlab.EnableDisableErrorTrackingOptions, ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingSettings, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall {
+func (c *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall) Do(f func(any, *EnableDisableErrorTrackingOptions, ...RequestOptionFunc) (*ErrorTrackingSettings, *Response, error)) *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall) DoAndReturn(f func(any, *gitlab.EnableDisableErrorTrackingOptions, ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingSettings, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall {
+func (c *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall) DoAndReturn(f func(any, *EnableDisableErrorTrackingOptions, ...RequestOptionFunc) (*ErrorTrackingSettings, *Response, error)) *MockErrorTrackingServiceInterfaceEnableDisableErrorTrackingCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetErrorTrackingSettings mocks base method.
-func (m *MockErrorTrackingServiceInterface) GetErrorTrackingSettings(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingSettings, *gitlab.Response, error) {
+func (m *MockErrorTrackingServiceInterface) GetErrorTrackingSettings(pid any, options ...RequestOptionFunc) (*ErrorTrackingSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetErrorTrackingSettings", varargs...)
-	ret0, _ := ret[0].(*gitlab.ErrorTrackingSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ErrorTrackingSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall) Return(arg0 *gitlab.ErrorTrackingSettings, arg1 *gitlab.Response, arg2 error) *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall {
+func (c *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall) Return(arg0 *ErrorTrackingSettings, arg1 *Response, arg2 error) *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingSettings, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall {
+func (c *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall) Do(f func(any, ...RequestOptionFunc) (*ErrorTrackingSettings, *Response, error)) *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ErrorTrackingSettings, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall {
+func (c *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*ErrorTrackingSettings, *Response, error)) *MockErrorTrackingServiceInterfaceGetErrorTrackingSettingsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListClientKeys mocks base method.
-func (m *MockErrorTrackingServiceInterface) ListClientKeys(pid any, opt *gitlab.ListClientKeysOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ErrorTrackingClientKey, *gitlab.Response, error) {
+func (m *MockErrorTrackingServiceInterface) ListClientKeys(pid any, opt *ListClientKeysOptions, options ...RequestOptionFunc) ([]*ErrorTrackingClientKey, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListClientKeys", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ErrorTrackingClientKey)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ErrorTrackingClientKey)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockErrorTrackingServiceInterfaceListClientKeysCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockErrorTrackingServiceInterfaceListClientKeysCall) Return(arg0 []*gitlab.ErrorTrackingClientKey, arg1 *gitlab.Response, arg2 error) *MockErrorTrackingServiceInterfaceListClientKeysCall {
+func (c *MockErrorTrackingServiceInterfaceListClientKeysCall) Return(arg0 []*ErrorTrackingClientKey, arg1 *Response, arg2 error) *MockErrorTrackingServiceInterfaceListClientKeysCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockErrorTrackingServiceInterfaceListClientKeysCall) Do(f func(any, *gitlab.ListClientKeysOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ErrorTrackingClientKey, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceListClientKeysCall {
+func (c *MockErrorTrackingServiceInterfaceListClientKeysCall) Do(f func(any, *ListClientKeysOptions, ...RequestOptionFunc) ([]*ErrorTrackingClientKey, *Response, error)) *MockErrorTrackingServiceInterfaceListClientKeysCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockErrorTrackingServiceInterfaceListClientKeysCall) DoAndReturn(f func(any, *gitlab.ListClientKeysOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ErrorTrackingClientKey, *gitlab.Response, error)) *MockErrorTrackingServiceInterfaceListClientKeysCall {
+func (c *MockErrorTrackingServiceInterfaceListClientKeysCall) DoAndReturn(f func(any, *ListClientKeysOptions, ...RequestOptionFunc) ([]*ErrorTrackingClientKey, *Response, error)) *MockErrorTrackingServiceInterfaceListClientKeysCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

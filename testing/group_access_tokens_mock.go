@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupAccessTokensServiceInterface) EXPECT() *MockGroupAccessTokensS
 }
 
 // CreateGroupAccessToken mocks base method.
-func (m *MockGroupAccessTokensServiceInterface) CreateGroupAccessToken(gid any, opt *gitlab.CreateGroupAccessTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error) {
+func (m *MockGroupAccessTokensServiceInterface) CreateGroupAccessToken(gid any, opt *CreateGroupAccessTokenOptions, options ...RequestOptionFunc) (*GroupAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateGroupAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall) Return(arg0 *gitlab.GroupAccessToken, arg1 *gitlab.Response, arg2 error) *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall) Return(arg0 *GroupAccessToken, arg1 *Response, arg2 error) *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall) Do(f func(any, *gitlab.CreateGroupAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall) Do(f func(any, *CreateGroupAccessTokenOptions, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall) DoAndReturn(f func(any, *gitlab.CreateGroupAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall) DoAndReturn(f func(any, *CreateGroupAccessTokenOptions, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceCreateGroupAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupAccessToken mocks base method.
-func (m *MockGroupAccessTokensServiceInterface) GetGroupAccessToken(gid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error) {
+func (m *MockGroupAccessTokensServiceInterface) GetGroupAccessToken(gid any, id int, options ...RequestOptionFunc) (*GroupAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall) Return(arg0 *gitlab.GroupAccessToken, arg1 *gitlab.Response, arg2 error) *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall) Return(arg0 *GroupAccessToken, arg1 *Response, arg2 error) *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceGetGroupAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupAccessTokens mocks base method.
-func (m *MockGroupAccessTokensServiceInterface) ListGroupAccessTokens(gid any, opt *gitlab.ListGroupAccessTokensOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupAccessToken, *gitlab.Response, error) {
+func (m *MockGroupAccessTokensServiceInterface) ListGroupAccessTokens(gid any, opt *ListGroupAccessTokensOptions, options ...RequestOptionFunc) ([]*GroupAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupAccessTokens", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,32 +158,32 @@ type MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall) Return(arg0 []*gitlab.GroupAccessToken, arg1 *gitlab.Response, arg2 error) *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall {
+func (c *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall) Return(arg0 []*GroupAccessToken, arg1 *Response, arg2 error) *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall) Do(f func(any, *gitlab.ListGroupAccessTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall {
+func (c *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall) Do(f func(any, *ListGroupAccessTokensOptions, ...RequestOptionFunc) ([]*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall) DoAndReturn(f func(any, *gitlab.ListGroupAccessTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall {
+func (c *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall) DoAndReturn(f func(any, *ListGroupAccessTokensOptions, ...RequestOptionFunc) ([]*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceListGroupAccessTokensCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RevokeGroupAccessToken mocks base method.
-func (m *MockGroupAccessTokensServiceInterface) RevokeGroupAccessToken(gid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupAccessTokensServiceInterface) RevokeGroupAccessToken(gid any, id int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RevokeGroupAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -202,33 +202,33 @@ type MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall) Return(arg0 *Response, arg1 error) *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupAccessTokensServiceInterfaceRevokeGroupAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RotateGroupAccessToken mocks base method.
-func (m *MockGroupAccessTokensServiceInterface) RotateGroupAccessToken(gid any, id int, opt *gitlab.RotateGroupAccessTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error) {
+func (m *MockGroupAccessTokensServiceInterface) RotateGroupAccessToken(gid any, id int, opt *RotateGroupAccessTokenOptions, options ...RequestOptionFunc) (*GroupAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, id, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RotateGroupAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall) Return(arg0 *gitlab.GroupAccessToken, arg1 *gitlab.Response, arg2 error) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall) Return(arg0 *GroupAccessToken, arg1 *Response, arg2 error) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall) Do(f func(any, int, *gitlab.RotateGroupAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall) Do(f func(any, int, *RotateGroupAccessTokenOptions, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall) DoAndReturn(f func(any, int, *gitlab.RotateGroupAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall {
+func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall) DoAndReturn(f func(any, int, *RotateGroupAccessTokenOptions, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RotateGroupAccessTokenSelf mocks base method.
-func (m *MockGroupAccessTokensServiceInterface) RotateGroupAccessTokenSelf(gid any, opt *gitlab.RotateGroupAccessTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error) {
+func (m *MockGroupAccessTokensServiceInterface) RotateGroupAccessTokenSelf(gid any, opt *RotateGroupAccessTokenOptions, options ...RequestOptionFunc) (*GroupAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RotateGroupAccessTokenSelf", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall) Return(arg0 *gitlab.GroupAccessToken, arg1 *gitlab.Response, arg2 error) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall {
+func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall) Return(arg0 *GroupAccessToken, arg1 *Response, arg2 error) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall) Do(f func(any, *gitlab.RotateGroupAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall {
+func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall) Do(f func(any, *RotateGroupAccessTokenOptions, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall) DoAndReturn(f func(any, *gitlab.RotateGroupAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupAccessToken, *gitlab.Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall {
+func (c *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall) DoAndReturn(f func(any, *RotateGroupAccessTokenOptions, ...RequestOptionFunc) (*GroupAccessToken, *Response, error)) *MockGroupAccessTokensServiceInterfaceRotateGroupAccessTokenSelfCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

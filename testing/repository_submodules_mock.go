@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockRepositorySubmodulesServiceInterface) EXPECT() *MockRepositorySubmo
 }
 
 // UpdateSubmodule mocks base method.
-func (m *MockRepositorySubmodulesServiceInterface) UpdateSubmodule(pid any, submodule string, opt *gitlab.UpdateSubmoduleOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SubmoduleCommit, *gitlab.Response, error) {
+func (m *MockRepositorySubmodulesServiceInterface) UpdateSubmodule(pid any, submodule string, opt *UpdateSubmoduleOptions, options ...RequestOptionFunc) (*SubmoduleCommit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, submodule, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSubmodule", varargs...)
-	ret0, _ := ret[0].(*gitlab.SubmoduleCommit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SubmoduleCommit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall) Return(arg0 *gitlab.SubmoduleCommit, arg1 *gitlab.Response, arg2 error) *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall {
+func (c *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall) Return(arg0 *SubmoduleCommit, arg1 *Response, arg2 error) *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall) Do(f func(any, string, *gitlab.UpdateSubmoduleOptions, ...gitlab.RequestOptionFunc) (*gitlab.SubmoduleCommit, *gitlab.Response, error)) *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall {
+func (c *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall) Do(f func(any, string, *UpdateSubmoduleOptions, ...RequestOptionFunc) (*SubmoduleCommit, *Response, error)) *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall) DoAndReturn(f func(any, string, *gitlab.UpdateSubmoduleOptions, ...gitlab.RequestOptionFunc) (*gitlab.SubmoduleCommit, *gitlab.Response, error)) *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall {
+func (c *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall) DoAndReturn(f func(any, string, *UpdateSubmoduleOptions, ...RequestOptionFunc) (*SubmoduleCommit, *Response, error)) *MockRepositorySubmodulesServiceInterfaceUpdateSubmoduleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

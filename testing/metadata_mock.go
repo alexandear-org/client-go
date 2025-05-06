@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockMetadataServiceInterface) EXPECT() *MockMetadataServiceInterfaceMoc
 }
 
 // GetMetadata mocks base method.
-func (m *MockMetadataServiceInterface) GetMetadata(options ...gitlab.RequestOptionFunc) (*gitlab.Metadata, *gitlab.Response, error) {
+func (m *MockMetadataServiceInterface) GetMetadata(options ...RequestOptionFunc) (*Metadata, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMetadata", varargs...)
-	ret0, _ := ret[0].(*gitlab.Metadata)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Metadata)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -67,19 +67,19 @@ type MockMetadataServiceInterfaceGetMetadataCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMetadataServiceInterfaceGetMetadataCall) Return(arg0 *gitlab.Metadata, arg1 *gitlab.Response, arg2 error) *MockMetadataServiceInterfaceGetMetadataCall {
+func (c *MockMetadataServiceInterfaceGetMetadataCall) Return(arg0 *Metadata, arg1 *Response, arg2 error) *MockMetadataServiceInterfaceGetMetadataCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMetadataServiceInterfaceGetMetadataCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.Metadata, *gitlab.Response, error)) *MockMetadataServiceInterfaceGetMetadataCall {
+func (c *MockMetadataServiceInterfaceGetMetadataCall) Do(f func(...RequestOptionFunc) (*Metadata, *Response, error)) *MockMetadataServiceInterfaceGetMetadataCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMetadataServiceInterfaceGetMetadataCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.Metadata, *gitlab.Response, error)) *MockMetadataServiceInterfaceGetMetadataCall {
+func (c *MockMetadataServiceInterfaceGetMetadataCall) DoAndReturn(f func(...RequestOptionFunc) (*Metadata, *Response, error)) *MockMetadataServiceInterfaceGetMetadataCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockMarkdownServiceInterface) EXPECT() *MockMarkdownServiceInterfaceMoc
 }
 
 // Render mocks base method.
-func (m *MockMarkdownServiceInterface) Render(opt *gitlab.RenderOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Markdown, *gitlab.Response, error) {
+func (m *MockMarkdownServiceInterface) Render(opt *RenderOptions, options ...RequestOptionFunc) (*Markdown, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Render", varargs...)
-	ret0, _ := ret[0].(*gitlab.Markdown)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Markdown)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockMarkdownServiceInterfaceRenderCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMarkdownServiceInterfaceRenderCall) Return(arg0 *gitlab.Markdown, arg1 *gitlab.Response, arg2 error) *MockMarkdownServiceInterfaceRenderCall {
+func (c *MockMarkdownServiceInterfaceRenderCall) Return(arg0 *Markdown, arg1 *Response, arg2 error) *MockMarkdownServiceInterfaceRenderCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMarkdownServiceInterfaceRenderCall) Do(f func(*gitlab.RenderOptions, ...gitlab.RequestOptionFunc) (*gitlab.Markdown, *gitlab.Response, error)) *MockMarkdownServiceInterfaceRenderCall {
+func (c *MockMarkdownServiceInterfaceRenderCall) Do(f func(*RenderOptions, ...RequestOptionFunc) (*Markdown, *Response, error)) *MockMarkdownServiceInterfaceRenderCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMarkdownServiceInterfaceRenderCall) DoAndReturn(f func(*gitlab.RenderOptions, ...gitlab.RequestOptionFunc) (*gitlab.Markdown, *gitlab.Response, error)) *MockMarkdownServiceInterfaceRenderCall {
+func (c *MockMarkdownServiceInterfaceRenderCall) DoAndReturn(f func(*RenderOptions, ...RequestOptionFunc) (*Markdown, *Response, error)) *MockMarkdownServiceInterfaceRenderCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

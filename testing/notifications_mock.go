@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockNotificationSettingsServiceInterface) EXPECT() *MockNotificationSet
 }
 
 // GetGlobalSettings mocks base method.
-func (m *MockNotificationSettingsServiceInterface) GetGlobalSettings(options ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error) {
+func (m *MockNotificationSettingsServiceInterface) GetGlobalSettings(options ...RequestOptionFunc) (*NotificationSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGlobalSettings", varargs...)
-	ret0, _ := ret[0].(*gitlab.NotificationSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NotificationSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -67,33 +67,33 @@ type MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall) Return(arg0 *gitlab.NotificationSettings, arg1 *gitlab.Response, arg2 error) *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall {
+func (c *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall) Return(arg0 *NotificationSettings, arg1 *Response, arg2 error) *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall {
+func (c *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall) Do(f func(...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall {
+func (c *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall) DoAndReturn(f func(...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceGetGlobalSettingsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSettingsForGroup mocks base method.
-func (m *MockNotificationSettingsServiceInterface) GetSettingsForGroup(gid any, options ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error) {
+func (m *MockNotificationSettingsServiceInterface) GetSettingsForGroup(gid any, options ...RequestOptionFunc) (*NotificationSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSettingsForGroup", varargs...)
-	ret0, _ := ret[0].(*gitlab.NotificationSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NotificationSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -112,33 +112,33 @@ type MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall) Return(arg0 *gitlab.NotificationSettings, arg1 *gitlab.Response, arg2 error) *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall {
+func (c *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall) Return(arg0 *NotificationSettings, arg1 *Response, arg2 error) *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall {
+func (c *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall) Do(f func(any, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall {
+func (c *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSettingsForProject mocks base method.
-func (m *MockNotificationSettingsServiceInterface) GetSettingsForProject(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error) {
+func (m *MockNotificationSettingsServiceInterface) GetSettingsForProject(pid any, options ...RequestOptionFunc) (*NotificationSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSettingsForProject", varargs...)
-	ret0, _ := ret[0].(*gitlab.NotificationSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NotificationSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall) Return(arg0 *gitlab.NotificationSettings, arg1 *gitlab.Response, arg2 error) *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall {
+func (c *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall) Return(arg0 *NotificationSettings, arg1 *Response, arg2 error) *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall {
+func (c *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall) Do(f func(any, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall {
+func (c *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceGetSettingsForProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateGlobalSettings mocks base method.
-func (m *MockNotificationSettingsServiceInterface) UpdateGlobalSettings(opt *gitlab.NotificationSettingsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error) {
+func (m *MockNotificationSettingsServiceInterface) UpdateGlobalSettings(opt *NotificationSettingsOptions, options ...RequestOptionFunc) (*NotificationSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateGlobalSettings", varargs...)
-	ret0, _ := ret[0].(*gitlab.NotificationSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NotificationSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall) Return(arg0 *gitlab.NotificationSettings, arg1 *gitlab.Response, arg2 error) *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall) Return(arg0 *NotificationSettings, arg1 *Response, arg2 error) *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall) Do(f func(*gitlab.NotificationSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall) Do(f func(*NotificationSettingsOptions, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall) DoAndReturn(f func(*gitlab.NotificationSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall) DoAndReturn(f func(*NotificationSettingsOptions, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceUpdateGlobalSettingsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateSettingsForGroup mocks base method.
-func (m *MockNotificationSettingsServiceInterface) UpdateSettingsForGroup(gid any, opt *gitlab.NotificationSettingsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error) {
+func (m *MockNotificationSettingsServiceInterface) UpdateSettingsForGroup(gid any, opt *NotificationSettingsOptions, options ...RequestOptionFunc) (*NotificationSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSettingsForGroup", varargs...)
-	ret0, _ := ret[0].(*gitlab.NotificationSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NotificationSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall) Return(arg0 *gitlab.NotificationSettings, arg1 *gitlab.Response, arg2 error) *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall) Return(arg0 *NotificationSettings, arg1 *Response, arg2 error) *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall) Do(f func(any, *gitlab.NotificationSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall) Do(f func(any, *NotificationSettingsOptions, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall) DoAndReturn(f func(any, *gitlab.NotificationSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall) DoAndReturn(f func(any, *NotificationSettingsOptions, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateSettingsForProject mocks base method.
-func (m *MockNotificationSettingsServiceInterface) UpdateSettingsForProject(pid any, opt *gitlab.NotificationSettingsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error) {
+func (m *MockNotificationSettingsServiceInterface) UpdateSettingsForProject(pid any, opt *NotificationSettingsOptions, options ...RequestOptionFunc) (*NotificationSettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSettingsForProject", varargs...)
-	ret0, _ := ret[0].(*gitlab.NotificationSettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NotificationSettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall) Return(arg0 *gitlab.NotificationSettings, arg1 *gitlab.Response, arg2 error) *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall) Return(arg0 *NotificationSettings, arg1 *Response, arg2 error) *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall) Do(f func(any, *gitlab.NotificationSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall) Do(f func(any, *NotificationSettingsOptions, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall) DoAndReturn(f func(any, *gitlab.NotificationSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NotificationSettings, *gitlab.Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall {
+func (c *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall) DoAndReturn(f func(any, *NotificationSettingsOptions, ...RequestOptionFunc) (*NotificationSettings, *Response, error)) *MockNotificationSettingsServiceInterfaceUpdateSettingsForProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

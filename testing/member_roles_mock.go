@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockMemberRolesServiceInterface) EXPECT() *MockMemberRolesServiceInterf
 }
 
 // CreateInstanceMemberRole mocks base method.
-func (m *MockMemberRolesServiceInterface) CreateInstanceMemberRole(opt *gitlab.CreateMemberRoleOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MemberRole, *gitlab.Response, error) {
+func (m *MockMemberRolesServiceInterface) CreateInstanceMemberRole(opt *CreateMemberRoleOptions, options ...RequestOptionFunc) (*MemberRole, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateInstanceMemberRole", varargs...)
-	ret0, _ := ret[0].(*gitlab.MemberRole)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MemberRole)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall) Return(arg0 *gitlab.MemberRole, arg1 *gitlab.Response, arg2 error) *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall) Return(arg0 *MemberRole, arg1 *Response, arg2 error) *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall) Do(f func(*gitlab.CreateMemberRoleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall) Do(f func(*CreateMemberRoleOptions, ...RequestOptionFunc) (*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall) DoAndReturn(f func(*gitlab.CreateMemberRoleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall) DoAndReturn(f func(*CreateMemberRoleOptions, ...RequestOptionFunc) (*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceCreateInstanceMemberRoleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateMemberRole mocks base method.
-func (m *MockMemberRolesServiceInterface) CreateMemberRole(gid any, opt *gitlab.CreateMemberRoleOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MemberRole, *gitlab.Response, error) {
+func (m *MockMemberRolesServiceInterface) CreateMemberRole(gid any, opt *CreateMemberRoleOptions, options ...RequestOptionFunc) (*MemberRole, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateMemberRole", varargs...)
-	ret0, _ := ret[0].(*gitlab.MemberRole)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MemberRole)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,32 +113,32 @@ type MockMemberRolesServiceInterfaceCreateMemberRoleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMemberRolesServiceInterfaceCreateMemberRoleCall) Return(arg0 *gitlab.MemberRole, arg1 *gitlab.Response, arg2 error) *MockMemberRolesServiceInterfaceCreateMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceCreateMemberRoleCall) Return(arg0 *MemberRole, arg1 *Response, arg2 error) *MockMemberRolesServiceInterfaceCreateMemberRoleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMemberRolesServiceInterfaceCreateMemberRoleCall) Do(f func(any, *gitlab.CreateMemberRoleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceCreateMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceCreateMemberRoleCall) Do(f func(any, *CreateMemberRoleOptions, ...RequestOptionFunc) (*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceCreateMemberRoleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMemberRolesServiceInterfaceCreateMemberRoleCall) DoAndReturn(f func(any, *gitlab.CreateMemberRoleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceCreateMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceCreateMemberRoleCall) DoAndReturn(f func(any, *CreateMemberRoleOptions, ...RequestOptionFunc) (*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceCreateMemberRoleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteInstanceMemberRole mocks base method.
-func (m *MockMemberRolesServiceInterface) DeleteInstanceMemberRole(memberRoleID int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockMemberRolesServiceInterface) DeleteInstanceMemberRole(memberRoleID int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{memberRoleID}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteInstanceMemberRole", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -157,32 +157,32 @@ type MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall) Return(arg0 *gitlab.Response, arg1 error) *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall) Return(arg0 *Response, arg1 error) *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockMemberRolesServiceInterfaceDeleteInstanceMemberRoleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteMemberRole mocks base method.
-func (m *MockMemberRolesServiceInterface) DeleteMemberRole(gid any, memberRole int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockMemberRolesServiceInterface) DeleteMemberRole(gid any, memberRole int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, memberRole}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteMemberRole", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -201,33 +201,33 @@ type MockMemberRolesServiceInterfaceDeleteMemberRoleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMemberRolesServiceInterfaceDeleteMemberRoleCall) Return(arg0 *gitlab.Response, arg1 error) *MockMemberRolesServiceInterfaceDeleteMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceDeleteMemberRoleCall) Return(arg0 *Response, arg1 error) *MockMemberRolesServiceInterfaceDeleteMemberRoleCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMemberRolesServiceInterfaceDeleteMemberRoleCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMemberRolesServiceInterfaceDeleteMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceDeleteMemberRoleCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockMemberRolesServiceInterfaceDeleteMemberRoleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMemberRolesServiceInterfaceDeleteMemberRoleCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMemberRolesServiceInterfaceDeleteMemberRoleCall {
+func (c *MockMemberRolesServiceInterfaceDeleteMemberRoleCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockMemberRolesServiceInterfaceDeleteMemberRoleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListInstanceMemberRoles mocks base method.
-func (m *MockMemberRolesServiceInterface) ListInstanceMemberRoles(options ...gitlab.RequestOptionFunc) ([]*gitlab.MemberRole, *gitlab.Response, error) {
+func (m *MockMemberRolesServiceInterface) ListInstanceMemberRoles(options ...RequestOptionFunc) ([]*MemberRole, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListInstanceMemberRoles", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MemberRole)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MemberRole)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -245,33 +245,33 @@ type MockMemberRolesServiceInterfaceListInstanceMemberRolesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall) Return(arg0 []*gitlab.MemberRole, arg1 *gitlab.Response, arg2 error) *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall {
+func (c *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall) Return(arg0 []*MemberRole, arg1 *Response, arg2 error) *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall) Do(f func(...gitlab.RequestOptionFunc) ([]*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall {
+func (c *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall) Do(f func(...RequestOptionFunc) ([]*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) ([]*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall {
+func (c *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall) DoAndReturn(f func(...RequestOptionFunc) ([]*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceListInstanceMemberRolesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListMemberRoles mocks base method.
-func (m *MockMemberRolesServiceInterface) ListMemberRoles(gid any, options ...gitlab.RequestOptionFunc) ([]*gitlab.MemberRole, *gitlab.Response, error) {
+func (m *MockMemberRolesServiceInterface) ListMemberRoles(gid any, options ...RequestOptionFunc) ([]*MemberRole, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListMemberRoles", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MemberRole)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MemberRole)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -290,19 +290,19 @@ type MockMemberRolesServiceInterfaceListMemberRolesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMemberRolesServiceInterfaceListMemberRolesCall) Return(arg0 []*gitlab.MemberRole, arg1 *gitlab.Response, arg2 error) *MockMemberRolesServiceInterfaceListMemberRolesCall {
+func (c *MockMemberRolesServiceInterfaceListMemberRolesCall) Return(arg0 []*MemberRole, arg1 *Response, arg2 error) *MockMemberRolesServiceInterfaceListMemberRolesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMemberRolesServiceInterfaceListMemberRolesCall) Do(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceListMemberRolesCall {
+func (c *MockMemberRolesServiceInterfaceListMemberRolesCall) Do(f func(any, ...RequestOptionFunc) ([]*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceListMemberRolesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMemberRolesServiceInterfaceListMemberRolesCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.MemberRole, *gitlab.Response, error)) *MockMemberRolesServiceInterfaceListMemberRolesCall {
+func (c *MockMemberRolesServiceInterfaceListMemberRolesCall) DoAndReturn(f func(any, ...RequestOptionFunc) ([]*MemberRole, *Response, error)) *MockMemberRolesServiceInterfaceListMemberRolesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

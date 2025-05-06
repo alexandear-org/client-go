@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupLabelsServiceInterface) EXPECT() *MockGroupLabelsServiceInterf
 }
 
 // CreateGroupLabel mocks base method.
-func (m *MockGroupLabelsServiceInterface) CreateGroupLabel(gid any, opt *gitlab.CreateGroupLabelOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error) {
+func (m *MockGroupLabelsServiceInterface) CreateGroupLabel(gid any, opt *CreateGroupLabelOptions, options ...RequestOptionFunc) (*GroupLabel, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateGroupLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupLabel)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupLabel)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockGroupLabelsServiceInterfaceCreateGroupLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupLabelsServiceInterfaceCreateGroupLabelCall) Return(arg0 *gitlab.GroupLabel, arg1 *gitlab.Response, arg2 error) *MockGroupLabelsServiceInterfaceCreateGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceCreateGroupLabelCall) Return(arg0 *GroupLabel, arg1 *Response, arg2 error) *MockGroupLabelsServiceInterfaceCreateGroupLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupLabelsServiceInterfaceCreateGroupLabelCall) Do(f func(any, *gitlab.CreateGroupLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceCreateGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceCreateGroupLabelCall) Do(f func(any, *CreateGroupLabelOptions, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceCreateGroupLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupLabelsServiceInterfaceCreateGroupLabelCall) DoAndReturn(f func(any, *gitlab.CreateGroupLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceCreateGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceCreateGroupLabelCall) DoAndReturn(f func(any, *CreateGroupLabelOptions, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceCreateGroupLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGroupLabel mocks base method.
-func (m *MockGroupLabelsServiceInterface) DeleteGroupLabel(gid, lid any, opt *gitlab.DeleteGroupLabelOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupLabelsServiceInterface) DeleteGroupLabel(gid, lid any, opt *DeleteGroupLabelOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, lid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGroupLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockGroupLabelsServiceInterfaceDeleteGroupLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall) Return(arg0 *Response, arg1 error) *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall) Do(f func(any, any, *gitlab.DeleteGroupLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall) Do(f func(any, any, *DeleteGroupLabelOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall) DoAndReturn(f func(any, any, *gitlab.DeleteGroupLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall) DoAndReturn(f func(any, any, *DeleteGroupLabelOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupLabelsServiceInterfaceDeleteGroupLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupLabel mocks base method.
-func (m *MockGroupLabelsServiceInterface) GetGroupLabel(gid, lid any, options ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error) {
+func (m *MockGroupLabelsServiceInterface) GetGroupLabel(gid, lid any, options ...RequestOptionFunc) (*GroupLabel, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, lid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupLabel)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupLabel)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockGroupLabelsServiceInterfaceGetGroupLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupLabelsServiceInterfaceGetGroupLabelCall) Return(arg0 *gitlab.GroupLabel, arg1 *gitlab.Response, arg2 error) *MockGroupLabelsServiceInterfaceGetGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceGetGroupLabelCall) Return(arg0 *GroupLabel, arg1 *Response, arg2 error) *MockGroupLabelsServiceInterfaceGetGroupLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupLabelsServiceInterfaceGetGroupLabelCall) Do(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceGetGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceGetGroupLabelCall) Do(f func(any, any, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceGetGroupLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupLabelsServiceInterfaceGetGroupLabelCall) DoAndReturn(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceGetGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceGetGroupLabelCall) DoAndReturn(f func(any, any, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceGetGroupLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupLabels mocks base method.
-func (m *MockGroupLabelsServiceInterface) ListGroupLabels(gid any, opt *gitlab.ListGroupLabelsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupLabel, *gitlab.Response, error) {
+func (m *MockGroupLabelsServiceInterface) ListGroupLabels(gid any, opt *ListGroupLabelsOptions, options ...RequestOptionFunc) ([]*GroupLabel, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupLabels", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupLabel)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupLabel)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockGroupLabelsServiceInterfaceListGroupLabelsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupLabelsServiceInterfaceListGroupLabelsCall) Return(arg0 []*gitlab.GroupLabel, arg1 *gitlab.Response, arg2 error) *MockGroupLabelsServiceInterfaceListGroupLabelsCall {
+func (c *MockGroupLabelsServiceInterfaceListGroupLabelsCall) Return(arg0 []*GroupLabel, arg1 *Response, arg2 error) *MockGroupLabelsServiceInterfaceListGroupLabelsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupLabelsServiceInterfaceListGroupLabelsCall) Do(f func(any, *gitlab.ListGroupLabelsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceListGroupLabelsCall {
+func (c *MockGroupLabelsServiceInterfaceListGroupLabelsCall) Do(f func(any, *ListGroupLabelsOptions, ...RequestOptionFunc) ([]*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceListGroupLabelsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupLabelsServiceInterfaceListGroupLabelsCall) DoAndReturn(f func(any, *gitlab.ListGroupLabelsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceListGroupLabelsCall {
+func (c *MockGroupLabelsServiceInterfaceListGroupLabelsCall) DoAndReturn(f func(any, *ListGroupLabelsOptions, ...RequestOptionFunc) ([]*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceListGroupLabelsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SubscribeToGroupLabel mocks base method.
-func (m *MockGroupLabelsServiceInterface) SubscribeToGroupLabel(gid, lid any, options ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error) {
+func (m *MockGroupLabelsServiceInterface) SubscribeToGroupLabel(gid, lid any, options ...RequestOptionFunc) (*GroupLabel, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, lid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SubscribeToGroupLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupLabel)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupLabel)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,32 +247,32 @@ type MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall) Return(arg0 *gitlab.GroupLabel, arg1 *gitlab.Response, arg2 error) *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall) Return(arg0 *GroupLabel, arg1 *Response, arg2 error) *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall) Do(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall) Do(f func(any, any, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall) DoAndReturn(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall) DoAndReturn(f func(any, any, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceSubscribeToGroupLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UnsubscribeFromGroupLabel mocks base method.
-func (m *MockGroupLabelsServiceInterface) UnsubscribeFromGroupLabel(gid, lid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupLabelsServiceInterface) UnsubscribeFromGroupLabel(gid, lid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, lid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UnsubscribeFromGroupLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -291,33 +291,33 @@ type MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall) Return(arg0 *Response, arg1 error) *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall) Do(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall) Do(f func(any, any, ...RequestOptionFunc) (*Response, error)) *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall) DoAndReturn(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall) DoAndReturn(f func(any, any, ...RequestOptionFunc) (*Response, error)) *MockGroupLabelsServiceInterfaceUnsubscribeFromGroupLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateGroupLabel mocks base method.
-func (m *MockGroupLabelsServiceInterface) UpdateGroupLabel(gid, lid any, opt *gitlab.UpdateGroupLabelOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error) {
+func (m *MockGroupLabelsServiceInterface) UpdateGroupLabel(gid, lid any, opt *UpdateGroupLabelOptions, options ...RequestOptionFunc) (*GroupLabel, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, lid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateGroupLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupLabel)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupLabel)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -336,19 +336,19 @@ type MockGroupLabelsServiceInterfaceUpdateGroupLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall) Return(arg0 *gitlab.GroupLabel, arg1 *gitlab.Response, arg2 error) *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall) Return(arg0 *GroupLabel, arg1 *Response, arg2 error) *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall) Do(f func(any, any, *gitlab.UpdateGroupLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall) Do(f func(any, any, *UpdateGroupLabelOptions, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall) DoAndReturn(f func(any, any, *gitlab.UpdateGroupLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupLabel, *gitlab.Response, error)) *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall {
+func (c *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall) DoAndReturn(f func(any, any, *UpdateGroupLabelOptions, ...RequestOptionFunc) (*GroupLabel, *Response, error)) *MockGroupLabelsServiceInterfaceUpdateGroupLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

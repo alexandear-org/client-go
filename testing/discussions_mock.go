@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockDiscussionsServiceInterface) EXPECT() *MockDiscussionsServiceInterf
 }
 
 // AddCommitDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) AddCommitDiscussionNote(pid any, commit, discussion string, opt *gitlab.AddCommitDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) AddCommitDiscussionNote(pid any, commit, discussion string, opt *AddCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, commit, discussion, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddCommitDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall) Do(f func(any, string, string, *gitlab.AddCommitDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall) Do(f func(any, string, string, *AddCommitDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall) DoAndReturn(f func(any, string, string, *gitlab.AddCommitDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall) DoAndReturn(f func(any, string, string, *AddCommitDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddCommitDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddEpicDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) AddEpicDiscussionNote(gid any, epic int, discussion string, opt *gitlab.AddEpicDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) AddEpicDiscussionNote(gid any, epic int, discussion string, opt *AddEpicDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic, discussion, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddEpicDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall) Do(f func(any, int, string, *gitlab.AddEpicDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall) Do(f func(any, int, string, *AddEpicDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall) DoAndReturn(f func(any, int, string, *gitlab.AddEpicDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall) DoAndReturn(f func(any, int, string, *AddEpicDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddEpicDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddIssueDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) AddIssueDiscussionNote(pid any, issue int, discussion string, opt *gitlab.AddIssueDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) AddIssueDiscussionNote(pid any, issue int, discussion string, opt *AddIssueDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, discussion, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddIssueDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall) Do(f func(any, int, string, *gitlab.AddIssueDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall) Do(f func(any, int, string, *AddIssueDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall) DoAndReturn(f func(any, int, string, *gitlab.AddIssueDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall) DoAndReturn(f func(any, int, string, *AddIssueDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddIssueDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddMergeRequestDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) AddMergeRequestDiscussionNote(pid any, mergeRequest int, discussion string, opt *gitlab.AddMergeRequestDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) AddMergeRequestDiscussionNote(pid any, mergeRequest int, discussion string, opt *AddMergeRequestDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, discussion, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddMergeRequestDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall) Do(f func(any, int, string, *gitlab.AddMergeRequestDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall) Do(f func(any, int, string, *AddMergeRequestDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall) DoAndReturn(f func(any, int, string, *gitlab.AddMergeRequestDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall) DoAndReturn(f func(any, int, string, *AddMergeRequestDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // AddSnippetDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) AddSnippetDiscussionNote(pid any, snippet int, discussion string, opt *gitlab.AddSnippetDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) AddSnippetDiscussionNote(pid any, snippet int, discussion string, opt *AddSnippetDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet, discussion, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddSnippetDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,33 +248,33 @@ type MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall) Do(f func(any, int, string, *gitlab.AddSnippetDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall) Do(f func(any, int, string, *AddSnippetDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall) DoAndReturn(f func(any, int, string, *gitlab.AddSnippetDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall) DoAndReturn(f func(any, int, string, *AddSnippetDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceAddSnippetDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateCommitDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) CreateCommitDiscussion(pid any, commit string, opt *gitlab.CreateCommitDiscussionOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) CreateCommitDiscussion(pid any, commit string, opt *CreateCommitDiscussionOptions, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, commit, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateCommitDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -293,33 +293,33 @@ type MockDiscussionsServiceInterfaceCreateCommitDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall) Do(f func(any, string, *gitlab.CreateCommitDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall) Do(f func(any, string, *CreateCommitDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall) DoAndReturn(f func(any, string, *gitlab.CreateCommitDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall) DoAndReturn(f func(any, string, *CreateCommitDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateCommitDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateEpicDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) CreateEpicDiscussion(gid any, epic int, opt *gitlab.CreateEpicDiscussionOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) CreateEpicDiscussion(gid any, epic int, opt *CreateEpicDiscussionOptions, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateEpicDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -338,33 +338,33 @@ type MockDiscussionsServiceInterfaceCreateEpicDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall) Do(f func(any, int, *gitlab.CreateEpicDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall) Do(f func(any, int, *CreateEpicDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall) DoAndReturn(f func(any, int, *gitlab.CreateEpicDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall) DoAndReturn(f func(any, int, *CreateEpicDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateEpicDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateIssueDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) CreateIssueDiscussion(pid any, issue int, opt *gitlab.CreateIssueDiscussionOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) CreateIssueDiscussion(pid any, issue int, opt *CreateIssueDiscussionOptions, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateIssueDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -383,33 +383,33 @@ type MockDiscussionsServiceInterfaceCreateIssueDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall) Do(f func(any, int, *gitlab.CreateIssueDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall) Do(f func(any, int, *CreateIssueDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall) DoAndReturn(f func(any, int, *gitlab.CreateIssueDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall) DoAndReturn(f func(any, int, *CreateIssueDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateIssueDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateMergeRequestDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) CreateMergeRequestDiscussion(pid any, mergeRequest int, opt *gitlab.CreateMergeRequestDiscussionOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) CreateMergeRequestDiscussion(pid any, mergeRequest int, opt *CreateMergeRequestDiscussionOptions, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateMergeRequestDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -428,33 +428,33 @@ type MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall) Do(f func(any, int, *gitlab.CreateMergeRequestDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall) Do(f func(any, int, *CreateMergeRequestDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall) DoAndReturn(f func(any, int, *gitlab.CreateMergeRequestDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall) DoAndReturn(f func(any, int, *CreateMergeRequestDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateMergeRequestDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateSnippetDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) CreateSnippetDiscussion(pid any, snippet int, opt *gitlab.CreateSnippetDiscussionOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) CreateSnippetDiscussion(pid any, snippet int, opt *CreateSnippetDiscussionOptions, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateSnippetDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -473,32 +473,32 @@ type MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall) Do(f func(any, int, *gitlab.CreateSnippetDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall) Do(f func(any, int, *CreateSnippetDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall) DoAndReturn(f func(any, int, *gitlab.CreateSnippetDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall) DoAndReturn(f func(any, int, *CreateSnippetDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceCreateSnippetDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteCommitDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) DeleteCommitDiscussionNote(pid any, commit, discussion string, note int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) DeleteCommitDiscussionNote(pid any, commit, discussion string, note int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, commit, discussion, note}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteCommitDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -517,32 +517,32 @@ type MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall) Return(arg0 *gitlab.Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall) Return(arg0 *Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall) Do(f func(any, string, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall) Do(f func(any, string, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall) DoAndReturn(f func(any, string, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall) DoAndReturn(f func(any, string, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteCommitDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteEpicDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) DeleteEpicDiscussionNote(gid any, epic int, discussion string, note int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) DeleteEpicDiscussionNote(gid any, epic int, discussion string, note int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic, discussion, note}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteEpicDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -561,32 +561,32 @@ type MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall) Return(arg0 *gitlab.Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall) Return(arg0 *Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall) Do(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall) Do(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteEpicDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteIssueDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) DeleteIssueDiscussionNote(pid any, issue int, discussion string, note int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) DeleteIssueDiscussionNote(pid any, issue int, discussion string, note int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, discussion, note}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteIssueDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -605,32 +605,32 @@ type MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall) Return(arg0 *gitlab.Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall) Return(arg0 *Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall) Do(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall) Do(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteIssueDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteMergeRequestDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) DeleteMergeRequestDiscussionNote(pid any, mergeRequest int, discussion string, note int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) DeleteMergeRequestDiscussionNote(pid any, mergeRequest int, discussion string, note int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, discussion, note}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteMergeRequestDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -649,32 +649,32 @@ type MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall) Return(arg0 *gitlab.Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall) Return(arg0 *Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall) Do(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall) Do(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteSnippetDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) DeleteSnippetDiscussionNote(pid any, snippet int, discussion string, note int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) DeleteSnippetDiscussionNote(pid any, snippet int, discussion string, note int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet, discussion, note}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteSnippetDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -693,33 +693,33 @@ type MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall) Return(arg0 *gitlab.Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall) Return(arg0 *Response, arg1 error) *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall) Do(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall) Do(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, ...RequestOptionFunc) (*Response, error)) *MockDiscussionsServiceInterfaceDeleteSnippetDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCommitDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) GetCommitDiscussion(pid any, commit, discussion string, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) GetCommitDiscussion(pid any, commit, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, commit, discussion}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCommitDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -738,33 +738,33 @@ type MockDiscussionsServiceInterfaceGetCommitDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceGetCommitDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceGetCommitDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetCommitDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceGetCommitDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceGetCommitDiscussionCall) Do(f func(any, string, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetCommitDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetCommitDiscussionCall) Do(f func(any, string, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetCommitDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceGetCommitDiscussionCall) DoAndReturn(f func(any, string, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetCommitDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetCommitDiscussionCall) DoAndReturn(f func(any, string, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetCommitDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetEpicDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) GetEpicDiscussion(gid any, epic int, discussion string, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) GetEpicDiscussion(gid any, epic int, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic, discussion}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetEpicDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -783,33 +783,33 @@ type MockDiscussionsServiceInterfaceGetEpicDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceGetEpicDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceGetEpicDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetEpicDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceGetEpicDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceGetEpicDiscussionCall) Do(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetEpicDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetEpicDiscussionCall) Do(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetEpicDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceGetEpicDiscussionCall) DoAndReturn(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetEpicDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetEpicDiscussionCall) DoAndReturn(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetEpicDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetIssueDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) GetIssueDiscussion(pid any, issue int, discussion string, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) GetIssueDiscussion(pid any, issue int, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, discussion}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -828,33 +828,33 @@ type MockDiscussionsServiceInterfaceGetIssueDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceGetIssueDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceGetIssueDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetIssueDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceGetIssueDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceGetIssueDiscussionCall) Do(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetIssueDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetIssueDiscussionCall) Do(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetIssueDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceGetIssueDiscussionCall) DoAndReturn(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetIssueDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetIssueDiscussionCall) DoAndReturn(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetIssueDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetMergeRequestDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) GetMergeRequestDiscussion(pid any, mergeRequest int, discussion string, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) GetMergeRequestDiscussion(pid any, mergeRequest int, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, discussion}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMergeRequestDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -873,33 +873,33 @@ type MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall) Do(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall) Do(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall) DoAndReturn(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall) DoAndReturn(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetMergeRequestDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSnippetDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) GetSnippetDiscussion(pid any, snippet int, discussion string, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) GetSnippetDiscussion(pid any, snippet int, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet, discussion}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSnippetDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -918,33 +918,33 @@ type MockDiscussionsServiceInterfaceGetSnippetDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall) Do(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall) Do(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall) DoAndReturn(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall) DoAndReturn(f func(any, int, string, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceGetSnippetDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListCommitDiscussions mocks base method.
-func (m *MockDiscussionsServiceInterface) ListCommitDiscussions(pid any, commit string, opt *gitlab.ListCommitDiscussionsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) ListCommitDiscussions(pid any, commit string, opt *ListCommitDiscussionsOptions, options ...RequestOptionFunc) ([]*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, commit, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListCommitDiscussions", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -963,33 +963,33 @@ type MockDiscussionsServiceInterfaceListCommitDiscussionsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceListCommitDiscussionsCall) Return(arg0 []*gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceListCommitDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListCommitDiscussionsCall) Return(arg0 []*Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceListCommitDiscussionsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceListCommitDiscussionsCall) Do(f func(any, string, *gitlab.ListCommitDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListCommitDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListCommitDiscussionsCall) Do(f func(any, string, *ListCommitDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListCommitDiscussionsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceListCommitDiscussionsCall) DoAndReturn(f func(any, string, *gitlab.ListCommitDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListCommitDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListCommitDiscussionsCall) DoAndReturn(f func(any, string, *ListCommitDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListCommitDiscussionsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupEpicDiscussions mocks base method.
-func (m *MockDiscussionsServiceInterface) ListGroupEpicDiscussions(gid any, epic int, opt *gitlab.ListGroupEpicDiscussionsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) ListGroupEpicDiscussions(gid any, epic int, opt *ListGroupEpicDiscussionsOptions, options ...RequestOptionFunc) ([]*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupEpicDiscussions", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1008,33 +1008,33 @@ type MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall) Return(arg0 []*gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall) Return(arg0 []*Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall) Do(f func(any, int, *gitlab.ListGroupEpicDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall) Do(f func(any, int, *ListGroupEpicDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall) DoAndReturn(f func(any, int, *gitlab.ListGroupEpicDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall) DoAndReturn(f func(any, int, *ListGroupEpicDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListGroupEpicDiscussionsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListIssueDiscussions mocks base method.
-func (m *MockDiscussionsServiceInterface) ListIssueDiscussions(pid any, issue int, opt *gitlab.ListIssueDiscussionsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) ListIssueDiscussions(pid any, issue int, opt *ListIssueDiscussionsOptions, options ...RequestOptionFunc) ([]*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListIssueDiscussions", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1053,33 +1053,33 @@ type MockDiscussionsServiceInterfaceListIssueDiscussionsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceListIssueDiscussionsCall) Return(arg0 []*gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceListIssueDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListIssueDiscussionsCall) Return(arg0 []*Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceListIssueDiscussionsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceListIssueDiscussionsCall) Do(f func(any, int, *gitlab.ListIssueDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListIssueDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListIssueDiscussionsCall) Do(f func(any, int, *ListIssueDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListIssueDiscussionsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceListIssueDiscussionsCall) DoAndReturn(f func(any, int, *gitlab.ListIssueDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListIssueDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListIssueDiscussionsCall) DoAndReturn(f func(any, int, *ListIssueDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListIssueDiscussionsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListMergeRequestDiscussions mocks base method.
-func (m *MockDiscussionsServiceInterface) ListMergeRequestDiscussions(pid any, mergeRequest int, opt *gitlab.ListMergeRequestDiscussionsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) ListMergeRequestDiscussions(pid any, mergeRequest int, opt *ListMergeRequestDiscussionsOptions, options ...RequestOptionFunc) ([]*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListMergeRequestDiscussions", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1098,33 +1098,33 @@ type MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall) Return(arg0 []*gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall) Return(arg0 []*Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall) Do(f func(any, int, *gitlab.ListMergeRequestDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall) Do(f func(any, int, *ListMergeRequestDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall) DoAndReturn(f func(any, int, *gitlab.ListMergeRequestDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall) DoAndReturn(f func(any, int, *ListMergeRequestDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListMergeRequestDiscussionsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListSnippetDiscussions mocks base method.
-func (m *MockDiscussionsServiceInterface) ListSnippetDiscussions(pid any, snippet int, opt *gitlab.ListSnippetDiscussionsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) ListSnippetDiscussions(pid any, snippet int, opt *ListSnippetDiscussionsOptions, options ...RequestOptionFunc) ([]*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListSnippetDiscussions", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1143,33 +1143,33 @@ type MockDiscussionsServiceInterfaceListSnippetDiscussionsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall) Return(arg0 []*gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall) Return(arg0 []*Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall) Do(f func(any, int, *gitlab.ListSnippetDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall) Do(f func(any, int, *ListSnippetDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall) DoAndReturn(f func(any, int, *gitlab.ListSnippetDiscussionsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall {
+func (c *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall) DoAndReturn(f func(any, int, *ListSnippetDiscussionsOptions, ...RequestOptionFunc) ([]*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceListSnippetDiscussionsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ResolveMergeRequestDiscussion mocks base method.
-func (m *MockDiscussionsServiceInterface) ResolveMergeRequestDiscussion(pid any, mergeRequest int, discussion string, opt *gitlab.ResolveMergeRequestDiscussionOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) ResolveMergeRequestDiscussion(pid any, mergeRequest int, discussion string, opt *ResolveMergeRequestDiscussionOptions, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, discussion, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ResolveMergeRequestDiscussion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Discussion)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Discussion)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1188,33 +1188,33 @@ type MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall) Return(arg0 *gitlab.Discussion, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall) Return(arg0 *Discussion, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall) Do(f func(any, int, string, *gitlab.ResolveMergeRequestDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall) Do(f func(any, int, string, *ResolveMergeRequestDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall) DoAndReturn(f func(any, int, string, *gitlab.ResolveMergeRequestDiscussionOptions, ...gitlab.RequestOptionFunc) (*gitlab.Discussion, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall {
+func (c *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall) DoAndReturn(f func(any, int, string, *ResolveMergeRequestDiscussionOptions, ...RequestOptionFunc) (*Discussion, *Response, error)) *MockDiscussionsServiceInterfaceResolveMergeRequestDiscussionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateCommitDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) UpdateCommitDiscussionNote(pid any, commit, discussion string, note int, opt *gitlab.UpdateCommitDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) UpdateCommitDiscussionNote(pid any, commit, discussion string, note int, opt *UpdateCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, commit, discussion, note, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateCommitDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1233,33 +1233,33 @@ type MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall) Do(f func(any, string, string, int, *gitlab.UpdateCommitDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall) Do(f func(any, string, string, int, *UpdateCommitDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall) DoAndReturn(f func(any, string, string, int, *gitlab.UpdateCommitDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall) DoAndReturn(f func(any, string, string, int, *UpdateCommitDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateCommitDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateEpicDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) UpdateEpicDiscussionNote(gid any, epic int, discussion string, note int, opt *gitlab.UpdateEpicDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) UpdateEpicDiscussionNote(gid any, epic int, discussion string, note int, opt *UpdateEpicDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic, discussion, note, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateEpicDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1278,33 +1278,33 @@ type MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall) Do(f func(any, int, string, int, *gitlab.UpdateEpicDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall) Do(f func(any, int, string, int, *UpdateEpicDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *gitlab.UpdateEpicDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *UpdateEpicDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateEpicDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateIssueDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) UpdateIssueDiscussionNote(pid any, issue int, discussion string, note int, opt *gitlab.UpdateIssueDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) UpdateIssueDiscussionNote(pid any, issue int, discussion string, note int, opt *UpdateIssueDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, discussion, note, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateIssueDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1323,33 +1323,33 @@ type MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall) Do(f func(any, int, string, int, *gitlab.UpdateIssueDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall) Do(f func(any, int, string, int, *UpdateIssueDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *gitlab.UpdateIssueDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *UpdateIssueDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateIssueDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateMergeRequestDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) UpdateMergeRequestDiscussionNote(pid any, mergeRequest int, discussion string, note int, opt *gitlab.UpdateMergeRequestDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) UpdateMergeRequestDiscussionNote(pid any, mergeRequest int, discussion string, note int, opt *UpdateMergeRequestDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, discussion, note, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateMergeRequestDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1368,33 +1368,33 @@ type MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall) Do(f func(any, int, string, int, *gitlab.UpdateMergeRequestDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall) Do(f func(any, int, string, int, *UpdateMergeRequestDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *gitlab.UpdateMergeRequestDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *UpdateMergeRequestDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateMergeRequestDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateSnippetDiscussionNote mocks base method.
-func (m *MockDiscussionsServiceInterface) UpdateSnippetDiscussionNote(pid any, snippet int, discussion string, note int, opt *gitlab.UpdateSnippetDiscussionNoteOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error) {
+func (m *MockDiscussionsServiceInterface) UpdateSnippetDiscussionNote(pid any, snippet int, discussion string, note int, opt *UpdateSnippetDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, snippet, discussion, note, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSnippetDiscussionNote", varargs...)
-	ret0, _ := ret[0].(*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1413,19 +1413,19 @@ type MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall) Return(arg0 *gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall) Return(arg0 *Note, arg1 *Response, arg2 error) *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall) Do(f func(any, int, string, int, *gitlab.UpdateSnippetDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall) Do(f func(any, int, string, int, *UpdateSnippetDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *gitlab.UpdateSnippetDiscussionNoteOptions, ...gitlab.RequestOptionFunc) (*gitlab.Note, *gitlab.Response, error)) *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall {
+func (c *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall) DoAndReturn(f func(any, int, string, int, *UpdateSnippetDiscussionNoteOptions, ...RequestOptionFunc) (*Note, *Response, error)) *MockDiscussionsServiceInterfaceUpdateSnippetDiscussionNoteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

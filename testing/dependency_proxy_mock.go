@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,14 +41,14 @@ func (m *MockDependencyProxyServiceInterface) EXPECT() *MockDependencyProxyServi
 }
 
 // PurgeGroupDependencyProxy mocks base method.
-func (m *MockDependencyProxyServiceInterface) PurgeGroupDependencyProxy(gid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDependencyProxyServiceInterface) PurgeGroupDependencyProxy(gid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "PurgeGroupDependencyProxy", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -67,19 +67,19 @@ type MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall) Return(arg0 *gitlab.Response, arg1 error) *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall {
+func (c *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall) Return(arg0 *Response, arg1 error) *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall {
+func (c *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall {
+func (c *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockDependencyProxyServiceInterfacePurgeGroupDependencyProxyCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

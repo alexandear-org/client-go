@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockBranchesServiceInterface) EXPECT() *MockBranchesServiceInterfaceMoc
 }
 
 // CreateBranch mocks base method.
-func (m *MockBranchesServiceInterface) CreateBranch(pid any, opt *gitlab.CreateBranchOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Branch, *gitlab.Response, error) {
+func (m *MockBranchesServiceInterface) CreateBranch(pid any, opt *CreateBranchOptions, options ...RequestOptionFunc) (*Branch, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateBranch", varargs...)
-	ret0, _ := ret[0].(*gitlab.Branch)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Branch)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockBranchesServiceInterfaceCreateBranchCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBranchesServiceInterfaceCreateBranchCall) Return(arg0 *gitlab.Branch, arg1 *gitlab.Response, arg2 error) *MockBranchesServiceInterfaceCreateBranchCall {
+func (c *MockBranchesServiceInterfaceCreateBranchCall) Return(arg0 *Branch, arg1 *Response, arg2 error) *MockBranchesServiceInterfaceCreateBranchCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBranchesServiceInterfaceCreateBranchCall) Do(f func(any, *gitlab.CreateBranchOptions, ...gitlab.RequestOptionFunc) (*gitlab.Branch, *gitlab.Response, error)) *MockBranchesServiceInterfaceCreateBranchCall {
+func (c *MockBranchesServiceInterfaceCreateBranchCall) Do(f func(any, *CreateBranchOptions, ...RequestOptionFunc) (*Branch, *Response, error)) *MockBranchesServiceInterfaceCreateBranchCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBranchesServiceInterfaceCreateBranchCall) DoAndReturn(f func(any, *gitlab.CreateBranchOptions, ...gitlab.RequestOptionFunc) (*gitlab.Branch, *gitlab.Response, error)) *MockBranchesServiceInterfaceCreateBranchCall {
+func (c *MockBranchesServiceInterfaceCreateBranchCall) DoAndReturn(f func(any, *CreateBranchOptions, ...RequestOptionFunc) (*Branch, *Response, error)) *MockBranchesServiceInterfaceCreateBranchCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteBranch mocks base method.
-func (m *MockBranchesServiceInterface) DeleteBranch(pid any, branch string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockBranchesServiceInterface) DeleteBranch(pid any, branch string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, branch}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteBranch", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,32 +112,32 @@ type MockBranchesServiceInterfaceDeleteBranchCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBranchesServiceInterfaceDeleteBranchCall) Return(arg0 *gitlab.Response, arg1 error) *MockBranchesServiceInterfaceDeleteBranchCall {
+func (c *MockBranchesServiceInterfaceDeleteBranchCall) Return(arg0 *Response, arg1 error) *MockBranchesServiceInterfaceDeleteBranchCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBranchesServiceInterfaceDeleteBranchCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockBranchesServiceInterfaceDeleteBranchCall {
+func (c *MockBranchesServiceInterfaceDeleteBranchCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockBranchesServiceInterfaceDeleteBranchCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBranchesServiceInterfaceDeleteBranchCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockBranchesServiceInterfaceDeleteBranchCall {
+func (c *MockBranchesServiceInterfaceDeleteBranchCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockBranchesServiceInterfaceDeleteBranchCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteMergedBranches mocks base method.
-func (m *MockBranchesServiceInterface) DeleteMergedBranches(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockBranchesServiceInterface) DeleteMergedBranches(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteMergedBranches", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -156,33 +156,33 @@ type MockBranchesServiceInterfaceDeleteMergedBranchesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBranchesServiceInterfaceDeleteMergedBranchesCall) Return(arg0 *gitlab.Response, arg1 error) *MockBranchesServiceInterfaceDeleteMergedBranchesCall {
+func (c *MockBranchesServiceInterfaceDeleteMergedBranchesCall) Return(arg0 *Response, arg1 error) *MockBranchesServiceInterfaceDeleteMergedBranchesCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBranchesServiceInterfaceDeleteMergedBranchesCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockBranchesServiceInterfaceDeleteMergedBranchesCall {
+func (c *MockBranchesServiceInterfaceDeleteMergedBranchesCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockBranchesServiceInterfaceDeleteMergedBranchesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBranchesServiceInterfaceDeleteMergedBranchesCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockBranchesServiceInterfaceDeleteMergedBranchesCall {
+func (c *MockBranchesServiceInterfaceDeleteMergedBranchesCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockBranchesServiceInterfaceDeleteMergedBranchesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetBranch mocks base method.
-func (m *MockBranchesServiceInterface) GetBranch(pid any, branch string, options ...gitlab.RequestOptionFunc) (*gitlab.Branch, *gitlab.Response, error) {
+func (m *MockBranchesServiceInterface) GetBranch(pid any, branch string, options ...RequestOptionFunc) (*Branch, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, branch}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetBranch", varargs...)
-	ret0, _ := ret[0].(*gitlab.Branch)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Branch)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -201,33 +201,33 @@ type MockBranchesServiceInterfaceGetBranchCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBranchesServiceInterfaceGetBranchCall) Return(arg0 *gitlab.Branch, arg1 *gitlab.Response, arg2 error) *MockBranchesServiceInterfaceGetBranchCall {
+func (c *MockBranchesServiceInterfaceGetBranchCall) Return(arg0 *Branch, arg1 *Response, arg2 error) *MockBranchesServiceInterfaceGetBranchCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBranchesServiceInterfaceGetBranchCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Branch, *gitlab.Response, error)) *MockBranchesServiceInterfaceGetBranchCall {
+func (c *MockBranchesServiceInterfaceGetBranchCall) Do(f func(any, string, ...RequestOptionFunc) (*Branch, *Response, error)) *MockBranchesServiceInterfaceGetBranchCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBranchesServiceInterfaceGetBranchCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Branch, *gitlab.Response, error)) *MockBranchesServiceInterfaceGetBranchCall {
+func (c *MockBranchesServiceInterfaceGetBranchCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Branch, *Response, error)) *MockBranchesServiceInterfaceGetBranchCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListBranches mocks base method.
-func (m *MockBranchesServiceInterface) ListBranches(pid any, opts *gitlab.ListBranchesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Branch, *gitlab.Response, error) {
+func (m *MockBranchesServiceInterface) ListBranches(pid any, opts *ListBranchesOptions, options ...RequestOptionFunc) ([]*Branch, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListBranches", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Branch)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Branch)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -246,19 +246,19 @@ type MockBranchesServiceInterfaceListBranchesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBranchesServiceInterfaceListBranchesCall) Return(arg0 []*gitlab.Branch, arg1 *gitlab.Response, arg2 error) *MockBranchesServiceInterfaceListBranchesCall {
+func (c *MockBranchesServiceInterfaceListBranchesCall) Return(arg0 []*Branch, arg1 *Response, arg2 error) *MockBranchesServiceInterfaceListBranchesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBranchesServiceInterfaceListBranchesCall) Do(f func(any, *gitlab.ListBranchesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Branch, *gitlab.Response, error)) *MockBranchesServiceInterfaceListBranchesCall {
+func (c *MockBranchesServiceInterfaceListBranchesCall) Do(f func(any, *ListBranchesOptions, ...RequestOptionFunc) ([]*Branch, *Response, error)) *MockBranchesServiceInterfaceListBranchesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBranchesServiceInterfaceListBranchesCall) DoAndReturn(f func(any, *gitlab.ListBranchesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Branch, *gitlab.Response, error)) *MockBranchesServiceInterfaceListBranchesCall {
+func (c *MockBranchesServiceInterfaceListBranchesCall) DoAndReturn(f func(any, *ListBranchesOptions, ...RequestOptionFunc) ([]*Branch, *Response, error)) *MockBranchesServiceInterfaceListBranchesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

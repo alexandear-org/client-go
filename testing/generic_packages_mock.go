@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,7 +42,7 @@ func (m *MockGenericPackagesServiceInterface) EXPECT() *MockGenericPackagesServi
 }
 
 // DownloadPackageFile mocks base method.
-func (m *MockGenericPackagesServiceInterface) DownloadPackageFile(pid any, packageName, packageVersion, fileName string, options ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error) {
+func (m *MockGenericPackagesServiceInterface) DownloadPackageFile(pid any, packageName, packageVersion, fileName string, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, packageName, packageVersion, fileName}
 	for _, a := range options {
@@ -50,7 +50,7 @@ func (m *MockGenericPackagesServiceInterface) DownloadPackageFile(pid any, packa
 	}
 	ret := m.ctrl.Call(m, "DownloadPackageFile", varargs...)
 	ret0, _ := ret[0].([]byte)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -69,19 +69,19 @@ type MockGenericPackagesServiceInterfaceDownloadPackageFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGenericPackagesServiceInterfaceDownloadPackageFileCall) Return(arg0 []byte, arg1 *gitlab.Response, arg2 error) *MockGenericPackagesServiceInterfaceDownloadPackageFileCall {
+func (c *MockGenericPackagesServiceInterfaceDownloadPackageFileCall) Return(arg0 []byte, arg1 *Response, arg2 error) *MockGenericPackagesServiceInterfaceDownloadPackageFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGenericPackagesServiceInterfaceDownloadPackageFileCall) Do(f func(any, string, string, string, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockGenericPackagesServiceInterfaceDownloadPackageFileCall {
+func (c *MockGenericPackagesServiceInterfaceDownloadPackageFileCall) Do(f func(any, string, string, string, ...RequestOptionFunc) ([]byte, *Response, error)) *MockGenericPackagesServiceInterfaceDownloadPackageFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGenericPackagesServiceInterfaceDownloadPackageFileCall) DoAndReturn(f func(any, string, string, string, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockGenericPackagesServiceInterfaceDownloadPackageFileCall {
+func (c *MockGenericPackagesServiceInterfaceDownloadPackageFileCall) DoAndReturn(f func(any, string, string, string, ...RequestOptionFunc) ([]byte, *Response, error)) *MockGenericPackagesServiceInterfaceDownloadPackageFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -126,15 +126,15 @@ func (c *MockGenericPackagesServiceInterfaceFormatPackageURLCall) DoAndReturn(f 
 }
 
 // PublishPackageFile mocks base method.
-func (m *MockGenericPackagesServiceInterface) PublishPackageFile(pid any, packageName, packageVersion, fileName string, content io.Reader, opt *gitlab.PublishPackageFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GenericPackagesFile, *gitlab.Response, error) {
+func (m *MockGenericPackagesServiceInterface) PublishPackageFile(pid any, packageName, packageVersion, fileName string, content io.Reader, opt *PublishPackageFileOptions, options ...RequestOptionFunc) (*GenericPackagesFile, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, packageName, packageVersion, fileName, content, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "PublishPackageFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.GenericPackagesFile)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GenericPackagesFile)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -153,19 +153,19 @@ type MockGenericPackagesServiceInterfacePublishPackageFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGenericPackagesServiceInterfacePublishPackageFileCall) Return(arg0 *gitlab.GenericPackagesFile, arg1 *gitlab.Response, arg2 error) *MockGenericPackagesServiceInterfacePublishPackageFileCall {
+func (c *MockGenericPackagesServiceInterfacePublishPackageFileCall) Return(arg0 *GenericPackagesFile, arg1 *Response, arg2 error) *MockGenericPackagesServiceInterfacePublishPackageFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGenericPackagesServiceInterfacePublishPackageFileCall) Do(f func(any, string, string, string, io.Reader, *gitlab.PublishPackageFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.GenericPackagesFile, *gitlab.Response, error)) *MockGenericPackagesServiceInterfacePublishPackageFileCall {
+func (c *MockGenericPackagesServiceInterfacePublishPackageFileCall) Do(f func(any, string, string, string, io.Reader, *PublishPackageFileOptions, ...RequestOptionFunc) (*GenericPackagesFile, *Response, error)) *MockGenericPackagesServiceInterfacePublishPackageFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGenericPackagesServiceInterfacePublishPackageFileCall) DoAndReturn(f func(any, string, string, string, io.Reader, *gitlab.PublishPackageFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.GenericPackagesFile, *gitlab.Response, error)) *MockGenericPackagesServiceInterfacePublishPackageFileCall {
+func (c *MockGenericPackagesServiceInterfacePublishPackageFileCall) DoAndReturn(f func(any, string, string, string, io.Reader, *PublishPackageFileOptions, ...RequestOptionFunc) (*GenericPackagesFile, *Response, error)) *MockGenericPackagesServiceInterfacePublishPackageFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

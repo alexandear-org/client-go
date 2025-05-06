@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockResourceMilestoneEventsServiceInterface) EXPECT() *MockResourceMile
 }
 
 // GetIssueMilestoneEvent mocks base method.
-func (m *MockResourceMilestoneEventsServiceInterface) GetIssueMilestoneEvent(pid any, issue, event int, options ...gitlab.RequestOptionFunc) (*gitlab.MilestoneEvent, *gitlab.Response, error) {
+func (m *MockResourceMilestoneEventsServiceInterface) GetIssueMilestoneEvent(pid any, issue, event int, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueMilestoneEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.MilestoneEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MilestoneEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall struc
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall) Return(arg0 *gitlab.MilestoneEvent, arg1 *gitlab.Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall) Return(arg0 *MilestoneEvent, arg1 *Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall) Do(f func(any, int, int, ...RequestOptionFunc) (*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetIssueMilestoneEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetMergeRequestMilestoneEvent mocks base method.
-func (m *MockResourceMilestoneEventsServiceInterface) GetMergeRequestMilestoneEvent(pid any, request, event int, options ...gitlab.RequestOptionFunc) (*gitlab.MilestoneEvent, *gitlab.Response, error) {
+func (m *MockResourceMilestoneEventsServiceInterface) GetMergeRequestMilestoneEvent(pid any, request, event int, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, request, event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMergeRequestMilestoneEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.MilestoneEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MilestoneEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCal
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall) Return(arg0 *gitlab.MilestoneEvent, arg1 *gitlab.Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall) Return(arg0 *MilestoneEvent, arg1 *Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall) Do(f func(any, int, int, ...RequestOptionFunc) (*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceGetMergeRequestMilestoneEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListIssueMilestoneEvents mocks base method.
-func (m *MockResourceMilestoneEventsServiceInterface) ListIssueMilestoneEvents(pid any, issue int, opt *gitlab.ListMilestoneEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MilestoneEvent, *gitlab.Response, error) {
+func (m *MockResourceMilestoneEventsServiceInterface) ListIssueMilestoneEvents(pid any, issue int, opt *ListMilestoneEventsOptions, options ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListIssueMilestoneEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MilestoneEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MilestoneEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall str
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall) Return(arg0 []*gitlab.MilestoneEvent, arg1 *gitlab.Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall) Return(arg0 []*MilestoneEvent, arg1 *Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall) Do(f func(any, int, *gitlab.ListMilestoneEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall) Do(f func(any, int, *ListMilestoneEventsOptions, ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall) DoAndReturn(f func(any, int, *gitlab.ListMilestoneEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall) DoAndReturn(f func(any, int, *ListMilestoneEventsOptions, ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceListIssueMilestoneEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListMergeMilestoneEvents mocks base method.
-func (m *MockResourceMilestoneEventsServiceInterface) ListMergeMilestoneEvents(pid any, request int, opt *gitlab.ListMilestoneEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MilestoneEvent, *gitlab.Response, error) {
+func (m *MockResourceMilestoneEventsServiceInterface) ListMergeMilestoneEvents(pid any, request int, opt *ListMilestoneEventsOptions, options ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, request, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListMergeMilestoneEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MilestoneEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MilestoneEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall str
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall) Return(arg0 []*gitlab.MilestoneEvent, arg1 *gitlab.Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall) Return(arg0 []*MilestoneEvent, arg1 *Response, arg2 error) *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall) Do(f func(any, int, *gitlab.ListMilestoneEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall) Do(f func(any, int, *ListMilestoneEventsOptions, ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall) DoAndReturn(f func(any, int, *gitlab.ListMilestoneEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MilestoneEvent, *gitlab.Response, error)) *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall {
+func (c *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall) DoAndReturn(f func(any, int, *ListMilestoneEventsOptions, ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error)) *MockResourceMilestoneEventsServiceInterfaceListMergeMilestoneEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

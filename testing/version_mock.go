@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockVersionServiceInterface) EXPECT() *MockVersionServiceInterfaceMockR
 }
 
 // GetVersion mocks base method.
-func (m *MockVersionServiceInterface) GetVersion(options ...gitlab.RequestOptionFunc) (*gitlab.Version, *gitlab.Response, error) {
+func (m *MockVersionServiceInterface) GetVersion(options ...RequestOptionFunc) (*Version, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetVersion", varargs...)
-	ret0, _ := ret[0].(*gitlab.Version)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Version)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -67,19 +67,19 @@ type MockVersionServiceInterfaceGetVersionCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockVersionServiceInterfaceGetVersionCall) Return(arg0 *gitlab.Version, arg1 *gitlab.Response, arg2 error) *MockVersionServiceInterfaceGetVersionCall {
+func (c *MockVersionServiceInterfaceGetVersionCall) Return(arg0 *Version, arg1 *Response, arg2 error) *MockVersionServiceInterfaceGetVersionCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockVersionServiceInterfaceGetVersionCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.Version, *gitlab.Response, error)) *MockVersionServiceInterfaceGetVersionCall {
+func (c *MockVersionServiceInterfaceGetVersionCall) Do(f func(...RequestOptionFunc) (*Version, *Response, error)) *MockVersionServiceInterfaceGetVersionCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockVersionServiceInterfaceGetVersionCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.Version, *gitlab.Response, error)) *MockVersionServiceInterfaceGetVersionCall {
+func (c *MockVersionServiceInterfaceGetVersionCall) DoAndReturn(f func(...RequestOptionFunc) (*Version, *Response, error)) *MockVersionServiceInterfaceGetVersionCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

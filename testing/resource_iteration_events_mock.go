@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockResourceIterationEventsServiceInterface) EXPECT() *MockResourceIter
 }
 
 // GetIssueIterationEvent mocks base method.
-func (m *MockResourceIterationEventsServiceInterface) GetIssueIterationEvent(pid any, issue, event int, options ...gitlab.RequestOptionFunc) (*gitlab.IterationEvent, *gitlab.Response, error) {
+func (m *MockResourceIterationEventsServiceInterface) GetIssueIterationEvent(pid any, issue, event int, options ...RequestOptionFunc) (*IterationEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueIterationEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.IterationEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IterationEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall struc
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall) Return(arg0 *gitlab.IterationEvent, arg1 *gitlab.Response, arg2 error) *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall {
+func (c *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall) Return(arg0 *IterationEvent, arg1 *Response, arg2 error) *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.IterationEvent, *gitlab.Response, error)) *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall {
+func (c *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall) Do(f func(any, int, int, ...RequestOptionFunc) (*IterationEvent, *Response, error)) *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.IterationEvent, *gitlab.Response, error)) *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall {
+func (c *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*IterationEvent, *Response, error)) *MockResourceIterationEventsServiceInterfaceGetIssueIterationEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListIssueIterationEvents mocks base method.
-func (m *MockResourceIterationEventsServiceInterface) ListIssueIterationEvents(pid any, issue int, opt *gitlab.ListIterationEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.IterationEvent, *gitlab.Response, error) {
+func (m *MockResourceIterationEventsServiceInterface) ListIssueIterationEvents(pid any, issue int, opt *ListIterationEventsOptions, options ...RequestOptionFunc) ([]*IterationEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListIssueIterationEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.IterationEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*IterationEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall str
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall) Return(arg0 []*gitlab.IterationEvent, arg1 *gitlab.Response, arg2 error) *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall {
+func (c *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall) Return(arg0 []*IterationEvent, arg1 *Response, arg2 error) *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall) Do(f func(any, int, *gitlab.ListIterationEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.IterationEvent, *gitlab.Response, error)) *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall {
+func (c *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall) Do(f func(any, int, *ListIterationEventsOptions, ...RequestOptionFunc) ([]*IterationEvent, *Response, error)) *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall) DoAndReturn(f func(any, int, *gitlab.ListIterationEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.IterationEvent, *gitlab.Response, error)) *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall {
+func (c *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall) DoAndReturn(f func(any, int, *ListIterationEventsOptions, ...RequestOptionFunc) ([]*IterationEvent, *Response, error)) *MockResourceIterationEventsServiceInterfaceListIssueIterationEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGitIgnoreTemplatesServiceInterface) EXPECT() *MockGitIgnoreTemplate
 }
 
 // GetTemplate mocks base method.
-func (m *MockGitIgnoreTemplatesServiceInterface) GetTemplate(arg0 string, arg1 ...gitlab.RequestOptionFunc) (*gitlab.GitIgnoreTemplate, *gitlab.Response, error) {
+func (m *MockGitIgnoreTemplatesServiceInterface) GetTemplate(arg0 string, arg1 ...RequestOptionFunc) (*GitIgnoreTemplate, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetTemplate", varargs...)
-	ret0, _ := ret[0].(*gitlab.GitIgnoreTemplate)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GitIgnoreTemplate)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall) Return(arg0 *gitlab.GitIgnoreTemplate, arg1 *gitlab.Response, arg2 error) *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall) Return(arg0 *GitIgnoreTemplate, arg1 *Response, arg2 error) *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall) Do(f func(string, ...gitlab.RequestOptionFunc) (*gitlab.GitIgnoreTemplate, *gitlab.Response, error)) *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall) Do(f func(string, ...RequestOptionFunc) (*GitIgnoreTemplate, *Response, error)) *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall) DoAndReturn(f func(string, ...gitlab.RequestOptionFunc) (*gitlab.GitIgnoreTemplate, *gitlab.Response, error)) *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall {
+func (c *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall) DoAndReturn(f func(string, ...RequestOptionFunc) (*GitIgnoreTemplate, *Response, error)) *MockGitIgnoreTemplatesServiceInterfaceGetTemplateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListTemplates mocks base method.
-func (m *MockGitIgnoreTemplatesServiceInterface) ListTemplates(arg0 *gitlab.ListTemplatesOptions, arg1 ...gitlab.RequestOptionFunc) ([]*gitlab.GitIgnoreTemplateListItem, *gitlab.Response, error) {
+func (m *MockGitIgnoreTemplatesServiceInterface) ListTemplates(arg0 *ListTemplatesOptions, arg1 ...RequestOptionFunc) ([]*GitIgnoreTemplateListItem, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListTemplates", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GitIgnoreTemplateListItem)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GitIgnoreTemplateListItem)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall) Return(arg0 []*gitlab.GitIgnoreTemplateListItem, arg1 *gitlab.Response, arg2 error) *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall) Return(arg0 []*GitIgnoreTemplateListItem, arg1 *Response, arg2 error) *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall) Do(f func(*gitlab.ListTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GitIgnoreTemplateListItem, *gitlab.Response, error)) *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall) Do(f func(*ListTemplatesOptions, ...RequestOptionFunc) ([]*GitIgnoreTemplateListItem, *Response, error)) *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall) DoAndReturn(f func(*gitlab.ListTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GitIgnoreTemplateListItem, *gitlab.Response, error)) *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall) DoAndReturn(f func(*ListTemplatesOptions, ...RequestOptionFunc) ([]*GitIgnoreTemplateListItem, *Response, error)) *MockGitIgnoreTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

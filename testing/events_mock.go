@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockEventsServiceInterface) EXPECT() *MockEventsServiceInterfaceMockRec
 }
 
 // ListCurrentUserContributionEvents mocks base method.
-func (m *MockEventsServiceInterface) ListCurrentUserContributionEvents(opt *gitlab.ListContributionEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ContributionEvent, *gitlab.Response, error) {
+func (m *MockEventsServiceInterface) ListCurrentUserContributionEvents(opt *ListContributionEventsOptions, options ...RequestOptionFunc) ([]*ContributionEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListCurrentUserContributionEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ContributionEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ContributionEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockEventsServiceInterfaceListCurrentUserContributionEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEventsServiceInterfaceListCurrentUserContributionEventsCall) Return(arg0 []*gitlab.ContributionEvent, arg1 *gitlab.Response, arg2 error) *MockEventsServiceInterfaceListCurrentUserContributionEventsCall {
+func (c *MockEventsServiceInterfaceListCurrentUserContributionEventsCall) Return(arg0 []*ContributionEvent, arg1 *Response, arg2 error) *MockEventsServiceInterfaceListCurrentUserContributionEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEventsServiceInterfaceListCurrentUserContributionEventsCall) Do(f func(*gitlab.ListContributionEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ContributionEvent, *gitlab.Response, error)) *MockEventsServiceInterfaceListCurrentUserContributionEventsCall {
+func (c *MockEventsServiceInterfaceListCurrentUserContributionEventsCall) Do(f func(*ListContributionEventsOptions, ...RequestOptionFunc) ([]*ContributionEvent, *Response, error)) *MockEventsServiceInterfaceListCurrentUserContributionEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEventsServiceInterfaceListCurrentUserContributionEventsCall) DoAndReturn(f func(*gitlab.ListContributionEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ContributionEvent, *gitlab.Response, error)) *MockEventsServiceInterfaceListCurrentUserContributionEventsCall {
+func (c *MockEventsServiceInterfaceListCurrentUserContributionEventsCall) DoAndReturn(f func(*ListContributionEventsOptions, ...RequestOptionFunc) ([]*ContributionEvent, *Response, error)) *MockEventsServiceInterfaceListCurrentUserContributionEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectVisibleEvents mocks base method.
-func (m *MockEventsServiceInterface) ListProjectVisibleEvents(pid any, opt *gitlab.ListProjectVisibleEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectEvent, *gitlab.Response, error) {
+func (m *MockEventsServiceInterface) ListProjectVisibleEvents(pid any, opt *ListProjectVisibleEventsOptions, options ...RequestOptionFunc) ([]*ProjectEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectVisibleEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockEventsServiceInterfaceListProjectVisibleEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEventsServiceInterfaceListProjectVisibleEventsCall) Return(arg0 []*gitlab.ProjectEvent, arg1 *gitlab.Response, arg2 error) *MockEventsServiceInterfaceListProjectVisibleEventsCall {
+func (c *MockEventsServiceInterfaceListProjectVisibleEventsCall) Return(arg0 []*ProjectEvent, arg1 *Response, arg2 error) *MockEventsServiceInterfaceListProjectVisibleEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEventsServiceInterfaceListProjectVisibleEventsCall) Do(f func(any, *gitlab.ListProjectVisibleEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectEvent, *gitlab.Response, error)) *MockEventsServiceInterfaceListProjectVisibleEventsCall {
+func (c *MockEventsServiceInterfaceListProjectVisibleEventsCall) Do(f func(any, *ListProjectVisibleEventsOptions, ...RequestOptionFunc) ([]*ProjectEvent, *Response, error)) *MockEventsServiceInterfaceListProjectVisibleEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEventsServiceInterfaceListProjectVisibleEventsCall) DoAndReturn(f func(any, *gitlab.ListProjectVisibleEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectEvent, *gitlab.Response, error)) *MockEventsServiceInterfaceListProjectVisibleEventsCall {
+func (c *MockEventsServiceInterfaceListProjectVisibleEventsCall) DoAndReturn(f func(any, *ListProjectVisibleEventsOptions, ...RequestOptionFunc) ([]*ProjectEvent, *Response, error)) *MockEventsServiceInterfaceListProjectVisibleEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

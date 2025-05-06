@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectTemplatesServiceInterface) EXPECT() *MockProjectTemplatesSer
 }
 
 // GetProjectTemplate mocks base method.
-func (m *MockProjectTemplatesServiceInterface) GetProjectTemplate(pid any, templateType, templateName string, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectTemplate, *gitlab.Response, error) {
+func (m *MockProjectTemplatesServiceInterface) GetProjectTemplate(pid any, templateType, templateName string, options ...RequestOptionFunc) (*ProjectTemplate, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, templateType, templateName}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectTemplate", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectTemplate)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectTemplate)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockProjectTemplatesServiceInterfaceGetProjectTemplateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall) Return(arg0 *gitlab.ProjectTemplate, arg1 *gitlab.Response, arg2 error) *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall {
+func (c *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall) Return(arg0 *ProjectTemplate, arg1 *Response, arg2 error) *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall) Do(f func(any, string, string, ...gitlab.RequestOptionFunc) (*gitlab.ProjectTemplate, *gitlab.Response, error)) *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall {
+func (c *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall) Do(f func(any, string, string, ...RequestOptionFunc) (*ProjectTemplate, *Response, error)) *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall) DoAndReturn(f func(any, string, string, ...gitlab.RequestOptionFunc) (*gitlab.ProjectTemplate, *gitlab.Response, error)) *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall {
+func (c *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall) DoAndReturn(f func(any, string, string, ...RequestOptionFunc) (*ProjectTemplate, *Response, error)) *MockProjectTemplatesServiceInterfaceGetProjectTemplateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListTemplates mocks base method.
-func (m *MockProjectTemplatesServiceInterface) ListTemplates(pid any, templateType string, opt *gitlab.ListProjectTemplatesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectTemplate, *gitlab.Response, error) {
+func (m *MockProjectTemplatesServiceInterface) ListTemplates(pid any, templateType string, opt *ListProjectTemplatesOptions, options ...RequestOptionFunc) ([]*ProjectTemplate, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, templateType, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListTemplates", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectTemplate)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectTemplate)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockProjectTemplatesServiceInterfaceListTemplatesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectTemplatesServiceInterfaceListTemplatesCall) Return(arg0 []*gitlab.ProjectTemplate, arg1 *gitlab.Response, arg2 error) *MockProjectTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockProjectTemplatesServiceInterfaceListTemplatesCall) Return(arg0 []*ProjectTemplate, arg1 *Response, arg2 error) *MockProjectTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectTemplatesServiceInterfaceListTemplatesCall) Do(f func(any, string, *gitlab.ListProjectTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectTemplate, *gitlab.Response, error)) *MockProjectTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockProjectTemplatesServiceInterfaceListTemplatesCall) Do(f func(any, string, *ListProjectTemplatesOptions, ...RequestOptionFunc) ([]*ProjectTemplate, *Response, error)) *MockProjectTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectTemplatesServiceInterfaceListTemplatesCall) DoAndReturn(f func(any, string, *gitlab.ListProjectTemplatesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectTemplate, *gitlab.Response, error)) *MockProjectTemplatesServiceInterfaceListTemplatesCall {
+func (c *MockProjectTemplatesServiceInterfaceListTemplatesCall) DoAndReturn(f func(any, string, *ListProjectTemplatesOptions, ...RequestOptionFunc) ([]*ProjectTemplate, *Response, error)) *MockProjectTemplatesServiceInterfaceListTemplatesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

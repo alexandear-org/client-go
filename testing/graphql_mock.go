@@ -11,9 +11,9 @@ package testing
 
 import (
 	context "context"
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,10 +42,10 @@ func (m *MockGraphQLInterface) EXPECT() *MockGraphQLInterfaceMockRecorder {
 }
 
 // Do mocks base method.
-func (m *MockGraphQLInterface) Do(ctx context.Context, query gitlab.GraphQLQuery, response any) (*gitlab.Response, error) {
+func (m *MockGraphQLInterface) Do(ctx context.Context, query GraphQLQuery, response any) (*Response, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "Do", ctx, query, response)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -63,19 +63,19 @@ type MockGraphQLInterfaceDoCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGraphQLInterfaceDoCall) Return(arg0 *gitlab.Response, arg1 error) *MockGraphQLInterfaceDoCall {
+func (c *MockGraphQLInterfaceDoCall) Return(arg0 *Response, arg1 error) *MockGraphQLInterfaceDoCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGraphQLInterfaceDoCall) Do(f func(context.Context, gitlab.GraphQLQuery, any) (*gitlab.Response, error)) *MockGraphQLInterfaceDoCall {
+func (c *MockGraphQLInterfaceDoCall) Do(f func(context.Context, GraphQLQuery, any) (*Response, error)) *MockGraphQLInterfaceDoCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGraphQLInterfaceDoCall) DoAndReturn(f func(context.Context, gitlab.GraphQLQuery, any) (*gitlab.Response, error)) *MockGraphQLInterfaceDoCall {
+func (c *MockGraphQLInterfaceDoCall) DoAndReturn(f func(context.Context, GraphQLQuery, any) (*Response, error)) *MockGraphQLInterfaceDoCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

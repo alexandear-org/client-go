@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockAccessRequestsServiceInterface) EXPECT() *MockAccessRequestsService
 }
 
 // ApproveGroupAccessRequest mocks base method.
-func (m *MockAccessRequestsServiceInterface) ApproveGroupAccessRequest(gid any, user int, opt *gitlab.ApproveAccessRequestOptions, options ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) ApproveGroupAccessRequest(gid any, user int, opt *ApproveAccessRequestOptions, options ...RequestOptionFunc) (*AccessRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ApproveGroupAccessRequest", varargs...)
-	ret0, _ := ret[0].(*gitlab.AccessRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AccessRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall) Return(arg0 *gitlab.AccessRequest, arg1 *gitlab.Response, arg2 error) *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall) Return(arg0 *AccessRequest, arg1 *Response, arg2 error) *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall) Do(f func(any, int, *gitlab.ApproveAccessRequestOptions, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall) Do(f func(any, int, *ApproveAccessRequestOptions, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall) DoAndReturn(f func(any, int, *gitlab.ApproveAccessRequestOptions, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall) DoAndReturn(f func(any, int, *ApproveAccessRequestOptions, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceApproveGroupAccessRequestCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ApproveProjectAccessRequest mocks base method.
-func (m *MockAccessRequestsServiceInterface) ApproveProjectAccessRequest(pid any, user int, opt *gitlab.ApproveAccessRequestOptions, options ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) ApproveProjectAccessRequest(pid any, user int, opt *ApproveAccessRequestOptions, options ...RequestOptionFunc) (*AccessRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ApproveProjectAccessRequest", varargs...)
-	ret0, _ := ret[0].(*gitlab.AccessRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AccessRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,32 +113,32 @@ type MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall) Return(arg0 *gitlab.AccessRequest, arg1 *gitlab.Response, arg2 error) *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall) Return(arg0 *AccessRequest, arg1 *Response, arg2 error) *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall) Do(f func(any, int, *gitlab.ApproveAccessRequestOptions, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall) Do(f func(any, int, *ApproveAccessRequestOptions, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall) DoAndReturn(f func(any, int, *gitlab.ApproveAccessRequestOptions, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall) DoAndReturn(f func(any, int, *ApproveAccessRequestOptions, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceApproveProjectAccessRequestCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DenyGroupAccessRequest mocks base method.
-func (m *MockAccessRequestsServiceInterface) DenyGroupAccessRequest(gid any, user int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) DenyGroupAccessRequest(gid any, user int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DenyGroupAccessRequest", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -157,32 +157,32 @@ type MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall) Return(arg0 *gitlab.Response, arg1 error) *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall) Return(arg0 *Response, arg1 error) *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockAccessRequestsServiceInterfaceDenyGroupAccessRequestCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DenyProjectAccessRequest mocks base method.
-func (m *MockAccessRequestsServiceInterface) DenyProjectAccessRequest(pid any, user int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) DenyProjectAccessRequest(pid any, user int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DenyProjectAccessRequest", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -201,33 +201,33 @@ type MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall) Return(arg0 *gitlab.Response, arg1 error) *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall) Return(arg0 *Response, arg1 error) *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall {
+func (c *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockAccessRequestsServiceInterfaceDenyProjectAccessRequestCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupAccessRequests mocks base method.
-func (m *MockAccessRequestsServiceInterface) ListGroupAccessRequests(gid any, opt *gitlab.ListAccessRequestsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.AccessRequest, *gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) ListGroupAccessRequests(gid any, opt *ListAccessRequestsOptions, options ...RequestOptionFunc) ([]*AccessRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupAccessRequests", varargs...)
-	ret0, _ := ret[0].([]*gitlab.AccessRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*AccessRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -246,33 +246,33 @@ type MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall) Return(arg0 []*gitlab.AccessRequest, arg1 *gitlab.Response, arg2 error) *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall {
+func (c *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall) Return(arg0 []*AccessRequest, arg1 *Response, arg2 error) *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall) Do(f func(any, *gitlab.ListAccessRequestsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall {
+func (c *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall) Do(f func(any, *ListAccessRequestsOptions, ...RequestOptionFunc) ([]*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall) DoAndReturn(f func(any, *gitlab.ListAccessRequestsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall {
+func (c *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall) DoAndReturn(f func(any, *ListAccessRequestsOptions, ...RequestOptionFunc) ([]*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceListGroupAccessRequestsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectAccessRequests mocks base method.
-func (m *MockAccessRequestsServiceInterface) ListProjectAccessRequests(pid any, opt *gitlab.ListAccessRequestsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.AccessRequest, *gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) ListProjectAccessRequests(pid any, opt *ListAccessRequestsOptions, options ...RequestOptionFunc) ([]*AccessRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectAccessRequests", varargs...)
-	ret0, _ := ret[0].([]*gitlab.AccessRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*AccessRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -291,33 +291,33 @@ type MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall) Return(arg0 []*gitlab.AccessRequest, arg1 *gitlab.Response, arg2 error) *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall {
+func (c *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall) Return(arg0 []*AccessRequest, arg1 *Response, arg2 error) *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall) Do(f func(any, *gitlab.ListAccessRequestsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall {
+func (c *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall) Do(f func(any, *ListAccessRequestsOptions, ...RequestOptionFunc) ([]*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall) DoAndReturn(f func(any, *gitlab.ListAccessRequestsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall {
+func (c *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall) DoAndReturn(f func(any, *ListAccessRequestsOptions, ...RequestOptionFunc) ([]*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceListProjectAccessRequestsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RequestGroupAccess mocks base method.
-func (m *MockAccessRequestsServiceInterface) RequestGroupAccess(gid any, options ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) RequestGroupAccess(gid any, options ...RequestOptionFunc) (*AccessRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RequestGroupAccess", varargs...)
-	ret0, _ := ret[0].(*gitlab.AccessRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AccessRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -336,33 +336,33 @@ type MockAccessRequestsServiceInterfaceRequestGroupAccessCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceRequestGroupAccessCall) Return(arg0 *gitlab.AccessRequest, arg1 *gitlab.Response, arg2 error) *MockAccessRequestsServiceInterfaceRequestGroupAccessCall {
+func (c *MockAccessRequestsServiceInterfaceRequestGroupAccessCall) Return(arg0 *AccessRequest, arg1 *Response, arg2 error) *MockAccessRequestsServiceInterfaceRequestGroupAccessCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceRequestGroupAccessCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceRequestGroupAccessCall {
+func (c *MockAccessRequestsServiceInterfaceRequestGroupAccessCall) Do(f func(any, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceRequestGroupAccessCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceRequestGroupAccessCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceRequestGroupAccessCall {
+func (c *MockAccessRequestsServiceInterfaceRequestGroupAccessCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceRequestGroupAccessCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RequestProjectAccess mocks base method.
-func (m *MockAccessRequestsServiceInterface) RequestProjectAccess(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error) {
+func (m *MockAccessRequestsServiceInterface) RequestProjectAccess(pid any, options ...RequestOptionFunc) (*AccessRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RequestProjectAccess", varargs...)
-	ret0, _ := ret[0].(*gitlab.AccessRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AccessRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -381,19 +381,19 @@ type MockAccessRequestsServiceInterfaceRequestProjectAccessCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAccessRequestsServiceInterfaceRequestProjectAccessCall) Return(arg0 *gitlab.AccessRequest, arg1 *gitlab.Response, arg2 error) *MockAccessRequestsServiceInterfaceRequestProjectAccessCall {
+func (c *MockAccessRequestsServiceInterfaceRequestProjectAccessCall) Return(arg0 *AccessRequest, arg1 *Response, arg2 error) *MockAccessRequestsServiceInterfaceRequestProjectAccessCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAccessRequestsServiceInterfaceRequestProjectAccessCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceRequestProjectAccessCall {
+func (c *MockAccessRequestsServiceInterfaceRequestProjectAccessCall) Do(f func(any, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceRequestProjectAccessCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAccessRequestsServiceInterfaceRequestProjectAccessCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.AccessRequest, *gitlab.Response, error)) *MockAccessRequestsServiceInterfaceRequestProjectAccessCall {
+func (c *MockAccessRequestsServiceInterfaceRequestProjectAccessCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*AccessRequest, *Response, error)) *MockAccessRequestsServiceInterfaceRequestProjectAccessCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

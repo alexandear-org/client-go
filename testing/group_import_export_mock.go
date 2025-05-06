@@ -11,9 +11,9 @@ package testing
 
 import (
 	bytes "bytes"
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,7 +42,7 @@ func (m *MockGroupImportExportServiceInterface) EXPECT() *MockGroupImportExportS
 }
 
 // ExportDownload mocks base method.
-func (m *MockGroupImportExportServiceInterface) ExportDownload(gid any, options ...gitlab.RequestOptionFunc) (*bytes.Reader, *gitlab.Response, error) {
+func (m *MockGroupImportExportServiceInterface) ExportDownload(gid any, options ...RequestOptionFunc) (*bytes.Reader, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid}
 	for _, a := range options {
@@ -50,7 +50,7 @@ func (m *MockGroupImportExportServiceInterface) ExportDownload(gid any, options 
 	}
 	ret := m.ctrl.Call(m, "ExportDownload", varargs...)
 	ret0, _ := ret[0].(*bytes.Reader)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -69,32 +69,32 @@ type MockGroupImportExportServiceInterfaceExportDownloadCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupImportExportServiceInterfaceExportDownloadCall) Return(arg0 *bytes.Reader, arg1 *gitlab.Response, arg2 error) *MockGroupImportExportServiceInterfaceExportDownloadCall {
+func (c *MockGroupImportExportServiceInterfaceExportDownloadCall) Return(arg0 *bytes.Reader, arg1 *Response, arg2 error) *MockGroupImportExportServiceInterfaceExportDownloadCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupImportExportServiceInterfaceExportDownloadCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*bytes.Reader, *gitlab.Response, error)) *MockGroupImportExportServiceInterfaceExportDownloadCall {
+func (c *MockGroupImportExportServiceInterfaceExportDownloadCall) Do(f func(any, ...RequestOptionFunc) (*bytes.Reader, *Response, error)) *MockGroupImportExportServiceInterfaceExportDownloadCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupImportExportServiceInterfaceExportDownloadCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*bytes.Reader, *gitlab.Response, error)) *MockGroupImportExportServiceInterfaceExportDownloadCall {
+func (c *MockGroupImportExportServiceInterfaceExportDownloadCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*bytes.Reader, *Response, error)) *MockGroupImportExportServiceInterfaceExportDownloadCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ImportFile mocks base method.
-func (m *MockGroupImportExportServiceInterface) ImportFile(opt *gitlab.GroupImportFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupImportExportServiceInterface) ImportFile(opt *GroupImportFileOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ImportFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -113,32 +113,32 @@ type MockGroupImportExportServiceInterfaceImportFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupImportExportServiceInterfaceImportFileCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupImportExportServiceInterfaceImportFileCall {
+func (c *MockGroupImportExportServiceInterfaceImportFileCall) Return(arg0 *Response, arg1 error) *MockGroupImportExportServiceInterfaceImportFileCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupImportExportServiceInterfaceImportFileCall) Do(f func(*gitlab.GroupImportFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupImportExportServiceInterfaceImportFileCall {
+func (c *MockGroupImportExportServiceInterfaceImportFileCall) Do(f func(*GroupImportFileOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupImportExportServiceInterfaceImportFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupImportExportServiceInterfaceImportFileCall) DoAndReturn(f func(*gitlab.GroupImportFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupImportExportServiceInterfaceImportFileCall {
+func (c *MockGroupImportExportServiceInterfaceImportFileCall) DoAndReturn(f func(*GroupImportFileOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupImportExportServiceInterfaceImportFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ScheduleExport mocks base method.
-func (m *MockGroupImportExportServiceInterface) ScheduleExport(gid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupImportExportServiceInterface) ScheduleExport(gid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ScheduleExport", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -157,19 +157,19 @@ type MockGroupImportExportServiceInterfaceScheduleExportCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupImportExportServiceInterfaceScheduleExportCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupImportExportServiceInterfaceScheduleExportCall {
+func (c *MockGroupImportExportServiceInterfaceScheduleExportCall) Return(arg0 *Response, arg1 error) *MockGroupImportExportServiceInterfaceScheduleExportCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupImportExportServiceInterfaceScheduleExportCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupImportExportServiceInterfaceScheduleExportCall {
+func (c *MockGroupImportExportServiceInterfaceScheduleExportCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockGroupImportExportServiceInterfaceScheduleExportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupImportExportServiceInterfaceScheduleExportCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupImportExportServiceInterfaceScheduleExportCall {
+func (c *MockGroupImportExportServiceInterfaceScheduleExportCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockGroupImportExportServiceInterfaceScheduleExportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
