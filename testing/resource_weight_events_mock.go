@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockResourceWeightEventsServiceInterface) EXPECT() *MockResourceWeightE
 }
 
 // ListIssueWeightEvents mocks base method.
-func (m *MockResourceWeightEventsServiceInterface) ListIssueWeightEvents(pid any, issue int, opt *gitlab.ListWeightEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.WeightEvent, *gitlab.Response, error) {
+func (m *MockResourceWeightEventsServiceInterface) ListIssueWeightEvents(pid any, issue int, opt *ListWeightEventsOptions, options ...RequestOptionFunc) ([]*WeightEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListIssueWeightEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.WeightEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*WeightEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall) Return(arg0 []*gitlab.WeightEvent, arg1 *gitlab.Response, arg2 error) *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall {
+func (c *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall) Return(arg0 []*WeightEvent, arg1 *Response, arg2 error) *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall) Do(f func(any, int, *gitlab.ListWeightEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.WeightEvent, *gitlab.Response, error)) *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall {
+func (c *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall) Do(f func(any, int, *ListWeightEventsOptions, ...RequestOptionFunc) ([]*WeightEvent, *Response, error)) *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall) DoAndReturn(f func(any, int, *gitlab.ListWeightEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.WeightEvent, *gitlab.Response, error)) *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall {
+func (c *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall) DoAndReturn(f func(any, int, *ListWeightEventsOptions, ...RequestOptionFunc) ([]*WeightEvent, *Response, error)) *MockResourceWeightEventsServiceInterfaceListIssueWeightEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

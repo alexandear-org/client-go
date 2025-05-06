@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,15 +42,15 @@ func (m *MockDependencyListExportServiceInterface) EXPECT() *MockDependencyListE
 }
 
 // CreateDependencyListExport mocks base method.
-func (m *MockDependencyListExportServiceInterface) CreateDependencyListExport(pipelineID int, opt *gitlab.CreateDependencyListExportOptions, options ...gitlab.RequestOptionFunc) (*gitlab.DependencyListExport, *gitlab.Response, error) {
+func (m *MockDependencyListExportServiceInterface) CreateDependencyListExport(pipelineID int, opt *CreateDependencyListExportOptions, options ...RequestOptionFunc) (*DependencyListExport, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pipelineID, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateDependencyListExport", varargs...)
-	ret0, _ := ret[0].(*gitlab.DependencyListExport)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DependencyListExport)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -69,25 +69,25 @@ type MockDependencyListExportServiceInterfaceCreateDependencyListExportCall stru
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall) Return(arg0 *gitlab.DependencyListExport, arg1 *gitlab.Response, arg2 error) *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall) Return(arg0 *DependencyListExport, arg1 *Response, arg2 error) *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall) Do(f func(int, *gitlab.CreateDependencyListExportOptions, ...gitlab.RequestOptionFunc) (*gitlab.DependencyListExport, *gitlab.Response, error)) *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall) Do(f func(int, *CreateDependencyListExportOptions, ...RequestOptionFunc) (*DependencyListExport, *Response, error)) *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall) DoAndReturn(f func(int, *gitlab.CreateDependencyListExportOptions, ...gitlab.RequestOptionFunc) (*gitlab.DependencyListExport, *gitlab.Response, error)) *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall) DoAndReturn(f func(int, *CreateDependencyListExportOptions, ...RequestOptionFunc) (*DependencyListExport, *Response, error)) *MockDependencyListExportServiceInterfaceCreateDependencyListExportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DownloadDependencyListExport mocks base method.
-func (m *MockDependencyListExportServiceInterface) DownloadDependencyListExport(id int, options ...gitlab.RequestOptionFunc) (io.Reader, *gitlab.Response, error) {
+func (m *MockDependencyListExportServiceInterface) DownloadDependencyListExport(id int, options ...RequestOptionFunc) (io.Reader, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{id}
 	for _, a := range options {
@@ -95,7 +95,7 @@ func (m *MockDependencyListExportServiceInterface) DownloadDependencyListExport(
 	}
 	ret := m.ctrl.Call(m, "DownloadDependencyListExport", varargs...)
 	ret0, _ := ret[0].(io.Reader)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -114,33 +114,33 @@ type MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall st
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall) Return(arg0 io.Reader, arg1 *gitlab.Response, arg2 error) *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall) Return(arg0 io.Reader, arg1 *Response, arg2 error) *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall) Do(f func(int, ...gitlab.RequestOptionFunc) (io.Reader, *gitlab.Response, error)) *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall) Do(f func(int, ...RequestOptionFunc) (io.Reader, *Response, error)) *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (io.Reader, *gitlab.Response, error)) *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall) DoAndReturn(f func(int, ...RequestOptionFunc) (io.Reader, *Response, error)) *MockDependencyListExportServiceInterfaceDownloadDependencyListExportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetDependencyListExport mocks base method.
-func (m *MockDependencyListExportServiceInterface) GetDependencyListExport(id int, options ...gitlab.RequestOptionFunc) (*gitlab.DependencyListExport, *gitlab.Response, error) {
+func (m *MockDependencyListExportServiceInterface) GetDependencyListExport(id int, options ...RequestOptionFunc) (*DependencyListExport, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetDependencyListExport", varargs...)
-	ret0, _ := ret[0].(*gitlab.DependencyListExport)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DependencyListExport)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -159,19 +159,19 @@ type MockDependencyListExportServiceInterfaceGetDependencyListExportCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDependencyListExportServiceInterfaceGetDependencyListExportCall) Return(arg0 *gitlab.DependencyListExport, arg1 *gitlab.Response, arg2 error) *MockDependencyListExportServiceInterfaceGetDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceGetDependencyListExportCall) Return(arg0 *DependencyListExport, arg1 *Response, arg2 error) *MockDependencyListExportServiceInterfaceGetDependencyListExportCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDependencyListExportServiceInterfaceGetDependencyListExportCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.DependencyListExport, *gitlab.Response, error)) *MockDependencyListExportServiceInterfaceGetDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceGetDependencyListExportCall) Do(f func(int, ...RequestOptionFunc) (*DependencyListExport, *Response, error)) *MockDependencyListExportServiceInterfaceGetDependencyListExportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDependencyListExportServiceInterfaceGetDependencyListExportCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.DependencyListExport, *gitlab.Response, error)) *MockDependencyListExportServiceInterfaceGetDependencyListExportCall {
+func (c *MockDependencyListExportServiceInterfaceGetDependencyListExportCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*DependencyListExport, *Response, error)) *MockDependencyListExportServiceInterfaceGetDependencyListExportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

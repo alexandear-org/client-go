@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockReleaseLinksServiceInterface) EXPECT() *MockReleaseLinksServiceInte
 }
 
 // CreateReleaseLink mocks base method.
-func (m *MockReleaseLinksServiceInterface) CreateReleaseLink(pid any, tagName string, opt *gitlab.CreateReleaseLinkOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error) {
+func (m *MockReleaseLinksServiceInterface) CreateReleaseLink(pid any, tagName string, opt *CreateReleaseLinkOptions, options ...RequestOptionFunc) (*ReleaseLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateReleaseLink", varargs...)
-	ret0, _ := ret[0].(*gitlab.ReleaseLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ReleaseLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockReleaseLinksServiceInterfaceCreateReleaseLinkCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall) Return(arg0 *gitlab.ReleaseLink, arg1 *gitlab.Response, arg2 error) *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall) Return(arg0 *ReleaseLink, arg1 *Response, arg2 error) *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall) Do(f func(any, string, *gitlab.CreateReleaseLinkOptions, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall) Do(f func(any, string, *CreateReleaseLinkOptions, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall) DoAndReturn(f func(any, string, *gitlab.CreateReleaseLinkOptions, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall) DoAndReturn(f func(any, string, *CreateReleaseLinkOptions, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceCreateReleaseLinkCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteReleaseLink mocks base method.
-func (m *MockReleaseLinksServiceInterface) DeleteReleaseLink(pid any, tagName string, link int, options ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error) {
+func (m *MockReleaseLinksServiceInterface) DeleteReleaseLink(pid any, tagName string, link int, options ...RequestOptionFunc) (*ReleaseLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName, link}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteReleaseLink", varargs...)
-	ret0, _ := ret[0].(*gitlab.ReleaseLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ReleaseLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall) Return(arg0 *gitlab.ReleaseLink, arg1 *gitlab.Response, arg2 error) *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall) Return(arg0 *ReleaseLink, arg1 *Response, arg2 error) *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall) Do(f func(any, string, int, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall) Do(f func(any, string, int, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall) DoAndReturn(f func(any, string, int, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall) DoAndReturn(f func(any, string, int, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceDeleteReleaseLinkCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetReleaseLink mocks base method.
-func (m *MockReleaseLinksServiceInterface) GetReleaseLink(pid any, tagName string, link int, options ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error) {
+func (m *MockReleaseLinksServiceInterface) GetReleaseLink(pid any, tagName string, link int, options ...RequestOptionFunc) (*ReleaseLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName, link}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetReleaseLink", varargs...)
-	ret0, _ := ret[0].(*gitlab.ReleaseLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ReleaseLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockReleaseLinksServiceInterfaceGetReleaseLinkCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleaseLinksServiceInterfaceGetReleaseLinkCall) Return(arg0 *gitlab.ReleaseLink, arg1 *gitlab.Response, arg2 error) *MockReleaseLinksServiceInterfaceGetReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceGetReleaseLinkCall) Return(arg0 *ReleaseLink, arg1 *Response, arg2 error) *MockReleaseLinksServiceInterfaceGetReleaseLinkCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleaseLinksServiceInterfaceGetReleaseLinkCall) Do(f func(any, string, int, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceGetReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceGetReleaseLinkCall) Do(f func(any, string, int, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceGetReleaseLinkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleaseLinksServiceInterfaceGetReleaseLinkCall) DoAndReturn(f func(any, string, int, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceGetReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceGetReleaseLinkCall) DoAndReturn(f func(any, string, int, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceGetReleaseLinkCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListReleaseLinks mocks base method.
-func (m *MockReleaseLinksServiceInterface) ListReleaseLinks(pid any, tagName string, opt *gitlab.ListReleaseLinksOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ReleaseLink, *gitlab.Response, error) {
+func (m *MockReleaseLinksServiceInterface) ListReleaseLinks(pid any, tagName string, opt *ListReleaseLinksOptions, options ...RequestOptionFunc) ([]*ReleaseLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListReleaseLinks", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ReleaseLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ReleaseLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockReleaseLinksServiceInterfaceListReleaseLinksCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleaseLinksServiceInterfaceListReleaseLinksCall) Return(arg0 []*gitlab.ReleaseLink, arg1 *gitlab.Response, arg2 error) *MockReleaseLinksServiceInterfaceListReleaseLinksCall {
+func (c *MockReleaseLinksServiceInterfaceListReleaseLinksCall) Return(arg0 []*ReleaseLink, arg1 *Response, arg2 error) *MockReleaseLinksServiceInterfaceListReleaseLinksCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleaseLinksServiceInterfaceListReleaseLinksCall) Do(f func(any, string, *gitlab.ListReleaseLinksOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceListReleaseLinksCall {
+func (c *MockReleaseLinksServiceInterfaceListReleaseLinksCall) Do(f func(any, string, *ListReleaseLinksOptions, ...RequestOptionFunc) ([]*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceListReleaseLinksCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleaseLinksServiceInterfaceListReleaseLinksCall) DoAndReturn(f func(any, string, *gitlab.ListReleaseLinksOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceListReleaseLinksCall {
+func (c *MockReleaseLinksServiceInterfaceListReleaseLinksCall) DoAndReturn(f func(any, string, *ListReleaseLinksOptions, ...RequestOptionFunc) ([]*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceListReleaseLinksCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateReleaseLink mocks base method.
-func (m *MockReleaseLinksServiceInterface) UpdateReleaseLink(pid any, tagName string, link int, opt *gitlab.UpdateReleaseLinkOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error) {
+func (m *MockReleaseLinksServiceInterface) UpdateReleaseLink(pid any, tagName string, link int, opt *UpdateReleaseLinkOptions, options ...RequestOptionFunc) (*ReleaseLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tagName, link, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateReleaseLink", varargs...)
-	ret0, _ := ret[0].(*gitlab.ReleaseLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ReleaseLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,19 +248,19 @@ type MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall) Return(arg0 *gitlab.ReleaseLink, arg1 *gitlab.Response, arg2 error) *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall) Return(arg0 *ReleaseLink, arg1 *Response, arg2 error) *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall) Do(f func(any, string, int, *gitlab.UpdateReleaseLinkOptions, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall) Do(f func(any, string, int, *UpdateReleaseLinkOptions, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall) DoAndReturn(f func(any, string, int, *gitlab.UpdateReleaseLinkOptions, ...gitlab.RequestOptionFunc) (*gitlab.ReleaseLink, *gitlab.Response, error)) *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall {
+func (c *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall) DoAndReturn(f func(any, string, int, *UpdateReleaseLinkOptions, ...RequestOptionFunc) (*ReleaseLink, *Response, error)) *MockReleaseLinksServiceInterfaceUpdateReleaseLinkCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

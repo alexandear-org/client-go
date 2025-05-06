@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockBulkImportsServiceInterface) EXPECT() *MockBulkImportsServiceInterf
 }
 
 // StartMigration mocks base method.
-func (m *MockBulkImportsServiceInterface) StartMigration(startMigrationOptions *gitlab.BulkImportStartMigrationOptions, options ...gitlab.RequestOptionFunc) (*gitlab.BulkImportStartMigrationResponse, *gitlab.Response, error) {
+func (m *MockBulkImportsServiceInterface) StartMigration(startMigrationOptions *BulkImportStartMigrationOptions, options ...RequestOptionFunc) (*BulkImportStartMigrationResponse, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{startMigrationOptions}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "StartMigration", varargs...)
-	ret0, _ := ret[0].(*gitlab.BulkImportStartMigrationResponse)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BulkImportStartMigrationResponse)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockBulkImportsServiceInterfaceStartMigrationCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBulkImportsServiceInterfaceStartMigrationCall) Return(arg0 *gitlab.BulkImportStartMigrationResponse, arg1 *gitlab.Response, arg2 error) *MockBulkImportsServiceInterfaceStartMigrationCall {
+func (c *MockBulkImportsServiceInterfaceStartMigrationCall) Return(arg0 *BulkImportStartMigrationResponse, arg1 *Response, arg2 error) *MockBulkImportsServiceInterfaceStartMigrationCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBulkImportsServiceInterfaceStartMigrationCall) Do(f func(*gitlab.BulkImportStartMigrationOptions, ...gitlab.RequestOptionFunc) (*gitlab.BulkImportStartMigrationResponse, *gitlab.Response, error)) *MockBulkImportsServiceInterfaceStartMigrationCall {
+func (c *MockBulkImportsServiceInterfaceStartMigrationCall) Do(f func(*BulkImportStartMigrationOptions, ...RequestOptionFunc) (*BulkImportStartMigrationResponse, *Response, error)) *MockBulkImportsServiceInterfaceStartMigrationCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBulkImportsServiceInterfaceStartMigrationCall) DoAndReturn(f func(*gitlab.BulkImportStartMigrationOptions, ...gitlab.RequestOptionFunc) (*gitlab.BulkImportStartMigrationResponse, *gitlab.Response, error)) *MockBulkImportsServiceInterfaceStartMigrationCall {
+func (c *MockBulkImportsServiceInterfaceStartMigrationCall) DoAndReturn(f func(*BulkImportStartMigrationOptions, ...RequestOptionFunc) (*BulkImportStartMigrationResponse, *Response, error)) *MockBulkImportsServiceInterfaceStartMigrationCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

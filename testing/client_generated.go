@@ -2,9 +2,8 @@
 package testing
 
 import (
+	"gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	"go.uber.org/mock/gomock"
-
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
 type testClientMocks struct {

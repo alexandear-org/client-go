@@ -2,9 +2,9 @@
 package testing
 
 import (
+	"gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	"testing"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	"go.uber.org/mock/gomock"
 )
 

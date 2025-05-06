@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockIssuesStatisticsServiceInterface) EXPECT() *MockIssuesStatisticsSer
 }
 
 // GetGroupIssuesStatistics mocks base method.
-func (m *MockIssuesStatisticsServiceInterface) GetGroupIssuesStatistics(gid any, opt *gitlab.GetGroupIssuesStatisticsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error) {
+func (m *MockIssuesStatisticsServiceInterface) GetGroupIssuesStatistics(gid any, opt *GetGroupIssuesStatisticsOptions, options ...RequestOptionFunc) (*IssuesStatistics, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupIssuesStatistics", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssuesStatistics)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssuesStatistics)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall) Return(arg0 *gitlab.IssuesStatistics, arg1 *gitlab.Response, arg2 error) *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall) Return(arg0 *IssuesStatistics, arg1 *Response, arg2 error) *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall) Do(f func(any, *gitlab.GetGroupIssuesStatisticsOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error)) *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall) Do(f func(any, *GetGroupIssuesStatisticsOptions, ...RequestOptionFunc) (*IssuesStatistics, *Response, error)) *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall) DoAndReturn(f func(any, *gitlab.GetGroupIssuesStatisticsOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error)) *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall) DoAndReturn(f func(any, *GetGroupIssuesStatisticsOptions, ...RequestOptionFunc) (*IssuesStatistics, *Response, error)) *MockIssuesStatisticsServiceInterfaceGetGroupIssuesStatisticsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetIssuesStatistics mocks base method.
-func (m *MockIssuesStatisticsServiceInterface) GetIssuesStatistics(opt *gitlab.GetIssuesStatisticsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error) {
+func (m *MockIssuesStatisticsServiceInterface) GetIssuesStatistics(opt *GetIssuesStatisticsOptions, options ...RequestOptionFunc) (*IssuesStatistics, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssuesStatistics", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssuesStatistics)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssuesStatistics)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall) Return(arg0 *gitlab.IssuesStatistics, arg1 *gitlab.Response, arg2 error) *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall) Return(arg0 *IssuesStatistics, arg1 *Response, arg2 error) *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall) Do(f func(*gitlab.GetIssuesStatisticsOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error)) *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall) Do(f func(*GetIssuesStatisticsOptions, ...RequestOptionFunc) (*IssuesStatistics, *Response, error)) *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall) DoAndReturn(f func(*gitlab.GetIssuesStatisticsOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error)) *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall) DoAndReturn(f func(*GetIssuesStatisticsOptions, ...RequestOptionFunc) (*IssuesStatistics, *Response, error)) *MockIssuesStatisticsServiceInterfaceGetIssuesStatisticsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectIssuesStatistics mocks base method.
-func (m *MockIssuesStatisticsServiceInterface) GetProjectIssuesStatistics(pid any, opt *gitlab.GetProjectIssuesStatisticsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error) {
+func (m *MockIssuesStatisticsServiceInterface) GetProjectIssuesStatistics(pid any, opt *GetProjectIssuesStatisticsOptions, options ...RequestOptionFunc) (*IssuesStatistics, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectIssuesStatistics", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssuesStatistics)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssuesStatistics)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,19 +158,19 @@ type MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall) Return(arg0 *gitlab.IssuesStatistics, arg1 *gitlab.Response, arg2 error) *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall) Return(arg0 *IssuesStatistics, arg1 *Response, arg2 error) *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall) Do(f func(any, *gitlab.GetProjectIssuesStatisticsOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error)) *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall) Do(f func(any, *GetProjectIssuesStatisticsOptions, ...RequestOptionFunc) (*IssuesStatistics, *Response, error)) *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall) DoAndReturn(f func(any, *gitlab.GetProjectIssuesStatisticsOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesStatistics, *gitlab.Response, error)) *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall {
+func (c *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall) DoAndReturn(f func(any, *GetProjectIssuesStatisticsOptions, ...RequestOptionFunc) (*IssuesStatistics, *Response, error)) *MockIssuesStatisticsServiceInterfaceGetProjectIssuesStatisticsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

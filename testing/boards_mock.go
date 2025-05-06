@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockIssueBoardsServiceInterface) EXPECT() *MockIssueBoardsServiceInterf
 }
 
 // CreateIssueBoard mocks base method.
-func (m *MockIssueBoardsServiceInterface) CreateIssueBoard(pid any, opt *gitlab.CreateIssueBoardOptions, options ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) CreateIssueBoard(pid any, opt *CreateIssueBoardOptions, options ...RequestOptionFunc) (*IssueBoard, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateIssueBoard", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssueBoard)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssueBoard)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockIssueBoardsServiceInterfaceCreateIssueBoardCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardCall) Return(arg0 *gitlab.IssueBoard, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceCreateIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardCall) Return(arg0 *IssueBoard, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceCreateIssueBoardCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardCall) Do(f func(any, *gitlab.CreateIssueBoardOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardCall) Do(f func(any, *CreateIssueBoardOptions, ...RequestOptionFunc) (*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardCall) DoAndReturn(f func(any, *gitlab.CreateIssueBoardOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardCall) DoAndReturn(f func(any, *CreateIssueBoardOptions, ...RequestOptionFunc) (*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateIssueBoardList mocks base method.
-func (m *MockIssueBoardsServiceInterface) CreateIssueBoardList(pid any, board int, opt *gitlab.CreateIssueBoardListOptions, options ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) CreateIssueBoardList(pid any, board int, opt *CreateIssueBoardListOptions, options ...RequestOptionFunc) (*BoardList, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateIssueBoardList", varargs...)
-	ret0, _ := ret[0].(*gitlab.BoardList)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BoardList)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,32 +113,32 @@ type MockIssueBoardsServiceInterfaceCreateIssueBoardListCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall) Return(arg0 *gitlab.BoardList, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall) Return(arg0 *BoardList, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall) Do(f func(any, int, *gitlab.CreateIssueBoardListOptions, ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall) Do(f func(any, int, *CreateIssueBoardListOptions, ...RequestOptionFunc) (*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall) DoAndReturn(f func(any, int, *gitlab.CreateIssueBoardListOptions, ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall) DoAndReturn(f func(any, int, *CreateIssueBoardListOptions, ...RequestOptionFunc) (*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceCreateIssueBoardListCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteIssueBoard mocks base method.
-func (m *MockIssueBoardsServiceInterface) DeleteIssueBoard(pid any, board int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) DeleteIssueBoard(pid any, board int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteIssueBoard", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -157,32 +157,32 @@ type MockIssueBoardsServiceInterfaceDeleteIssueBoardCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall) Return(arg0 *gitlab.Response, arg1 error) *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall) Return(arg0 *Response, arg1 error) *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteIssueBoardList mocks base method.
-func (m *MockIssueBoardsServiceInterface) DeleteIssueBoardList(pid any, board, list int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) DeleteIssueBoardList(pid any, board, list int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board, list}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteIssueBoardList", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -201,33 +201,33 @@ type MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall) Return(arg0 *gitlab.Response, arg1 error) *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall) Return(arg0 *Response, arg1 error) *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall) Do(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockIssueBoardsServiceInterfaceDeleteIssueBoardListCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetIssueBoard mocks base method.
-func (m *MockIssueBoardsServiceInterface) GetIssueBoard(pid any, board int, options ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) GetIssueBoard(pid any, board int, options ...RequestOptionFunc) (*IssueBoard, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueBoard", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssueBoard)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssueBoard)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -246,33 +246,33 @@ type MockIssueBoardsServiceInterfaceGetIssueBoardCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardCall) Return(arg0 *gitlab.IssueBoard, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceGetIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardCall) Return(arg0 *IssueBoard, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceGetIssueBoardCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardCall) Do(f func(any, int, ...RequestOptionFunc) (*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetIssueBoardList mocks base method.
-func (m *MockIssueBoardsServiceInterface) GetIssueBoardList(pid any, board, list int, options ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) GetIssueBoardList(pid any, board, list int, options ...RequestOptionFunc) (*BoardList, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board, list}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueBoardList", varargs...)
-	ret0, _ := ret[0].(*gitlab.BoardList)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BoardList)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -291,33 +291,33 @@ type MockIssueBoardsServiceInterfaceGetIssueBoardListCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListCall) Return(arg0 *gitlab.BoardList, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceGetIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListCall) Return(arg0 *BoardList, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceGetIssueBoardListCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListCall) Do(f func(any, int, int, ...RequestOptionFunc) (*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetIssueBoardLists mocks base method.
-func (m *MockIssueBoardsServiceInterface) GetIssueBoardLists(pid any, board int, opt *gitlab.GetIssueBoardListsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.BoardList, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) GetIssueBoardLists(pid any, board int, opt *GetIssueBoardListsOptions, options ...RequestOptionFunc) ([]*BoardList, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueBoardLists", varargs...)
-	ret0, _ := ret[0].([]*gitlab.BoardList)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*BoardList)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -336,33 +336,33 @@ type MockIssueBoardsServiceInterfaceGetIssueBoardListsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall) Return(arg0 []*gitlab.BoardList, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall) Return(arg0 []*BoardList, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall) Do(f func(any, int, *gitlab.GetIssueBoardListsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall) Do(f func(any, int, *GetIssueBoardListsOptions, ...RequestOptionFunc) ([]*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall) DoAndReturn(f func(any, int, *gitlab.GetIssueBoardListsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall {
+func (c *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall) DoAndReturn(f func(any, int, *GetIssueBoardListsOptions, ...RequestOptionFunc) ([]*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceGetIssueBoardListsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListIssueBoards mocks base method.
-func (m *MockIssueBoardsServiceInterface) ListIssueBoards(pid any, opt *gitlab.ListIssueBoardsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.IssueBoard, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) ListIssueBoards(pid any, opt *ListIssueBoardsOptions, options ...RequestOptionFunc) ([]*IssueBoard, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListIssueBoards", varargs...)
-	ret0, _ := ret[0].([]*gitlab.IssueBoard)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*IssueBoard)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -381,33 +381,33 @@ type MockIssueBoardsServiceInterfaceListIssueBoardsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceListIssueBoardsCall) Return(arg0 []*gitlab.IssueBoard, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceListIssueBoardsCall {
+func (c *MockIssueBoardsServiceInterfaceListIssueBoardsCall) Return(arg0 []*IssueBoard, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceListIssueBoardsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceListIssueBoardsCall) Do(f func(any, *gitlab.ListIssueBoardsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceListIssueBoardsCall {
+func (c *MockIssueBoardsServiceInterfaceListIssueBoardsCall) Do(f func(any, *ListIssueBoardsOptions, ...RequestOptionFunc) ([]*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceListIssueBoardsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceListIssueBoardsCall) DoAndReturn(f func(any, *gitlab.ListIssueBoardsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceListIssueBoardsCall {
+func (c *MockIssueBoardsServiceInterfaceListIssueBoardsCall) DoAndReturn(f func(any, *ListIssueBoardsOptions, ...RequestOptionFunc) ([]*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceListIssueBoardsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateIssueBoard mocks base method.
-func (m *MockIssueBoardsServiceInterface) UpdateIssueBoard(pid any, board int, opt *gitlab.UpdateIssueBoardOptions, options ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) UpdateIssueBoard(pid any, board int, opt *UpdateIssueBoardOptions, options ...RequestOptionFunc) (*IssueBoard, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateIssueBoard", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssueBoard)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssueBoard)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -426,33 +426,33 @@ type MockIssueBoardsServiceInterfaceUpdateIssueBoardCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall) Return(arg0 *gitlab.IssueBoard, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall) Return(arg0 *IssueBoard, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall) Do(f func(any, int, *gitlab.UpdateIssueBoardOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall) Do(f func(any, int, *UpdateIssueBoardOptions, ...RequestOptionFunc) (*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall) DoAndReturn(f func(any, int, *gitlab.UpdateIssueBoardOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssueBoard, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall {
+func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall) DoAndReturn(f func(any, int, *UpdateIssueBoardOptions, ...RequestOptionFunc) (*IssueBoard, *Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateIssueBoardList mocks base method.
-func (m *MockIssueBoardsServiceInterface) UpdateIssueBoardList(pid any, board, list int, opt *gitlab.UpdateIssueBoardListOptions, options ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error) {
+func (m *MockIssueBoardsServiceInterface) UpdateIssueBoardList(pid any, board, list int, opt *UpdateIssueBoardListOptions, options ...RequestOptionFunc) (*BoardList, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, board, list, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateIssueBoardList", varargs...)
-	ret0, _ := ret[0].(*gitlab.BoardList)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*BoardList)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -471,19 +471,19 @@ type MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall) Return(arg0 *gitlab.BoardList, arg1 *gitlab.Response, arg2 error) *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall) Return(arg0 *BoardList, arg1 *Response, arg2 error) *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall) Do(f func(any, int, int, *gitlab.UpdateIssueBoardListOptions, ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall) Do(f func(any, int, int, *UpdateIssueBoardListOptions, ...RequestOptionFunc) (*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall) DoAndReturn(f func(any, int, int, *gitlab.UpdateIssueBoardListOptions, ...gitlab.RequestOptionFunc) (*gitlab.BoardList, *gitlab.Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall {
+func (c *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall) DoAndReturn(f func(any, int, int, *UpdateIssueBoardListOptions, ...RequestOptionFunc) (*BoardList, *Response, error)) *MockIssueBoardsServiceInterfaceUpdateIssueBoardListCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

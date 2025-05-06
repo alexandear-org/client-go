@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,14 +41,14 @@ func (m *MockContainerRegistryServiceInterface) EXPECT() *MockContainerRegistryS
 }
 
 // DeleteRegistryRepository mocks base method.
-func (m *MockContainerRegistryServiceInterface) DeleteRegistryRepository(pid any, repository int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) DeleteRegistryRepository(pid any, repository int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, repository}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteRegistryRepository", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -67,32 +67,32 @@ type MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall) Return(arg0 *gitlab.Response, arg1 error) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall) Return(arg0 *Response, arg1 error) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteRegistryRepositoryTag mocks base method.
-func (m *MockContainerRegistryServiceInterface) DeleteRegistryRepositoryTag(pid any, repository int, tagName string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) DeleteRegistryRepositoryTag(pid any, repository int, tagName string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, repository, tagName}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteRegistryRepositoryTag", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -111,32 +111,32 @@ type MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall) Return(arg0 *gitlab.Response, arg1 error) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall) Return(arg0 *Response, arg1 error) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall) Do(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall) Do(f func(any, int, string, ...RequestOptionFunc) (*Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall) DoAndReturn(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall) DoAndReturn(f func(any, int, string, ...RequestOptionFunc) (*Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteRegistryRepositoryTags mocks base method.
-func (m *MockContainerRegistryServiceInterface) DeleteRegistryRepositoryTags(pid any, repository int, opt *gitlab.DeleteRegistryRepositoryTagsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) DeleteRegistryRepositoryTags(pid any, repository int, opt *DeleteRegistryRepositoryTagsOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, repository, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteRegistryRepositoryTags", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -155,33 +155,33 @@ type MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall struc
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall) Return(arg0 *gitlab.Response, arg1 error) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall) Return(arg0 *Response, arg1 error) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall) Do(f func(any, int, *gitlab.DeleteRegistryRepositoryTagsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall) Do(f func(any, int, *DeleteRegistryRepositoryTagsOptions, ...RequestOptionFunc) (*Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall) DoAndReturn(f func(any, int, *gitlab.DeleteRegistryRepositoryTagsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall {
+func (c *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall) DoAndReturn(f func(any, int, *DeleteRegistryRepositoryTagsOptions, ...RequestOptionFunc) (*Response, error)) *MockContainerRegistryServiceInterfaceDeleteRegistryRepositoryTagsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetRegistryRepositoryTagDetail mocks base method.
-func (m *MockContainerRegistryServiceInterface) GetRegistryRepositoryTagDetail(pid any, repository int, tagName string, options ...gitlab.RequestOptionFunc) (*gitlab.RegistryRepositoryTag, *gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) GetRegistryRepositoryTagDetail(pid any, repository int, tagName string, options ...RequestOptionFunc) (*RegistryRepositoryTag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, repository, tagName}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetRegistryRepositoryTagDetail", varargs...)
-	ret0, _ := ret[0].(*gitlab.RegistryRepositoryTag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*RegistryRepositoryTag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -200,33 +200,33 @@ type MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall str
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall) Return(arg0 *gitlab.RegistryRepositoryTag, arg1 *gitlab.Response, arg2 error) *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall {
+func (c *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall) Return(arg0 *RegistryRepositoryTag, arg1 *Response, arg2 error) *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall) Do(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.RegistryRepositoryTag, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall {
+func (c *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall) Do(f func(any, int, string, ...RequestOptionFunc) (*RegistryRepositoryTag, *Response, error)) *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall) DoAndReturn(f func(any, int, string, ...gitlab.RequestOptionFunc) (*gitlab.RegistryRepositoryTag, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall {
+func (c *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall) DoAndReturn(f func(any, int, string, ...RequestOptionFunc) (*RegistryRepositoryTag, *Response, error)) *MockContainerRegistryServiceInterfaceGetRegistryRepositoryTagDetailCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSingleRegistryRepository mocks base method.
-func (m *MockContainerRegistryServiceInterface) GetSingleRegistryRepository(pid any, opt *gitlab.GetSingleRegistryRepositoryOptions, options ...gitlab.RequestOptionFunc) (*gitlab.RegistryRepository, *gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) GetSingleRegistryRepository(pid any, opt *GetSingleRegistryRepositoryOptions, options ...RequestOptionFunc) (*RegistryRepository, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSingleRegistryRepository", varargs...)
-	ret0, _ := ret[0].(*gitlab.RegistryRepository)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*RegistryRepository)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -245,33 +245,33 @@ type MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall) Return(arg0 *gitlab.RegistryRepository, arg1 *gitlab.Response, arg2 error) *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall {
+func (c *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall) Return(arg0 *RegistryRepository, arg1 *Response, arg2 error) *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall) Do(f func(any, *gitlab.GetSingleRegistryRepositoryOptions, ...gitlab.RequestOptionFunc) (*gitlab.RegistryRepository, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall {
+func (c *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall) Do(f func(any, *GetSingleRegistryRepositoryOptions, ...RequestOptionFunc) (*RegistryRepository, *Response, error)) *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall) DoAndReturn(f func(any, *gitlab.GetSingleRegistryRepositoryOptions, ...gitlab.RequestOptionFunc) (*gitlab.RegistryRepository, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall {
+func (c *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall) DoAndReturn(f func(any, *GetSingleRegistryRepositoryOptions, ...RequestOptionFunc) (*RegistryRepository, *Response, error)) *MockContainerRegistryServiceInterfaceGetSingleRegistryRepositoryCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupRegistryRepositories mocks base method.
-func (m *MockContainerRegistryServiceInterface) ListGroupRegistryRepositories(gid any, opt *gitlab.ListRegistryRepositoriesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepository, *gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) ListGroupRegistryRepositories(gid any, opt *ListRegistryRepositoriesOptions, options ...RequestOptionFunc) ([]*RegistryRepository, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupRegistryRepositories", varargs...)
-	ret0, _ := ret[0].([]*gitlab.RegistryRepository)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*RegistryRepository)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -290,33 +290,33 @@ type MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall stru
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall) Return(arg0 []*gitlab.RegistryRepository, arg1 *gitlab.Response, arg2 error) *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall {
+func (c *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall) Return(arg0 []*RegistryRepository, arg1 *Response, arg2 error) *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall) Do(f func(any, *gitlab.ListRegistryRepositoriesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepository, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall {
+func (c *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall) Do(f func(any, *ListRegistryRepositoriesOptions, ...RequestOptionFunc) ([]*RegistryRepository, *Response, error)) *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall) DoAndReturn(f func(any, *gitlab.ListRegistryRepositoriesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepository, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall {
+func (c *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall) DoAndReturn(f func(any, *ListRegistryRepositoriesOptions, ...RequestOptionFunc) ([]*RegistryRepository, *Response, error)) *MockContainerRegistryServiceInterfaceListGroupRegistryRepositoriesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectRegistryRepositories mocks base method.
-func (m *MockContainerRegistryServiceInterface) ListProjectRegistryRepositories(pid any, opt *gitlab.ListRegistryRepositoriesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepository, *gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) ListProjectRegistryRepositories(pid any, opt *ListRegistryRepositoriesOptions, options ...RequestOptionFunc) ([]*RegistryRepository, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectRegistryRepositories", varargs...)
-	ret0, _ := ret[0].([]*gitlab.RegistryRepository)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*RegistryRepository)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -335,33 +335,33 @@ type MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall st
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall) Return(arg0 []*gitlab.RegistryRepository, arg1 *gitlab.Response, arg2 error) *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall {
+func (c *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall) Return(arg0 []*RegistryRepository, arg1 *Response, arg2 error) *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall) Do(f func(any, *gitlab.ListRegistryRepositoriesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepository, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall {
+func (c *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall) Do(f func(any, *ListRegistryRepositoriesOptions, ...RequestOptionFunc) ([]*RegistryRepository, *Response, error)) *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall) DoAndReturn(f func(any, *gitlab.ListRegistryRepositoriesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepository, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall {
+func (c *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall) DoAndReturn(f func(any, *ListRegistryRepositoriesOptions, ...RequestOptionFunc) ([]*RegistryRepository, *Response, error)) *MockContainerRegistryServiceInterfaceListProjectRegistryRepositoriesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListRegistryRepositoryTags mocks base method.
-func (m *MockContainerRegistryServiceInterface) ListRegistryRepositoryTags(pid any, repository int, opt *gitlab.ListRegistryRepositoryTagsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepositoryTag, *gitlab.Response, error) {
+func (m *MockContainerRegistryServiceInterface) ListRegistryRepositoryTags(pid any, repository int, opt *ListRegistryRepositoryTagsOptions, options ...RequestOptionFunc) ([]*RegistryRepositoryTag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, repository, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListRegistryRepositoryTags", varargs...)
-	ret0, _ := ret[0].([]*gitlab.RegistryRepositoryTag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*RegistryRepositoryTag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -380,19 +380,19 @@ type MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall) Return(arg0 []*gitlab.RegistryRepositoryTag, arg1 *gitlab.Response, arg2 error) *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall {
+func (c *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall) Return(arg0 []*RegistryRepositoryTag, arg1 *Response, arg2 error) *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall) Do(f func(any, int, *gitlab.ListRegistryRepositoryTagsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepositoryTag, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall {
+func (c *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall) Do(f func(any, int, *ListRegistryRepositoryTagsOptions, ...RequestOptionFunc) ([]*RegistryRepositoryTag, *Response, error)) *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall) DoAndReturn(f func(any, int, *gitlab.ListRegistryRepositoryTagsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.RegistryRepositoryTag, *gitlab.Response, error)) *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall {
+func (c *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall) DoAndReturn(f func(any, int, *ListRegistryRepositoryTagsOptions, ...RequestOptionFunc) ([]*RegistryRepositoryTag, *Response, error)) *MockContainerRegistryServiceInterfaceListRegistryRepositoryTagsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

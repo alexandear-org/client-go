@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupActivityAnalyticsServiceInterface) EXPECT() *MockGroupActivity
 }
 
 // GetRecentlyAddedMembersCount mocks base method.
-func (m *MockGroupActivityAnalyticsServiceInterface) GetRecentlyAddedMembersCount(opt *gitlab.GetRecentlyAddedMembersCountOptions, options ...gitlab.RequestOptionFunc) (*gitlab.NewMembersCount, *gitlab.Response, error) {
+func (m *MockGroupActivityAnalyticsServiceInterface) GetRecentlyAddedMembersCount(opt *GetRecentlyAddedMembersCountOptions, options ...RequestOptionFunc) (*NewMembersCount, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetRecentlyAddedMembersCount", varargs...)
-	ret0, _ := ret[0].(*gitlab.NewMembersCount)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NewMembersCount)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall) Return(arg0 *gitlab.NewMembersCount, arg1 *gitlab.Response, arg2 error) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall) Return(arg0 *NewMembersCount, arg1 *Response, arg2 error) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall) Do(f func(*gitlab.GetRecentlyAddedMembersCountOptions, ...gitlab.RequestOptionFunc) (*gitlab.NewMembersCount, *gitlab.Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall) Do(f func(*GetRecentlyAddedMembersCountOptions, ...RequestOptionFunc) (*NewMembersCount, *Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall) DoAndReturn(f func(*gitlab.GetRecentlyAddedMembersCountOptions, ...gitlab.RequestOptionFunc) (*gitlab.NewMembersCount, *gitlab.Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall) DoAndReturn(f func(*GetRecentlyAddedMembersCountOptions, ...RequestOptionFunc) (*NewMembersCount, *Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyAddedMembersCountCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetRecentlyCreatedIssuesCount mocks base method.
-func (m *MockGroupActivityAnalyticsServiceInterface) GetRecentlyCreatedIssuesCount(opt *gitlab.GetRecentlyCreatedIssuesCountOptions, options ...gitlab.RequestOptionFunc) (*gitlab.IssuesCount, *gitlab.Response, error) {
+func (m *MockGroupActivityAnalyticsServiceInterface) GetRecentlyCreatedIssuesCount(opt *GetRecentlyCreatedIssuesCountOptions, options ...RequestOptionFunc) (*IssuesCount, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetRecentlyCreatedIssuesCount", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssuesCount)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssuesCount)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall) Return(arg0 *gitlab.IssuesCount, arg1 *gitlab.Response, arg2 error) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall) Return(arg0 *IssuesCount, arg1 *Response, arg2 error) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall) Do(f func(*gitlab.GetRecentlyCreatedIssuesCountOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesCount, *gitlab.Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall) Do(f func(*GetRecentlyCreatedIssuesCountOptions, ...RequestOptionFunc) (*IssuesCount, *Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall) DoAndReturn(f func(*gitlab.GetRecentlyCreatedIssuesCountOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssuesCount, *gitlab.Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall) DoAndReturn(f func(*GetRecentlyCreatedIssuesCountOptions, ...RequestOptionFunc) (*IssuesCount, *Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedIssuesCountCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetRecentlyCreatedMergeRequestsCount mocks base method.
-func (m *MockGroupActivityAnalyticsServiceInterface) GetRecentlyCreatedMergeRequestsCount(opt *gitlab.GetRecentlyCreatedMergeRequestsCountOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestsCount, *gitlab.Response, error) {
+func (m *MockGroupActivityAnalyticsServiceInterface) GetRecentlyCreatedMergeRequestsCount(opt *GetRecentlyCreatedMergeRequestsCountOptions, options ...RequestOptionFunc) (*MergeRequestsCount, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetRecentlyCreatedMergeRequestsCount", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequestsCount)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequestsCount)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,19 +158,19 @@ type MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCo
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall) Return(arg0 *gitlab.MergeRequestsCount, arg1 *gitlab.Response, arg2 error) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall) Return(arg0 *MergeRequestsCount, arg1 *Response, arg2 error) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall) Do(f func(*gitlab.GetRecentlyCreatedMergeRequestsCountOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestsCount, *gitlab.Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall) Do(f func(*GetRecentlyCreatedMergeRequestsCountOptions, ...RequestOptionFunc) (*MergeRequestsCount, *Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall) DoAndReturn(f func(*gitlab.GetRecentlyCreatedMergeRequestsCountOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestsCount, *gitlab.Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall {
+func (c *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall) DoAndReturn(f func(*GetRecentlyCreatedMergeRequestsCountOptions, ...RequestOptionFunc) (*MergeRequestsCount, *Response, error)) *MockGroupActivityAnalyticsServiceInterfaceGetRecentlyCreatedMergeRequestsCountCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

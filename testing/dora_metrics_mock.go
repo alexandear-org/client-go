@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockDORAMetricsServiceInterface) EXPECT() *MockDORAMetricsServiceInterf
 }
 
 // GetGroupDORAMetrics mocks base method.
-func (m *MockDORAMetricsServiceInterface) GetGroupDORAMetrics(gid any, opt gitlab.GetDORAMetricsOptions, options ...gitlab.RequestOptionFunc) ([]gitlab.DORAMetric, *gitlab.Response, error) {
+func (m *MockDORAMetricsServiceInterface) GetGroupDORAMetrics(gid any, opt GetDORAMetricsOptions, options ...RequestOptionFunc) ([]DORAMetric, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupDORAMetrics", varargs...)
-	ret0, _ := ret[0].([]gitlab.DORAMetric)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]DORAMetric)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall) Return(arg0 []gitlab.DORAMetric, arg1 *gitlab.Response, arg2 error) *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall {
+func (c *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall) Return(arg0 []DORAMetric, arg1 *Response, arg2 error) *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall) Do(f func(any, gitlab.GetDORAMetricsOptions, ...gitlab.RequestOptionFunc) ([]gitlab.DORAMetric, *gitlab.Response, error)) *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall {
+func (c *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall) Do(f func(any, GetDORAMetricsOptions, ...RequestOptionFunc) ([]DORAMetric, *Response, error)) *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall) DoAndReturn(f func(any, gitlab.GetDORAMetricsOptions, ...gitlab.RequestOptionFunc) ([]gitlab.DORAMetric, *gitlab.Response, error)) *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall {
+func (c *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall) DoAndReturn(f func(any, GetDORAMetricsOptions, ...RequestOptionFunc) ([]DORAMetric, *Response, error)) *MockDORAMetricsServiceInterfaceGetGroupDORAMetricsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectDORAMetrics mocks base method.
-func (m *MockDORAMetricsServiceInterface) GetProjectDORAMetrics(pid any, opt gitlab.GetDORAMetricsOptions, options ...gitlab.RequestOptionFunc) ([]gitlab.DORAMetric, *gitlab.Response, error) {
+func (m *MockDORAMetricsServiceInterface) GetProjectDORAMetrics(pid any, opt GetDORAMetricsOptions, options ...RequestOptionFunc) ([]DORAMetric, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectDORAMetrics", varargs...)
-	ret0, _ := ret[0].([]gitlab.DORAMetric)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]DORAMetric)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall) Return(arg0 []gitlab.DORAMetric, arg1 *gitlab.Response, arg2 error) *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall {
+func (c *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall) Return(arg0 []DORAMetric, arg1 *Response, arg2 error) *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall) Do(f func(any, gitlab.GetDORAMetricsOptions, ...gitlab.RequestOptionFunc) ([]gitlab.DORAMetric, *gitlab.Response, error)) *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall {
+func (c *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall) Do(f func(any, GetDORAMetricsOptions, ...RequestOptionFunc) ([]DORAMetric, *Response, error)) *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall) DoAndReturn(f func(any, gitlab.GetDORAMetricsOptions, ...gitlab.RequestOptionFunc) ([]gitlab.DORAMetric, *gitlab.Response, error)) *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall {
+func (c *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall) DoAndReturn(f func(any, GetDORAMetricsOptions, ...RequestOptionFunc) ([]DORAMetric, *Response, error)) *MockDORAMetricsServiceInterfaceGetProjectDORAMetricsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

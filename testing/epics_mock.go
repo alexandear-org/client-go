@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockEpicsServiceInterface) EXPECT() *MockEpicsServiceInterfaceMockRecor
 }
 
 // CreateEpic mocks base method.
-func (m *MockEpicsServiceInterface) CreateEpic(gid any, opt *gitlab.CreateEpicOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error) {
+func (m *MockEpicsServiceInterface) CreateEpic(gid any, opt *CreateEpicOptions, options ...RequestOptionFunc) (*Epic, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateEpic", varargs...)
-	ret0, _ := ret[0].(*gitlab.Epic)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Epic)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockEpicsServiceInterfaceCreateEpicCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEpicsServiceInterfaceCreateEpicCall) Return(arg0 *gitlab.Epic, arg1 *gitlab.Response, arg2 error) *MockEpicsServiceInterfaceCreateEpicCall {
+func (c *MockEpicsServiceInterfaceCreateEpicCall) Return(arg0 *Epic, arg1 *Response, arg2 error) *MockEpicsServiceInterfaceCreateEpicCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEpicsServiceInterfaceCreateEpicCall) Do(f func(any, *gitlab.CreateEpicOptions, ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceCreateEpicCall {
+func (c *MockEpicsServiceInterfaceCreateEpicCall) Do(f func(any, *CreateEpicOptions, ...RequestOptionFunc) (*Epic, *Response, error)) *MockEpicsServiceInterfaceCreateEpicCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEpicsServiceInterfaceCreateEpicCall) DoAndReturn(f func(any, *gitlab.CreateEpicOptions, ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceCreateEpicCall {
+func (c *MockEpicsServiceInterfaceCreateEpicCall) DoAndReturn(f func(any, *CreateEpicOptions, ...RequestOptionFunc) (*Epic, *Response, error)) *MockEpicsServiceInterfaceCreateEpicCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteEpic mocks base method.
-func (m *MockEpicsServiceInterface) DeleteEpic(gid any, epic int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockEpicsServiceInterface) DeleteEpic(gid any, epic int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteEpic", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockEpicsServiceInterfaceDeleteEpicCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEpicsServiceInterfaceDeleteEpicCall) Return(arg0 *gitlab.Response, arg1 error) *MockEpicsServiceInterfaceDeleteEpicCall {
+func (c *MockEpicsServiceInterfaceDeleteEpicCall) Return(arg0 *Response, arg1 error) *MockEpicsServiceInterfaceDeleteEpicCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEpicsServiceInterfaceDeleteEpicCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockEpicsServiceInterfaceDeleteEpicCall {
+func (c *MockEpicsServiceInterfaceDeleteEpicCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockEpicsServiceInterfaceDeleteEpicCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEpicsServiceInterfaceDeleteEpicCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockEpicsServiceInterfaceDeleteEpicCall {
+func (c *MockEpicsServiceInterfaceDeleteEpicCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockEpicsServiceInterfaceDeleteEpicCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetEpic mocks base method.
-func (m *MockEpicsServiceInterface) GetEpic(gid any, epic int, options ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error) {
+func (m *MockEpicsServiceInterface) GetEpic(gid any, epic int, options ...RequestOptionFunc) (*Epic, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetEpic", varargs...)
-	ret0, _ := ret[0].(*gitlab.Epic)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Epic)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockEpicsServiceInterfaceGetEpicCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEpicsServiceInterfaceGetEpicCall) Return(arg0 *gitlab.Epic, arg1 *gitlab.Response, arg2 error) *MockEpicsServiceInterfaceGetEpicCall {
+func (c *MockEpicsServiceInterfaceGetEpicCall) Return(arg0 *Epic, arg1 *Response, arg2 error) *MockEpicsServiceInterfaceGetEpicCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEpicsServiceInterfaceGetEpicCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceGetEpicCall {
+func (c *MockEpicsServiceInterfaceGetEpicCall) Do(f func(any, int, ...RequestOptionFunc) (*Epic, *Response, error)) *MockEpicsServiceInterfaceGetEpicCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEpicsServiceInterfaceGetEpicCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceGetEpicCall {
+func (c *MockEpicsServiceInterfaceGetEpicCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Epic, *Response, error)) *MockEpicsServiceInterfaceGetEpicCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetEpicLinks mocks base method.
-func (m *MockEpicsServiceInterface) GetEpicLinks(gid any, epic int, options ...gitlab.RequestOptionFunc) ([]*gitlab.Epic, *gitlab.Response, error) {
+func (m *MockEpicsServiceInterface) GetEpicLinks(gid any, epic int, options ...RequestOptionFunc) ([]*Epic, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetEpicLinks", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Epic)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Epic)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockEpicsServiceInterfaceGetEpicLinksCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEpicsServiceInterfaceGetEpicLinksCall) Return(arg0 []*gitlab.Epic, arg1 *gitlab.Response, arg2 error) *MockEpicsServiceInterfaceGetEpicLinksCall {
+func (c *MockEpicsServiceInterfaceGetEpicLinksCall) Return(arg0 []*Epic, arg1 *Response, arg2 error) *MockEpicsServiceInterfaceGetEpicLinksCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEpicsServiceInterfaceGetEpicLinksCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceGetEpicLinksCall {
+func (c *MockEpicsServiceInterfaceGetEpicLinksCall) Do(f func(any, int, ...RequestOptionFunc) ([]*Epic, *Response, error)) *MockEpicsServiceInterfaceGetEpicLinksCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEpicsServiceInterfaceGetEpicLinksCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceGetEpicLinksCall {
+func (c *MockEpicsServiceInterfaceGetEpicLinksCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) ([]*Epic, *Response, error)) *MockEpicsServiceInterfaceGetEpicLinksCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupEpics mocks base method.
-func (m *MockEpicsServiceInterface) ListGroupEpics(gid any, opt *gitlab.ListGroupEpicsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Epic, *gitlab.Response, error) {
+func (m *MockEpicsServiceInterface) ListGroupEpics(gid any, opt *ListGroupEpicsOptions, options ...RequestOptionFunc) ([]*Epic, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupEpics", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Epic)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Epic)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockEpicsServiceInterfaceListGroupEpicsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEpicsServiceInterfaceListGroupEpicsCall) Return(arg0 []*gitlab.Epic, arg1 *gitlab.Response, arg2 error) *MockEpicsServiceInterfaceListGroupEpicsCall {
+func (c *MockEpicsServiceInterfaceListGroupEpicsCall) Return(arg0 []*Epic, arg1 *Response, arg2 error) *MockEpicsServiceInterfaceListGroupEpicsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEpicsServiceInterfaceListGroupEpicsCall) Do(f func(any, *gitlab.ListGroupEpicsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceListGroupEpicsCall {
+func (c *MockEpicsServiceInterfaceListGroupEpicsCall) Do(f func(any, *ListGroupEpicsOptions, ...RequestOptionFunc) ([]*Epic, *Response, error)) *MockEpicsServiceInterfaceListGroupEpicsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEpicsServiceInterfaceListGroupEpicsCall) DoAndReturn(f func(any, *gitlab.ListGroupEpicsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceListGroupEpicsCall {
+func (c *MockEpicsServiceInterfaceListGroupEpicsCall) DoAndReturn(f func(any, *ListGroupEpicsOptions, ...RequestOptionFunc) ([]*Epic, *Response, error)) *MockEpicsServiceInterfaceListGroupEpicsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateEpic mocks base method.
-func (m *MockEpicsServiceInterface) UpdateEpic(gid any, epic int, opt *gitlab.UpdateEpicOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error) {
+func (m *MockEpicsServiceInterface) UpdateEpic(gid any, epic int, opt *UpdateEpicOptions, options ...RequestOptionFunc) (*Epic, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, epic, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateEpic", varargs...)
-	ret0, _ := ret[0].(*gitlab.Epic)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Epic)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockEpicsServiceInterfaceUpdateEpicCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockEpicsServiceInterfaceUpdateEpicCall) Return(arg0 *gitlab.Epic, arg1 *gitlab.Response, arg2 error) *MockEpicsServiceInterfaceUpdateEpicCall {
+func (c *MockEpicsServiceInterfaceUpdateEpicCall) Return(arg0 *Epic, arg1 *Response, arg2 error) *MockEpicsServiceInterfaceUpdateEpicCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockEpicsServiceInterfaceUpdateEpicCall) Do(f func(any, int, *gitlab.UpdateEpicOptions, ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceUpdateEpicCall {
+func (c *MockEpicsServiceInterfaceUpdateEpicCall) Do(f func(any, int, *UpdateEpicOptions, ...RequestOptionFunc) (*Epic, *Response, error)) *MockEpicsServiceInterfaceUpdateEpicCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockEpicsServiceInterfaceUpdateEpicCall) DoAndReturn(f func(any, int, *gitlab.UpdateEpicOptions, ...gitlab.RequestOptionFunc) (*gitlab.Epic, *gitlab.Response, error)) *MockEpicsServiceInterfaceUpdateEpicCall {
+func (c *MockEpicsServiceInterfaceUpdateEpicCall) DoAndReturn(f func(any, int, *UpdateEpicOptions, ...RequestOptionFunc) (*Epic, *Response, error)) *MockEpicsServiceInterfaceUpdateEpicCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

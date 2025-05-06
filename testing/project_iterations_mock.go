@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectIterationsServiceInterface) EXPECT() *MockProjectIterationsS
 }
 
 // ListProjectIterations mocks base method.
-func (m *MockProjectIterationsServiceInterface) ListProjectIterations(pid any, opt *gitlab.ListProjectIterationsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectIteration, *gitlab.Response, error) {
+func (m *MockProjectIterationsServiceInterface) ListProjectIterations(pid any, opt *ListProjectIterationsOptions, options ...RequestOptionFunc) ([]*ProjectIteration, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectIterations", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectIteration)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectIteration)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockProjectIterationsServiceInterfaceListProjectIterationsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectIterationsServiceInterfaceListProjectIterationsCall) Return(arg0 []*gitlab.ProjectIteration, arg1 *gitlab.Response, arg2 error) *MockProjectIterationsServiceInterfaceListProjectIterationsCall {
+func (c *MockProjectIterationsServiceInterfaceListProjectIterationsCall) Return(arg0 []*ProjectIteration, arg1 *Response, arg2 error) *MockProjectIterationsServiceInterfaceListProjectIterationsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectIterationsServiceInterfaceListProjectIterationsCall) Do(f func(any, *gitlab.ListProjectIterationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectIteration, *gitlab.Response, error)) *MockProjectIterationsServiceInterfaceListProjectIterationsCall {
+func (c *MockProjectIterationsServiceInterfaceListProjectIterationsCall) Do(f func(any, *ListProjectIterationsOptions, ...RequestOptionFunc) ([]*ProjectIteration, *Response, error)) *MockProjectIterationsServiceInterfaceListProjectIterationsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectIterationsServiceInterfaceListProjectIterationsCall) DoAndReturn(f func(any, *gitlab.ListProjectIterationsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectIteration, *gitlab.Response, error)) *MockProjectIterationsServiceInterfaceListProjectIterationsCall {
+func (c *MockProjectIterationsServiceInterfaceListProjectIterationsCall) DoAndReturn(f func(any, *ListProjectIterationsOptions, ...RequestOptionFunc) ([]*ProjectIteration, *Response, error)) *MockProjectIterationsServiceInterfaceListProjectIterationsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

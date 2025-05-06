@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockAppearanceServiceInterface) EXPECT() *MockAppearanceServiceInterfac
 }
 
 // ChangeAppearance mocks base method.
-func (m *MockAppearanceServiceInterface) ChangeAppearance(opt *gitlab.ChangeAppearanceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Appearance, *gitlab.Response, error) {
+func (m *MockAppearanceServiceInterface) ChangeAppearance(opt *ChangeAppearanceOptions, options ...RequestOptionFunc) (*Appearance, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ChangeAppearance", varargs...)
-	ret0, _ := ret[0].(*gitlab.Appearance)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Appearance)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockAppearanceServiceInterfaceChangeAppearanceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAppearanceServiceInterfaceChangeAppearanceCall) Return(arg0 *gitlab.Appearance, arg1 *gitlab.Response, arg2 error) *MockAppearanceServiceInterfaceChangeAppearanceCall {
+func (c *MockAppearanceServiceInterfaceChangeAppearanceCall) Return(arg0 *Appearance, arg1 *Response, arg2 error) *MockAppearanceServiceInterfaceChangeAppearanceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAppearanceServiceInterfaceChangeAppearanceCall) Do(f func(*gitlab.ChangeAppearanceOptions, ...gitlab.RequestOptionFunc) (*gitlab.Appearance, *gitlab.Response, error)) *MockAppearanceServiceInterfaceChangeAppearanceCall {
+func (c *MockAppearanceServiceInterfaceChangeAppearanceCall) Do(f func(*ChangeAppearanceOptions, ...RequestOptionFunc) (*Appearance, *Response, error)) *MockAppearanceServiceInterfaceChangeAppearanceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAppearanceServiceInterfaceChangeAppearanceCall) DoAndReturn(f func(*gitlab.ChangeAppearanceOptions, ...gitlab.RequestOptionFunc) (*gitlab.Appearance, *gitlab.Response, error)) *MockAppearanceServiceInterfaceChangeAppearanceCall {
+func (c *MockAppearanceServiceInterfaceChangeAppearanceCall) DoAndReturn(f func(*ChangeAppearanceOptions, ...RequestOptionFunc) (*Appearance, *Response, error)) *MockAppearanceServiceInterfaceChangeAppearanceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetAppearance mocks base method.
-func (m *MockAppearanceServiceInterface) GetAppearance(options ...gitlab.RequestOptionFunc) (*gitlab.Appearance, *gitlab.Response, error) {
+func (m *MockAppearanceServiceInterface) GetAppearance(options ...RequestOptionFunc) (*Appearance, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetAppearance", varargs...)
-	ret0, _ := ret[0].(*gitlab.Appearance)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Appearance)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -112,19 +112,19 @@ type MockAppearanceServiceInterfaceGetAppearanceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAppearanceServiceInterfaceGetAppearanceCall) Return(arg0 *gitlab.Appearance, arg1 *gitlab.Response, arg2 error) *MockAppearanceServiceInterfaceGetAppearanceCall {
+func (c *MockAppearanceServiceInterfaceGetAppearanceCall) Return(arg0 *Appearance, arg1 *Response, arg2 error) *MockAppearanceServiceInterfaceGetAppearanceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAppearanceServiceInterfaceGetAppearanceCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.Appearance, *gitlab.Response, error)) *MockAppearanceServiceInterfaceGetAppearanceCall {
+func (c *MockAppearanceServiceInterfaceGetAppearanceCall) Do(f func(...RequestOptionFunc) (*Appearance, *Response, error)) *MockAppearanceServiceInterfaceGetAppearanceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAppearanceServiceInterfaceGetAppearanceCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.Appearance, *gitlab.Response, error)) *MockAppearanceServiceInterfaceGetAppearanceCall {
+func (c *MockAppearanceServiceInterfaceGetAppearanceCall) DoAndReturn(f func(...RequestOptionFunc) (*Appearance, *Response, error)) *MockAppearanceServiceInterfaceGetAppearanceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupMilestonesServiceInterface) EXPECT() *MockGroupMilestonesServi
 }
 
 // CreateGroupMilestone mocks base method.
-func (m *MockGroupMilestonesServiceInterface) CreateGroupMilestone(gid any, opt *gitlab.CreateGroupMilestoneOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) CreateGroupMilestone(gid any, opt *CreateGroupMilestoneOptions, options ...RequestOptionFunc) (*GroupMilestone, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateGroupMilestone", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupMilestone)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupMilestone)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall) Return(arg0 *gitlab.GroupMilestone, arg1 *gitlab.Response, arg2 error) *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall) Return(arg0 *GroupMilestone, arg1 *Response, arg2 error) *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall) Do(f func(any, *gitlab.CreateGroupMilestoneOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall) Do(f func(any, *CreateGroupMilestoneOptions, ...RequestOptionFunc) (*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall) DoAndReturn(f func(any, *gitlab.CreateGroupMilestoneOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall) DoAndReturn(f func(any, *CreateGroupMilestoneOptions, ...RequestOptionFunc) (*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceCreateGroupMilestoneCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGroupMilestone mocks base method.
-func (m *MockGroupMilestonesServiceInterface) DeleteGroupMilestone(pid any, milestone int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) DeleteGroupMilestone(pid any, milestone int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, milestone}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGroupMilestone", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall) Return(arg0 *Response, arg1 error) *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupMilestonesServiceInterfaceDeleteGroupMilestoneCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupMilestone mocks base method.
-func (m *MockGroupMilestonesServiceInterface) GetGroupMilestone(gid any, milestone int, options ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) GetGroupMilestone(gid any, milestone int, options ...RequestOptionFunc) (*GroupMilestone, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, milestone}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupMilestone", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupMilestone)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupMilestone)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall) Return(arg0 *gitlab.GroupMilestone, arg1 *gitlab.Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall) Return(arg0 *GroupMilestone, arg1 *Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall) Do(f func(any, int, ...RequestOptionFunc) (*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupMilestoneBurndownChartEvents mocks base method.
-func (m *MockGroupMilestonesServiceInterface) GetGroupMilestoneBurndownChartEvents(gid any, milestone int, opt *gitlab.GetGroupMilestoneBurndownChartEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.BurndownChartEvent, *gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) GetGroupMilestoneBurndownChartEvents(gid any, milestone int, opt *GetGroupMilestoneBurndownChartEventsOptions, options ...RequestOptionFunc) ([]*BurndownChartEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, milestone, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupMilestoneBurndownChartEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.BurndownChartEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*BurndownChartEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall) Return(arg0 []*gitlab.BurndownChartEvent, arg1 *gitlab.Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall) Return(arg0 []*BurndownChartEvent, arg1 *Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall) Do(f func(any, int, *gitlab.GetGroupMilestoneBurndownChartEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BurndownChartEvent, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall) Do(f func(any, int, *GetGroupMilestoneBurndownChartEventsOptions, ...RequestOptionFunc) ([]*BurndownChartEvent, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall) DoAndReturn(f func(any, int, *gitlab.GetGroupMilestoneBurndownChartEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BurndownChartEvent, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall) DoAndReturn(f func(any, int, *GetGroupMilestoneBurndownChartEventsOptions, ...RequestOptionFunc) ([]*BurndownChartEvent, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneBurndownChartEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupMilestoneIssues mocks base method.
-func (m *MockGroupMilestonesServiceInterface) GetGroupMilestoneIssues(gid any, milestone int, opt *gitlab.GetGroupMilestoneIssuesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) GetGroupMilestoneIssues(gid any, milestone int, opt *GetGroupMilestoneIssuesOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, milestone, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupMilestoneIssues", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Issue)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Issue)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall) Return(arg0 []*gitlab.Issue, arg1 *gitlab.Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall) Return(arg0 []*Issue, arg1 *Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall) Do(f func(any, int, *gitlab.GetGroupMilestoneIssuesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall) Do(f func(any, int, *GetGroupMilestoneIssuesOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall) DoAndReturn(f func(any, int, *gitlab.GetGroupMilestoneIssuesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall) DoAndReturn(f func(any, int, *GetGroupMilestoneIssuesOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneIssuesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupMilestoneMergeRequests mocks base method.
-func (m *MockGroupMilestonesServiceInterface) GetGroupMilestoneMergeRequests(gid any, milestone int, opt *gitlab.GetGroupMilestoneMergeRequestsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.BasicMergeRequest, *gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) GetGroupMilestoneMergeRequests(gid any, milestone int, opt *GetGroupMilestoneMergeRequestsOptions, options ...RequestOptionFunc) ([]*BasicMergeRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, milestone, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupMilestoneMergeRequests", varargs...)
-	ret0, _ := ret[0].([]*gitlab.BasicMergeRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*BasicMergeRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall struc
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall) Return(arg0 []*gitlab.BasicMergeRequest, arg1 *gitlab.Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall) Return(arg0 []*BasicMergeRequest, arg1 *Response, arg2 error) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall) Do(f func(any, int, *gitlab.GetGroupMilestoneMergeRequestsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BasicMergeRequest, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall) Do(f func(any, int, *GetGroupMilestoneMergeRequestsOptions, ...RequestOptionFunc) ([]*BasicMergeRequest, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall) DoAndReturn(f func(any, int, *gitlab.GetGroupMilestoneMergeRequestsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BasicMergeRequest, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall {
+func (c *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall) DoAndReturn(f func(any, int, *GetGroupMilestoneMergeRequestsOptions, ...RequestOptionFunc) ([]*BasicMergeRequest, *Response, error)) *MockGroupMilestonesServiceInterfaceGetGroupMilestoneMergeRequestsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupMilestones mocks base method.
-func (m *MockGroupMilestonesServiceInterface) ListGroupMilestones(gid any, opt *gitlab.ListGroupMilestonesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupMilestone, *gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) ListGroupMilestones(gid any, opt *ListGroupMilestonesOptions, options ...RequestOptionFunc) ([]*GroupMilestone, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupMilestones", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupMilestone)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupMilestone)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,33 +337,33 @@ type MockGroupMilestonesServiceInterfaceListGroupMilestonesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall) Return(arg0 []*gitlab.GroupMilestone, arg1 *gitlab.Response, arg2 error) *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall {
+func (c *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall) Return(arg0 []*GroupMilestone, arg1 *Response, arg2 error) *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall) Do(f func(any, *gitlab.ListGroupMilestonesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall {
+func (c *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall) Do(f func(any, *ListGroupMilestonesOptions, ...RequestOptionFunc) ([]*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall) DoAndReturn(f func(any, *gitlab.ListGroupMilestonesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall {
+func (c *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall) DoAndReturn(f func(any, *ListGroupMilestonesOptions, ...RequestOptionFunc) ([]*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceListGroupMilestonesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateGroupMilestone mocks base method.
-func (m *MockGroupMilestonesServiceInterface) UpdateGroupMilestone(gid any, milestone int, opt *gitlab.UpdateGroupMilestoneOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error) {
+func (m *MockGroupMilestonesServiceInterface) UpdateGroupMilestone(gid any, milestone int, opt *UpdateGroupMilestoneOptions, options ...RequestOptionFunc) (*GroupMilestone, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, milestone, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateGroupMilestone", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupMilestone)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupMilestone)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -382,19 +382,19 @@ type MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall) Return(arg0 *gitlab.GroupMilestone, arg1 *gitlab.Response, arg2 error) *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall) Return(arg0 *GroupMilestone, arg1 *Response, arg2 error) *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall) Do(f func(any, int, *gitlab.UpdateGroupMilestoneOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall) Do(f func(any, int, *UpdateGroupMilestoneOptions, ...RequestOptionFunc) (*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall) DoAndReturn(f func(any, int, *gitlab.UpdateGroupMilestoneOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMilestone, *gitlab.Response, error)) *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall {
+func (c *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall) DoAndReturn(f func(any, int, *UpdateGroupMilestoneOptions, ...RequestOptionFunc) (*GroupMilestone, *Response, error)) *MockGroupMilestonesServiceInterfaceUpdateGroupMilestoneCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

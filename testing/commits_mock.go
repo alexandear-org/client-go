@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockCommitsServiceInterface) EXPECT() *MockCommitsServiceInterfaceMockR
 }
 
 // CherryPickCommit mocks base method.
-func (m *MockCommitsServiceInterface) CherryPickCommit(pid any, sha string, opt *gitlab.CherryPickCommitOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) CherryPickCommit(pid any, sha string, opt *CherryPickCommitOptions, options ...RequestOptionFunc) (*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CherryPickCommit", varargs...)
-	ret0, _ := ret[0].(*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockCommitsServiceInterfaceCherryPickCommitCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceCherryPickCommitCall) Return(arg0 *gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceCherryPickCommitCall {
+func (c *MockCommitsServiceInterfaceCherryPickCommitCall) Return(arg0 *Commit, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceCherryPickCommitCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceCherryPickCommitCall) Do(f func(any, string, *gitlab.CherryPickCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceCherryPickCommitCall {
+func (c *MockCommitsServiceInterfaceCherryPickCommitCall) Do(f func(any, string, *CherryPickCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceCherryPickCommitCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceCherryPickCommitCall) DoAndReturn(f func(any, string, *gitlab.CherryPickCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceCherryPickCommitCall {
+func (c *MockCommitsServiceInterfaceCherryPickCommitCall) DoAndReturn(f func(any, string, *CherryPickCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceCherryPickCommitCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateCommit mocks base method.
-func (m *MockCommitsServiceInterface) CreateCommit(pid any, opt *gitlab.CreateCommitOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) CreateCommit(pid any, opt *CreateCommitOptions, options ...RequestOptionFunc) (*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateCommit", varargs...)
-	ret0, _ := ret[0].(*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockCommitsServiceInterfaceCreateCommitCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceCreateCommitCall) Return(arg0 *gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceCreateCommitCall {
+func (c *MockCommitsServiceInterfaceCreateCommitCall) Return(arg0 *Commit, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceCreateCommitCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceCreateCommitCall) Do(f func(any, *gitlab.CreateCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceCreateCommitCall {
+func (c *MockCommitsServiceInterfaceCreateCommitCall) Do(f func(any, *CreateCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceCreateCommitCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceCreateCommitCall) DoAndReturn(f func(any, *gitlab.CreateCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceCreateCommitCall {
+func (c *MockCommitsServiceInterfaceCreateCommitCall) DoAndReturn(f func(any, *CreateCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceCreateCommitCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCommit mocks base method.
-func (m *MockCommitsServiceInterface) GetCommit(pid any, sha string, opt *gitlab.GetCommitOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) GetCommit(pid any, sha string, opt *GetCommitOptions, options ...RequestOptionFunc) (*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCommit", varargs...)
-	ret0, _ := ret[0].(*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockCommitsServiceInterfaceGetCommitCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceGetCommitCall) Return(arg0 *gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceGetCommitCall {
+func (c *MockCommitsServiceInterfaceGetCommitCall) Return(arg0 *Commit, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceGetCommitCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceGetCommitCall) Do(f func(any, string, *gitlab.GetCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitCall {
+func (c *MockCommitsServiceInterfaceGetCommitCall) Do(f func(any, string, *GetCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceGetCommitCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceGetCommitCall) DoAndReturn(f func(any, string, *gitlab.GetCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitCall {
+func (c *MockCommitsServiceInterfaceGetCommitCall) DoAndReturn(f func(any, string, *GetCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceGetCommitCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCommitComments mocks base method.
-func (m *MockCommitsServiceInterface) GetCommitComments(pid any, sha string, opt *gitlab.GetCommitCommentsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.CommitComment, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) GetCommitComments(pid any, sha string, opt *GetCommitCommentsOptions, options ...RequestOptionFunc) ([]*CommitComment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCommitComments", varargs...)
-	ret0, _ := ret[0].([]*gitlab.CommitComment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*CommitComment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockCommitsServiceInterfaceGetCommitCommentsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceGetCommitCommentsCall) Return(arg0 []*gitlab.CommitComment, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceGetCommitCommentsCall {
+func (c *MockCommitsServiceInterfaceGetCommitCommentsCall) Return(arg0 []*CommitComment, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceGetCommitCommentsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceGetCommitCommentsCall) Do(f func(any, string, *gitlab.GetCommitCommentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CommitComment, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitCommentsCall {
+func (c *MockCommitsServiceInterfaceGetCommitCommentsCall) Do(f func(any, string, *GetCommitCommentsOptions, ...RequestOptionFunc) ([]*CommitComment, *Response, error)) *MockCommitsServiceInterfaceGetCommitCommentsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceGetCommitCommentsCall) DoAndReturn(f func(any, string, *gitlab.GetCommitCommentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CommitComment, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitCommentsCall {
+func (c *MockCommitsServiceInterfaceGetCommitCommentsCall) DoAndReturn(f func(any, string, *GetCommitCommentsOptions, ...RequestOptionFunc) ([]*CommitComment, *Response, error)) *MockCommitsServiceInterfaceGetCommitCommentsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCommitDiff mocks base method.
-func (m *MockCommitsServiceInterface) GetCommitDiff(pid any, sha string, opt *gitlab.GetCommitDiffOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Diff, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) GetCommitDiff(pid any, sha string, opt *GetCommitDiffOptions, options ...RequestOptionFunc) ([]*Diff, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCommitDiff", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Diff)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Diff)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,33 +248,33 @@ type MockCommitsServiceInterfaceGetCommitDiffCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceGetCommitDiffCall) Return(arg0 []*gitlab.Diff, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceGetCommitDiffCall {
+func (c *MockCommitsServiceInterfaceGetCommitDiffCall) Return(arg0 []*Diff, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceGetCommitDiffCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceGetCommitDiffCall) Do(f func(any, string, *gitlab.GetCommitDiffOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Diff, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitDiffCall {
+func (c *MockCommitsServiceInterfaceGetCommitDiffCall) Do(f func(any, string, *GetCommitDiffOptions, ...RequestOptionFunc) ([]*Diff, *Response, error)) *MockCommitsServiceInterfaceGetCommitDiffCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceGetCommitDiffCall) DoAndReturn(f func(any, string, *gitlab.GetCommitDiffOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Diff, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitDiffCall {
+func (c *MockCommitsServiceInterfaceGetCommitDiffCall) DoAndReturn(f func(any, string, *GetCommitDiffOptions, ...RequestOptionFunc) ([]*Diff, *Response, error)) *MockCommitsServiceInterfaceGetCommitDiffCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCommitRefs mocks base method.
-func (m *MockCommitsServiceInterface) GetCommitRefs(pid any, sha string, opt *gitlab.GetCommitRefsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.CommitRef, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) GetCommitRefs(pid any, sha string, opt *GetCommitRefsOptions, options ...RequestOptionFunc) ([]*CommitRef, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCommitRefs", varargs...)
-	ret0, _ := ret[0].([]*gitlab.CommitRef)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*CommitRef)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -293,33 +293,33 @@ type MockCommitsServiceInterfaceGetCommitRefsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceGetCommitRefsCall) Return(arg0 []*gitlab.CommitRef, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceGetCommitRefsCall {
+func (c *MockCommitsServiceInterfaceGetCommitRefsCall) Return(arg0 []*CommitRef, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceGetCommitRefsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceGetCommitRefsCall) Do(f func(any, string, *gitlab.GetCommitRefsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CommitRef, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitRefsCall {
+func (c *MockCommitsServiceInterfaceGetCommitRefsCall) Do(f func(any, string, *GetCommitRefsOptions, ...RequestOptionFunc) ([]*CommitRef, *Response, error)) *MockCommitsServiceInterfaceGetCommitRefsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceGetCommitRefsCall) DoAndReturn(f func(any, string, *gitlab.GetCommitRefsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CommitRef, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitRefsCall {
+func (c *MockCommitsServiceInterfaceGetCommitRefsCall) DoAndReturn(f func(any, string, *GetCommitRefsOptions, ...RequestOptionFunc) ([]*CommitRef, *Response, error)) *MockCommitsServiceInterfaceGetCommitRefsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCommitStatuses mocks base method.
-func (m *MockCommitsServiceInterface) GetCommitStatuses(pid any, sha string, opt *gitlab.GetCommitStatusesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.CommitStatus, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) GetCommitStatuses(pid any, sha string, opt *GetCommitStatusesOptions, options ...RequestOptionFunc) ([]*CommitStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCommitStatuses", varargs...)
-	ret0, _ := ret[0].([]*gitlab.CommitStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*CommitStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -338,33 +338,33 @@ type MockCommitsServiceInterfaceGetCommitStatusesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceGetCommitStatusesCall) Return(arg0 []*gitlab.CommitStatus, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceGetCommitStatusesCall {
+func (c *MockCommitsServiceInterfaceGetCommitStatusesCall) Return(arg0 []*CommitStatus, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceGetCommitStatusesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceGetCommitStatusesCall) Do(f func(any, string, *gitlab.GetCommitStatusesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CommitStatus, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitStatusesCall {
+func (c *MockCommitsServiceInterfaceGetCommitStatusesCall) Do(f func(any, string, *GetCommitStatusesOptions, ...RequestOptionFunc) ([]*CommitStatus, *Response, error)) *MockCommitsServiceInterfaceGetCommitStatusesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceGetCommitStatusesCall) DoAndReturn(f func(any, string, *gitlab.GetCommitStatusesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.CommitStatus, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetCommitStatusesCall {
+func (c *MockCommitsServiceInterfaceGetCommitStatusesCall) DoAndReturn(f func(any, string, *GetCommitStatusesOptions, ...RequestOptionFunc) ([]*CommitStatus, *Response, error)) *MockCommitsServiceInterfaceGetCommitStatusesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGPGSignature mocks base method.
-func (m *MockCommitsServiceInterface) GetGPGSignature(pid any, sha string, options ...gitlab.RequestOptionFunc) (*gitlab.GPGSignature, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) GetGPGSignature(pid any, sha string, options ...RequestOptionFunc) (*GPGSignature, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGPGSignature", varargs...)
-	ret0, _ := ret[0].(*gitlab.GPGSignature)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GPGSignature)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -383,33 +383,33 @@ type MockCommitsServiceInterfaceGetGPGSignatureCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceGetGPGSignatureCall) Return(arg0 *gitlab.GPGSignature, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceGetGPGSignatureCall {
+func (c *MockCommitsServiceInterfaceGetGPGSignatureCall) Return(arg0 *GPGSignature, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceGetGPGSignatureCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceGetGPGSignatureCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.GPGSignature, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetGPGSignatureCall {
+func (c *MockCommitsServiceInterfaceGetGPGSignatureCall) Do(f func(any, string, ...RequestOptionFunc) (*GPGSignature, *Response, error)) *MockCommitsServiceInterfaceGetGPGSignatureCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceGetGPGSignatureCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.GPGSignature, *gitlab.Response, error)) *MockCommitsServiceInterfaceGetGPGSignatureCall {
+func (c *MockCommitsServiceInterfaceGetGPGSignatureCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*GPGSignature, *Response, error)) *MockCommitsServiceInterfaceGetGPGSignatureCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListCommits mocks base method.
-func (m *MockCommitsServiceInterface) ListCommits(pid any, opt *gitlab.ListCommitsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) ListCommits(pid any, opt *ListCommitsOptions, options ...RequestOptionFunc) ([]*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListCommits", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -428,33 +428,33 @@ type MockCommitsServiceInterfaceListCommitsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceListCommitsCall) Return(arg0 []*gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceListCommitsCall {
+func (c *MockCommitsServiceInterfaceListCommitsCall) Return(arg0 []*Commit, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceListCommitsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceListCommitsCall) Do(f func(any, *gitlab.ListCommitsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceListCommitsCall {
+func (c *MockCommitsServiceInterfaceListCommitsCall) Do(f func(any, *ListCommitsOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockCommitsServiceInterfaceListCommitsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceListCommitsCall) DoAndReturn(f func(any, *gitlab.ListCommitsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceListCommitsCall {
+func (c *MockCommitsServiceInterfaceListCommitsCall) DoAndReturn(f func(any, *ListCommitsOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockCommitsServiceInterfaceListCommitsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListMergeRequestsByCommit mocks base method.
-func (m *MockCommitsServiceInterface) ListMergeRequestsByCommit(pid any, sha string, options ...gitlab.RequestOptionFunc) ([]*gitlab.BasicMergeRequest, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) ListMergeRequestsByCommit(pid any, sha string, options ...RequestOptionFunc) ([]*BasicMergeRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListMergeRequestsByCommit", varargs...)
-	ret0, _ := ret[0].([]*gitlab.BasicMergeRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*BasicMergeRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -473,33 +473,33 @@ type MockCommitsServiceInterfaceListMergeRequestsByCommitCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceListMergeRequestsByCommitCall) Return(arg0 []*gitlab.BasicMergeRequest, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceListMergeRequestsByCommitCall {
+func (c *MockCommitsServiceInterfaceListMergeRequestsByCommitCall) Return(arg0 []*BasicMergeRequest, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceListMergeRequestsByCommitCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceListMergeRequestsByCommitCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) ([]*gitlab.BasicMergeRequest, *gitlab.Response, error)) *MockCommitsServiceInterfaceListMergeRequestsByCommitCall {
+func (c *MockCommitsServiceInterfaceListMergeRequestsByCommitCall) Do(f func(any, string, ...RequestOptionFunc) ([]*BasicMergeRequest, *Response, error)) *MockCommitsServiceInterfaceListMergeRequestsByCommitCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceListMergeRequestsByCommitCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) ([]*gitlab.BasicMergeRequest, *gitlab.Response, error)) *MockCommitsServiceInterfaceListMergeRequestsByCommitCall {
+func (c *MockCommitsServiceInterfaceListMergeRequestsByCommitCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) ([]*BasicMergeRequest, *Response, error)) *MockCommitsServiceInterfaceListMergeRequestsByCommitCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // PostCommitComment mocks base method.
-func (m *MockCommitsServiceInterface) PostCommitComment(pid any, sha string, opt *gitlab.PostCommitCommentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.CommitComment, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) PostCommitComment(pid any, sha string, opt *PostCommitCommentOptions, options ...RequestOptionFunc) (*CommitComment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "PostCommitComment", varargs...)
-	ret0, _ := ret[0].(*gitlab.CommitComment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CommitComment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -518,33 +518,33 @@ type MockCommitsServiceInterfacePostCommitCommentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfacePostCommitCommentCall) Return(arg0 *gitlab.CommitComment, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfacePostCommitCommentCall {
+func (c *MockCommitsServiceInterfacePostCommitCommentCall) Return(arg0 *CommitComment, arg1 *Response, arg2 error) *MockCommitsServiceInterfacePostCommitCommentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfacePostCommitCommentCall) Do(f func(any, string, *gitlab.PostCommitCommentOptions, ...gitlab.RequestOptionFunc) (*gitlab.CommitComment, *gitlab.Response, error)) *MockCommitsServiceInterfacePostCommitCommentCall {
+func (c *MockCommitsServiceInterfacePostCommitCommentCall) Do(f func(any, string, *PostCommitCommentOptions, ...RequestOptionFunc) (*CommitComment, *Response, error)) *MockCommitsServiceInterfacePostCommitCommentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfacePostCommitCommentCall) DoAndReturn(f func(any, string, *gitlab.PostCommitCommentOptions, ...gitlab.RequestOptionFunc) (*gitlab.CommitComment, *gitlab.Response, error)) *MockCommitsServiceInterfacePostCommitCommentCall {
+func (c *MockCommitsServiceInterfacePostCommitCommentCall) DoAndReturn(f func(any, string, *PostCommitCommentOptions, ...RequestOptionFunc) (*CommitComment, *Response, error)) *MockCommitsServiceInterfacePostCommitCommentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RevertCommit mocks base method.
-func (m *MockCommitsServiceInterface) RevertCommit(pid any, sha string, opt *gitlab.RevertCommitOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) RevertCommit(pid any, sha string, opt *RevertCommitOptions, options ...RequestOptionFunc) (*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RevertCommit", varargs...)
-	ret0, _ := ret[0].(*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -563,33 +563,33 @@ type MockCommitsServiceInterfaceRevertCommitCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceRevertCommitCall) Return(arg0 *gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceRevertCommitCall {
+func (c *MockCommitsServiceInterfaceRevertCommitCall) Return(arg0 *Commit, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceRevertCommitCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceRevertCommitCall) Do(f func(any, string, *gitlab.RevertCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceRevertCommitCall {
+func (c *MockCommitsServiceInterfaceRevertCommitCall) Do(f func(any, string, *RevertCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceRevertCommitCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceRevertCommitCall) DoAndReturn(f func(any, string, *gitlab.RevertCommitOptions, ...gitlab.RequestOptionFunc) (*gitlab.Commit, *gitlab.Response, error)) *MockCommitsServiceInterfaceRevertCommitCall {
+func (c *MockCommitsServiceInterfaceRevertCommitCall) DoAndReturn(f func(any, string, *RevertCommitOptions, ...RequestOptionFunc) (*Commit, *Response, error)) *MockCommitsServiceInterfaceRevertCommitCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetCommitStatus mocks base method.
-func (m *MockCommitsServiceInterface) SetCommitStatus(pid any, sha string, opt *gitlab.SetCommitStatusOptions, options ...gitlab.RequestOptionFunc) (*gitlab.CommitStatus, *gitlab.Response, error) {
+func (m *MockCommitsServiceInterface) SetCommitStatus(pid any, sha string, opt *SetCommitStatusOptions, options ...RequestOptionFunc) (*CommitStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, sha, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetCommitStatus", varargs...)
-	ret0, _ := ret[0].(*gitlab.CommitStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CommitStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -608,19 +608,19 @@ type MockCommitsServiceInterfaceSetCommitStatusCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCommitsServiceInterfaceSetCommitStatusCall) Return(arg0 *gitlab.CommitStatus, arg1 *gitlab.Response, arg2 error) *MockCommitsServiceInterfaceSetCommitStatusCall {
+func (c *MockCommitsServiceInterfaceSetCommitStatusCall) Return(arg0 *CommitStatus, arg1 *Response, arg2 error) *MockCommitsServiceInterfaceSetCommitStatusCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCommitsServiceInterfaceSetCommitStatusCall) Do(f func(any, string, *gitlab.SetCommitStatusOptions, ...gitlab.RequestOptionFunc) (*gitlab.CommitStatus, *gitlab.Response, error)) *MockCommitsServiceInterfaceSetCommitStatusCall {
+func (c *MockCommitsServiceInterfaceSetCommitStatusCall) Do(f func(any, string, *SetCommitStatusOptions, ...RequestOptionFunc) (*CommitStatus, *Response, error)) *MockCommitsServiceInterfaceSetCommitStatusCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCommitsServiceInterfaceSetCommitStatusCall) DoAndReturn(f func(any, string, *gitlab.SetCommitStatusOptions, ...gitlab.RequestOptionFunc) (*gitlab.CommitStatus, *gitlab.Response, error)) *MockCommitsServiceInterfaceSetCommitStatusCall {
+func (c *MockCommitsServiceInterfaceSetCommitStatusCall) DoAndReturn(f func(any, string, *SetCommitStatusOptions, ...RequestOptionFunc) (*CommitStatus, *Response, error)) *MockCommitsServiceInterfaceSetCommitStatusCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

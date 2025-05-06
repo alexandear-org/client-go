@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockTagsServiceInterface) EXPECT() *MockTagsServiceInterfaceMockRecorde
 }
 
 // CreateTag mocks base method.
-func (m *MockTagsServiceInterface) CreateTag(pid any, opt *gitlab.CreateTagOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Tag, *gitlab.Response, error) {
+func (m *MockTagsServiceInterface) CreateTag(pid any, opt *CreateTagOptions, options ...RequestOptionFunc) (*Tag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateTag", varargs...)
-	ret0, _ := ret[0].(*gitlab.Tag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Tag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockTagsServiceInterfaceCreateTagCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTagsServiceInterfaceCreateTagCall) Return(arg0 *gitlab.Tag, arg1 *gitlab.Response, arg2 error) *MockTagsServiceInterfaceCreateTagCall {
+func (c *MockTagsServiceInterfaceCreateTagCall) Return(arg0 *Tag, arg1 *Response, arg2 error) *MockTagsServiceInterfaceCreateTagCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTagsServiceInterfaceCreateTagCall) Do(f func(any, *gitlab.CreateTagOptions, ...gitlab.RequestOptionFunc) (*gitlab.Tag, *gitlab.Response, error)) *MockTagsServiceInterfaceCreateTagCall {
+func (c *MockTagsServiceInterfaceCreateTagCall) Do(f func(any, *CreateTagOptions, ...RequestOptionFunc) (*Tag, *Response, error)) *MockTagsServiceInterfaceCreateTagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTagsServiceInterfaceCreateTagCall) DoAndReturn(f func(any, *gitlab.CreateTagOptions, ...gitlab.RequestOptionFunc) (*gitlab.Tag, *gitlab.Response, error)) *MockTagsServiceInterfaceCreateTagCall {
+func (c *MockTagsServiceInterfaceCreateTagCall) DoAndReturn(f func(any, *CreateTagOptions, ...RequestOptionFunc) (*Tag, *Response, error)) *MockTagsServiceInterfaceCreateTagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteTag mocks base method.
-func (m *MockTagsServiceInterface) DeleteTag(pid any, tag string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockTagsServiceInterface) DeleteTag(pid any, tag string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tag}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteTag", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockTagsServiceInterfaceDeleteTagCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTagsServiceInterfaceDeleteTagCall) Return(arg0 *gitlab.Response, arg1 error) *MockTagsServiceInterfaceDeleteTagCall {
+func (c *MockTagsServiceInterfaceDeleteTagCall) Return(arg0 *Response, arg1 error) *MockTagsServiceInterfaceDeleteTagCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTagsServiceInterfaceDeleteTagCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockTagsServiceInterfaceDeleteTagCall {
+func (c *MockTagsServiceInterfaceDeleteTagCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockTagsServiceInterfaceDeleteTagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTagsServiceInterfaceDeleteTagCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockTagsServiceInterfaceDeleteTagCall {
+func (c *MockTagsServiceInterfaceDeleteTagCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockTagsServiceInterfaceDeleteTagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetTag mocks base method.
-func (m *MockTagsServiceInterface) GetTag(pid any, tag string, options ...gitlab.RequestOptionFunc) (*gitlab.Tag, *gitlab.Response, error) {
+func (m *MockTagsServiceInterface) GetTag(pid any, tag string, options ...RequestOptionFunc) (*Tag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tag}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetTag", varargs...)
-	ret0, _ := ret[0].(*gitlab.Tag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Tag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockTagsServiceInterfaceGetTagCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTagsServiceInterfaceGetTagCall) Return(arg0 *gitlab.Tag, arg1 *gitlab.Response, arg2 error) *MockTagsServiceInterfaceGetTagCall {
+func (c *MockTagsServiceInterfaceGetTagCall) Return(arg0 *Tag, arg1 *Response, arg2 error) *MockTagsServiceInterfaceGetTagCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTagsServiceInterfaceGetTagCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Tag, *gitlab.Response, error)) *MockTagsServiceInterfaceGetTagCall {
+func (c *MockTagsServiceInterfaceGetTagCall) Do(f func(any, string, ...RequestOptionFunc) (*Tag, *Response, error)) *MockTagsServiceInterfaceGetTagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTagsServiceInterfaceGetTagCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Tag, *gitlab.Response, error)) *MockTagsServiceInterfaceGetTagCall {
+func (c *MockTagsServiceInterfaceGetTagCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Tag, *Response, error)) *MockTagsServiceInterfaceGetTagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetTagSignature mocks base method.
-func (m *MockTagsServiceInterface) GetTagSignature(pid any, tag string, options ...gitlab.RequestOptionFunc) (*gitlab.X509Signature, *gitlab.Response, error) {
+func (m *MockTagsServiceInterface) GetTagSignature(pid any, tag string, options ...RequestOptionFunc) (*X509Signature, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, tag}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetTagSignature", varargs...)
-	ret0, _ := ret[0].(*gitlab.X509Signature)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*X509Signature)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockTagsServiceInterfaceGetTagSignatureCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTagsServiceInterfaceGetTagSignatureCall) Return(arg0 *gitlab.X509Signature, arg1 *gitlab.Response, arg2 error) *MockTagsServiceInterfaceGetTagSignatureCall {
+func (c *MockTagsServiceInterfaceGetTagSignatureCall) Return(arg0 *X509Signature, arg1 *Response, arg2 error) *MockTagsServiceInterfaceGetTagSignatureCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTagsServiceInterfaceGetTagSignatureCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.X509Signature, *gitlab.Response, error)) *MockTagsServiceInterfaceGetTagSignatureCall {
+func (c *MockTagsServiceInterfaceGetTagSignatureCall) Do(f func(any, string, ...RequestOptionFunc) (*X509Signature, *Response, error)) *MockTagsServiceInterfaceGetTagSignatureCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTagsServiceInterfaceGetTagSignatureCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.X509Signature, *gitlab.Response, error)) *MockTagsServiceInterfaceGetTagSignatureCall {
+func (c *MockTagsServiceInterfaceGetTagSignatureCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*X509Signature, *Response, error)) *MockTagsServiceInterfaceGetTagSignatureCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListTags mocks base method.
-func (m *MockTagsServiceInterface) ListTags(pid any, opt *gitlab.ListTagsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Tag, *gitlab.Response, error) {
+func (m *MockTagsServiceInterface) ListTags(pid any, opt *ListTagsOptions, options ...RequestOptionFunc) ([]*Tag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListTags", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Tag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Tag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockTagsServiceInterfaceListTagsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockTagsServiceInterfaceListTagsCall) Return(arg0 []*gitlab.Tag, arg1 *gitlab.Response, arg2 error) *MockTagsServiceInterfaceListTagsCall {
+func (c *MockTagsServiceInterfaceListTagsCall) Return(arg0 []*Tag, arg1 *Response, arg2 error) *MockTagsServiceInterfaceListTagsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockTagsServiceInterfaceListTagsCall) Do(f func(any, *gitlab.ListTagsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Tag, *gitlab.Response, error)) *MockTagsServiceInterfaceListTagsCall {
+func (c *MockTagsServiceInterfaceListTagsCall) Do(f func(any, *ListTagsOptions, ...RequestOptionFunc) ([]*Tag, *Response, error)) *MockTagsServiceInterfaceListTagsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockTagsServiceInterfaceListTagsCall) DoAndReturn(f func(any, *gitlab.ListTagsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Tag, *gitlab.Response, error)) *MockTagsServiceInterfaceListTagsCall {
+func (c *MockTagsServiceInterfaceListTagsCall) DoAndReturn(f func(any, *ListTagsOptions, ...RequestOptionFunc) ([]*Tag, *Response, error)) *MockTagsServiceInterfaceListTagsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

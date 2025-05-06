@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockSearchServiceInterface) EXPECT() *MockSearchServiceInterfaceMockRec
 }
 
 // Blobs mocks base method.
-func (m *MockSearchServiceInterface) Blobs(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) Blobs(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Blob, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Blobs", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Blob)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Blob)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockSearchServiceInterfaceBlobsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceBlobsCall) Return(arg0 []*gitlab.Blob, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceBlobsCall {
+func (c *MockSearchServiceInterfaceBlobsCall) Return(arg0 []*Blob, arg1 *Response, arg2 error) *MockSearchServiceInterfaceBlobsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceBlobsCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error)) *MockSearchServiceInterfaceBlobsCall {
+func (c *MockSearchServiceInterfaceBlobsCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Blob, *Response, error)) *MockSearchServiceInterfaceBlobsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceBlobsCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error)) *MockSearchServiceInterfaceBlobsCall {
+func (c *MockSearchServiceInterfaceBlobsCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Blob, *Response, error)) *MockSearchServiceInterfaceBlobsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // BlobsByGroup mocks base method.
-func (m *MockSearchServiceInterface) BlobsByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) BlobsByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Blob, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "BlobsByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Blob)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Blob)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockSearchServiceInterfaceBlobsByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceBlobsByGroupCall) Return(arg0 []*gitlab.Blob, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceBlobsByGroupCall {
+func (c *MockSearchServiceInterfaceBlobsByGroupCall) Return(arg0 []*Blob, arg1 *Response, arg2 error) *MockSearchServiceInterfaceBlobsByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceBlobsByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error)) *MockSearchServiceInterfaceBlobsByGroupCall {
+func (c *MockSearchServiceInterfaceBlobsByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Blob, *Response, error)) *MockSearchServiceInterfaceBlobsByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceBlobsByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error)) *MockSearchServiceInterfaceBlobsByGroupCall {
+func (c *MockSearchServiceInterfaceBlobsByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Blob, *Response, error)) *MockSearchServiceInterfaceBlobsByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // BlobsByProject mocks base method.
-func (m *MockSearchServiceInterface) BlobsByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) BlobsByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Blob, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "BlobsByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Blob)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Blob)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockSearchServiceInterfaceBlobsByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceBlobsByProjectCall) Return(arg0 []*gitlab.Blob, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceBlobsByProjectCall {
+func (c *MockSearchServiceInterfaceBlobsByProjectCall) Return(arg0 []*Blob, arg1 *Response, arg2 error) *MockSearchServiceInterfaceBlobsByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceBlobsByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error)) *MockSearchServiceInterfaceBlobsByProjectCall {
+func (c *MockSearchServiceInterfaceBlobsByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Blob, *Response, error)) *MockSearchServiceInterfaceBlobsByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceBlobsByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Blob, *gitlab.Response, error)) *MockSearchServiceInterfaceBlobsByProjectCall {
+func (c *MockSearchServiceInterfaceBlobsByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Blob, *Response, error)) *MockSearchServiceInterfaceBlobsByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Commits mocks base method.
-func (m *MockSearchServiceInterface) Commits(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) Commits(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Commits", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockSearchServiceInterfaceCommitsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceCommitsCall) Return(arg0 []*gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceCommitsCall {
+func (c *MockSearchServiceInterfaceCommitsCall) Return(arg0 []*Commit, arg1 *Response, arg2 error) *MockSearchServiceInterfaceCommitsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceCommitsCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockSearchServiceInterfaceCommitsCall {
+func (c *MockSearchServiceInterfaceCommitsCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockSearchServiceInterfaceCommitsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceCommitsCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockSearchServiceInterfaceCommitsCall {
+func (c *MockSearchServiceInterfaceCommitsCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockSearchServiceInterfaceCommitsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CommitsByGroup mocks base method.
-func (m *MockSearchServiceInterface) CommitsByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) CommitsByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CommitsByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,33 +248,33 @@ type MockSearchServiceInterfaceCommitsByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceCommitsByGroupCall) Return(arg0 []*gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceCommitsByGroupCall {
+func (c *MockSearchServiceInterfaceCommitsByGroupCall) Return(arg0 []*Commit, arg1 *Response, arg2 error) *MockSearchServiceInterfaceCommitsByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceCommitsByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockSearchServiceInterfaceCommitsByGroupCall {
+func (c *MockSearchServiceInterfaceCommitsByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockSearchServiceInterfaceCommitsByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceCommitsByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockSearchServiceInterfaceCommitsByGroupCall {
+func (c *MockSearchServiceInterfaceCommitsByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockSearchServiceInterfaceCommitsByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CommitsByProject mocks base method.
-func (m *MockSearchServiceInterface) CommitsByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) CommitsByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Commit, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CommitsByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Commit)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Commit)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -293,33 +293,33 @@ type MockSearchServiceInterfaceCommitsByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceCommitsByProjectCall) Return(arg0 []*gitlab.Commit, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceCommitsByProjectCall {
+func (c *MockSearchServiceInterfaceCommitsByProjectCall) Return(arg0 []*Commit, arg1 *Response, arg2 error) *MockSearchServiceInterfaceCommitsByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceCommitsByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockSearchServiceInterfaceCommitsByProjectCall {
+func (c *MockSearchServiceInterfaceCommitsByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockSearchServiceInterfaceCommitsByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceCommitsByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Commit, *gitlab.Response, error)) *MockSearchServiceInterfaceCommitsByProjectCall {
+func (c *MockSearchServiceInterfaceCommitsByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Commit, *Response, error)) *MockSearchServiceInterfaceCommitsByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Issues mocks base method.
-func (m *MockSearchServiceInterface) Issues(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) Issues(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Issues", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Issue)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Issue)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -338,33 +338,33 @@ type MockSearchServiceInterfaceIssuesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceIssuesCall) Return(arg0 []*gitlab.Issue, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceIssuesCall {
+func (c *MockSearchServiceInterfaceIssuesCall) Return(arg0 []*Issue, arg1 *Response, arg2 error) *MockSearchServiceInterfaceIssuesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceIssuesCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockSearchServiceInterfaceIssuesCall {
+func (c *MockSearchServiceInterfaceIssuesCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockSearchServiceInterfaceIssuesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceIssuesCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockSearchServiceInterfaceIssuesCall {
+func (c *MockSearchServiceInterfaceIssuesCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockSearchServiceInterfaceIssuesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // IssuesByGroup mocks base method.
-func (m *MockSearchServiceInterface) IssuesByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) IssuesByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "IssuesByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Issue)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Issue)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -383,33 +383,33 @@ type MockSearchServiceInterfaceIssuesByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceIssuesByGroupCall) Return(arg0 []*gitlab.Issue, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceIssuesByGroupCall {
+func (c *MockSearchServiceInterfaceIssuesByGroupCall) Return(arg0 []*Issue, arg1 *Response, arg2 error) *MockSearchServiceInterfaceIssuesByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceIssuesByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockSearchServiceInterfaceIssuesByGroupCall {
+func (c *MockSearchServiceInterfaceIssuesByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockSearchServiceInterfaceIssuesByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceIssuesByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockSearchServiceInterfaceIssuesByGroupCall {
+func (c *MockSearchServiceInterfaceIssuesByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockSearchServiceInterfaceIssuesByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // IssuesByProject mocks base method.
-func (m *MockSearchServiceInterface) IssuesByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) IssuesByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "IssuesByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Issue)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Issue)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -428,33 +428,33 @@ type MockSearchServiceInterfaceIssuesByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceIssuesByProjectCall) Return(arg0 []*gitlab.Issue, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceIssuesByProjectCall {
+func (c *MockSearchServiceInterfaceIssuesByProjectCall) Return(arg0 []*Issue, arg1 *Response, arg2 error) *MockSearchServiceInterfaceIssuesByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceIssuesByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockSearchServiceInterfaceIssuesByProjectCall {
+func (c *MockSearchServiceInterfaceIssuesByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockSearchServiceInterfaceIssuesByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceIssuesByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Issue, *gitlab.Response, error)) *MockSearchServiceInterfaceIssuesByProjectCall {
+func (c *MockSearchServiceInterfaceIssuesByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Issue, *Response, error)) *MockSearchServiceInterfaceIssuesByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MergeRequests mocks base method.
-func (m *MockSearchServiceInterface) MergeRequests(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) MergeRequests(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*MergeRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MergeRequests", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MergeRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MergeRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -473,33 +473,33 @@ type MockSearchServiceInterfaceMergeRequestsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceMergeRequestsCall) Return(arg0 []*gitlab.MergeRequest, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceMergeRequestsCall {
+func (c *MockSearchServiceInterfaceMergeRequestsCall) Return(arg0 []*MergeRequest, arg1 *Response, arg2 error) *MockSearchServiceInterfaceMergeRequestsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceMergeRequestsCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error)) *MockSearchServiceInterfaceMergeRequestsCall {
+func (c *MockSearchServiceInterfaceMergeRequestsCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*MergeRequest, *Response, error)) *MockSearchServiceInterfaceMergeRequestsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceMergeRequestsCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error)) *MockSearchServiceInterfaceMergeRequestsCall {
+func (c *MockSearchServiceInterfaceMergeRequestsCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*MergeRequest, *Response, error)) *MockSearchServiceInterfaceMergeRequestsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MergeRequestsByGroup mocks base method.
-func (m *MockSearchServiceInterface) MergeRequestsByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) MergeRequestsByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*MergeRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MergeRequestsByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MergeRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MergeRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -518,33 +518,33 @@ type MockSearchServiceInterfaceMergeRequestsByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceMergeRequestsByGroupCall) Return(arg0 []*gitlab.MergeRequest, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceMergeRequestsByGroupCall {
+func (c *MockSearchServiceInterfaceMergeRequestsByGroupCall) Return(arg0 []*MergeRequest, arg1 *Response, arg2 error) *MockSearchServiceInterfaceMergeRequestsByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceMergeRequestsByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error)) *MockSearchServiceInterfaceMergeRequestsByGroupCall {
+func (c *MockSearchServiceInterfaceMergeRequestsByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*MergeRequest, *Response, error)) *MockSearchServiceInterfaceMergeRequestsByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceMergeRequestsByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error)) *MockSearchServiceInterfaceMergeRequestsByGroupCall {
+func (c *MockSearchServiceInterfaceMergeRequestsByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*MergeRequest, *Response, error)) *MockSearchServiceInterfaceMergeRequestsByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MergeRequestsByProject mocks base method.
-func (m *MockSearchServiceInterface) MergeRequestsByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) MergeRequestsByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*MergeRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MergeRequestsByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MergeRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MergeRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -563,33 +563,33 @@ type MockSearchServiceInterfaceMergeRequestsByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceMergeRequestsByProjectCall) Return(arg0 []*gitlab.MergeRequest, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceMergeRequestsByProjectCall {
+func (c *MockSearchServiceInterfaceMergeRequestsByProjectCall) Return(arg0 []*MergeRequest, arg1 *Response, arg2 error) *MockSearchServiceInterfaceMergeRequestsByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceMergeRequestsByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error)) *MockSearchServiceInterfaceMergeRequestsByProjectCall {
+func (c *MockSearchServiceInterfaceMergeRequestsByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*MergeRequest, *Response, error)) *MockSearchServiceInterfaceMergeRequestsByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceMergeRequestsByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequest, *gitlab.Response, error)) *MockSearchServiceInterfaceMergeRequestsByProjectCall {
+func (c *MockSearchServiceInterfaceMergeRequestsByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*MergeRequest, *Response, error)) *MockSearchServiceInterfaceMergeRequestsByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Milestones mocks base method.
-func (m *MockSearchServiceInterface) Milestones(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) Milestones(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Milestone, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Milestones", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Milestone)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Milestone)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -608,33 +608,33 @@ type MockSearchServiceInterfaceMilestonesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceMilestonesCall) Return(arg0 []*gitlab.Milestone, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceMilestonesCall {
+func (c *MockSearchServiceInterfaceMilestonesCall) Return(arg0 []*Milestone, arg1 *Response, arg2 error) *MockSearchServiceInterfaceMilestonesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceMilestonesCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error)) *MockSearchServiceInterfaceMilestonesCall {
+func (c *MockSearchServiceInterfaceMilestonesCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Milestone, *Response, error)) *MockSearchServiceInterfaceMilestonesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceMilestonesCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error)) *MockSearchServiceInterfaceMilestonesCall {
+func (c *MockSearchServiceInterfaceMilestonesCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Milestone, *Response, error)) *MockSearchServiceInterfaceMilestonesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MilestonesByGroup mocks base method.
-func (m *MockSearchServiceInterface) MilestonesByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) MilestonesByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Milestone, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MilestonesByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Milestone)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Milestone)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -653,33 +653,33 @@ type MockSearchServiceInterfaceMilestonesByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceMilestonesByGroupCall) Return(arg0 []*gitlab.Milestone, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceMilestonesByGroupCall {
+func (c *MockSearchServiceInterfaceMilestonesByGroupCall) Return(arg0 []*Milestone, arg1 *Response, arg2 error) *MockSearchServiceInterfaceMilestonesByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceMilestonesByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error)) *MockSearchServiceInterfaceMilestonesByGroupCall {
+func (c *MockSearchServiceInterfaceMilestonesByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Milestone, *Response, error)) *MockSearchServiceInterfaceMilestonesByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceMilestonesByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error)) *MockSearchServiceInterfaceMilestonesByGroupCall {
+func (c *MockSearchServiceInterfaceMilestonesByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Milestone, *Response, error)) *MockSearchServiceInterfaceMilestonesByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // MilestonesByProject mocks base method.
-func (m *MockSearchServiceInterface) MilestonesByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) MilestonesByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Milestone, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "MilestonesByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Milestone)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Milestone)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -698,33 +698,33 @@ type MockSearchServiceInterfaceMilestonesByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceMilestonesByProjectCall) Return(arg0 []*gitlab.Milestone, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceMilestonesByProjectCall {
+func (c *MockSearchServiceInterfaceMilestonesByProjectCall) Return(arg0 []*Milestone, arg1 *Response, arg2 error) *MockSearchServiceInterfaceMilestonesByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceMilestonesByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error)) *MockSearchServiceInterfaceMilestonesByProjectCall {
+func (c *MockSearchServiceInterfaceMilestonesByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Milestone, *Response, error)) *MockSearchServiceInterfaceMilestonesByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceMilestonesByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Milestone, *gitlab.Response, error)) *MockSearchServiceInterfaceMilestonesByProjectCall {
+func (c *MockSearchServiceInterfaceMilestonesByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Milestone, *Response, error)) *MockSearchServiceInterfaceMilestonesByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // NotesByProject mocks base method.
-func (m *MockSearchServiceInterface) NotesByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Note, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) NotesByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Note, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "NotesByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Note)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Note)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -743,33 +743,33 @@ type MockSearchServiceInterfaceNotesByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceNotesByProjectCall) Return(arg0 []*gitlab.Note, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceNotesByProjectCall {
+func (c *MockSearchServiceInterfaceNotesByProjectCall) Return(arg0 []*Note, arg1 *Response, arg2 error) *MockSearchServiceInterfaceNotesByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceNotesByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Note, *gitlab.Response, error)) *MockSearchServiceInterfaceNotesByProjectCall {
+func (c *MockSearchServiceInterfaceNotesByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Note, *Response, error)) *MockSearchServiceInterfaceNotesByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceNotesByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Note, *gitlab.Response, error)) *MockSearchServiceInterfaceNotesByProjectCall {
+func (c *MockSearchServiceInterfaceNotesByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Note, *Response, error)) *MockSearchServiceInterfaceNotesByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Projects mocks base method.
-func (m *MockSearchServiceInterface) Projects(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Project, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) Projects(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Project, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Projects", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Project)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Project)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -788,33 +788,33 @@ type MockSearchServiceInterfaceProjectsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceProjectsCall) Return(arg0 []*gitlab.Project, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceProjectsCall {
+func (c *MockSearchServiceInterfaceProjectsCall) Return(arg0 []*Project, arg1 *Response, arg2 error) *MockSearchServiceInterfaceProjectsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceProjectsCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Project, *gitlab.Response, error)) *MockSearchServiceInterfaceProjectsCall {
+func (c *MockSearchServiceInterfaceProjectsCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Project, *Response, error)) *MockSearchServiceInterfaceProjectsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceProjectsCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Project, *gitlab.Response, error)) *MockSearchServiceInterfaceProjectsCall {
+func (c *MockSearchServiceInterfaceProjectsCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Project, *Response, error)) *MockSearchServiceInterfaceProjectsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ProjectsByGroup mocks base method.
-func (m *MockSearchServiceInterface) ProjectsByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Project, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) ProjectsByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Project, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ProjectsByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Project)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Project)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -833,33 +833,33 @@ type MockSearchServiceInterfaceProjectsByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceProjectsByGroupCall) Return(arg0 []*gitlab.Project, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceProjectsByGroupCall {
+func (c *MockSearchServiceInterfaceProjectsByGroupCall) Return(arg0 []*Project, arg1 *Response, arg2 error) *MockSearchServiceInterfaceProjectsByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceProjectsByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Project, *gitlab.Response, error)) *MockSearchServiceInterfaceProjectsByGroupCall {
+func (c *MockSearchServiceInterfaceProjectsByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Project, *Response, error)) *MockSearchServiceInterfaceProjectsByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceProjectsByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Project, *gitlab.Response, error)) *MockSearchServiceInterfaceProjectsByGroupCall {
+func (c *MockSearchServiceInterfaceProjectsByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Project, *Response, error)) *MockSearchServiceInterfaceProjectsByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SnippetBlobs mocks base method.
-func (m *MockSearchServiceInterface) SnippetBlobs(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) SnippetBlobs(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Snippet, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SnippetBlobs", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Snippet)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Snippet)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -878,33 +878,33 @@ type MockSearchServiceInterfaceSnippetBlobsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceSnippetBlobsCall) Return(arg0 []*gitlab.Snippet, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceSnippetBlobsCall {
+func (c *MockSearchServiceInterfaceSnippetBlobsCall) Return(arg0 []*Snippet, arg1 *Response, arg2 error) *MockSearchServiceInterfaceSnippetBlobsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceSnippetBlobsCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error)) *MockSearchServiceInterfaceSnippetBlobsCall {
+func (c *MockSearchServiceInterfaceSnippetBlobsCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Snippet, *Response, error)) *MockSearchServiceInterfaceSnippetBlobsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceSnippetBlobsCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error)) *MockSearchServiceInterfaceSnippetBlobsCall {
+func (c *MockSearchServiceInterfaceSnippetBlobsCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Snippet, *Response, error)) *MockSearchServiceInterfaceSnippetBlobsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SnippetTitles mocks base method.
-func (m *MockSearchServiceInterface) SnippetTitles(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) SnippetTitles(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Snippet, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SnippetTitles", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Snippet)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Snippet)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -923,33 +923,33 @@ type MockSearchServiceInterfaceSnippetTitlesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceSnippetTitlesCall) Return(arg0 []*gitlab.Snippet, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceSnippetTitlesCall {
+func (c *MockSearchServiceInterfaceSnippetTitlesCall) Return(arg0 []*Snippet, arg1 *Response, arg2 error) *MockSearchServiceInterfaceSnippetTitlesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceSnippetTitlesCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error)) *MockSearchServiceInterfaceSnippetTitlesCall {
+func (c *MockSearchServiceInterfaceSnippetTitlesCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Snippet, *Response, error)) *MockSearchServiceInterfaceSnippetTitlesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceSnippetTitlesCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Snippet, *gitlab.Response, error)) *MockSearchServiceInterfaceSnippetTitlesCall {
+func (c *MockSearchServiceInterfaceSnippetTitlesCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Snippet, *Response, error)) *MockSearchServiceInterfaceSnippetTitlesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Users mocks base method.
-func (m *MockSearchServiceInterface) Users(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) Users(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "Users", varargs...)
-	ret0, _ := ret[0].([]*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -968,33 +968,33 @@ type MockSearchServiceInterfaceUsersCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceUsersCall) Return(arg0 []*gitlab.User, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceUsersCall {
+func (c *MockSearchServiceInterfaceUsersCall) Return(arg0 []*User, arg1 *Response, arg2 error) *MockSearchServiceInterfaceUsersCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceUsersCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockSearchServiceInterfaceUsersCall {
+func (c *MockSearchServiceInterfaceUsersCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockSearchServiceInterfaceUsersCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceUsersCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockSearchServiceInterfaceUsersCall {
+func (c *MockSearchServiceInterfaceUsersCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockSearchServiceInterfaceUsersCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UsersByGroup mocks base method.
-func (m *MockSearchServiceInterface) UsersByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) UsersByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UsersByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1013,33 +1013,33 @@ type MockSearchServiceInterfaceUsersByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceUsersByGroupCall) Return(arg0 []*gitlab.User, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceUsersByGroupCall {
+func (c *MockSearchServiceInterfaceUsersByGroupCall) Return(arg0 []*User, arg1 *Response, arg2 error) *MockSearchServiceInterfaceUsersByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceUsersByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockSearchServiceInterfaceUsersByGroupCall {
+func (c *MockSearchServiceInterfaceUsersByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockSearchServiceInterfaceUsersByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceUsersByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockSearchServiceInterfaceUsersByGroupCall {
+func (c *MockSearchServiceInterfaceUsersByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockSearchServiceInterfaceUsersByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UsersByProject mocks base method.
-func (m *MockSearchServiceInterface) UsersByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) UsersByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*User, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UsersByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.User)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*User)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1058,33 +1058,33 @@ type MockSearchServiceInterfaceUsersByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceUsersByProjectCall) Return(arg0 []*gitlab.User, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceUsersByProjectCall {
+func (c *MockSearchServiceInterfaceUsersByProjectCall) Return(arg0 []*User, arg1 *Response, arg2 error) *MockSearchServiceInterfaceUsersByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceUsersByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockSearchServiceInterfaceUsersByProjectCall {
+func (c *MockSearchServiceInterfaceUsersByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockSearchServiceInterfaceUsersByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceUsersByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.User, *gitlab.Response, error)) *MockSearchServiceInterfaceUsersByProjectCall {
+func (c *MockSearchServiceInterfaceUsersByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*User, *Response, error)) *MockSearchServiceInterfaceUsersByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // WikiBlobs mocks base method.
-func (m *MockSearchServiceInterface) WikiBlobs(query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) WikiBlobs(query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Wiki, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "WikiBlobs", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Wiki)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Wiki)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1103,33 +1103,33 @@ type MockSearchServiceInterfaceWikiBlobsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceWikiBlobsCall) Return(arg0 []*gitlab.Wiki, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceWikiBlobsCall {
+func (c *MockSearchServiceInterfaceWikiBlobsCall) Return(arg0 []*Wiki, arg1 *Response, arg2 error) *MockSearchServiceInterfaceWikiBlobsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceWikiBlobsCall) Do(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockSearchServiceInterfaceWikiBlobsCall {
+func (c *MockSearchServiceInterfaceWikiBlobsCall) Do(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockSearchServiceInterfaceWikiBlobsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceWikiBlobsCall) DoAndReturn(f func(string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockSearchServiceInterfaceWikiBlobsCall {
+func (c *MockSearchServiceInterfaceWikiBlobsCall) DoAndReturn(f func(string, *SearchOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockSearchServiceInterfaceWikiBlobsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // WikiBlobsByGroup mocks base method.
-func (m *MockSearchServiceInterface) WikiBlobsByGroup(gid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) WikiBlobsByGroup(gid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Wiki, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "WikiBlobsByGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Wiki)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Wiki)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1148,33 +1148,33 @@ type MockSearchServiceInterfaceWikiBlobsByGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceWikiBlobsByGroupCall) Return(arg0 []*gitlab.Wiki, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceWikiBlobsByGroupCall {
+func (c *MockSearchServiceInterfaceWikiBlobsByGroupCall) Return(arg0 []*Wiki, arg1 *Response, arg2 error) *MockSearchServiceInterfaceWikiBlobsByGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceWikiBlobsByGroupCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockSearchServiceInterfaceWikiBlobsByGroupCall {
+func (c *MockSearchServiceInterfaceWikiBlobsByGroupCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockSearchServiceInterfaceWikiBlobsByGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceWikiBlobsByGroupCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockSearchServiceInterfaceWikiBlobsByGroupCall {
+func (c *MockSearchServiceInterfaceWikiBlobsByGroupCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockSearchServiceInterfaceWikiBlobsByGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // WikiBlobsByProject mocks base method.
-func (m *MockSearchServiceInterface) WikiBlobsByProject(pid any, query string, opt *gitlab.SearchOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error) {
+func (m *MockSearchServiceInterface) WikiBlobsByProject(pid any, query string, opt *SearchOptions, options ...RequestOptionFunc) ([]*Wiki, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, query, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "WikiBlobsByProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Wiki)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Wiki)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1193,19 +1193,19 @@ type MockSearchServiceInterfaceWikiBlobsByProjectCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSearchServiceInterfaceWikiBlobsByProjectCall) Return(arg0 []*gitlab.Wiki, arg1 *gitlab.Response, arg2 error) *MockSearchServiceInterfaceWikiBlobsByProjectCall {
+func (c *MockSearchServiceInterfaceWikiBlobsByProjectCall) Return(arg0 []*Wiki, arg1 *Response, arg2 error) *MockSearchServiceInterfaceWikiBlobsByProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSearchServiceInterfaceWikiBlobsByProjectCall) Do(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockSearchServiceInterfaceWikiBlobsByProjectCall {
+func (c *MockSearchServiceInterfaceWikiBlobsByProjectCall) Do(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockSearchServiceInterfaceWikiBlobsByProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSearchServiceInterfaceWikiBlobsByProjectCall) DoAndReturn(f func(any, string, *gitlab.SearchOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockSearchServiceInterfaceWikiBlobsByProjectCall {
+func (c *MockSearchServiceInterfaceWikiBlobsByProjectCall) DoAndReturn(f func(any, string, *SearchOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockSearchServiceInterfaceWikiBlobsByProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

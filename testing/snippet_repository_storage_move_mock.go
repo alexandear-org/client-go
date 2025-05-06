@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockSnippetRepositoryStorageMoveServiceInterface) EXPECT() *MockSnippet
 }
 
 // GetStorageMove mocks base method.
-func (m *MockSnippetRepositoryStorageMoveServiceInterface) GetStorageMove(repositoryStorage int, options ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error) {
+func (m *MockSnippetRepositoryStorageMoveServiceInterface) GetStorageMove(repositoryStorage int, options ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{repositoryStorage}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetStorageMove", varargs...)
-	ret0, _ := ret[0].(*gitlab.SnippetRepositoryStorageMove)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SnippetRepositoryStorageMove)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall) Return(arg0 *gitlab.SnippetRepositoryStorageMove, arg1 *gitlab.Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall) Return(arg0 *SnippetRepositoryStorageMove, arg1 *Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall) Do(f func(int, ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetStorageMoveForSnippet mocks base method.
-func (m *MockSnippetRepositoryStorageMoveServiceInterface) GetStorageMoveForSnippet(snippet, repositoryStorage int, options ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error) {
+func (m *MockSnippetRepositoryStorageMoveServiceInterface) GetStorageMoveForSnippet(snippet, repositoryStorage int, options ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{snippet, repositoryStorage}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetStorageMoveForSnippet", varargs...)
-	ret0, _ := ret[0].(*gitlab.SnippetRepositoryStorageMove)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SnippetRepositoryStorageMove)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCal
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall) Return(arg0 *gitlab.SnippetRepositoryStorageMove, arg1 *gitlab.Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall) Return(arg0 *SnippetRepositoryStorageMove, arg1 *Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall) Do(f func(int, int, ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall) DoAndReturn(f func(int, int, ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceGetStorageMoveForSnippetCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RetrieveAllStorageMoves mocks base method.
-func (m *MockSnippetRepositoryStorageMoveServiceInterface) RetrieveAllStorageMoves(opts gitlab.RetrieveAllSnippetStorageMovesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error) {
+func (m *MockSnippetRepositoryStorageMoveServiceInterface) RetrieveAllStorageMoves(opts RetrieveAllSnippetStorageMovesOptions, options ...RequestOptionFunc) ([]*SnippetRepositoryStorageMove, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RetrieveAllStorageMoves", varargs...)
-	ret0, _ := ret[0].([]*gitlab.SnippetRepositoryStorageMove)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*SnippetRepositoryStorageMove)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall) Return(arg0 []*gitlab.SnippetRepositoryStorageMove, arg1 *gitlab.Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall) Return(arg0 []*SnippetRepositoryStorageMove, arg1 *Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall) Do(f func(gitlab.RetrieveAllSnippetStorageMovesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall) Do(f func(RetrieveAllSnippetStorageMovesOptions, ...RequestOptionFunc) ([]*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall) DoAndReturn(f func(gitlab.RetrieveAllSnippetStorageMovesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall) DoAndReturn(f func(RetrieveAllSnippetStorageMovesOptions, ...RequestOptionFunc) ([]*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RetrieveAllStorageMovesForSnippet mocks base method.
-func (m *MockSnippetRepositoryStorageMoveServiceInterface) RetrieveAllStorageMovesForSnippet(snippet int, opts gitlab.RetrieveAllSnippetStorageMovesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error) {
+func (m *MockSnippetRepositoryStorageMoveServiceInterface) RetrieveAllStorageMovesForSnippet(snippet int, opts RetrieveAllSnippetStorageMovesOptions, options ...RequestOptionFunc) ([]*SnippetRepositoryStorageMove, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{snippet, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RetrieveAllStorageMovesForSnippet", varargs...)
-	ret0, _ := ret[0].([]*gitlab.SnippetRepositoryStorageMove)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*SnippetRepositoryStorageMove)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,32 +203,32 @@ type MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForS
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall) Return(arg0 []*gitlab.SnippetRepositoryStorageMove, arg1 *gitlab.Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall) Return(arg0 []*SnippetRepositoryStorageMove, arg1 *Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall) Do(f func(int, gitlab.RetrieveAllSnippetStorageMovesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall) Do(f func(int, RetrieveAllSnippetStorageMovesOptions, ...RequestOptionFunc) ([]*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall) DoAndReturn(f func(int, gitlab.RetrieveAllSnippetStorageMovesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall) DoAndReturn(f func(int, RetrieveAllSnippetStorageMovesOptions, ...RequestOptionFunc) ([]*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceRetrieveAllStorageMovesForSnippetCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ScheduleAllStorageMoves mocks base method.
-func (m *MockSnippetRepositoryStorageMoveServiceInterface) ScheduleAllStorageMoves(opts gitlab.ScheduleAllSnippetStorageMovesOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockSnippetRepositoryStorageMoveServiceInterface) ScheduleAllStorageMoves(opts ScheduleAllSnippetStorageMovesOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ScheduleAllStorageMoves", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -247,33 +247,33 @@ type MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall) Return(arg0 *gitlab.Response, arg1 error) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall) Return(arg0 *Response, arg1 error) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall) Do(f func(gitlab.ScheduleAllSnippetStorageMovesOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall) Do(f func(ScheduleAllSnippetStorageMovesOptions, ...RequestOptionFunc) (*Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall) DoAndReturn(f func(gitlab.ScheduleAllSnippetStorageMovesOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall) DoAndReturn(f func(ScheduleAllSnippetStorageMovesOptions, ...RequestOptionFunc) (*Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleAllStorageMovesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ScheduleStorageMoveForSnippet mocks base method.
-func (m *MockSnippetRepositoryStorageMoveServiceInterface) ScheduleStorageMoveForSnippet(snippet int, opts gitlab.ScheduleStorageMoveForSnippetOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error) {
+func (m *MockSnippetRepositoryStorageMoveServiceInterface) ScheduleStorageMoveForSnippet(snippet int, opts ScheduleStorageMoveForSnippetOptions, options ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{snippet, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ScheduleStorageMoveForSnippet", varargs...)
-	ret0, _ := ret[0].(*gitlab.SnippetRepositoryStorageMove)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SnippetRepositoryStorageMove)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnipp
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall) Return(arg0 *gitlab.SnippetRepositoryStorageMove, arg1 *gitlab.Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall) Return(arg0 *SnippetRepositoryStorageMove, arg1 *Response, arg2 error) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall) Do(f func(int, gitlab.ScheduleStorageMoveForSnippetOptions, ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall) Do(f func(int, ScheduleStorageMoveForSnippetOptions, ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall) DoAndReturn(f func(int, gitlab.ScheduleStorageMoveForSnippetOptions, ...gitlab.RequestOptionFunc) (*gitlab.SnippetRepositoryStorageMove, *gitlab.Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall {
+func (c *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall) DoAndReturn(f func(int, ScheduleStorageMoveForSnippetOptions, ...RequestOptionFunc) (*SnippetRepositoryStorageMove, *Response, error)) *MockSnippetRepositoryStorageMoveServiceInterfaceScheduleStorageMoveForSnippetCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

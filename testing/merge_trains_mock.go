@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockMergeTrainsServiceInterface) EXPECT() *MockMergeTrainsServiceInterf
 }
 
 // AddMergeRequestToMergeTrain mocks base method.
-func (m *MockMergeTrainsServiceInterface) AddMergeRequestToMergeTrain(pid any, mergeRequest int, opts *gitlab.AddMergeRequestToMergeTrainOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error) {
+func (m *MockMergeTrainsServiceInterface) AddMergeRequestToMergeTrain(pid any, mergeRequest int, opts *AddMergeRequestToMergeTrainOptions, options ...RequestOptionFunc) ([]*MergeTrain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddMergeRequestToMergeTrain", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MergeTrain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MergeTrain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall) Return(arg0 []*gitlab.MergeTrain, arg1 *gitlab.Response, arg2 error) *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall) Return(arg0 []*MergeTrain, arg1 *Response, arg2 error) *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall) Do(f func(any, int, *gitlab.AddMergeRequestToMergeTrainOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall) Do(f func(any, int, *AddMergeRequestToMergeTrainOptions, ...RequestOptionFunc) ([]*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall) DoAndReturn(f func(any, int, *gitlab.AddMergeRequestToMergeTrainOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall) DoAndReturn(f func(any, int, *AddMergeRequestToMergeTrainOptions, ...RequestOptionFunc) ([]*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceAddMergeRequestToMergeTrainCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetMergeRequestOnAMergeTrain mocks base method.
-func (m *MockMergeTrainsServiceInterface) GetMergeRequestOnAMergeTrain(pid any, mergeRequest int, options ...gitlab.RequestOptionFunc) (*gitlab.MergeTrain, *gitlab.Response, error) {
+func (m *MockMergeTrainsServiceInterface) GetMergeRequestOnAMergeTrain(pid any, mergeRequest int, options ...RequestOptionFunc) (*MergeTrain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMergeRequestOnAMergeTrain", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeTrain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeTrain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall) Return(arg0 *gitlab.MergeTrain, arg1 *gitlab.Response, arg2 error) *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall) Return(arg0 *MergeTrain, arg1 *Response, arg2 error) *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall) Do(f func(any, int, ...RequestOptionFunc) (*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceGetMergeRequestOnAMergeTrainCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListMergeRequestInMergeTrain mocks base method.
-func (m *MockMergeTrainsServiceInterface) ListMergeRequestInMergeTrain(pid any, targetBranch string, opts *gitlab.ListMergeTrainsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error) {
+func (m *MockMergeTrainsServiceInterface) ListMergeRequestInMergeTrain(pid any, targetBranch string, opts *ListMergeTrainsOptions, options ...RequestOptionFunc) ([]*MergeTrain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, targetBranch, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListMergeRequestInMergeTrain", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MergeTrain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MergeTrain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall) Return(arg0 []*gitlab.MergeTrain, arg1 *gitlab.Response, arg2 error) *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall) Return(arg0 []*MergeTrain, arg1 *Response, arg2 error) *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall) Do(f func(any, string, *gitlab.ListMergeTrainsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall) Do(f func(any, string, *ListMergeTrainsOptions, ...RequestOptionFunc) ([]*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall) DoAndReturn(f func(any, string, *gitlab.ListMergeTrainsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall {
+func (c *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall) DoAndReturn(f func(any, string, *ListMergeTrainsOptions, ...RequestOptionFunc) ([]*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceListMergeRequestInMergeTrainCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectMergeTrains mocks base method.
-func (m *MockMergeTrainsServiceInterface) ListProjectMergeTrains(pid any, opt *gitlab.ListMergeTrainsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error) {
+func (m *MockMergeTrainsServiceInterface) ListProjectMergeTrains(pid any, opt *ListMergeTrainsOptions, options ...RequestOptionFunc) ([]*MergeTrain, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectMergeTrains", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MergeTrain)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MergeTrain)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall) Return(arg0 []*gitlab.MergeTrain, arg1 *gitlab.Response, arg2 error) *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall {
+func (c *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall) Return(arg0 []*MergeTrain, arg1 *Response, arg2 error) *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall) Do(f func(any, *gitlab.ListMergeTrainsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall {
+func (c *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall) Do(f func(any, *ListMergeTrainsOptions, ...RequestOptionFunc) ([]*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall) DoAndReturn(f func(any, *gitlab.ListMergeTrainsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeTrain, *gitlab.Response, error)) *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall {
+func (c *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall) DoAndReturn(f func(any, *ListMergeTrainsOptions, ...RequestOptionFunc) ([]*MergeTrain, *Response, error)) *MockMergeTrainsServiceInterfaceListProjectMergeTrainsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

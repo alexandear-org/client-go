@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGeoNodesServiceInterface) EXPECT() *MockGeoNodesServiceInterfaceMoc
 }
 
 // CreateGeoNode mocks base method.
-func (m *MockGeoNodesServiceInterface) CreateGeoNode(arg0 *gitlab.CreateGeoNodesOptions, arg1 ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) CreateGeoNode(arg0 *CreateGeoNodesOptions, arg1 ...RequestOptionFunc) (*GeoNode, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateGeoNode", varargs...)
-	ret0, _ := ret[0].(*gitlab.GeoNode)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GeoNode)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockGeoNodesServiceInterfaceCreateGeoNodeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceCreateGeoNodeCall) Return(arg0 *gitlab.GeoNode, arg1 *gitlab.Response, arg2 error) *MockGeoNodesServiceInterfaceCreateGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceCreateGeoNodeCall) Return(arg0 *GeoNode, arg1 *Response, arg2 error) *MockGeoNodesServiceInterfaceCreateGeoNodeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceCreateGeoNodeCall) Do(f func(*gitlab.CreateGeoNodesOptions, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceCreateGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceCreateGeoNodeCall) Do(f func(*CreateGeoNodesOptions, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceCreateGeoNodeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceCreateGeoNodeCall) DoAndReturn(f func(*gitlab.CreateGeoNodesOptions, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceCreateGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceCreateGeoNodeCall) DoAndReturn(f func(*CreateGeoNodesOptions, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceCreateGeoNodeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGeoNode mocks base method.
-func (m *MockGeoNodesServiceInterface) DeleteGeoNode(arg0 int, arg1 ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) DeleteGeoNode(arg0 int, arg1 ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGeoNode", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockGeoNodesServiceInterfaceDeleteGeoNodeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceDeleteGeoNodeCall) Return(arg0 *gitlab.Response, arg1 error) *MockGeoNodesServiceInterfaceDeleteGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceDeleteGeoNodeCall) Return(arg0 *Response, arg1 error) *MockGeoNodesServiceInterfaceDeleteGeoNodeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceDeleteGeoNodeCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGeoNodesServiceInterfaceDeleteGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceDeleteGeoNodeCall) Do(f func(int, ...RequestOptionFunc) (*Response, error)) *MockGeoNodesServiceInterfaceDeleteGeoNodeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceDeleteGeoNodeCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGeoNodesServiceInterfaceDeleteGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceDeleteGeoNodeCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*Response, error)) *MockGeoNodesServiceInterfaceDeleteGeoNodeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditGeoNode mocks base method.
-func (m *MockGeoNodesServiceInterface) EditGeoNode(arg0 int, arg1 *gitlab.UpdateGeoNodesOptions, arg2 ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) EditGeoNode(arg0 int, arg1 *UpdateGeoNodesOptions, arg2 ...RequestOptionFunc) (*GeoNode, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0, arg1}
 	for _, a := range arg2 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditGeoNode", varargs...)
-	ret0, _ := ret[0].(*gitlab.GeoNode)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GeoNode)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockGeoNodesServiceInterfaceEditGeoNodeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceEditGeoNodeCall) Return(arg0 *gitlab.GeoNode, arg1 *gitlab.Response, arg2 error) *MockGeoNodesServiceInterfaceEditGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceEditGeoNodeCall) Return(arg0 *GeoNode, arg1 *Response, arg2 error) *MockGeoNodesServiceInterfaceEditGeoNodeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceEditGeoNodeCall) Do(f func(int, *gitlab.UpdateGeoNodesOptions, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceEditGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceEditGeoNodeCall) Do(f func(int, *UpdateGeoNodesOptions, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceEditGeoNodeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceEditGeoNodeCall) DoAndReturn(f func(int, *gitlab.UpdateGeoNodesOptions, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceEditGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceEditGeoNodeCall) DoAndReturn(f func(int, *UpdateGeoNodesOptions, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceEditGeoNodeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGeoNode mocks base method.
-func (m *MockGeoNodesServiceInterface) GetGeoNode(arg0 int, arg1 ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) GetGeoNode(arg0 int, arg1 ...RequestOptionFunc) (*GeoNode, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGeoNode", varargs...)
-	ret0, _ := ret[0].(*gitlab.GeoNode)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GeoNode)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockGeoNodesServiceInterfaceGetGeoNodeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceGetGeoNodeCall) Return(arg0 *gitlab.GeoNode, arg1 *gitlab.Response, arg2 error) *MockGeoNodesServiceInterfaceGetGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceGetGeoNodeCall) Return(arg0 *GeoNode, arg1 *Response, arg2 error) *MockGeoNodesServiceInterfaceGetGeoNodeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceGetGeoNodeCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceGetGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceGetGeoNodeCall) Do(f func(int, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceGetGeoNodeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceGetGeoNodeCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceGetGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceGetGeoNodeCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceGetGeoNodeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGeoNodes mocks base method.
-func (m *MockGeoNodesServiceInterface) ListGeoNodes(arg0 *gitlab.ListGeoNodesOptions, arg1 ...gitlab.RequestOptionFunc) ([]*gitlab.GeoNode, *gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) ListGeoNodes(arg0 *ListGeoNodesOptions, arg1 ...RequestOptionFunc) ([]*GeoNode, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGeoNodes", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GeoNode)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GeoNode)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockGeoNodesServiceInterfaceListGeoNodesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceListGeoNodesCall) Return(arg0 []*gitlab.GeoNode, arg1 *gitlab.Response, arg2 error) *MockGeoNodesServiceInterfaceListGeoNodesCall {
+func (c *MockGeoNodesServiceInterfaceListGeoNodesCall) Return(arg0 []*GeoNode, arg1 *Response, arg2 error) *MockGeoNodesServiceInterfaceListGeoNodesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceListGeoNodesCall) Do(f func(*gitlab.ListGeoNodesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceListGeoNodesCall {
+func (c *MockGeoNodesServiceInterfaceListGeoNodesCall) Do(f func(*ListGeoNodesOptions, ...RequestOptionFunc) ([]*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceListGeoNodesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceListGeoNodesCall) DoAndReturn(f func(*gitlab.ListGeoNodesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceListGeoNodesCall {
+func (c *MockGeoNodesServiceInterfaceListGeoNodesCall) DoAndReturn(f func(*ListGeoNodesOptions, ...RequestOptionFunc) ([]*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceListGeoNodesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RepairGeoNode mocks base method.
-func (m *MockGeoNodesServiceInterface) RepairGeoNode(arg0 int, arg1 ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) RepairGeoNode(arg0 int, arg1 ...RequestOptionFunc) (*GeoNode, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RepairGeoNode", varargs...)
-	ret0, _ := ret[0].(*gitlab.GeoNode)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GeoNode)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockGeoNodesServiceInterfaceRepairGeoNodeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceRepairGeoNodeCall) Return(arg0 *gitlab.GeoNode, arg1 *gitlab.Response, arg2 error) *MockGeoNodesServiceInterfaceRepairGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceRepairGeoNodeCall) Return(arg0 *GeoNode, arg1 *Response, arg2 error) *MockGeoNodesServiceInterfaceRepairGeoNodeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceRepairGeoNodeCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceRepairGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceRepairGeoNodeCall) Do(f func(int, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceRepairGeoNodeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceRepairGeoNodeCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GeoNode, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceRepairGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceRepairGeoNodeCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*GeoNode, *Response, error)) *MockGeoNodesServiceInterfaceRepairGeoNodeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RetrieveStatusOfAllGeoNodes mocks base method.
-func (m *MockGeoNodesServiceInterface) RetrieveStatusOfAllGeoNodes(arg0 ...gitlab.RequestOptionFunc) ([]*gitlab.GeoNodeStatus, *gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) RetrieveStatusOfAllGeoNodes(arg0 ...RequestOptionFunc) ([]*GeoNodeStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range arg0 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RetrieveStatusOfAllGeoNodes", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GeoNodeStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GeoNodeStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -336,33 +336,33 @@ type MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall) Return(arg0 []*gitlab.GeoNodeStatus, arg1 *gitlab.Response, arg2 error) *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall {
+func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall) Return(arg0 []*GeoNodeStatus, arg1 *Response, arg2 error) *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall) Do(f func(...gitlab.RequestOptionFunc) ([]*gitlab.GeoNodeStatus, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall {
+func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall) Do(f func(...RequestOptionFunc) ([]*GeoNodeStatus, *Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) ([]*gitlab.GeoNodeStatus, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall {
+func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall) DoAndReturn(f func(...RequestOptionFunc) ([]*GeoNodeStatus, *Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfAllGeoNodesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RetrieveStatusOfGeoNode mocks base method.
-func (m *MockGeoNodesServiceInterface) RetrieveStatusOfGeoNode(arg0 int, arg1 ...gitlab.RequestOptionFunc) (*gitlab.GeoNodeStatus, *gitlab.Response, error) {
+func (m *MockGeoNodesServiceInterface) RetrieveStatusOfGeoNode(arg0 int, arg1 ...RequestOptionFunc) (*GeoNodeStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{arg0}
 	for _, a := range arg1 {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RetrieveStatusOfGeoNode", varargs...)
-	ret0, _ := ret[0].(*gitlab.GeoNodeStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GeoNodeStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -381,19 +381,19 @@ type MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall) Return(arg0 *gitlab.GeoNodeStatus, arg1 *gitlab.Response, arg2 error) *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall) Return(arg0 *GeoNodeStatus, arg1 *Response, arg2 error) *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GeoNodeStatus, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall) Do(f func(int, ...RequestOptionFunc) (*GeoNodeStatus, *Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.GeoNodeStatus, *gitlab.Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall {
+func (c *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*GeoNodeStatus, *Response, error)) *MockGeoNodesServiceInterfaceRetrieveStatusOfGeoNodeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

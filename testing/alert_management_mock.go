@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,14 +42,14 @@ func (m *MockAlertManagementServiceInterface) EXPECT() *MockAlertManagementServi
 }
 
 // DeleteMetricImage mocks base method.
-func (m *MockAlertManagementServiceInterface) DeleteMetricImage(pid any, alertIID, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) DeleteMetricImage(pid any, alertIID, id int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, alertIID, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteMetricImage", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -68,33 +68,33 @@ type MockAlertManagementServiceInterfaceDeleteMetricImageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAlertManagementServiceInterfaceDeleteMetricImageCall) Return(arg0 *gitlab.Response, arg1 error) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceDeleteMetricImageCall) Return(arg0 *Response, arg1 error) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAlertManagementServiceInterfaceDeleteMetricImageCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceDeleteMetricImageCall) Do(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAlertManagementServiceInterfaceDeleteMetricImageCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceDeleteMetricImageCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockAlertManagementServiceInterfaceDeleteMetricImageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListMetricImages mocks base method.
-func (m *MockAlertManagementServiceInterface) ListMetricImages(pid any, alertIID int, opt *gitlab.ListMetricImagesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.MetricImage, *gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) ListMetricImages(pid any, alertIID int, opt *ListMetricImagesOptions, options ...RequestOptionFunc) ([]*MetricImage, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, alertIID, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListMetricImages", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MetricImage)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MetricImage)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockAlertManagementServiceInterfaceListMetricImagesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAlertManagementServiceInterfaceListMetricImagesCall) Return(arg0 []*gitlab.MetricImage, arg1 *gitlab.Response, arg2 error) *MockAlertManagementServiceInterfaceListMetricImagesCall {
+func (c *MockAlertManagementServiceInterfaceListMetricImagesCall) Return(arg0 []*MetricImage, arg1 *Response, arg2 error) *MockAlertManagementServiceInterfaceListMetricImagesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAlertManagementServiceInterfaceListMetricImagesCall) Do(f func(any, int, *gitlab.ListMetricImagesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MetricImage, *gitlab.Response, error)) *MockAlertManagementServiceInterfaceListMetricImagesCall {
+func (c *MockAlertManagementServiceInterfaceListMetricImagesCall) Do(f func(any, int, *ListMetricImagesOptions, ...RequestOptionFunc) ([]*MetricImage, *Response, error)) *MockAlertManagementServiceInterfaceListMetricImagesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAlertManagementServiceInterfaceListMetricImagesCall) DoAndReturn(f func(any, int, *gitlab.ListMetricImagesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.MetricImage, *gitlab.Response, error)) *MockAlertManagementServiceInterfaceListMetricImagesCall {
+func (c *MockAlertManagementServiceInterfaceListMetricImagesCall) DoAndReturn(f func(any, int, *ListMetricImagesOptions, ...RequestOptionFunc) ([]*MetricImage, *Response, error)) *MockAlertManagementServiceInterfaceListMetricImagesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateMetricImage mocks base method.
-func (m *MockAlertManagementServiceInterface) UpdateMetricImage(pid any, alertIID, id int, opt *gitlab.UpdateMetricImageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) UpdateMetricImage(pid any, alertIID, id int, opt *UpdateMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, alertIID, id, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateMetricImage", varargs...)
-	ret0, _ := ret[0].(*gitlab.MetricImage)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MetricImage)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockAlertManagementServiceInterfaceUpdateMetricImageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAlertManagementServiceInterfaceUpdateMetricImageCall) Return(arg0 *gitlab.MetricImage, arg1 *gitlab.Response, arg2 error) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceUpdateMetricImageCall) Return(arg0 *MetricImage, arg1 *Response, arg2 error) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAlertManagementServiceInterfaceUpdateMetricImageCall) Do(f func(any, int, int, *gitlab.UpdateMetricImageOptions, ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error)) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceUpdateMetricImageCall) Do(f func(any, int, int, *UpdateMetricImageOptions, ...RequestOptionFunc) (*MetricImage, *Response, error)) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAlertManagementServiceInterfaceUpdateMetricImageCall) DoAndReturn(f func(any, int, int, *gitlab.UpdateMetricImageOptions, ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error)) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceUpdateMetricImageCall) DoAndReturn(f func(any, int, int, *UpdateMetricImageOptions, ...RequestOptionFunc) (*MetricImage, *Response, error)) *MockAlertManagementServiceInterfaceUpdateMetricImageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UploadMetricImage mocks base method.
-func (m *MockAlertManagementServiceInterface) UploadMetricImage(pid any, alertIID int, content io.Reader, filename string, opt *gitlab.UploadMetricImageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error) {
+func (m *MockAlertManagementServiceInterface) UploadMetricImage(pid any, alertIID int, content io.Reader, filename string, opt *UploadMetricImageOptions, options ...RequestOptionFunc) (*MetricImage, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, alertIID, content, filename, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UploadMetricImage", varargs...)
-	ret0, _ := ret[0].(*gitlab.MetricImage)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MetricImage)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockAlertManagementServiceInterfaceUploadMetricImageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAlertManagementServiceInterfaceUploadMetricImageCall) Return(arg0 *gitlab.MetricImage, arg1 *gitlab.Response, arg2 error) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceUploadMetricImageCall) Return(arg0 *MetricImage, arg1 *Response, arg2 error) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAlertManagementServiceInterfaceUploadMetricImageCall) Do(f func(any, int, io.Reader, string, *gitlab.UploadMetricImageOptions, ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error)) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceUploadMetricImageCall) Do(f func(any, int, io.Reader, string, *UploadMetricImageOptions, ...RequestOptionFunc) (*MetricImage, *Response, error)) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAlertManagementServiceInterfaceUploadMetricImageCall) DoAndReturn(f func(any, int, io.Reader, string, *gitlab.UploadMetricImageOptions, ...gitlab.RequestOptionFunc) (*gitlab.MetricImage, *gitlab.Response, error)) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
+func (c *MockAlertManagementServiceInterfaceUploadMetricImageCall) DoAndReturn(f func(any, int, io.Reader, string, *UploadMetricImageOptions, ...RequestOptionFunc) (*MetricImage, *Response, error)) *MockAlertManagementServiceInterfaceUploadMetricImageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

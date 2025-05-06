@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockAuditEventsServiceInterface) EXPECT() *MockAuditEventsServiceInterf
 }
 
 // GetGroupAuditEvent mocks base method.
-func (m *MockAuditEventsServiceInterface) GetGroupAuditEvent(gid any, event int, options ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error) {
+func (m *MockAuditEventsServiceInterface) GetGroupAuditEvent(gid any, event int, options ...RequestOptionFunc) (*AuditEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupAuditEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.AuditEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AuditEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockAuditEventsServiceInterfaceGetGroupAuditEventCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAuditEventsServiceInterfaceGetGroupAuditEventCall) Return(arg0 *gitlab.AuditEvent, arg1 *gitlab.Response, arg2 error) *MockAuditEventsServiceInterfaceGetGroupAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetGroupAuditEventCall) Return(arg0 *AuditEvent, arg1 *Response, arg2 error) *MockAuditEventsServiceInterfaceGetGroupAuditEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAuditEventsServiceInterfaceGetGroupAuditEventCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceGetGroupAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetGroupAuditEventCall) Do(f func(any, int, ...RequestOptionFunc) (*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceGetGroupAuditEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAuditEventsServiceInterfaceGetGroupAuditEventCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceGetGroupAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetGroupAuditEventCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceGetGroupAuditEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetInstanceAuditEvent mocks base method.
-func (m *MockAuditEventsServiceInterface) GetInstanceAuditEvent(event int, options ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error) {
+func (m *MockAuditEventsServiceInterface) GetInstanceAuditEvent(event int, options ...RequestOptionFunc) (*AuditEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetInstanceAuditEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.AuditEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AuditEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockAuditEventsServiceInterfaceGetInstanceAuditEventCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall) Return(arg0 *gitlab.AuditEvent, arg1 *gitlab.Response, arg2 error) *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall) Return(arg0 *AuditEvent, arg1 *Response, arg2 error) *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall) Do(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall) Do(f func(int, ...RequestOptionFunc) (*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall) DoAndReturn(f func(int, ...RequestOptionFunc) (*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceGetInstanceAuditEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectAuditEvent mocks base method.
-func (m *MockAuditEventsServiceInterface) GetProjectAuditEvent(pid any, event int, options ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error) {
+func (m *MockAuditEventsServiceInterface) GetProjectAuditEvent(pid any, event int, options ...RequestOptionFunc) (*AuditEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, event}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectAuditEvent", varargs...)
-	ret0, _ := ret[0].(*gitlab.AuditEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*AuditEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockAuditEventsServiceInterfaceGetProjectAuditEventCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAuditEventsServiceInterfaceGetProjectAuditEventCall) Return(arg0 *gitlab.AuditEvent, arg1 *gitlab.Response, arg2 error) *MockAuditEventsServiceInterfaceGetProjectAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetProjectAuditEventCall) Return(arg0 *AuditEvent, arg1 *Response, arg2 error) *MockAuditEventsServiceInterfaceGetProjectAuditEventCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAuditEventsServiceInterfaceGetProjectAuditEventCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceGetProjectAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetProjectAuditEventCall) Do(f func(any, int, ...RequestOptionFunc) (*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceGetProjectAuditEventCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAuditEventsServiceInterfaceGetProjectAuditEventCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceGetProjectAuditEventCall {
+func (c *MockAuditEventsServiceInterfaceGetProjectAuditEventCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceGetProjectAuditEventCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupAuditEvents mocks base method.
-func (m *MockAuditEventsServiceInterface) ListGroupAuditEvents(gid any, opt *gitlab.ListAuditEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error) {
+func (m *MockAuditEventsServiceInterface) ListGroupAuditEvents(gid any, opt *ListAuditEventsOptions, options ...RequestOptionFunc) ([]*AuditEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupAuditEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.AuditEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*AuditEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockAuditEventsServiceInterfaceListGroupAuditEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAuditEventsServiceInterfaceListGroupAuditEventsCall) Return(arg0 []*gitlab.AuditEvent, arg1 *gitlab.Response, arg2 error) *MockAuditEventsServiceInterfaceListGroupAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListGroupAuditEventsCall) Return(arg0 []*AuditEvent, arg1 *Response, arg2 error) *MockAuditEventsServiceInterfaceListGroupAuditEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAuditEventsServiceInterfaceListGroupAuditEventsCall) Do(f func(any, *gitlab.ListAuditEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceListGroupAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListGroupAuditEventsCall) Do(f func(any, *ListAuditEventsOptions, ...RequestOptionFunc) ([]*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceListGroupAuditEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAuditEventsServiceInterfaceListGroupAuditEventsCall) DoAndReturn(f func(any, *gitlab.ListAuditEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceListGroupAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListGroupAuditEventsCall) DoAndReturn(f func(any, *ListAuditEventsOptions, ...RequestOptionFunc) ([]*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceListGroupAuditEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListInstanceAuditEvents mocks base method.
-func (m *MockAuditEventsServiceInterface) ListInstanceAuditEvents(opt *gitlab.ListAuditEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error) {
+func (m *MockAuditEventsServiceInterface) ListInstanceAuditEvents(opt *ListAuditEventsOptions, options ...RequestOptionFunc) ([]*AuditEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListInstanceAuditEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.AuditEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*AuditEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,33 +248,33 @@ type MockAuditEventsServiceInterfaceListInstanceAuditEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall) Return(arg0 []*gitlab.AuditEvent, arg1 *gitlab.Response, arg2 error) *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall) Return(arg0 []*AuditEvent, arg1 *Response, arg2 error) *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall) Do(f func(*gitlab.ListAuditEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall) Do(f func(*ListAuditEventsOptions, ...RequestOptionFunc) ([]*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall) DoAndReturn(f func(*gitlab.ListAuditEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall) DoAndReturn(f func(*ListAuditEventsOptions, ...RequestOptionFunc) ([]*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceListInstanceAuditEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectAuditEvents mocks base method.
-func (m *MockAuditEventsServiceInterface) ListProjectAuditEvents(pid any, opt *gitlab.ListAuditEventsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error) {
+func (m *MockAuditEventsServiceInterface) ListProjectAuditEvents(pid any, opt *ListAuditEventsOptions, options ...RequestOptionFunc) ([]*AuditEvent, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectAuditEvents", varargs...)
-	ret0, _ := ret[0].([]*gitlab.AuditEvent)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*AuditEvent)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -293,19 +293,19 @@ type MockAuditEventsServiceInterfaceListProjectAuditEventsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAuditEventsServiceInterfaceListProjectAuditEventsCall) Return(arg0 []*gitlab.AuditEvent, arg1 *gitlab.Response, arg2 error) *MockAuditEventsServiceInterfaceListProjectAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListProjectAuditEventsCall) Return(arg0 []*AuditEvent, arg1 *Response, arg2 error) *MockAuditEventsServiceInterfaceListProjectAuditEventsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAuditEventsServiceInterfaceListProjectAuditEventsCall) Do(f func(any, *gitlab.ListAuditEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceListProjectAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListProjectAuditEventsCall) Do(f func(any, *ListAuditEventsOptions, ...RequestOptionFunc) ([]*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceListProjectAuditEventsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAuditEventsServiceInterfaceListProjectAuditEventsCall) DoAndReturn(f func(any, *gitlab.ListAuditEventsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.AuditEvent, *gitlab.Response, error)) *MockAuditEventsServiceInterfaceListProjectAuditEventsCall {
+func (c *MockAuditEventsServiceInterfaceListProjectAuditEventsCall) DoAndReturn(f func(any, *ListAuditEventsOptions, ...RequestOptionFunc) ([]*AuditEvent, *Response, error)) *MockAuditEventsServiceInterfaceListProjectAuditEventsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

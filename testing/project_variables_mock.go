@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectVariablesServiceInterface) EXPECT() *MockProjectVariablesSer
 }
 
 // CreateVariable mocks base method.
-func (m *MockProjectVariablesServiceInterface) CreateVariable(pid any, opt *gitlab.CreateProjectVariableOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error) {
+func (m *MockProjectVariablesServiceInterface) CreateVariable(pid any, opt *CreateProjectVariableOptions, options ...RequestOptionFunc) (*ProjectVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateVariable", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockProjectVariablesServiceInterfaceCreateVariableCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectVariablesServiceInterfaceCreateVariableCall) Return(arg0 *gitlab.ProjectVariable, arg1 *gitlab.Response, arg2 error) *MockProjectVariablesServiceInterfaceCreateVariableCall {
+func (c *MockProjectVariablesServiceInterfaceCreateVariableCall) Return(arg0 *ProjectVariable, arg1 *Response, arg2 error) *MockProjectVariablesServiceInterfaceCreateVariableCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectVariablesServiceInterfaceCreateVariableCall) Do(f func(any, *gitlab.CreateProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceCreateVariableCall {
+func (c *MockProjectVariablesServiceInterfaceCreateVariableCall) Do(f func(any, *CreateProjectVariableOptions, ...RequestOptionFunc) (*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceCreateVariableCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectVariablesServiceInterfaceCreateVariableCall) DoAndReturn(f func(any, *gitlab.CreateProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceCreateVariableCall {
+func (c *MockProjectVariablesServiceInterfaceCreateVariableCall) DoAndReturn(f func(any, *CreateProjectVariableOptions, ...RequestOptionFunc) (*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceCreateVariableCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetVariable mocks base method.
-func (m *MockProjectVariablesServiceInterface) GetVariable(pid any, key string, opt *gitlab.GetProjectVariableOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error) {
+func (m *MockProjectVariablesServiceInterface) GetVariable(pid any, key string, opt *GetProjectVariableOptions, options ...RequestOptionFunc) (*ProjectVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, key, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetVariable", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockProjectVariablesServiceInterfaceGetVariableCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectVariablesServiceInterfaceGetVariableCall) Return(arg0 *gitlab.ProjectVariable, arg1 *gitlab.Response, arg2 error) *MockProjectVariablesServiceInterfaceGetVariableCall {
+func (c *MockProjectVariablesServiceInterfaceGetVariableCall) Return(arg0 *ProjectVariable, arg1 *Response, arg2 error) *MockProjectVariablesServiceInterfaceGetVariableCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectVariablesServiceInterfaceGetVariableCall) Do(f func(any, string, *gitlab.GetProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceGetVariableCall {
+func (c *MockProjectVariablesServiceInterfaceGetVariableCall) Do(f func(any, string, *GetProjectVariableOptions, ...RequestOptionFunc) (*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceGetVariableCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectVariablesServiceInterfaceGetVariableCall) DoAndReturn(f func(any, string, *gitlab.GetProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceGetVariableCall {
+func (c *MockProjectVariablesServiceInterfaceGetVariableCall) DoAndReturn(f func(any, string, *GetProjectVariableOptions, ...RequestOptionFunc) (*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceGetVariableCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListVariables mocks base method.
-func (m *MockProjectVariablesServiceInterface) ListVariables(pid any, opt *gitlab.ListProjectVariablesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectVariable, *gitlab.Response, error) {
+func (m *MockProjectVariablesServiceInterface) ListVariables(pid any, opt *ListProjectVariablesOptions, options ...RequestOptionFunc) ([]*ProjectVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListVariables", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,32 +158,32 @@ type MockProjectVariablesServiceInterfaceListVariablesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectVariablesServiceInterfaceListVariablesCall) Return(arg0 []*gitlab.ProjectVariable, arg1 *gitlab.Response, arg2 error) *MockProjectVariablesServiceInterfaceListVariablesCall {
+func (c *MockProjectVariablesServiceInterfaceListVariablesCall) Return(arg0 []*ProjectVariable, arg1 *Response, arg2 error) *MockProjectVariablesServiceInterfaceListVariablesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectVariablesServiceInterfaceListVariablesCall) Do(f func(any, *gitlab.ListProjectVariablesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceListVariablesCall {
+func (c *MockProjectVariablesServiceInterfaceListVariablesCall) Do(f func(any, *ListProjectVariablesOptions, ...RequestOptionFunc) ([]*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceListVariablesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectVariablesServiceInterfaceListVariablesCall) DoAndReturn(f func(any, *gitlab.ListProjectVariablesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceListVariablesCall {
+func (c *MockProjectVariablesServiceInterfaceListVariablesCall) DoAndReturn(f func(any, *ListProjectVariablesOptions, ...RequestOptionFunc) ([]*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceListVariablesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RemoveVariable mocks base method.
-func (m *MockProjectVariablesServiceInterface) RemoveVariable(pid any, key string, opt *gitlab.RemoveProjectVariableOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProjectVariablesServiceInterface) RemoveVariable(pid any, key string, opt *RemoveProjectVariableOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, key, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RemoveVariable", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -202,33 +202,33 @@ type MockProjectVariablesServiceInterfaceRemoveVariableCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectVariablesServiceInterfaceRemoveVariableCall) Return(arg0 *gitlab.Response, arg1 error) *MockProjectVariablesServiceInterfaceRemoveVariableCall {
+func (c *MockProjectVariablesServiceInterfaceRemoveVariableCall) Return(arg0 *Response, arg1 error) *MockProjectVariablesServiceInterfaceRemoveVariableCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectVariablesServiceInterfaceRemoveVariableCall) Do(f func(any, string, *gitlab.RemoveProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectVariablesServiceInterfaceRemoveVariableCall {
+func (c *MockProjectVariablesServiceInterfaceRemoveVariableCall) Do(f func(any, string, *RemoveProjectVariableOptions, ...RequestOptionFunc) (*Response, error)) *MockProjectVariablesServiceInterfaceRemoveVariableCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectVariablesServiceInterfaceRemoveVariableCall) DoAndReturn(f func(any, string, *gitlab.RemoveProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectVariablesServiceInterfaceRemoveVariableCall {
+func (c *MockProjectVariablesServiceInterfaceRemoveVariableCall) DoAndReturn(f func(any, string, *RemoveProjectVariableOptions, ...RequestOptionFunc) (*Response, error)) *MockProjectVariablesServiceInterfaceRemoveVariableCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateVariable mocks base method.
-func (m *MockProjectVariablesServiceInterface) UpdateVariable(pid any, key string, opt *gitlab.UpdateProjectVariableOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error) {
+func (m *MockProjectVariablesServiceInterface) UpdateVariable(pid any, key string, opt *UpdateProjectVariableOptions, options ...RequestOptionFunc) (*ProjectVariable, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, key, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateVariable", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectVariable)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectVariable)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockProjectVariablesServiceInterfaceUpdateVariableCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectVariablesServiceInterfaceUpdateVariableCall) Return(arg0 *gitlab.ProjectVariable, arg1 *gitlab.Response, arg2 error) *MockProjectVariablesServiceInterfaceUpdateVariableCall {
+func (c *MockProjectVariablesServiceInterfaceUpdateVariableCall) Return(arg0 *ProjectVariable, arg1 *Response, arg2 error) *MockProjectVariablesServiceInterfaceUpdateVariableCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectVariablesServiceInterfaceUpdateVariableCall) Do(f func(any, string, *gitlab.UpdateProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceUpdateVariableCall {
+func (c *MockProjectVariablesServiceInterfaceUpdateVariableCall) Do(f func(any, string, *UpdateProjectVariableOptions, ...RequestOptionFunc) (*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceUpdateVariableCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectVariablesServiceInterfaceUpdateVariableCall) DoAndReturn(f func(any, string, *gitlab.UpdateProjectVariableOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectVariable, *gitlab.Response, error)) *MockProjectVariablesServiceInterfaceUpdateVariableCall {
+func (c *MockProjectVariablesServiceInterfaceUpdateVariableCall) DoAndReturn(f func(any, string, *UpdateProjectVariableOptions, ...RequestOptionFunc) (*ProjectVariable, *Response, error)) *MockProjectVariablesServiceInterfaceUpdateVariableCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

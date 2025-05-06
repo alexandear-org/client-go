@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockSidekiqServiceInterface) EXPECT() *MockSidekiqServiceInterfaceMockR
 }
 
 // GetCompoundMetrics mocks base method.
-func (m *MockSidekiqServiceInterface) GetCompoundMetrics(options ...gitlab.RequestOptionFunc) (*gitlab.CompoundMetrics, *gitlab.Response, error) {
+func (m *MockSidekiqServiceInterface) GetCompoundMetrics(options ...RequestOptionFunc) (*CompoundMetrics, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCompoundMetrics", varargs...)
-	ret0, _ := ret[0].(*gitlab.CompoundMetrics)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CompoundMetrics)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -67,33 +67,33 @@ type MockSidekiqServiceInterfaceGetCompoundMetricsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSidekiqServiceInterfaceGetCompoundMetricsCall) Return(arg0 *gitlab.CompoundMetrics, arg1 *gitlab.Response, arg2 error) *MockSidekiqServiceInterfaceGetCompoundMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetCompoundMetricsCall) Return(arg0 *CompoundMetrics, arg1 *Response, arg2 error) *MockSidekiqServiceInterfaceGetCompoundMetricsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSidekiqServiceInterfaceGetCompoundMetricsCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.CompoundMetrics, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetCompoundMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetCompoundMetricsCall) Do(f func(...RequestOptionFunc) (*CompoundMetrics, *Response, error)) *MockSidekiqServiceInterfaceGetCompoundMetricsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSidekiqServiceInterfaceGetCompoundMetricsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.CompoundMetrics, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetCompoundMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetCompoundMetricsCall) DoAndReturn(f func(...RequestOptionFunc) (*CompoundMetrics, *Response, error)) *MockSidekiqServiceInterfaceGetCompoundMetricsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetJobStats mocks base method.
-func (m *MockSidekiqServiceInterface) GetJobStats(options ...gitlab.RequestOptionFunc) (*gitlab.JobStats, *gitlab.Response, error) {
+func (m *MockSidekiqServiceInterface) GetJobStats(options ...RequestOptionFunc) (*JobStats, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetJobStats", varargs...)
-	ret0, _ := ret[0].(*gitlab.JobStats)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*JobStats)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -111,33 +111,33 @@ type MockSidekiqServiceInterfaceGetJobStatsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSidekiqServiceInterfaceGetJobStatsCall) Return(arg0 *gitlab.JobStats, arg1 *gitlab.Response, arg2 error) *MockSidekiqServiceInterfaceGetJobStatsCall {
+func (c *MockSidekiqServiceInterfaceGetJobStatsCall) Return(arg0 *JobStats, arg1 *Response, arg2 error) *MockSidekiqServiceInterfaceGetJobStatsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSidekiqServiceInterfaceGetJobStatsCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.JobStats, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetJobStatsCall {
+func (c *MockSidekiqServiceInterfaceGetJobStatsCall) Do(f func(...RequestOptionFunc) (*JobStats, *Response, error)) *MockSidekiqServiceInterfaceGetJobStatsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSidekiqServiceInterfaceGetJobStatsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.JobStats, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetJobStatsCall {
+func (c *MockSidekiqServiceInterfaceGetJobStatsCall) DoAndReturn(f func(...RequestOptionFunc) (*JobStats, *Response, error)) *MockSidekiqServiceInterfaceGetJobStatsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProcessMetrics mocks base method.
-func (m *MockSidekiqServiceInterface) GetProcessMetrics(options ...gitlab.RequestOptionFunc) (*gitlab.ProcessMetrics, *gitlab.Response, error) {
+func (m *MockSidekiqServiceInterface) GetProcessMetrics(options ...RequestOptionFunc) (*ProcessMetrics, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProcessMetrics", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProcessMetrics)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProcessMetrics)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -155,33 +155,33 @@ type MockSidekiqServiceInterfaceGetProcessMetricsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSidekiqServiceInterfaceGetProcessMetricsCall) Return(arg0 *gitlab.ProcessMetrics, arg1 *gitlab.Response, arg2 error) *MockSidekiqServiceInterfaceGetProcessMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetProcessMetricsCall) Return(arg0 *ProcessMetrics, arg1 *Response, arg2 error) *MockSidekiqServiceInterfaceGetProcessMetricsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSidekiqServiceInterfaceGetProcessMetricsCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.ProcessMetrics, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetProcessMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetProcessMetricsCall) Do(f func(...RequestOptionFunc) (*ProcessMetrics, *Response, error)) *MockSidekiqServiceInterfaceGetProcessMetricsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSidekiqServiceInterfaceGetProcessMetricsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.ProcessMetrics, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetProcessMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetProcessMetricsCall) DoAndReturn(f func(...RequestOptionFunc) (*ProcessMetrics, *Response, error)) *MockSidekiqServiceInterfaceGetProcessMetricsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetQueueMetrics mocks base method.
-func (m *MockSidekiqServiceInterface) GetQueueMetrics(options ...gitlab.RequestOptionFunc) (*gitlab.QueueMetrics, *gitlab.Response, error) {
+func (m *MockSidekiqServiceInterface) GetQueueMetrics(options ...RequestOptionFunc) (*QueueMetrics, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetQueueMetrics", varargs...)
-	ret0, _ := ret[0].(*gitlab.QueueMetrics)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*QueueMetrics)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -199,19 +199,19 @@ type MockSidekiqServiceInterfaceGetQueueMetricsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSidekiqServiceInterfaceGetQueueMetricsCall) Return(arg0 *gitlab.QueueMetrics, arg1 *gitlab.Response, arg2 error) *MockSidekiqServiceInterfaceGetQueueMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetQueueMetricsCall) Return(arg0 *QueueMetrics, arg1 *Response, arg2 error) *MockSidekiqServiceInterfaceGetQueueMetricsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSidekiqServiceInterfaceGetQueueMetricsCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.QueueMetrics, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetQueueMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetQueueMetricsCall) Do(f func(...RequestOptionFunc) (*QueueMetrics, *Response, error)) *MockSidekiqServiceInterfaceGetQueueMetricsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSidekiqServiceInterfaceGetQueueMetricsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.QueueMetrics, *gitlab.Response, error)) *MockSidekiqServiceInterfaceGetQueueMetricsCall {
+func (c *MockSidekiqServiceInterfaceGetQueueMetricsCall) DoAndReturn(f func(...RequestOptionFunc) (*QueueMetrics, *Response, error)) *MockSidekiqServiceInterfaceGetQueueMetricsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

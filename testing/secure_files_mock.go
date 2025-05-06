@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,15 +42,15 @@ func (m *MockSecureFilesServiceInterface) EXPECT() *MockSecureFilesServiceInterf
 }
 
 // CreateSecureFile mocks base method.
-func (m *MockSecureFilesServiceInterface) CreateSecureFile(pid any, content io.Reader, opt *gitlab.CreateSecureFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SecureFile, *gitlab.Response, error) {
+func (m *MockSecureFilesServiceInterface) CreateSecureFile(pid any, content io.Reader, opt *CreateSecureFileOptions, options ...RequestOptionFunc) (*SecureFile, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, content, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateSecureFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.SecureFile)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SecureFile)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -69,25 +69,25 @@ type MockSecureFilesServiceInterfaceCreateSecureFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSecureFilesServiceInterfaceCreateSecureFileCall) Return(arg0 *gitlab.SecureFile, arg1 *gitlab.Response, arg2 error) *MockSecureFilesServiceInterfaceCreateSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceCreateSecureFileCall) Return(arg0 *SecureFile, arg1 *Response, arg2 error) *MockSecureFilesServiceInterfaceCreateSecureFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSecureFilesServiceInterfaceCreateSecureFileCall) Do(f func(any, io.Reader, *gitlab.CreateSecureFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.SecureFile, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceCreateSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceCreateSecureFileCall) Do(f func(any, io.Reader, *CreateSecureFileOptions, ...RequestOptionFunc) (*SecureFile, *Response, error)) *MockSecureFilesServiceInterfaceCreateSecureFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSecureFilesServiceInterfaceCreateSecureFileCall) DoAndReturn(f func(any, io.Reader, *gitlab.CreateSecureFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.SecureFile, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceCreateSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceCreateSecureFileCall) DoAndReturn(f func(any, io.Reader, *CreateSecureFileOptions, ...RequestOptionFunc) (*SecureFile, *Response, error)) *MockSecureFilesServiceInterfaceCreateSecureFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DownloadSecureFile mocks base method.
-func (m *MockSecureFilesServiceInterface) DownloadSecureFile(pid any, id int, options ...gitlab.RequestOptionFunc) (io.Reader, *gitlab.Response, error) {
+func (m *MockSecureFilesServiceInterface) DownloadSecureFile(pid any, id int, options ...RequestOptionFunc) (io.Reader, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id}
 	for _, a := range options {
@@ -95,7 +95,7 @@ func (m *MockSecureFilesServiceInterface) DownloadSecureFile(pid any, id int, op
 	}
 	ret := m.ctrl.Call(m, "DownloadSecureFile", varargs...)
 	ret0, _ := ret[0].(io.Reader)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -114,33 +114,33 @@ type MockSecureFilesServiceInterfaceDownloadSecureFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSecureFilesServiceInterfaceDownloadSecureFileCall) Return(arg0 io.Reader, arg1 *gitlab.Response, arg2 error) *MockSecureFilesServiceInterfaceDownloadSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceDownloadSecureFileCall) Return(arg0 io.Reader, arg1 *Response, arg2 error) *MockSecureFilesServiceInterfaceDownloadSecureFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSecureFilesServiceInterfaceDownloadSecureFileCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (io.Reader, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceDownloadSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceDownloadSecureFileCall) Do(f func(any, int, ...RequestOptionFunc) (io.Reader, *Response, error)) *MockSecureFilesServiceInterfaceDownloadSecureFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSecureFilesServiceInterfaceDownloadSecureFileCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (io.Reader, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceDownloadSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceDownloadSecureFileCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (io.Reader, *Response, error)) *MockSecureFilesServiceInterfaceDownloadSecureFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectSecureFiles mocks base method.
-func (m *MockSecureFilesServiceInterface) ListProjectSecureFiles(pid any, opt *gitlab.ListProjectSecureFilesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.SecureFile, *gitlab.Response, error) {
+func (m *MockSecureFilesServiceInterface) ListProjectSecureFiles(pid any, opt *ListProjectSecureFilesOptions, options ...RequestOptionFunc) ([]*SecureFile, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectSecureFiles", varargs...)
-	ret0, _ := ret[0].([]*gitlab.SecureFile)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*SecureFile)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -159,32 +159,32 @@ type MockSecureFilesServiceInterfaceListProjectSecureFilesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSecureFilesServiceInterfaceListProjectSecureFilesCall) Return(arg0 []*gitlab.SecureFile, arg1 *gitlab.Response, arg2 error) *MockSecureFilesServiceInterfaceListProjectSecureFilesCall {
+func (c *MockSecureFilesServiceInterfaceListProjectSecureFilesCall) Return(arg0 []*SecureFile, arg1 *Response, arg2 error) *MockSecureFilesServiceInterfaceListProjectSecureFilesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSecureFilesServiceInterfaceListProjectSecureFilesCall) Do(f func(any, *gitlab.ListProjectSecureFilesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SecureFile, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceListProjectSecureFilesCall {
+func (c *MockSecureFilesServiceInterfaceListProjectSecureFilesCall) Do(f func(any, *ListProjectSecureFilesOptions, ...RequestOptionFunc) ([]*SecureFile, *Response, error)) *MockSecureFilesServiceInterfaceListProjectSecureFilesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSecureFilesServiceInterfaceListProjectSecureFilesCall) DoAndReturn(f func(any, *gitlab.ListProjectSecureFilesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.SecureFile, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceListProjectSecureFilesCall {
+func (c *MockSecureFilesServiceInterfaceListProjectSecureFilesCall) DoAndReturn(f func(any, *ListProjectSecureFilesOptions, ...RequestOptionFunc) ([]*SecureFile, *Response, error)) *MockSecureFilesServiceInterfaceListProjectSecureFilesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RemoveSecureFile mocks base method.
-func (m *MockSecureFilesServiceInterface) RemoveSecureFile(pid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockSecureFilesServiceInterface) RemoveSecureFile(pid any, id int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RemoveSecureFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -203,33 +203,33 @@ type MockSecureFilesServiceInterfaceRemoveSecureFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSecureFilesServiceInterfaceRemoveSecureFileCall) Return(arg0 *gitlab.Response, arg1 error) *MockSecureFilesServiceInterfaceRemoveSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceRemoveSecureFileCall) Return(arg0 *Response, arg1 error) *MockSecureFilesServiceInterfaceRemoveSecureFileCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSecureFilesServiceInterfaceRemoveSecureFileCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockSecureFilesServiceInterfaceRemoveSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceRemoveSecureFileCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockSecureFilesServiceInterfaceRemoveSecureFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSecureFilesServiceInterfaceRemoveSecureFileCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockSecureFilesServiceInterfaceRemoveSecureFileCall {
+func (c *MockSecureFilesServiceInterfaceRemoveSecureFileCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockSecureFilesServiceInterfaceRemoveSecureFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ShowSecureFileDetails mocks base method.
-func (m *MockSecureFilesServiceInterface) ShowSecureFileDetails(pid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.SecureFile, *gitlab.Response, error) {
+func (m *MockSecureFilesServiceInterface) ShowSecureFileDetails(pid any, id int, options ...RequestOptionFunc) (*SecureFile, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ShowSecureFileDetails", varargs...)
-	ret0, _ := ret[0].(*gitlab.SecureFile)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SecureFile)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,19 +248,19 @@ type MockSecureFilesServiceInterfaceShowSecureFileDetailsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall) Return(arg0 *gitlab.SecureFile, arg1 *gitlab.Response, arg2 error) *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall {
+func (c *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall) Return(arg0 *SecureFile, arg1 *Response, arg2 error) *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.SecureFile, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall {
+func (c *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall) Do(f func(any, int, ...RequestOptionFunc) (*SecureFile, *Response, error)) *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.SecureFile, *gitlab.Response, error)) *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall {
+func (c *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*SecureFile, *Response, error)) *MockSecureFilesServiceInterfaceShowSecureFileDetailsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

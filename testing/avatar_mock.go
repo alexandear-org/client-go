@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockAvatarRequestsServiceInterface) EXPECT() *MockAvatarRequestsService
 }
 
 // GetAvatar mocks base method.
-func (m *MockAvatarRequestsServiceInterface) GetAvatar(opt *gitlab.GetAvatarOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Avatar, *gitlab.Response, error) {
+func (m *MockAvatarRequestsServiceInterface) GetAvatar(opt *GetAvatarOptions, options ...RequestOptionFunc) (*Avatar, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetAvatar", varargs...)
-	ret0, _ := ret[0].(*gitlab.Avatar)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Avatar)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockAvatarRequestsServiceInterfaceGetAvatarCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockAvatarRequestsServiceInterfaceGetAvatarCall) Return(arg0 *gitlab.Avatar, arg1 *gitlab.Response, arg2 error) *MockAvatarRequestsServiceInterfaceGetAvatarCall {
+func (c *MockAvatarRequestsServiceInterfaceGetAvatarCall) Return(arg0 *Avatar, arg1 *Response, arg2 error) *MockAvatarRequestsServiceInterfaceGetAvatarCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockAvatarRequestsServiceInterfaceGetAvatarCall) Do(f func(*gitlab.GetAvatarOptions, ...gitlab.RequestOptionFunc) (*gitlab.Avatar, *gitlab.Response, error)) *MockAvatarRequestsServiceInterfaceGetAvatarCall {
+func (c *MockAvatarRequestsServiceInterfaceGetAvatarCall) Do(f func(*GetAvatarOptions, ...RequestOptionFunc) (*Avatar, *Response, error)) *MockAvatarRequestsServiceInterfaceGetAvatarCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockAvatarRequestsServiceInterfaceGetAvatarCall) DoAndReturn(f func(*gitlab.GetAvatarOptions, ...gitlab.RequestOptionFunc) (*gitlab.Avatar, *gitlab.Response, error)) *MockAvatarRequestsServiceInterfaceGetAvatarCall {
+func (c *MockAvatarRequestsServiceInterfaceGetAvatarCall) DoAndReturn(f func(*GetAvatarOptions, ...RequestOptionFunc) (*Avatar, *Response, error)) *MockAvatarRequestsServiceInterfaceGetAvatarCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

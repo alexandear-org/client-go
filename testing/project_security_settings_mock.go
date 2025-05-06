@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectSecuritySettingsServiceInterface) EXPECT() *MockProjectSecur
 }
 
 // ListProjectSecuritySettings mocks base method.
-func (m *MockProjectSecuritySettingsServiceInterface) ListProjectSecuritySettings(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectSecuritySettings, *gitlab.Response, error) {
+func (m *MockProjectSecuritySettingsServiceInterface) ListProjectSecuritySettings(pid any, options ...RequestOptionFunc) (*ProjectSecuritySettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectSecuritySettings", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectSecuritySettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectSecuritySettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall) Return(arg0 *gitlab.ProjectSecuritySettings, arg1 *gitlab.Response, arg2 error) *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall {
+func (c *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall) Return(arg0 *ProjectSecuritySettings, arg1 *Response, arg2 error) *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ProjectSecuritySettings, *gitlab.Response, error)) *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall {
+func (c *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall) Do(f func(any, ...RequestOptionFunc) (*ProjectSecuritySettings, *Response, error)) *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ProjectSecuritySettings, *gitlab.Response, error)) *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall {
+func (c *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*ProjectSecuritySettings, *Response, error)) *MockProjectSecuritySettingsServiceInterfaceListProjectSecuritySettingsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateSecretPushProtectionEnabledSetting mocks base method.
-func (m *MockProjectSecuritySettingsServiceInterface) UpdateSecretPushProtectionEnabledSetting(pid any, opt gitlab.UpdateProjectSecuritySettingsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectSecuritySettings, *gitlab.Response, error) {
+func (m *MockProjectSecuritySettingsServiceInterface) UpdateSecretPushProtectionEnabledSetting(pid any, opt UpdateProjectSecuritySettingsOptions, options ...RequestOptionFunc) (*ProjectSecuritySettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSecretPushProtectionEnabledSetting", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectSecuritySettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectSecuritySettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnable
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Return(arg0 *gitlab.ProjectSecuritySettings, arg1 *gitlab.Response, arg2 error) *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
+func (c *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Return(arg0 *ProjectSecuritySettings, arg1 *Response, arg2 error) *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Do(f func(any, gitlab.UpdateProjectSecuritySettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectSecuritySettings, *gitlab.Response, error)) *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
+func (c *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Do(f func(any, UpdateProjectSecuritySettingsOptions, ...RequestOptionFunc) (*ProjectSecuritySettings, *Response, error)) *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) DoAndReturn(f func(any, gitlab.UpdateProjectSecuritySettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectSecuritySettings, *gitlab.Response, error)) *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
+func (c *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) DoAndReturn(f func(any, UpdateProjectSecuritySettingsOptions, ...RequestOptionFunc) (*ProjectSecuritySettings, *Response, error)) *MockProjectSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

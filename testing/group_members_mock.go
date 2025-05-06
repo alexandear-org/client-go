@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupMembersServiceInterface) EXPECT() *MockGroupMembersServiceInte
 }
 
 // AddGroupMember mocks base method.
-func (m *MockGroupMembersServiceInterface) AddGroupMember(gid any, opt *gitlab.AddGroupMemberOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error) {
+func (m *MockGroupMembersServiceInterface) AddGroupMember(gid any, opt *AddGroupMemberOptions, options ...RequestOptionFunc) (*GroupMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddGroupMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockGroupMembersServiceInterfaceAddGroupMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMembersServiceInterfaceAddGroupMemberCall) Return(arg0 *gitlab.GroupMember, arg1 *gitlab.Response, arg2 error) *MockGroupMembersServiceInterfaceAddGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceAddGroupMemberCall) Return(arg0 *GroupMember, arg1 *Response, arg2 error) *MockGroupMembersServiceInterfaceAddGroupMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMembersServiceInterfaceAddGroupMemberCall) Do(f func(any, *gitlab.AddGroupMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceAddGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceAddGroupMemberCall) Do(f func(any, *AddGroupMemberOptions, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceAddGroupMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMembersServiceInterfaceAddGroupMemberCall) DoAndReturn(f func(any, *gitlab.AddGroupMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceAddGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceAddGroupMemberCall) DoAndReturn(f func(any, *AddGroupMemberOptions, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceAddGroupMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteShareWithGroup mocks base method.
-func (m *MockGroupMembersServiceInterface) DeleteShareWithGroup(gid any, groupID int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupMembersServiceInterface) DeleteShareWithGroup(gid any, groupID int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, groupID}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteShareWithGroup", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockGroupMembersServiceInterfaceDeleteShareWithGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall {
+func (c *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall) Return(arg0 *Response, arg1 error) *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall {
+func (c *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall {
+func (c *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockGroupMembersServiceInterfaceDeleteShareWithGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditGroupMember mocks base method.
-func (m *MockGroupMembersServiceInterface) EditGroupMember(gid any, user int, opt *gitlab.EditGroupMemberOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error) {
+func (m *MockGroupMembersServiceInterface) EditGroupMember(gid any, user int, opt *EditGroupMemberOptions, options ...RequestOptionFunc) (*GroupMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditGroupMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockGroupMembersServiceInterfaceEditGroupMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMembersServiceInterfaceEditGroupMemberCall) Return(arg0 *gitlab.GroupMember, arg1 *gitlab.Response, arg2 error) *MockGroupMembersServiceInterfaceEditGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceEditGroupMemberCall) Return(arg0 *GroupMember, arg1 *Response, arg2 error) *MockGroupMembersServiceInterfaceEditGroupMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMembersServiceInterfaceEditGroupMemberCall) Do(f func(any, int, *gitlab.EditGroupMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceEditGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceEditGroupMemberCall) Do(f func(any, int, *EditGroupMemberOptions, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceEditGroupMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMembersServiceInterfaceEditGroupMemberCall) DoAndReturn(f func(any, int, *gitlab.EditGroupMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceEditGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceEditGroupMemberCall) DoAndReturn(f func(any, int, *EditGroupMemberOptions, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceEditGroupMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupMember mocks base method.
-func (m *MockGroupMembersServiceInterface) GetGroupMember(gid any, user int, options ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error) {
+func (m *MockGroupMembersServiceInterface) GetGroupMember(gid any, user int, options ...RequestOptionFunc) (*GroupMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockGroupMembersServiceInterfaceGetGroupMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMembersServiceInterfaceGetGroupMemberCall) Return(arg0 *gitlab.GroupMember, arg1 *gitlab.Response, arg2 error) *MockGroupMembersServiceInterfaceGetGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceGetGroupMemberCall) Return(arg0 *GroupMember, arg1 *Response, arg2 error) *MockGroupMembersServiceInterfaceGetGroupMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMembersServiceInterfaceGetGroupMemberCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceGetGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceGetGroupMemberCall) Do(f func(any, int, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceGetGroupMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMembersServiceInterfaceGetGroupMemberCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceGetGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceGetGroupMemberCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceGetGroupMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetInheritedGroupMember mocks base method.
-func (m *MockGroupMembersServiceInterface) GetInheritedGroupMember(gid any, user int, options ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error) {
+func (m *MockGroupMembersServiceInterface) GetInheritedGroupMember(gid any, user int, options ...RequestOptionFunc) (*GroupMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetInheritedGroupMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,32 +247,32 @@ type MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall) Return(arg0 *gitlab.GroupMember, arg1 *gitlab.Response, arg2 error) *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall) Return(arg0 *GroupMember, arg1 *Response, arg2 error) *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall) Do(f func(any, int, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.GroupMember, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*GroupMember, *Response, error)) *MockGroupMembersServiceInterfaceGetInheritedGroupMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RemoveGroupMember mocks base method.
-func (m *MockGroupMembersServiceInterface) RemoveGroupMember(gid any, user int, opt *gitlab.RemoveGroupMemberOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupMembersServiceInterface) RemoveGroupMember(gid any, user int, opt *RemoveGroupMemberOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RemoveGroupMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -291,33 +291,33 @@ type MockGroupMembersServiceInterfaceRemoveGroupMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMembersServiceInterfaceRemoveGroupMemberCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupMembersServiceInterfaceRemoveGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceRemoveGroupMemberCall) Return(arg0 *Response, arg1 error) *MockGroupMembersServiceInterfaceRemoveGroupMemberCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMembersServiceInterfaceRemoveGroupMemberCall) Do(f func(any, int, *gitlab.RemoveGroupMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupMembersServiceInterfaceRemoveGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceRemoveGroupMemberCall) Do(f func(any, int, *RemoveGroupMemberOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupMembersServiceInterfaceRemoveGroupMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMembersServiceInterfaceRemoveGroupMemberCall) DoAndReturn(f func(any, int, *gitlab.RemoveGroupMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupMembersServiceInterfaceRemoveGroupMemberCall {
+func (c *MockGroupMembersServiceInterfaceRemoveGroupMemberCall) DoAndReturn(f func(any, int, *RemoveGroupMemberOptions, ...RequestOptionFunc) (*Response, error)) *MockGroupMembersServiceInterfaceRemoveGroupMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ShareWithGroup mocks base method.
-func (m *MockGroupMembersServiceInterface) ShareWithGroup(gid any, opt *gitlab.ShareWithGroupOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Group, *gitlab.Response, error) {
+func (m *MockGroupMembersServiceInterface) ShareWithGroup(gid any, opt *ShareWithGroupOptions, options ...RequestOptionFunc) (*Group, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ShareWithGroup", varargs...)
-	ret0, _ := ret[0].(*gitlab.Group)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Group)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -336,19 +336,19 @@ type MockGroupMembersServiceInterfaceShareWithGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupMembersServiceInterfaceShareWithGroupCall) Return(arg0 *gitlab.Group, arg1 *gitlab.Response, arg2 error) *MockGroupMembersServiceInterfaceShareWithGroupCall {
+func (c *MockGroupMembersServiceInterfaceShareWithGroupCall) Return(arg0 *Group, arg1 *Response, arg2 error) *MockGroupMembersServiceInterfaceShareWithGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupMembersServiceInterfaceShareWithGroupCall) Do(f func(any, *gitlab.ShareWithGroupOptions, ...gitlab.RequestOptionFunc) (*gitlab.Group, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceShareWithGroupCall {
+func (c *MockGroupMembersServiceInterfaceShareWithGroupCall) Do(f func(any, *ShareWithGroupOptions, ...RequestOptionFunc) (*Group, *Response, error)) *MockGroupMembersServiceInterfaceShareWithGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupMembersServiceInterfaceShareWithGroupCall) DoAndReturn(f func(any, *gitlab.ShareWithGroupOptions, ...gitlab.RequestOptionFunc) (*gitlab.Group, *gitlab.Response, error)) *MockGroupMembersServiceInterfaceShareWithGroupCall {
+func (c *MockGroupMembersServiceInterfaceShareWithGroupCall) DoAndReturn(f func(any, *ShareWithGroupOptions, ...RequestOptionFunc) (*Group, *Response, error)) *MockGroupMembersServiceInterfaceShareWithGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockLabelsServiceInterface) EXPECT() *MockLabelsServiceInterfaceMockRec
 }
 
 // CreateLabel mocks base method.
-func (m *MockLabelsServiceInterface) CreateLabel(pid any, opt *gitlab.CreateLabelOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) CreateLabel(pid any, opt *CreateLabelOptions, options ...RequestOptionFunc) (*Label, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Label)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Label)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockLabelsServiceInterfaceCreateLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfaceCreateLabelCall) Return(arg0 *gitlab.Label, arg1 *gitlab.Response, arg2 error) *MockLabelsServiceInterfaceCreateLabelCall {
+func (c *MockLabelsServiceInterfaceCreateLabelCall) Return(arg0 *Label, arg1 *Response, arg2 error) *MockLabelsServiceInterfaceCreateLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfaceCreateLabelCall) Do(f func(any, *gitlab.CreateLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceCreateLabelCall {
+func (c *MockLabelsServiceInterfaceCreateLabelCall) Do(f func(any, *CreateLabelOptions, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceCreateLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfaceCreateLabelCall) DoAndReturn(f func(any, *gitlab.CreateLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceCreateLabelCall {
+func (c *MockLabelsServiceInterfaceCreateLabelCall) DoAndReturn(f func(any, *CreateLabelOptions, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceCreateLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteLabel mocks base method.
-func (m *MockLabelsServiceInterface) DeleteLabel(pid, lid any, opt *gitlab.DeleteLabelOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) DeleteLabel(pid, lid any, opt *DeleteLabelOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, lid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockLabelsServiceInterfaceDeleteLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfaceDeleteLabelCall) Return(arg0 *gitlab.Response, arg1 error) *MockLabelsServiceInterfaceDeleteLabelCall {
+func (c *MockLabelsServiceInterfaceDeleteLabelCall) Return(arg0 *Response, arg1 error) *MockLabelsServiceInterfaceDeleteLabelCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfaceDeleteLabelCall) Do(f func(any, any, *gitlab.DeleteLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockLabelsServiceInterfaceDeleteLabelCall {
+func (c *MockLabelsServiceInterfaceDeleteLabelCall) Do(f func(any, any, *DeleteLabelOptions, ...RequestOptionFunc) (*Response, error)) *MockLabelsServiceInterfaceDeleteLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfaceDeleteLabelCall) DoAndReturn(f func(any, any, *gitlab.DeleteLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockLabelsServiceInterfaceDeleteLabelCall {
+func (c *MockLabelsServiceInterfaceDeleteLabelCall) DoAndReturn(f func(any, any, *DeleteLabelOptions, ...RequestOptionFunc) (*Response, error)) *MockLabelsServiceInterfaceDeleteLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetLabel mocks base method.
-func (m *MockLabelsServiceInterface) GetLabel(pid, lid any, options ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) GetLabel(pid, lid any, options ...RequestOptionFunc) (*Label, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, lid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Label)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Label)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockLabelsServiceInterfaceGetLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfaceGetLabelCall) Return(arg0 *gitlab.Label, arg1 *gitlab.Response, arg2 error) *MockLabelsServiceInterfaceGetLabelCall {
+func (c *MockLabelsServiceInterfaceGetLabelCall) Return(arg0 *Label, arg1 *Response, arg2 error) *MockLabelsServiceInterfaceGetLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfaceGetLabelCall) Do(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceGetLabelCall {
+func (c *MockLabelsServiceInterfaceGetLabelCall) Do(f func(any, any, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceGetLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfaceGetLabelCall) DoAndReturn(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceGetLabelCall {
+func (c *MockLabelsServiceInterfaceGetLabelCall) DoAndReturn(f func(any, any, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceGetLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListLabels mocks base method.
-func (m *MockLabelsServiceInterface) ListLabels(pid any, opt *gitlab.ListLabelsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Label, *gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) ListLabels(pid any, opt *ListLabelsOptions, options ...RequestOptionFunc) ([]*Label, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListLabels", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Label)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Label)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,32 +202,32 @@ type MockLabelsServiceInterfaceListLabelsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfaceListLabelsCall) Return(arg0 []*gitlab.Label, arg1 *gitlab.Response, arg2 error) *MockLabelsServiceInterfaceListLabelsCall {
+func (c *MockLabelsServiceInterfaceListLabelsCall) Return(arg0 []*Label, arg1 *Response, arg2 error) *MockLabelsServiceInterfaceListLabelsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfaceListLabelsCall) Do(f func(any, *gitlab.ListLabelsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceListLabelsCall {
+func (c *MockLabelsServiceInterfaceListLabelsCall) Do(f func(any, *ListLabelsOptions, ...RequestOptionFunc) ([]*Label, *Response, error)) *MockLabelsServiceInterfaceListLabelsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfaceListLabelsCall) DoAndReturn(f func(any, *gitlab.ListLabelsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceListLabelsCall {
+func (c *MockLabelsServiceInterfaceListLabelsCall) DoAndReturn(f func(any, *ListLabelsOptions, ...RequestOptionFunc) ([]*Label, *Response, error)) *MockLabelsServiceInterfaceListLabelsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // PromoteLabel mocks base method.
-func (m *MockLabelsServiceInterface) PromoteLabel(pid, lid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) PromoteLabel(pid, lid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, lid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "PromoteLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -246,33 +246,33 @@ type MockLabelsServiceInterfacePromoteLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfacePromoteLabelCall) Return(arg0 *gitlab.Response, arg1 error) *MockLabelsServiceInterfacePromoteLabelCall {
+func (c *MockLabelsServiceInterfacePromoteLabelCall) Return(arg0 *Response, arg1 error) *MockLabelsServiceInterfacePromoteLabelCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfacePromoteLabelCall) Do(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockLabelsServiceInterfacePromoteLabelCall {
+func (c *MockLabelsServiceInterfacePromoteLabelCall) Do(f func(any, any, ...RequestOptionFunc) (*Response, error)) *MockLabelsServiceInterfacePromoteLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfacePromoteLabelCall) DoAndReturn(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockLabelsServiceInterfacePromoteLabelCall {
+func (c *MockLabelsServiceInterfacePromoteLabelCall) DoAndReturn(f func(any, any, ...RequestOptionFunc) (*Response, error)) *MockLabelsServiceInterfacePromoteLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SubscribeToLabel mocks base method.
-func (m *MockLabelsServiceInterface) SubscribeToLabel(pid, lid any, options ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) SubscribeToLabel(pid, lid any, options ...RequestOptionFunc) (*Label, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, lid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SubscribeToLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Label)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Label)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -291,32 +291,32 @@ type MockLabelsServiceInterfaceSubscribeToLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfaceSubscribeToLabelCall) Return(arg0 *gitlab.Label, arg1 *gitlab.Response, arg2 error) *MockLabelsServiceInterfaceSubscribeToLabelCall {
+func (c *MockLabelsServiceInterfaceSubscribeToLabelCall) Return(arg0 *Label, arg1 *Response, arg2 error) *MockLabelsServiceInterfaceSubscribeToLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfaceSubscribeToLabelCall) Do(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceSubscribeToLabelCall {
+func (c *MockLabelsServiceInterfaceSubscribeToLabelCall) Do(f func(any, any, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceSubscribeToLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfaceSubscribeToLabelCall) DoAndReturn(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceSubscribeToLabelCall {
+func (c *MockLabelsServiceInterfaceSubscribeToLabelCall) DoAndReturn(f func(any, any, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceSubscribeToLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UnsubscribeFromLabel mocks base method.
-func (m *MockLabelsServiceInterface) UnsubscribeFromLabel(pid, lid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) UnsubscribeFromLabel(pid, lid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, lid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UnsubscribeFromLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -335,33 +335,33 @@ type MockLabelsServiceInterfaceUnsubscribeFromLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfaceUnsubscribeFromLabelCall) Return(arg0 *gitlab.Response, arg1 error) *MockLabelsServiceInterfaceUnsubscribeFromLabelCall {
+func (c *MockLabelsServiceInterfaceUnsubscribeFromLabelCall) Return(arg0 *Response, arg1 error) *MockLabelsServiceInterfaceUnsubscribeFromLabelCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfaceUnsubscribeFromLabelCall) Do(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockLabelsServiceInterfaceUnsubscribeFromLabelCall {
+func (c *MockLabelsServiceInterfaceUnsubscribeFromLabelCall) Do(f func(any, any, ...RequestOptionFunc) (*Response, error)) *MockLabelsServiceInterfaceUnsubscribeFromLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfaceUnsubscribeFromLabelCall) DoAndReturn(f func(any, any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockLabelsServiceInterfaceUnsubscribeFromLabelCall {
+func (c *MockLabelsServiceInterfaceUnsubscribeFromLabelCall) DoAndReturn(f func(any, any, ...RequestOptionFunc) (*Response, error)) *MockLabelsServiceInterfaceUnsubscribeFromLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateLabel mocks base method.
-func (m *MockLabelsServiceInterface) UpdateLabel(pid, lid any, opt *gitlab.UpdateLabelOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error) {
+func (m *MockLabelsServiceInterface) UpdateLabel(pid, lid any, opt *UpdateLabelOptions, options ...RequestOptionFunc) (*Label, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, lid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateLabel", varargs...)
-	ret0, _ := ret[0].(*gitlab.Label)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Label)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -380,19 +380,19 @@ type MockLabelsServiceInterfaceUpdateLabelCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockLabelsServiceInterfaceUpdateLabelCall) Return(arg0 *gitlab.Label, arg1 *gitlab.Response, arg2 error) *MockLabelsServiceInterfaceUpdateLabelCall {
+func (c *MockLabelsServiceInterfaceUpdateLabelCall) Return(arg0 *Label, arg1 *Response, arg2 error) *MockLabelsServiceInterfaceUpdateLabelCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockLabelsServiceInterfaceUpdateLabelCall) Do(f func(any, any, *gitlab.UpdateLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceUpdateLabelCall {
+func (c *MockLabelsServiceInterfaceUpdateLabelCall) Do(f func(any, any, *UpdateLabelOptions, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceUpdateLabelCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockLabelsServiceInterfaceUpdateLabelCall) DoAndReturn(f func(any, any, *gitlab.UpdateLabelOptions, ...gitlab.RequestOptionFunc) (*gitlab.Label, *gitlab.Response, error)) *MockLabelsServiceInterfaceUpdateLabelCall {
+func (c *MockLabelsServiceInterfaceUpdateLabelCall) DoAndReturn(f func(any, any, *UpdateLabelOptions, ...RequestOptionFunc) (*Label, *Response, error)) *MockLabelsServiceInterfaceUpdateLabelCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

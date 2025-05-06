@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockSettingsServiceInterface) EXPECT() *MockSettingsServiceInterfaceMoc
 }
 
 // GetSettings mocks base method.
-func (m *MockSettingsServiceInterface) GetSettings(options ...gitlab.RequestOptionFunc) (*gitlab.Settings, *gitlab.Response, error) {
+func (m *MockSettingsServiceInterface) GetSettings(options ...RequestOptionFunc) (*Settings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSettings", varargs...)
-	ret0, _ := ret[0].(*gitlab.Settings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Settings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -67,33 +67,33 @@ type MockSettingsServiceInterfaceGetSettingsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSettingsServiceInterfaceGetSettingsCall) Return(arg0 *gitlab.Settings, arg1 *gitlab.Response, arg2 error) *MockSettingsServiceInterfaceGetSettingsCall {
+func (c *MockSettingsServiceInterfaceGetSettingsCall) Return(arg0 *Settings, arg1 *Response, arg2 error) *MockSettingsServiceInterfaceGetSettingsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSettingsServiceInterfaceGetSettingsCall) Do(f func(...gitlab.RequestOptionFunc) (*gitlab.Settings, *gitlab.Response, error)) *MockSettingsServiceInterfaceGetSettingsCall {
+func (c *MockSettingsServiceInterfaceGetSettingsCall) Do(f func(...RequestOptionFunc) (*Settings, *Response, error)) *MockSettingsServiceInterfaceGetSettingsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSettingsServiceInterfaceGetSettingsCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) (*gitlab.Settings, *gitlab.Response, error)) *MockSettingsServiceInterfaceGetSettingsCall {
+func (c *MockSettingsServiceInterfaceGetSettingsCall) DoAndReturn(f func(...RequestOptionFunc) (*Settings, *Response, error)) *MockSettingsServiceInterfaceGetSettingsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateSettings mocks base method.
-func (m *MockSettingsServiceInterface) UpdateSettings(opt *gitlab.UpdateSettingsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Settings, *gitlab.Response, error) {
+func (m *MockSettingsServiceInterface) UpdateSettings(opt *UpdateSettingsOptions, options ...RequestOptionFunc) (*Settings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSettings", varargs...)
-	ret0, _ := ret[0].(*gitlab.Settings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Settings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -112,19 +112,19 @@ type MockSettingsServiceInterfaceUpdateSettingsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockSettingsServiceInterfaceUpdateSettingsCall) Return(arg0 *gitlab.Settings, arg1 *gitlab.Response, arg2 error) *MockSettingsServiceInterfaceUpdateSettingsCall {
+func (c *MockSettingsServiceInterfaceUpdateSettingsCall) Return(arg0 *Settings, arg1 *Response, arg2 error) *MockSettingsServiceInterfaceUpdateSettingsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockSettingsServiceInterfaceUpdateSettingsCall) Do(f func(*gitlab.UpdateSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Settings, *gitlab.Response, error)) *MockSettingsServiceInterfaceUpdateSettingsCall {
+func (c *MockSettingsServiceInterfaceUpdateSettingsCall) Do(f func(*UpdateSettingsOptions, ...RequestOptionFunc) (*Settings, *Response, error)) *MockSettingsServiceInterfaceUpdateSettingsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockSettingsServiceInterfaceUpdateSettingsCall) DoAndReturn(f func(*gitlab.UpdateSettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.Settings, *gitlab.Response, error)) *MockSettingsServiceInterfaceUpdateSettingsCall {
+func (c *MockSettingsServiceInterfaceUpdateSettingsCall) DoAndReturn(f func(*UpdateSettingsOptions, ...RequestOptionFunc) (*Settings, *Response, error)) *MockSettingsServiceInterfaceUpdateSettingsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

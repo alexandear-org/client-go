@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupSecuritySettingsServiceInterface) EXPECT() *MockGroupSecurityS
 }
 
 // UpdateSecretPushProtectionEnabledSetting mocks base method.
-func (m *MockGroupSecuritySettingsServiceInterface) UpdateSecretPushProtectionEnabledSetting(gid any, opt gitlab.UpdateGroupSecuritySettingsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupSecuritySettings, *gitlab.Response, error) {
+func (m *MockGroupSecuritySettingsServiceInterface) UpdateSecretPushProtectionEnabledSetting(gid any, opt UpdateGroupSecuritySettingsOptions, options ...RequestOptionFunc) (*GroupSecuritySettings, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateSecretPushProtectionEnabledSetting", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupSecuritySettings)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupSecuritySettings)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledS
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Return(arg0 *gitlab.GroupSecuritySettings, arg1 *gitlab.Response, arg2 error) *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
+func (c *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Return(arg0 *GroupSecuritySettings, arg1 *Response, arg2 error) *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Do(f func(any, gitlab.UpdateGroupSecuritySettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupSecuritySettings, *gitlab.Response, error)) *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
+func (c *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) Do(f func(any, UpdateGroupSecuritySettingsOptions, ...RequestOptionFunc) (*GroupSecuritySettings, *Response, error)) *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) DoAndReturn(f func(any, gitlab.UpdateGroupSecuritySettingsOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupSecuritySettings, *gitlab.Response, error)) *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
+func (c *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall) DoAndReturn(f func(any, UpdateGroupSecuritySettingsOptions, ...RequestOptionFunc) (*GroupSecuritySettings, *Response, error)) *MockGroupSecuritySettingsServiceInterfaceUpdateSecretPushProtectionEnabledSettingCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

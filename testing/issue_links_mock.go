@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockIssueLinksServiceInterface) EXPECT() *MockIssueLinksServiceInterfac
 }
 
 // CreateIssueLink mocks base method.
-func (m *MockIssueLinksServiceInterface) CreateIssueLink(pid any, issue int, opt *gitlab.CreateIssueLinkOptions, options ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error) {
+func (m *MockIssueLinksServiceInterface) CreateIssueLink(pid any, issue int, opt *CreateIssueLinkOptions, options ...RequestOptionFunc) (*IssueLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateIssueLink", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssueLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssueLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockIssueLinksServiceInterfaceCreateIssueLinkCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueLinksServiceInterfaceCreateIssueLinkCall) Return(arg0 *gitlab.IssueLink, arg1 *gitlab.Response, arg2 error) *MockIssueLinksServiceInterfaceCreateIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceCreateIssueLinkCall) Return(arg0 *IssueLink, arg1 *Response, arg2 error) *MockIssueLinksServiceInterfaceCreateIssueLinkCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueLinksServiceInterfaceCreateIssueLinkCall) Do(f func(any, int, *gitlab.CreateIssueLinkOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceCreateIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceCreateIssueLinkCall) Do(f func(any, int, *CreateIssueLinkOptions, ...RequestOptionFunc) (*IssueLink, *Response, error)) *MockIssueLinksServiceInterfaceCreateIssueLinkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueLinksServiceInterfaceCreateIssueLinkCall) DoAndReturn(f func(any, int, *gitlab.CreateIssueLinkOptions, ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceCreateIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceCreateIssueLinkCall) DoAndReturn(f func(any, int, *CreateIssueLinkOptions, ...RequestOptionFunc) (*IssueLink, *Response, error)) *MockIssueLinksServiceInterfaceCreateIssueLinkCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteIssueLink mocks base method.
-func (m *MockIssueLinksServiceInterface) DeleteIssueLink(pid any, issue, issueLink int, options ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error) {
+func (m *MockIssueLinksServiceInterface) DeleteIssueLink(pid any, issue, issueLink int, options ...RequestOptionFunc) (*IssueLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, issueLink}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteIssueLink", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssueLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssueLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockIssueLinksServiceInterfaceDeleteIssueLinkCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueLinksServiceInterfaceDeleteIssueLinkCall) Return(arg0 *gitlab.IssueLink, arg1 *gitlab.Response, arg2 error) *MockIssueLinksServiceInterfaceDeleteIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceDeleteIssueLinkCall) Return(arg0 *IssueLink, arg1 *Response, arg2 error) *MockIssueLinksServiceInterfaceDeleteIssueLinkCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueLinksServiceInterfaceDeleteIssueLinkCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceDeleteIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceDeleteIssueLinkCall) Do(f func(any, int, int, ...RequestOptionFunc) (*IssueLink, *Response, error)) *MockIssueLinksServiceInterfaceDeleteIssueLinkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueLinksServiceInterfaceDeleteIssueLinkCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceDeleteIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceDeleteIssueLinkCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*IssueLink, *Response, error)) *MockIssueLinksServiceInterfaceDeleteIssueLinkCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetIssueLink mocks base method.
-func (m *MockIssueLinksServiceInterface) GetIssueLink(pid any, issue, issueLink int, options ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error) {
+func (m *MockIssueLinksServiceInterface) GetIssueLink(pid any, issue, issueLink int, options ...RequestOptionFunc) (*IssueLink, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue, issueLink}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetIssueLink", varargs...)
-	ret0, _ := ret[0].(*gitlab.IssueLink)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*IssueLink)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockIssueLinksServiceInterfaceGetIssueLinkCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueLinksServiceInterfaceGetIssueLinkCall) Return(arg0 *gitlab.IssueLink, arg1 *gitlab.Response, arg2 error) *MockIssueLinksServiceInterfaceGetIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceGetIssueLinkCall) Return(arg0 *IssueLink, arg1 *Response, arg2 error) *MockIssueLinksServiceInterfaceGetIssueLinkCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueLinksServiceInterfaceGetIssueLinkCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceGetIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceGetIssueLinkCall) Do(f func(any, int, int, ...RequestOptionFunc) (*IssueLink, *Response, error)) *MockIssueLinksServiceInterfaceGetIssueLinkCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueLinksServiceInterfaceGetIssueLinkCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.IssueLink, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceGetIssueLinkCall {
+func (c *MockIssueLinksServiceInterfaceGetIssueLinkCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*IssueLink, *Response, error)) *MockIssueLinksServiceInterfaceGetIssueLinkCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListIssueRelations mocks base method.
-func (m *MockIssueLinksServiceInterface) ListIssueRelations(pid any, issue int, options ...gitlab.RequestOptionFunc) ([]*gitlab.IssueRelation, *gitlab.Response, error) {
+func (m *MockIssueLinksServiceInterface) ListIssueRelations(pid any, issue int, options ...RequestOptionFunc) ([]*IssueRelation, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, issue}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListIssueRelations", varargs...)
-	ret0, _ := ret[0].([]*gitlab.IssueRelation)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*IssueRelation)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockIssueLinksServiceInterfaceListIssueRelationsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIssueLinksServiceInterfaceListIssueRelationsCall) Return(arg0 []*gitlab.IssueRelation, arg1 *gitlab.Response, arg2 error) *MockIssueLinksServiceInterfaceListIssueRelationsCall {
+func (c *MockIssueLinksServiceInterfaceListIssueRelationsCall) Return(arg0 []*IssueRelation, arg1 *Response, arg2 error) *MockIssueLinksServiceInterfaceListIssueRelationsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIssueLinksServiceInterfaceListIssueRelationsCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.IssueRelation, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceListIssueRelationsCall {
+func (c *MockIssueLinksServiceInterfaceListIssueRelationsCall) Do(f func(any, int, ...RequestOptionFunc) ([]*IssueRelation, *Response, error)) *MockIssueLinksServiceInterfaceListIssueRelationsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIssueLinksServiceInterfaceListIssueRelationsCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.IssueRelation, *gitlab.Response, error)) *MockIssueLinksServiceInterfaceListIssueRelationsCall {
+func (c *MockIssueLinksServiceInterfaceListIssueRelationsCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) ([]*IssueRelation, *Response, error)) *MockIssueLinksServiceInterfaceListIssueRelationsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

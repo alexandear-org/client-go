@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockMergeRequestApprovalsServiceInterface) EXPECT() *MockMergeRequestAp
 }
 
 // ApproveMergeRequest mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) ApproveMergeRequest(pid any, mr int, opt *gitlab.ApproveMergeRequestOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovals, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) ApproveMergeRequest(pid any, mr int, opt *ApproveMergeRequestOptions, options ...RequestOptionFunc) (*MergeRequestApprovals, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mr, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ApproveMergeRequest", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequestApprovals)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequestApprovals)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall) Return(arg0 *gitlab.MergeRequestApprovals, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall) Return(arg0 *MergeRequestApprovals, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall) Do(f func(any, int, *gitlab.ApproveMergeRequestOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovals, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall) Do(f func(any, int, *ApproveMergeRequestOptions, ...RequestOptionFunc) (*MergeRequestApprovals, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall) DoAndReturn(f func(any, int, *gitlab.ApproveMergeRequestOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovals, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall) DoAndReturn(f func(any, int, *ApproveMergeRequestOptions, ...RequestOptionFunc) (*MergeRequestApprovals, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceApproveMergeRequestCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ChangeAllowedApprovers mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) ChangeAllowedApprovers(pid any, mergeRequest int, opt *gitlab.ChangeMergeRequestAllowedApproversOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequest, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) ChangeAllowedApprovers(pid any, mergeRequest int, opt *ChangeMergeRequestAllowedApproversOptions, options ...RequestOptionFunc) (*MergeRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ChangeAllowedApprovers", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall) Return(arg0 *gitlab.MergeRequest, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall) Return(arg0 *MergeRequest, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall) Do(f func(any, int, *gitlab.ChangeMergeRequestAllowedApproversOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequest, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall) Do(f func(any, int, *ChangeMergeRequestAllowedApproversOptions, ...RequestOptionFunc) (*MergeRequest, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall) DoAndReturn(f func(any, int, *gitlab.ChangeMergeRequestAllowedApproversOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequest, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall) DoAndReturn(f func(any, int, *ChangeMergeRequestAllowedApproversOptions, ...RequestOptionFunc) (*MergeRequest, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeAllowedApproversCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ChangeApprovalConfiguration mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) ChangeApprovalConfiguration(pid any, mergeRequest int, opt *gitlab.ChangeMergeRequestApprovalConfigurationOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequest, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) ChangeApprovalConfiguration(pid any, mergeRequest int, opt *ChangeMergeRequestApprovalConfigurationOptions, options ...RequestOptionFunc) (*MergeRequest, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ChangeApprovalConfiguration", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequest)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequest)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall st
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall) Return(arg0 *gitlab.MergeRequest, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall) Return(arg0 *MergeRequest, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall) Do(f func(any, int, *gitlab.ChangeMergeRequestApprovalConfigurationOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequest, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall) Do(f func(any, int, *ChangeMergeRequestApprovalConfigurationOptions, ...RequestOptionFunc) (*MergeRequest, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall) DoAndReturn(f func(any, int, *gitlab.ChangeMergeRequestApprovalConfigurationOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequest, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall) DoAndReturn(f func(any, int, *ChangeMergeRequestApprovalConfigurationOptions, ...RequestOptionFunc) (*MergeRequest, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceChangeApprovalConfigurationCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateApprovalRule mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) CreateApprovalRule(pid any, mergeRequest int, opt *gitlab.CreateMergeRequestApprovalRuleOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalRule, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) CreateApprovalRule(pid any, mergeRequest int, opt *CreateMergeRequestApprovalRuleOptions, options ...RequestOptionFunc) (*MergeRequestApprovalRule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateApprovalRule", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequestApprovalRule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequestApprovalRule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,32 +203,32 @@ type MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall) Return(arg0 *gitlab.MergeRequestApprovalRule, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall) Return(arg0 *MergeRequestApprovalRule, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall) Do(f func(any, int, *gitlab.CreateMergeRequestApprovalRuleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalRule, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall) Do(f func(any, int, *CreateMergeRequestApprovalRuleOptions, ...RequestOptionFunc) (*MergeRequestApprovalRule, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall) DoAndReturn(f func(any, int, *gitlab.CreateMergeRequestApprovalRuleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalRule, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall) DoAndReturn(f func(any, int, *CreateMergeRequestApprovalRuleOptions, ...RequestOptionFunc) (*MergeRequestApprovalRule, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceCreateApprovalRuleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteApprovalRule mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) DeleteApprovalRule(pid any, mergeRequest, approvalRule int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) DeleteApprovalRule(pid any, mergeRequest, approvalRule int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, approvalRule}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteApprovalRule", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -247,33 +247,33 @@ type MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall) Return(arg0 *gitlab.Response, arg1 error) *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall) Return(arg0 *Response, arg1 error) *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall) Do(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall) Do(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall) DoAndReturn(f func(any, int, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall) DoAndReturn(f func(any, int, int, ...RequestOptionFunc) (*Response, error)) *MockMergeRequestApprovalsServiceInterfaceDeleteApprovalRuleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetApprovalRules mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) GetApprovalRules(pid any, mergeRequest int, options ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequestApprovalRule, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) GetApprovalRules(pid any, mergeRequest int, options ...RequestOptionFunc) ([]*MergeRequestApprovalRule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetApprovalRules", varargs...)
-	ret0, _ := ret[0].([]*gitlab.MergeRequestApprovalRule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*MergeRequestApprovalRule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall) Return(arg0 []*gitlab.MergeRequestApprovalRule, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall) Return(arg0 []*MergeRequestApprovalRule, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequestApprovalRule, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall) Do(f func(any, int, ...RequestOptionFunc) ([]*MergeRequestApprovalRule, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) ([]*gitlab.MergeRequestApprovalRule, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) ([]*MergeRequestApprovalRule, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalRulesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetApprovalState mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) GetApprovalState(pid any, mergeRequest int, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalState, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) GetApprovalState(pid any, mergeRequest int, options ...RequestOptionFunc) (*MergeRequestApprovalState, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetApprovalState", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequestApprovalState)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequestApprovalState)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,33 +337,33 @@ type MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall) Return(arg0 *gitlab.MergeRequestApprovalState, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall) Return(arg0 *MergeRequestApprovalState, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalState, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall) Do(f func(any, int, ...RequestOptionFunc) (*MergeRequestApprovalState, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalState, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*MergeRequestApprovalState, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetApprovalStateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetConfiguration mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) GetConfiguration(pid any, mr int, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovals, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) GetConfiguration(pid any, mr int, options ...RequestOptionFunc) (*MergeRequestApprovals, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mr}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetConfiguration", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequestApprovals)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequestApprovals)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -382,32 +382,32 @@ type MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall) Return(arg0 *gitlab.MergeRequestApprovals, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall) Return(arg0 *MergeRequestApprovals, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovals, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall) Do(f func(any, int, ...RequestOptionFunc) (*MergeRequestApprovals, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovals, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*MergeRequestApprovals, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceGetConfigurationCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ResetApprovalsOfMergeRequest mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) ResetApprovalsOfMergeRequest(pid any, mr int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) ResetApprovalsOfMergeRequest(pid any, mr int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mr}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ResetApprovalsOfMergeRequest", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -426,32 +426,32 @@ type MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall s
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall) Return(arg0 *gitlab.Response, arg1 error) *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall) Return(arg0 *Response, arg1 error) *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockMergeRequestApprovalsServiceInterfaceResetApprovalsOfMergeRequestCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UnapproveMergeRequest mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) UnapproveMergeRequest(pid any, mr int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) UnapproveMergeRequest(pid any, mr int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mr}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UnapproveMergeRequest", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -470,33 +470,33 @@ type MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall) Return(arg0 *gitlab.Response, arg1 error) *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall) Return(arg0 *Response, arg1 error) *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockMergeRequestApprovalsServiceInterfaceUnapproveMergeRequestCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateApprovalRule mocks base method.
-func (m *MockMergeRequestApprovalsServiceInterface) UpdateApprovalRule(pid any, mergeRequest, approvalRule int, opt *gitlab.UpdateMergeRequestApprovalRuleOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalRule, *gitlab.Response, error) {
+func (m *MockMergeRequestApprovalsServiceInterface) UpdateApprovalRule(pid any, mergeRequest, approvalRule int, opt *UpdateMergeRequestApprovalRuleOptions, options ...RequestOptionFunc) (*MergeRequestApprovalRule, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, mergeRequest, approvalRule, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateApprovalRule", varargs...)
-	ret0, _ := ret[0].(*gitlab.MergeRequestApprovalRule)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MergeRequestApprovalRule)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -515,19 +515,19 @@ type MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall) Return(arg0 *gitlab.MergeRequestApprovalRule, arg1 *gitlab.Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall) Return(arg0 *MergeRequestApprovalRule, arg1 *Response, arg2 error) *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall) Do(f func(any, int, int, *gitlab.UpdateMergeRequestApprovalRuleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalRule, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall) Do(f func(any, int, int, *UpdateMergeRequestApprovalRuleOptions, ...RequestOptionFunc) (*MergeRequestApprovalRule, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall) DoAndReturn(f func(any, int, int, *gitlab.UpdateMergeRequestApprovalRuleOptions, ...gitlab.RequestOptionFunc) (*gitlab.MergeRequestApprovalRule, *gitlab.Response, error)) *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall {
+func (c *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall) DoAndReturn(f func(any, int, int, *UpdateMergeRequestApprovalRuleOptions, ...RequestOptionFunc) (*MergeRequestApprovalRule, *Response, error)) *MockMergeRequestApprovalsServiceInterfaceUpdateApprovalRuleCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

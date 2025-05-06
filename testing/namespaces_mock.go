@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockNamespacesServiceInterface) EXPECT() *MockNamespacesServiceInterfac
 }
 
 // GetNamespace mocks base method.
-func (m *MockNamespacesServiceInterface) GetNamespace(id any, options ...gitlab.RequestOptionFunc) (*gitlab.Namespace, *gitlab.Response, error) {
+func (m *MockNamespacesServiceInterface) GetNamespace(id any, options ...RequestOptionFunc) (*Namespace, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetNamespace", varargs...)
-	ret0, _ := ret[0].(*gitlab.Namespace)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Namespace)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockNamespacesServiceInterfaceGetNamespaceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNamespacesServiceInterfaceGetNamespaceCall) Return(arg0 *gitlab.Namespace, arg1 *gitlab.Response, arg2 error) *MockNamespacesServiceInterfaceGetNamespaceCall {
+func (c *MockNamespacesServiceInterfaceGetNamespaceCall) Return(arg0 *Namespace, arg1 *Response, arg2 error) *MockNamespacesServiceInterfaceGetNamespaceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNamespacesServiceInterfaceGetNamespaceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Namespace, *gitlab.Response, error)) *MockNamespacesServiceInterfaceGetNamespaceCall {
+func (c *MockNamespacesServiceInterfaceGetNamespaceCall) Do(f func(any, ...RequestOptionFunc) (*Namespace, *Response, error)) *MockNamespacesServiceInterfaceGetNamespaceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNamespacesServiceInterfaceGetNamespaceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Namespace, *gitlab.Response, error)) *MockNamespacesServiceInterfaceGetNamespaceCall {
+func (c *MockNamespacesServiceInterfaceGetNamespaceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Namespace, *Response, error)) *MockNamespacesServiceInterfaceGetNamespaceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListNamespaces mocks base method.
-func (m *MockNamespacesServiceInterface) ListNamespaces(opt *gitlab.ListNamespacesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Namespace, *gitlab.Response, error) {
+func (m *MockNamespacesServiceInterface) ListNamespaces(opt *ListNamespacesOptions, options ...RequestOptionFunc) ([]*Namespace, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListNamespaces", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Namespace)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Namespace)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockNamespacesServiceInterfaceListNamespacesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNamespacesServiceInterfaceListNamespacesCall) Return(arg0 []*gitlab.Namespace, arg1 *gitlab.Response, arg2 error) *MockNamespacesServiceInterfaceListNamespacesCall {
+func (c *MockNamespacesServiceInterfaceListNamespacesCall) Return(arg0 []*Namespace, arg1 *Response, arg2 error) *MockNamespacesServiceInterfaceListNamespacesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNamespacesServiceInterfaceListNamespacesCall) Do(f func(*gitlab.ListNamespacesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Namespace, *gitlab.Response, error)) *MockNamespacesServiceInterfaceListNamespacesCall {
+func (c *MockNamespacesServiceInterfaceListNamespacesCall) Do(f func(*ListNamespacesOptions, ...RequestOptionFunc) ([]*Namespace, *Response, error)) *MockNamespacesServiceInterfaceListNamespacesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNamespacesServiceInterfaceListNamespacesCall) DoAndReturn(f func(*gitlab.ListNamespacesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Namespace, *gitlab.Response, error)) *MockNamespacesServiceInterfaceListNamespacesCall {
+func (c *MockNamespacesServiceInterfaceListNamespacesCall) DoAndReturn(f func(*ListNamespacesOptions, ...RequestOptionFunc) ([]*Namespace, *Response, error)) *MockNamespacesServiceInterfaceListNamespacesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // NamespaceExists mocks base method.
-func (m *MockNamespacesServiceInterface) NamespaceExists(id any, opt *gitlab.NamespaceExistsOptions, options ...gitlab.RequestOptionFunc) (*gitlab.NamespaceExistance, *gitlab.Response, error) {
+func (m *MockNamespacesServiceInterface) NamespaceExists(id any, opt *NamespaceExistsOptions, options ...RequestOptionFunc) (*NamespaceExistance, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{id, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "NamespaceExists", varargs...)
-	ret0, _ := ret[0].(*gitlab.NamespaceExistance)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*NamespaceExistance)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockNamespacesServiceInterfaceNamespaceExistsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNamespacesServiceInterfaceNamespaceExistsCall) Return(arg0 *gitlab.NamespaceExistance, arg1 *gitlab.Response, arg2 error) *MockNamespacesServiceInterfaceNamespaceExistsCall {
+func (c *MockNamespacesServiceInterfaceNamespaceExistsCall) Return(arg0 *NamespaceExistance, arg1 *Response, arg2 error) *MockNamespacesServiceInterfaceNamespaceExistsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNamespacesServiceInterfaceNamespaceExistsCall) Do(f func(any, *gitlab.NamespaceExistsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NamespaceExistance, *gitlab.Response, error)) *MockNamespacesServiceInterfaceNamespaceExistsCall {
+func (c *MockNamespacesServiceInterfaceNamespaceExistsCall) Do(f func(any, *NamespaceExistsOptions, ...RequestOptionFunc) (*NamespaceExistance, *Response, error)) *MockNamespacesServiceInterfaceNamespaceExistsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNamespacesServiceInterfaceNamespaceExistsCall) DoAndReturn(f func(any, *gitlab.NamespaceExistsOptions, ...gitlab.RequestOptionFunc) (*gitlab.NamespaceExistance, *gitlab.Response, error)) *MockNamespacesServiceInterfaceNamespaceExistsCall {
+func (c *MockNamespacesServiceInterfaceNamespaceExistsCall) DoAndReturn(f func(any, *NamespaceExistsOptions, ...RequestOptionFunc) (*NamespaceExistance, *Response, error)) *MockNamespacesServiceInterfaceNamespaceExistsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SearchNamespace mocks base method.
-func (m *MockNamespacesServiceInterface) SearchNamespace(query string, options ...gitlab.RequestOptionFunc) ([]*gitlab.Namespace, *gitlab.Response, error) {
+func (m *MockNamespacesServiceInterface) SearchNamespace(query string, options ...RequestOptionFunc) ([]*Namespace, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{query}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SearchNamespace", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Namespace)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Namespace)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockNamespacesServiceInterfaceSearchNamespaceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockNamespacesServiceInterfaceSearchNamespaceCall) Return(arg0 []*gitlab.Namespace, arg1 *gitlab.Response, arg2 error) *MockNamespacesServiceInterfaceSearchNamespaceCall {
+func (c *MockNamespacesServiceInterfaceSearchNamespaceCall) Return(arg0 []*Namespace, arg1 *Response, arg2 error) *MockNamespacesServiceInterfaceSearchNamespaceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockNamespacesServiceInterfaceSearchNamespaceCall) Do(f func(string, ...gitlab.RequestOptionFunc) ([]*gitlab.Namespace, *gitlab.Response, error)) *MockNamespacesServiceInterfaceSearchNamespaceCall {
+func (c *MockNamespacesServiceInterfaceSearchNamespaceCall) Do(f func(string, ...RequestOptionFunc) ([]*Namespace, *Response, error)) *MockNamespacesServiceInterfaceSearchNamespaceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockNamespacesServiceInterfaceSearchNamespaceCall) DoAndReturn(f func(string, ...gitlab.RequestOptionFunc) ([]*gitlab.Namespace, *gitlab.Response, error)) *MockNamespacesServiceInterfaceSearchNamespaceCall {
+func (c *MockNamespacesServiceInterfaceSearchNamespaceCall) DoAndReturn(f func(string, ...RequestOptionFunc) ([]*Namespace, *Response, error)) *MockNamespacesServiceInterfaceSearchNamespaceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

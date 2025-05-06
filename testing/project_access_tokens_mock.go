@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectAccessTokensServiceInterface) EXPECT() *MockProjectAccessTok
 }
 
 // CreateProjectAccessToken mocks base method.
-func (m *MockProjectAccessTokensServiceInterface) CreateProjectAccessToken(pid any, opt *gitlab.CreateProjectAccessTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error) {
+func (m *MockProjectAccessTokensServiceInterface) CreateProjectAccessToken(pid any, opt *CreateProjectAccessTokenOptions, options ...RequestOptionFunc) (*ProjectAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateProjectAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall) Return(arg0 *gitlab.ProjectAccessToken, arg1 *gitlab.Response, arg2 error) *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall) Return(arg0 *ProjectAccessToken, arg1 *Response, arg2 error) *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall) Do(f func(any, *gitlab.CreateProjectAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall) Do(f func(any, *CreateProjectAccessTokenOptions, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall) DoAndReturn(f func(any, *gitlab.CreateProjectAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall) DoAndReturn(f func(any, *CreateProjectAccessTokenOptions, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceCreateProjectAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectAccessToken mocks base method.
-func (m *MockProjectAccessTokensServiceInterface) GetProjectAccessToken(pid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error) {
+func (m *MockProjectAccessTokensServiceInterface) GetProjectAccessToken(pid any, id int, options ...RequestOptionFunc) (*ProjectAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall) Return(arg0 *gitlab.ProjectAccessToken, arg1 *gitlab.Response, arg2 error) *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall) Return(arg0 *ProjectAccessToken, arg1 *Response, arg2 error) *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceGetProjectAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectAccessTokens mocks base method.
-func (m *MockProjectAccessTokensServiceInterface) ListProjectAccessTokens(pid any, opt *gitlab.ListProjectAccessTokensOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectAccessToken, *gitlab.Response, error) {
+func (m *MockProjectAccessTokensServiceInterface) ListProjectAccessTokens(pid any, opt *ListProjectAccessTokensOptions, options ...RequestOptionFunc) ([]*ProjectAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectAccessTokens", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,32 +158,32 @@ type MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall) Return(arg0 []*gitlab.ProjectAccessToken, arg1 *gitlab.Response, arg2 error) *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall {
+func (c *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall) Return(arg0 []*ProjectAccessToken, arg1 *Response, arg2 error) *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall) Do(f func(any, *gitlab.ListProjectAccessTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall {
+func (c *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall) Do(f func(any, *ListProjectAccessTokensOptions, ...RequestOptionFunc) ([]*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall) DoAndReturn(f func(any, *gitlab.ListProjectAccessTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall {
+func (c *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall) DoAndReturn(f func(any, *ListProjectAccessTokensOptions, ...RequestOptionFunc) ([]*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceListProjectAccessTokensCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RevokeProjectAccessToken mocks base method.
-func (m *MockProjectAccessTokensServiceInterface) RevokeProjectAccessToken(pid any, id int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProjectAccessTokensServiceInterface) RevokeProjectAccessToken(pid any, id int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RevokeProjectAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -202,33 +202,33 @@ type MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall) Return(arg0 *gitlab.Response, arg1 error) *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall) Return(arg0 *Response, arg1 error) *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockProjectAccessTokensServiceInterfaceRevokeProjectAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RotateProjectAccessToken mocks base method.
-func (m *MockProjectAccessTokensServiceInterface) RotateProjectAccessToken(pid any, id int, opt *gitlab.RotateProjectAccessTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error) {
+func (m *MockProjectAccessTokensServiceInterface) RotateProjectAccessToken(pid any, id int, opt *RotateProjectAccessTokenOptions, options ...RequestOptionFunc) (*ProjectAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, id, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RotateProjectAccessToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall) Return(arg0 *gitlab.ProjectAccessToken, arg1 *gitlab.Response, arg2 error) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall) Return(arg0 *ProjectAccessToken, arg1 *Response, arg2 error) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall) Do(f func(any, int, *gitlab.RotateProjectAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall) Do(f func(any, int, *RotateProjectAccessTokenOptions, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall) DoAndReturn(f func(any, int, *gitlab.RotateProjectAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall {
+func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall) DoAndReturn(f func(any, int, *RotateProjectAccessTokenOptions, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // RotateProjectAccessTokenSelf mocks base method.
-func (m *MockProjectAccessTokensServiceInterface) RotateProjectAccessTokenSelf(pid any, opt *gitlab.RotateProjectAccessTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error) {
+func (m *MockProjectAccessTokensServiceInterface) RotateProjectAccessTokenSelf(pid any, opt *RotateProjectAccessTokenOptions, options ...RequestOptionFunc) (*ProjectAccessToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "RotateProjectAccessTokenSelf", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectAccessToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectAccessToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,19 +292,19 @@ type MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall str
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall) Return(arg0 *gitlab.ProjectAccessToken, arg1 *gitlab.Response, arg2 error) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall {
+func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall) Return(arg0 *ProjectAccessToken, arg1 *Response, arg2 error) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall) Do(f func(any, *gitlab.RotateProjectAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall {
+func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall) Do(f func(any, *RotateProjectAccessTokenOptions, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall) DoAndReturn(f func(any, *gitlab.RotateProjectAccessTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectAccessToken, *gitlab.Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall {
+func (c *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall) DoAndReturn(f func(any, *RotateProjectAccessTokenOptions, ...RequestOptionFunc) (*ProjectAccessToken, *Response, error)) *MockProjectAccessTokensServiceInterfaceRotateProjectAccessTokenSelfCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockDeployTokensServiceInterface) EXPECT() *MockDeployTokensServiceInte
 }
 
 // CreateGroupDeployToken mocks base method.
-func (m *MockDeployTokensServiceInterface) CreateGroupDeployToken(gid any, opt *gitlab.CreateGroupDeployTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) CreateGroupDeployToken(gid any, opt *CreateGroupDeployTokenOptions, options ...RequestOptionFunc) (*DeployToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateGroupDeployToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.DeployToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DeployToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall) Return(arg0 *gitlab.DeployToken, arg1 *gitlab.Response, arg2 error) *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall) Return(arg0 *DeployToken, arg1 *Response, arg2 error) *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall) Do(f func(any, *gitlab.CreateGroupDeployTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall) Do(f func(any, *CreateGroupDeployTokenOptions, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall) DoAndReturn(f func(any, *gitlab.CreateGroupDeployTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall) DoAndReturn(f func(any, *CreateGroupDeployTokenOptions, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceCreateGroupDeployTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // CreateProjectDeployToken mocks base method.
-func (m *MockDeployTokensServiceInterface) CreateProjectDeployToken(pid any, opt *gitlab.CreateProjectDeployTokenOptions, options ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) CreateProjectDeployToken(pid any, opt *CreateProjectDeployTokenOptions, options ...RequestOptionFunc) (*DeployToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateProjectDeployToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.DeployToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DeployToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,32 +113,32 @@ type MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall) Return(arg0 *gitlab.DeployToken, arg1 *gitlab.Response, arg2 error) *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall) Return(arg0 *DeployToken, arg1 *Response, arg2 error) *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall) Do(f func(any, *gitlab.CreateProjectDeployTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall) Do(f func(any, *CreateProjectDeployTokenOptions, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall) DoAndReturn(f func(any, *gitlab.CreateProjectDeployTokenOptions, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall) DoAndReturn(f func(any, *CreateProjectDeployTokenOptions, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceCreateProjectDeployTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGroupDeployToken mocks base method.
-func (m *MockDeployTokensServiceInterface) DeleteGroupDeployToken(gid any, deployToken int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) DeleteGroupDeployToken(gid any, deployToken int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, deployToken}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGroupDeployToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -157,32 +157,32 @@ type MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall) Return(arg0 *gitlab.Response, arg1 error) *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall) Return(arg0 *Response, arg1 error) *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockDeployTokensServiceInterfaceDeleteGroupDeployTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteProjectDeployToken mocks base method.
-func (m *MockDeployTokensServiceInterface) DeleteProjectDeployToken(pid any, deployToken int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) DeleteProjectDeployToken(pid any, deployToken int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, deployToken}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteProjectDeployToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -201,33 +201,33 @@ type MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall) Return(arg0 *gitlab.Response, arg1 error) *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall) Return(arg0 *Response, arg1 error) *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockDeployTokensServiceInterfaceDeleteProjectDeployTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGroupDeployToken mocks base method.
-func (m *MockDeployTokensServiceInterface) GetGroupDeployToken(gid any, deployToken int, options ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) GetGroupDeployToken(gid any, deployToken int, options ...RequestOptionFunc) (*DeployToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, deployToken}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupDeployToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.DeployToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DeployToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -246,33 +246,33 @@ type MockDeployTokensServiceInterfaceGetGroupDeployTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall) Return(arg0 *gitlab.DeployToken, arg1 *gitlab.Response, arg2 error) *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall) Return(arg0 *DeployToken, arg1 *Response, arg2 error) *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceGetGroupDeployTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectDeployToken mocks base method.
-func (m *MockDeployTokensServiceInterface) GetProjectDeployToken(pid any, deployToken int, options ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) GetProjectDeployToken(pid any, deployToken int, options ...RequestOptionFunc) (*DeployToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, deployToken}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectDeployToken", varargs...)
-	ret0, _ := ret[0].(*gitlab.DeployToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DeployToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -291,33 +291,33 @@ type MockDeployTokensServiceInterfaceGetProjectDeployTokenCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall) Return(arg0 *gitlab.DeployToken, arg1 *gitlab.Response, arg2 error) *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall) Return(arg0 *DeployToken, arg1 *Response, arg2 error) *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall) Do(f func(any, int, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall {
+func (c *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceGetProjectDeployTokenCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListAllDeployTokens mocks base method.
-func (m *MockDeployTokensServiceInterface) ListAllDeployTokens(options ...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) ListAllDeployTokens(options ...RequestOptionFunc) ([]*DeployToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAllDeployTokens", varargs...)
-	ret0, _ := ret[0].([]*gitlab.DeployToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*DeployToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -335,33 +335,33 @@ type MockDeployTokensServiceInterfaceListAllDeployTokensCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceListAllDeployTokensCall) Return(arg0 []*gitlab.DeployToken, arg1 *gitlab.Response, arg2 error) *MockDeployTokensServiceInterfaceListAllDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListAllDeployTokensCall) Return(arg0 []*DeployToken, arg1 *Response, arg2 error) *MockDeployTokensServiceInterfaceListAllDeployTokensCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceListAllDeployTokensCall) Do(f func(...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceListAllDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListAllDeployTokensCall) Do(f func(...RequestOptionFunc) ([]*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceListAllDeployTokensCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceListAllDeployTokensCall) DoAndReturn(f func(...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceListAllDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListAllDeployTokensCall) DoAndReturn(f func(...RequestOptionFunc) ([]*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceListAllDeployTokensCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupDeployTokens mocks base method.
-func (m *MockDeployTokensServiceInterface) ListGroupDeployTokens(gid any, opt *gitlab.ListGroupDeployTokensOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) ListGroupDeployTokens(gid any, opt *ListGroupDeployTokensOptions, options ...RequestOptionFunc) ([]*DeployToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupDeployTokens", varargs...)
-	ret0, _ := ret[0].([]*gitlab.DeployToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*DeployToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -380,33 +380,33 @@ type MockDeployTokensServiceInterfaceListGroupDeployTokensCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceListGroupDeployTokensCall) Return(arg0 []*gitlab.DeployToken, arg1 *gitlab.Response, arg2 error) *MockDeployTokensServiceInterfaceListGroupDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListGroupDeployTokensCall) Return(arg0 []*DeployToken, arg1 *Response, arg2 error) *MockDeployTokensServiceInterfaceListGroupDeployTokensCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceListGroupDeployTokensCall) Do(f func(any, *gitlab.ListGroupDeployTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceListGroupDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListGroupDeployTokensCall) Do(f func(any, *ListGroupDeployTokensOptions, ...RequestOptionFunc) ([]*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceListGroupDeployTokensCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceListGroupDeployTokensCall) DoAndReturn(f func(any, *gitlab.ListGroupDeployTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceListGroupDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListGroupDeployTokensCall) DoAndReturn(f func(any, *ListGroupDeployTokensOptions, ...RequestOptionFunc) ([]*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceListGroupDeployTokensCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectDeployTokens mocks base method.
-func (m *MockDeployTokensServiceInterface) ListProjectDeployTokens(pid any, opt *gitlab.ListProjectDeployTokensOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error) {
+func (m *MockDeployTokensServiceInterface) ListProjectDeployTokens(pid any, opt *ListProjectDeployTokensOptions, options ...RequestOptionFunc) ([]*DeployToken, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectDeployTokens", varargs...)
-	ret0, _ := ret[0].([]*gitlab.DeployToken)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*DeployToken)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -425,19 +425,19 @@ type MockDeployTokensServiceInterfaceListProjectDeployTokensCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDeployTokensServiceInterfaceListProjectDeployTokensCall) Return(arg0 []*gitlab.DeployToken, arg1 *gitlab.Response, arg2 error) *MockDeployTokensServiceInterfaceListProjectDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListProjectDeployTokensCall) Return(arg0 []*DeployToken, arg1 *Response, arg2 error) *MockDeployTokensServiceInterfaceListProjectDeployTokensCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDeployTokensServiceInterfaceListProjectDeployTokensCall) Do(f func(any, *gitlab.ListProjectDeployTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceListProjectDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListProjectDeployTokensCall) Do(f func(any, *ListProjectDeployTokensOptions, ...RequestOptionFunc) ([]*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceListProjectDeployTokensCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDeployTokensServiceInterfaceListProjectDeployTokensCall) DoAndReturn(f func(any, *gitlab.ListProjectDeployTokensOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.DeployToken, *gitlab.Response, error)) *MockDeployTokensServiceInterfaceListProjectDeployTokensCall {
+func (c *MockDeployTokensServiceInterfaceListProjectDeployTokensCall) DoAndReturn(f func(any, *ListProjectDeployTokensOptions, ...RequestOptionFunc) ([]*DeployToken, *Response, error)) *MockDeployTokensServiceInterfaceListProjectDeployTokensCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

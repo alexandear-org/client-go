@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockValidateServiceInterface) EXPECT() *MockValidateServiceInterfaceMoc
 }
 
 // ProjectLint mocks base method.
-func (m *MockValidateServiceInterface) ProjectLint(pid any, opt *gitlab.ProjectLintOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectLintResult, *gitlab.Response, error) {
+func (m *MockValidateServiceInterface) ProjectLint(pid any, opt *ProjectLintOptions, options ...RequestOptionFunc) (*ProjectLintResult, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ProjectLint", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectLintResult)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectLintResult)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockValidateServiceInterfaceProjectLintCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockValidateServiceInterfaceProjectLintCall) Return(arg0 *gitlab.ProjectLintResult, arg1 *gitlab.Response, arg2 error) *MockValidateServiceInterfaceProjectLintCall {
+func (c *MockValidateServiceInterfaceProjectLintCall) Return(arg0 *ProjectLintResult, arg1 *Response, arg2 error) *MockValidateServiceInterfaceProjectLintCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockValidateServiceInterfaceProjectLintCall) Do(f func(any, *gitlab.ProjectLintOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectLintResult, *gitlab.Response, error)) *MockValidateServiceInterfaceProjectLintCall {
+func (c *MockValidateServiceInterfaceProjectLintCall) Do(f func(any, *ProjectLintOptions, ...RequestOptionFunc) (*ProjectLintResult, *Response, error)) *MockValidateServiceInterfaceProjectLintCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockValidateServiceInterfaceProjectLintCall) DoAndReturn(f func(any, *gitlab.ProjectLintOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectLintResult, *gitlab.Response, error)) *MockValidateServiceInterfaceProjectLintCall {
+func (c *MockValidateServiceInterfaceProjectLintCall) DoAndReturn(f func(any, *ProjectLintOptions, ...RequestOptionFunc) (*ProjectLintResult, *Response, error)) *MockValidateServiceInterfaceProjectLintCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ProjectNamespaceLint mocks base method.
-func (m *MockValidateServiceInterface) ProjectNamespaceLint(pid any, opt *gitlab.ProjectNamespaceLintOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectLintResult, *gitlab.Response, error) {
+func (m *MockValidateServiceInterface) ProjectNamespaceLint(pid any, opt *ProjectNamespaceLintOptions, options ...RequestOptionFunc) (*ProjectLintResult, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ProjectNamespaceLint", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectLintResult)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectLintResult)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,19 +113,19 @@ type MockValidateServiceInterfaceProjectNamespaceLintCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockValidateServiceInterfaceProjectNamespaceLintCall) Return(arg0 *gitlab.ProjectLintResult, arg1 *gitlab.Response, arg2 error) *MockValidateServiceInterfaceProjectNamespaceLintCall {
+func (c *MockValidateServiceInterfaceProjectNamespaceLintCall) Return(arg0 *ProjectLintResult, arg1 *Response, arg2 error) *MockValidateServiceInterfaceProjectNamespaceLintCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockValidateServiceInterfaceProjectNamespaceLintCall) Do(f func(any, *gitlab.ProjectNamespaceLintOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectLintResult, *gitlab.Response, error)) *MockValidateServiceInterfaceProjectNamespaceLintCall {
+func (c *MockValidateServiceInterfaceProjectNamespaceLintCall) Do(f func(any, *ProjectNamespaceLintOptions, ...RequestOptionFunc) (*ProjectLintResult, *Response, error)) *MockValidateServiceInterfaceProjectNamespaceLintCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockValidateServiceInterfaceProjectNamespaceLintCall) DoAndReturn(f func(any, *gitlab.ProjectNamespaceLintOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectLintResult, *gitlab.Response, error)) *MockValidateServiceInterfaceProjectNamespaceLintCall {
+func (c *MockValidateServiceInterfaceProjectNamespaceLintCall) DoAndReturn(f func(any, *ProjectNamespaceLintOptions, ...RequestOptionFunc) (*ProjectLintResult, *Response, error)) *MockValidateServiceInterfaceProjectNamespaceLintCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

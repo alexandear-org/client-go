@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockGroupProtectedEnvironmentsServiceInterface) EXPECT() *MockGroupProt
 }
 
 // GetGroupProtectedEnvironment mocks base method.
-func (m *MockGroupProtectedEnvironmentsServiceInterface) GetGroupProtectedEnvironment(gid any, environment string, options ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error) {
+func (m *MockGroupProtectedEnvironmentsServiceInterface) GetGroupProtectedEnvironment(gid any, environment string, options ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, environment}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGroupProtectedEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupProtectedEnvironment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupProtectedEnvironment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentC
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall) Return(arg0 *gitlab.GroupProtectedEnvironment, arg1 *gitlab.Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall) Return(arg0 *GroupProtectedEnvironment, arg1 *Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall) Do(f func(any, string, ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceGetGroupProtectedEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListGroupProtectedEnvironments mocks base method.
-func (m *MockGroupProtectedEnvironmentsServiceInterface) ListGroupProtectedEnvironments(gid any, opt *gitlab.ListGroupProtectedEnvironmentsOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.GroupProtectedEnvironment, *gitlab.Response, error) {
+func (m *MockGroupProtectedEnvironmentsServiceInterface) ListGroupProtectedEnvironments(gid any, opt *ListGroupProtectedEnvironmentsOptions, options ...RequestOptionFunc) ([]*GroupProtectedEnvironment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListGroupProtectedEnvironments", varargs...)
-	ret0, _ := ret[0].([]*gitlab.GroupProtectedEnvironment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*GroupProtectedEnvironment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironment
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall) Return(arg0 []*gitlab.GroupProtectedEnvironment, arg1 *gitlab.Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall) Return(arg0 []*GroupProtectedEnvironment, arg1 *Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall) Do(f func(any, *gitlab.ListGroupProtectedEnvironmentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall) Do(f func(any, *ListGroupProtectedEnvironmentsOptions, ...RequestOptionFunc) ([]*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall) DoAndReturn(f func(any, *gitlab.ListGroupProtectedEnvironmentsOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall) DoAndReturn(f func(any, *ListGroupProtectedEnvironmentsOptions, ...RequestOptionFunc) ([]*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceListGroupProtectedEnvironmentsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ProtectGroupEnvironment mocks base method.
-func (m *MockGroupProtectedEnvironmentsServiceInterface) ProtectGroupEnvironment(gid any, opt *gitlab.ProtectGroupEnvironmentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error) {
+func (m *MockGroupProtectedEnvironmentsServiceInterface) ProtectGroupEnvironment(gid any, opt *ProtectGroupEnvironmentOptions, options ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ProtectGroupEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupProtectedEnvironment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupProtectedEnvironment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,32 +158,32 @@ type MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall s
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall) Return(arg0 *gitlab.GroupProtectedEnvironment, arg1 *gitlab.Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall) Return(arg0 *GroupProtectedEnvironment, arg1 *Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall) Do(f func(any, *gitlab.ProtectGroupEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall) Do(f func(any, *ProtectGroupEnvironmentOptions, ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall) DoAndReturn(f func(any, *gitlab.ProtectGroupEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall) DoAndReturn(f func(any, *ProtectGroupEnvironmentOptions, ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceProtectGroupEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UnprotectGroupEnvironment mocks base method.
-func (m *MockGroupProtectedEnvironmentsServiceInterface) UnprotectGroupEnvironment(gid any, environment string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockGroupProtectedEnvironmentsServiceInterface) UnprotectGroupEnvironment(gid any, environment string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, environment}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UnprotectGroupEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -202,33 +202,33 @@ type MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall) Return(arg0 *gitlab.Response, arg1 error) *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall) Return(arg0 *Response, arg1 error) *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUnprotectGroupEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateGroupProtectedEnvironment mocks base method.
-func (m *MockGroupProtectedEnvironmentsServiceInterface) UpdateGroupProtectedEnvironment(gid any, environment string, opt *gitlab.UpdateGroupProtectedEnvironmentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error) {
+func (m *MockGroupProtectedEnvironmentsServiceInterface) UpdateGroupProtectedEnvironment(gid any, environment string, opt *UpdateGroupProtectedEnvironmentOptions, options ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{gid, environment, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateGroupProtectedEnvironment", varargs...)
-	ret0, _ := ret[0].(*gitlab.GroupProtectedEnvironment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GroupProtectedEnvironment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironme
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall) Return(arg0 *gitlab.GroupProtectedEnvironment, arg1 *gitlab.Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall) Return(arg0 *GroupProtectedEnvironment, arg1 *Response, arg2 error) *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall) Do(f func(any, string, *gitlab.UpdateGroupProtectedEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall) Do(f func(any, string, *UpdateGroupProtectedEnvironmentOptions, ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall) DoAndReturn(f func(any, string, *gitlab.UpdateGroupProtectedEnvironmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.GroupProtectedEnvironment, *gitlab.Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall {
+func (c *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall) DoAndReturn(f func(any, string, *UpdateGroupProtectedEnvironmentOptions, ...RequestOptionFunc) (*GroupProtectedEnvironment, *Response, error)) *MockGroupProtectedEnvironmentsServiceInterfaceUpdateGroupProtectedEnvironmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

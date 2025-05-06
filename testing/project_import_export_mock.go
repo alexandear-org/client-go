@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,7 +42,7 @@ func (m *MockProjectImportExportServiceInterface) EXPECT() *MockProjectImportExp
 }
 
 // ExportDownload mocks base method.
-func (m *MockProjectImportExportServiceInterface) ExportDownload(pid any, options ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error) {
+func (m *MockProjectImportExportServiceInterface) ExportDownload(pid any, options ...RequestOptionFunc) ([]byte, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
@@ -50,7 +50,7 @@ func (m *MockProjectImportExportServiceInterface) ExportDownload(pid any, option
 	}
 	ret := m.ctrl.Call(m, "ExportDownload", varargs...)
 	ret0, _ := ret[0].([]byte)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -69,33 +69,33 @@ type MockProjectImportExportServiceInterfaceExportDownloadCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectImportExportServiceInterfaceExportDownloadCall) Return(arg0 []byte, arg1 *gitlab.Response, arg2 error) *MockProjectImportExportServiceInterfaceExportDownloadCall {
+func (c *MockProjectImportExportServiceInterfaceExportDownloadCall) Return(arg0 []byte, arg1 *Response, arg2 error) *MockProjectImportExportServiceInterfaceExportDownloadCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectImportExportServiceInterfaceExportDownloadCall) Do(f func(any, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceExportDownloadCall {
+func (c *MockProjectImportExportServiceInterfaceExportDownloadCall) Do(f func(any, ...RequestOptionFunc) ([]byte, *Response, error)) *MockProjectImportExportServiceInterfaceExportDownloadCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectImportExportServiceInterfaceExportDownloadCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) ([]byte, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceExportDownloadCall {
+func (c *MockProjectImportExportServiceInterfaceExportDownloadCall) DoAndReturn(f func(any, ...RequestOptionFunc) ([]byte, *Response, error)) *MockProjectImportExportServiceInterfaceExportDownloadCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ExportStatus mocks base method.
-func (m *MockProjectImportExportServiceInterface) ExportStatus(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.ExportStatus, *gitlab.Response, error) {
+func (m *MockProjectImportExportServiceInterface) ExportStatus(pid any, options ...RequestOptionFunc) (*ExportStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ExportStatus", varargs...)
-	ret0, _ := ret[0].(*gitlab.ExportStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ExportStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -114,33 +114,33 @@ type MockProjectImportExportServiceInterfaceExportStatusCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectImportExportServiceInterfaceExportStatusCall) Return(arg0 *gitlab.ExportStatus, arg1 *gitlab.Response, arg2 error) *MockProjectImportExportServiceInterfaceExportStatusCall {
+func (c *MockProjectImportExportServiceInterfaceExportStatusCall) Return(arg0 *ExportStatus, arg1 *Response, arg2 error) *MockProjectImportExportServiceInterfaceExportStatusCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectImportExportServiceInterfaceExportStatusCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ExportStatus, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceExportStatusCall {
+func (c *MockProjectImportExportServiceInterfaceExportStatusCall) Do(f func(any, ...RequestOptionFunc) (*ExportStatus, *Response, error)) *MockProjectImportExportServiceInterfaceExportStatusCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectImportExportServiceInterfaceExportStatusCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ExportStatus, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceExportStatusCall {
+func (c *MockProjectImportExportServiceInterfaceExportStatusCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*ExportStatus, *Response, error)) *MockProjectImportExportServiceInterfaceExportStatusCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ImportFromFile mocks base method.
-func (m *MockProjectImportExportServiceInterface) ImportFromFile(archive io.Reader, opt *gitlab.ImportFileOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ImportStatus, *gitlab.Response, error) {
+func (m *MockProjectImportExportServiceInterface) ImportFromFile(archive io.Reader, opt *ImportFileOptions, options ...RequestOptionFunc) (*ImportStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{archive, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ImportFromFile", varargs...)
-	ret0, _ := ret[0].(*gitlab.ImportStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ImportStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -159,33 +159,33 @@ type MockProjectImportExportServiceInterfaceImportFromFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectImportExportServiceInterfaceImportFromFileCall) Return(arg0 *gitlab.ImportStatus, arg1 *gitlab.Response, arg2 error) *MockProjectImportExportServiceInterfaceImportFromFileCall {
+func (c *MockProjectImportExportServiceInterfaceImportFromFileCall) Return(arg0 *ImportStatus, arg1 *Response, arg2 error) *MockProjectImportExportServiceInterfaceImportFromFileCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectImportExportServiceInterfaceImportFromFileCall) Do(f func(io.Reader, *gitlab.ImportFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.ImportStatus, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceImportFromFileCall {
+func (c *MockProjectImportExportServiceInterfaceImportFromFileCall) Do(f func(io.Reader, *ImportFileOptions, ...RequestOptionFunc) (*ImportStatus, *Response, error)) *MockProjectImportExportServiceInterfaceImportFromFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectImportExportServiceInterfaceImportFromFileCall) DoAndReturn(f func(io.Reader, *gitlab.ImportFileOptions, ...gitlab.RequestOptionFunc) (*gitlab.ImportStatus, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceImportFromFileCall {
+func (c *MockProjectImportExportServiceInterfaceImportFromFileCall) DoAndReturn(f func(io.Reader, *ImportFileOptions, ...RequestOptionFunc) (*ImportStatus, *Response, error)) *MockProjectImportExportServiceInterfaceImportFromFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ImportStatus mocks base method.
-func (m *MockProjectImportExportServiceInterface) ImportStatus(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.ImportStatus, *gitlab.Response, error) {
+func (m *MockProjectImportExportServiceInterface) ImportStatus(pid any, options ...RequestOptionFunc) (*ImportStatus, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ImportStatus", varargs...)
-	ret0, _ := ret[0].(*gitlab.ImportStatus)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ImportStatus)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -204,32 +204,32 @@ type MockProjectImportExportServiceInterfaceImportStatusCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectImportExportServiceInterfaceImportStatusCall) Return(arg0 *gitlab.ImportStatus, arg1 *gitlab.Response, arg2 error) *MockProjectImportExportServiceInterfaceImportStatusCall {
+func (c *MockProjectImportExportServiceInterfaceImportStatusCall) Return(arg0 *ImportStatus, arg1 *Response, arg2 error) *MockProjectImportExportServiceInterfaceImportStatusCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectImportExportServiceInterfaceImportStatusCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ImportStatus, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceImportStatusCall {
+func (c *MockProjectImportExportServiceInterfaceImportStatusCall) Do(f func(any, ...RequestOptionFunc) (*ImportStatus, *Response, error)) *MockProjectImportExportServiceInterfaceImportStatusCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectImportExportServiceInterfaceImportStatusCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ImportStatus, *gitlab.Response, error)) *MockProjectImportExportServiceInterfaceImportStatusCall {
+func (c *MockProjectImportExportServiceInterfaceImportStatusCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*ImportStatus, *Response, error)) *MockProjectImportExportServiceInterfaceImportStatusCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ScheduleExport mocks base method.
-func (m *MockProjectImportExportServiceInterface) ScheduleExport(pid any, opt *gitlab.ScheduleExportOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProjectImportExportServiceInterface) ScheduleExport(pid any, opt *ScheduleExportOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ScheduleExport", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -248,19 +248,19 @@ type MockProjectImportExportServiceInterfaceScheduleExportCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectImportExportServiceInterfaceScheduleExportCall) Return(arg0 *gitlab.Response, arg1 error) *MockProjectImportExportServiceInterfaceScheduleExportCall {
+func (c *MockProjectImportExportServiceInterfaceScheduleExportCall) Return(arg0 *Response, arg1 error) *MockProjectImportExportServiceInterfaceScheduleExportCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectImportExportServiceInterfaceScheduleExportCall) Do(f func(any, *gitlab.ScheduleExportOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectImportExportServiceInterfaceScheduleExportCall {
+func (c *MockProjectImportExportServiceInterfaceScheduleExportCall) Do(f func(any, *ScheduleExportOptions, ...RequestOptionFunc) (*Response, error)) *MockProjectImportExportServiceInterfaceScheduleExportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectImportExportServiceInterfaceScheduleExportCall) DoAndReturn(f func(any, *gitlab.ScheduleExportOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectImportExportServiceInterfaceScheduleExportCall {
+func (c *MockProjectImportExportServiceInterfaceScheduleExportCall) DoAndReturn(f func(any, *ScheduleExportOptions, ...RequestOptionFunc) (*Response, error)) *MockProjectImportExportServiceInterfaceScheduleExportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

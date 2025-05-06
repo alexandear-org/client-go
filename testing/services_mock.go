@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,14 +41,14 @@ func (m *MockServicesServiceInterface) EXPECT() *MockServicesServiceInterfaceMoc
 }
 
 // DeleteCustomIssueTrackerService mocks base method.
-func (m *MockServicesServiceInterface) DeleteCustomIssueTrackerService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteCustomIssueTrackerService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteCustomIssueTrackerService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -67,32 +67,32 @@ type MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteCustomIssueTrackerServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteDataDogService mocks base method.
-func (m *MockServicesServiceInterface) DeleteDataDogService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteDataDogService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteDataDogService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -111,32 +111,32 @@ type MockServicesServiceInterfaceDeleteDataDogServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteDataDogServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteDataDogServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDataDogServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteDataDogServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteDataDogServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteDataDogServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDataDogServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteDataDogServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteDataDogServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteDataDogServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDataDogServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteDataDogServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteDiscordService mocks base method.
-func (m *MockServicesServiceInterface) DeleteDiscordService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteDiscordService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteDiscordService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -155,32 +155,32 @@ type MockServicesServiceInterfaceDeleteDiscordServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteDiscordServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteDiscordServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDiscordServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteDiscordServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteDiscordServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteDiscordServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDiscordServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteDiscordServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteDiscordServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteDiscordServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDiscordServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteDiscordServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteDroneCIService mocks base method.
-func (m *MockServicesServiceInterface) DeleteDroneCIService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteDroneCIService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteDroneCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -199,32 +199,32 @@ type MockServicesServiceInterfaceDeleteDroneCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteDroneCIServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDroneCIServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteDroneCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteDroneCIServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDroneCIServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteDroneCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteDroneCIServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteDroneCIServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteDroneCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteEmailsOnPushService mocks base method.
-func (m *MockServicesServiceInterface) DeleteEmailsOnPushService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteEmailsOnPushService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteEmailsOnPushService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -243,32 +243,32 @@ type MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteEmailsOnPushServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteExternalWikiService mocks base method.
-func (m *MockServicesServiceInterface) DeleteExternalWikiService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteExternalWikiService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteExternalWikiService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -287,32 +287,32 @@ type MockServicesServiceInterfaceDeleteExternalWikiServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteExternalWikiServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceDeleteExternalWikiServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteExternalWikiServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteExternalWikiServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceDeleteExternalWikiServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteExternalWikiServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteExternalWikiServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceDeleteExternalWikiServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteExternalWikiServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGitLabCIService mocks base method.
-func (m *MockServicesServiceInterface) DeleteGitLabCIService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteGitLabCIService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGitLabCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -331,32 +331,32 @@ type MockServicesServiceInterfaceDeleteGitLabCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteGitLabCIServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteGitLabCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteGitLabCIServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteGitLabCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteGitLabCIServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteGitLabCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteGitLabCIServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteGitLabCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteGitLabCIServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteGitLabCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteGitLabCIServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteGitLabCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteGithubService mocks base method.
-func (m *MockServicesServiceInterface) DeleteGithubService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteGithubService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteGithubService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -375,32 +375,32 @@ type MockServicesServiceInterfaceDeleteGithubServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteGithubServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteGithubServiceCall {
+func (c *MockServicesServiceInterfaceDeleteGithubServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteGithubServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteGithubServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteGithubServiceCall {
+func (c *MockServicesServiceInterfaceDeleteGithubServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteGithubServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteGithubServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteGithubServiceCall {
+func (c *MockServicesServiceInterfaceDeleteGithubServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteGithubServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteHarborService mocks base method.
-func (m *MockServicesServiceInterface) DeleteHarborService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteHarborService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteHarborService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -419,32 +419,32 @@ type MockServicesServiceInterfaceDeleteHarborServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteHarborServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteHarborServiceCall {
+func (c *MockServicesServiceInterfaceDeleteHarborServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteHarborServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteHarborServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteHarborServiceCall {
+func (c *MockServicesServiceInterfaceDeleteHarborServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteHarborServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteHarborServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteHarborServiceCall {
+func (c *MockServicesServiceInterfaceDeleteHarborServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteHarborServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteHipChatService mocks base method.
-func (m *MockServicesServiceInterface) DeleteHipChatService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteHipChatService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteHipChatService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -463,32 +463,32 @@ type MockServicesServiceInterfaceDeleteHipChatServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteHipChatServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteHipChatServiceCall {
+func (c *MockServicesServiceInterfaceDeleteHipChatServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteHipChatServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteHipChatServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteHipChatServiceCall {
+func (c *MockServicesServiceInterfaceDeleteHipChatServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteHipChatServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteHipChatServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteHipChatServiceCall {
+func (c *MockServicesServiceInterfaceDeleteHipChatServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteHipChatServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteJenkinsCIService mocks base method.
-func (m *MockServicesServiceInterface) DeleteJenkinsCIService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteJenkinsCIService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteJenkinsCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -507,32 +507,32 @@ type MockServicesServiceInterfaceDeleteJenkinsCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteJenkinsCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteJiraService mocks base method.
-func (m *MockServicesServiceInterface) DeleteJiraService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteJiraService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteJiraService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -551,32 +551,32 @@ type MockServicesServiceInterfaceDeleteJiraServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteJiraServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteJiraServiceCall {
+func (c *MockServicesServiceInterfaceDeleteJiraServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteJiraServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteJiraServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteJiraServiceCall {
+func (c *MockServicesServiceInterfaceDeleteJiraServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteJiraServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteJiraServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteJiraServiceCall {
+func (c *MockServicesServiceInterfaceDeleteJiraServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteJiraServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteMattermostService mocks base method.
-func (m *MockServicesServiceInterface) DeleteMattermostService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteMattermostService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteMattermostService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -595,32 +595,32 @@ type MockServicesServiceInterfaceDeleteMattermostServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteMattermostServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteMattermostServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMattermostServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteMattermostServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteMattermostServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteMattermostServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMattermostServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteMattermostServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteMattermostServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteMattermostServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMattermostServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteMattermostServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteMattermostSlashCommandsService mocks base method.
-func (m *MockServicesServiceInterface) DeleteMattermostSlashCommandsService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteMattermostSlashCommandsService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteMattermostSlashCommandsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -639,32 +639,32 @@ type MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteMicrosoftTeamsService mocks base method.
-func (m *MockServicesServiceInterface) DeleteMicrosoftTeamsService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteMicrosoftTeamsService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteMicrosoftTeamsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -683,32 +683,32 @@ type MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteMicrosoftTeamsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeletePipelinesEmailService mocks base method.
-func (m *MockServicesServiceInterface) DeletePipelinesEmailService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeletePipelinesEmailService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeletePipelinesEmailService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -727,32 +727,32 @@ type MockServicesServiceInterfaceDeletePipelinesEmailServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeletePipelinesEmailServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeletePrometheusService mocks base method.
-func (m *MockServicesServiceInterface) DeletePrometheusService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeletePrometheusService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeletePrometheusService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -771,32 +771,32 @@ type MockServicesServiceInterfaceDeletePrometheusServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeletePrometheusServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeletePrometheusServiceCall {
+func (c *MockServicesServiceInterfaceDeletePrometheusServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeletePrometheusServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeletePrometheusServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeletePrometheusServiceCall {
+func (c *MockServicesServiceInterfaceDeletePrometheusServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeletePrometheusServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeletePrometheusServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeletePrometheusServiceCall {
+func (c *MockServicesServiceInterfaceDeletePrometheusServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeletePrometheusServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteRedmineService mocks base method.
-func (m *MockServicesServiceInterface) DeleteRedmineService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteRedmineService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteRedmineService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -815,32 +815,32 @@ type MockServicesServiceInterfaceDeleteRedmineServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteRedmineServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteRedmineServiceCall {
+func (c *MockServicesServiceInterfaceDeleteRedmineServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteRedmineServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteRedmineServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteRedmineServiceCall {
+func (c *MockServicesServiceInterfaceDeleteRedmineServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteRedmineServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteRedmineServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteRedmineServiceCall {
+func (c *MockServicesServiceInterfaceDeleteRedmineServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteRedmineServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteSlackService mocks base method.
-func (m *MockServicesServiceInterface) DeleteSlackService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteSlackService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteSlackService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -859,32 +859,32 @@ type MockServicesServiceInterfaceDeleteSlackServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteSlackServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteSlackServiceCall {
+func (c *MockServicesServiceInterfaceDeleteSlackServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteSlackServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteSlackServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteSlackServiceCall {
+func (c *MockServicesServiceInterfaceDeleteSlackServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteSlackServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteSlackServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteSlackServiceCall {
+func (c *MockServicesServiceInterfaceDeleteSlackServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteSlackServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteSlackSlashCommandsService mocks base method.
-func (m *MockServicesServiceInterface) DeleteSlackSlashCommandsService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteSlackSlashCommandsService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteSlackSlashCommandsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -903,32 +903,32 @@ type MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteSlackSlashCommandsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteTelegramService mocks base method.
-func (m *MockServicesServiceInterface) DeleteTelegramService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteTelegramService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteTelegramService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -947,32 +947,32 @@ type MockServicesServiceInterfaceDeleteTelegramServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteTelegramServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteTelegramServiceCall {
+func (c *MockServicesServiceInterfaceDeleteTelegramServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteTelegramServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteTelegramServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteTelegramServiceCall {
+func (c *MockServicesServiceInterfaceDeleteTelegramServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteTelegramServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteTelegramServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteTelegramServiceCall {
+func (c *MockServicesServiceInterfaceDeleteTelegramServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteTelegramServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteYouTrackService mocks base method.
-func (m *MockServicesServiceInterface) DeleteYouTrackService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DeleteYouTrackService(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteYouTrackService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -991,32 +991,32 @@ type MockServicesServiceInterfaceDeleteYouTrackServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDeleteYouTrackServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDeleteYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceDeleteYouTrackServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDeleteYouTrackServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDeleteYouTrackServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceDeleteYouTrackServiceCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteYouTrackServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDeleteYouTrackServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDeleteYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceDeleteYouTrackServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDeleteYouTrackServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DisableSlackApplication mocks base method.
-func (m *MockServicesServiceInterface) DisableSlackApplication(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) DisableSlackApplication(pid any, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DisableSlackApplication", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -1035,33 +1035,33 @@ type MockServicesServiceInterfaceDisableSlackApplicationCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceDisableSlackApplicationCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceDisableSlackApplicationCall {
+func (c *MockServicesServiceInterfaceDisableSlackApplicationCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceDisableSlackApplicationCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceDisableSlackApplicationCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDisableSlackApplicationCall {
+func (c *MockServicesServiceInterfaceDisableSlackApplicationCall) Do(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDisableSlackApplicationCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceDisableSlackApplicationCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceDisableSlackApplicationCall {
+func (c *MockServicesServiceInterfaceDisableSlackApplicationCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceDisableSlackApplicationCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCustomIssueTrackerService mocks base method.
-func (m *MockServicesServiceInterface) GetCustomIssueTrackerService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.CustomIssueTrackerService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetCustomIssueTrackerService(pid any, options ...RequestOptionFunc) (*CustomIssueTrackerService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCustomIssueTrackerService", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomIssueTrackerService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomIssueTrackerService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1080,33 +1080,33 @@ type MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall) Return(arg0 *gitlab.CustomIssueTrackerService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall) Return(arg0 *CustomIssueTrackerService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.CustomIssueTrackerService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall) Do(f func(any, ...RequestOptionFunc) (*CustomIssueTrackerService, *Response, error)) *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.CustomIssueTrackerService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*CustomIssueTrackerService, *Response, error)) *MockServicesServiceInterfaceGetCustomIssueTrackerServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetDataDogService mocks base method.
-func (m *MockServicesServiceInterface) GetDataDogService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.DataDogService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetDataDogService(pid any, options ...RequestOptionFunc) (*DataDogService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetDataDogService", varargs...)
-	ret0, _ := ret[0].(*gitlab.DataDogService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DataDogService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1125,33 +1125,33 @@ type MockServicesServiceInterfaceGetDataDogServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetDataDogServiceCall) Return(arg0 *gitlab.DataDogService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetDataDogServiceCall {
+func (c *MockServicesServiceInterfaceGetDataDogServiceCall) Return(arg0 *DataDogService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetDataDogServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetDataDogServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.DataDogService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetDataDogServiceCall {
+func (c *MockServicesServiceInterfaceGetDataDogServiceCall) Do(f func(any, ...RequestOptionFunc) (*DataDogService, *Response, error)) *MockServicesServiceInterfaceGetDataDogServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetDataDogServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.DataDogService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetDataDogServiceCall {
+func (c *MockServicesServiceInterfaceGetDataDogServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*DataDogService, *Response, error)) *MockServicesServiceInterfaceGetDataDogServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetDiscordService mocks base method.
-func (m *MockServicesServiceInterface) GetDiscordService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.DiscordService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetDiscordService(pid any, options ...RequestOptionFunc) (*DiscordService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetDiscordService", varargs...)
-	ret0, _ := ret[0].(*gitlab.DiscordService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DiscordService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1170,33 +1170,33 @@ type MockServicesServiceInterfaceGetDiscordServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetDiscordServiceCall) Return(arg0 *gitlab.DiscordService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetDiscordServiceCall {
+func (c *MockServicesServiceInterfaceGetDiscordServiceCall) Return(arg0 *DiscordService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetDiscordServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetDiscordServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.DiscordService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetDiscordServiceCall {
+func (c *MockServicesServiceInterfaceGetDiscordServiceCall) Do(f func(any, ...RequestOptionFunc) (*DiscordService, *Response, error)) *MockServicesServiceInterfaceGetDiscordServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetDiscordServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.DiscordService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetDiscordServiceCall {
+func (c *MockServicesServiceInterfaceGetDiscordServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*DiscordService, *Response, error)) *MockServicesServiceInterfaceGetDiscordServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetDroneCIService mocks base method.
-func (m *MockServicesServiceInterface) GetDroneCIService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.DroneCIService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetDroneCIService(pid any, options ...RequestOptionFunc) (*DroneCIService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetDroneCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.DroneCIService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DroneCIService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1215,33 +1215,33 @@ type MockServicesServiceInterfaceGetDroneCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetDroneCIServiceCall) Return(arg0 *gitlab.DroneCIService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceGetDroneCIServiceCall) Return(arg0 *DroneCIService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetDroneCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetDroneCIServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.DroneCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceGetDroneCIServiceCall) Do(f func(any, ...RequestOptionFunc) (*DroneCIService, *Response, error)) *MockServicesServiceInterfaceGetDroneCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetDroneCIServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.DroneCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceGetDroneCIServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*DroneCIService, *Response, error)) *MockServicesServiceInterfaceGetDroneCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetEmailsOnPushService mocks base method.
-func (m *MockServicesServiceInterface) GetEmailsOnPushService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.EmailsOnPushService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetEmailsOnPushService(pid any, options ...RequestOptionFunc) (*EmailsOnPushService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetEmailsOnPushService", varargs...)
-	ret0, _ := ret[0].(*gitlab.EmailsOnPushService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*EmailsOnPushService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1260,33 +1260,33 @@ type MockServicesServiceInterfaceGetEmailsOnPushServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetEmailsOnPushServiceCall) Return(arg0 *gitlab.EmailsOnPushService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceGetEmailsOnPushServiceCall) Return(arg0 *EmailsOnPushService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetEmailsOnPushServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetEmailsOnPushServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.EmailsOnPushService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceGetEmailsOnPushServiceCall) Do(f func(any, ...RequestOptionFunc) (*EmailsOnPushService, *Response, error)) *MockServicesServiceInterfaceGetEmailsOnPushServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetEmailsOnPushServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.EmailsOnPushService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceGetEmailsOnPushServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*EmailsOnPushService, *Response, error)) *MockServicesServiceInterfaceGetEmailsOnPushServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetExternalWikiService mocks base method.
-func (m *MockServicesServiceInterface) GetExternalWikiService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.ExternalWikiService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetExternalWikiService(pid any, options ...RequestOptionFunc) (*ExternalWikiService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetExternalWikiService", varargs...)
-	ret0, _ := ret[0].(*gitlab.ExternalWikiService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ExternalWikiService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1305,33 +1305,33 @@ type MockServicesServiceInterfaceGetExternalWikiServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetExternalWikiServiceCall) Return(arg0 *gitlab.ExternalWikiService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceGetExternalWikiServiceCall) Return(arg0 *ExternalWikiService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetExternalWikiServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetExternalWikiServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ExternalWikiService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceGetExternalWikiServiceCall) Do(f func(any, ...RequestOptionFunc) (*ExternalWikiService, *Response, error)) *MockServicesServiceInterfaceGetExternalWikiServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetExternalWikiServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.ExternalWikiService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceGetExternalWikiServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*ExternalWikiService, *Response, error)) *MockServicesServiceInterfaceGetExternalWikiServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetGithubService mocks base method.
-func (m *MockServicesServiceInterface) GetGithubService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.GithubService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetGithubService(pid any, options ...RequestOptionFunc) (*GithubService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetGithubService", varargs...)
-	ret0, _ := ret[0].(*gitlab.GithubService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GithubService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1350,33 +1350,33 @@ type MockServicesServiceInterfaceGetGithubServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetGithubServiceCall) Return(arg0 *gitlab.GithubService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetGithubServiceCall {
+func (c *MockServicesServiceInterfaceGetGithubServiceCall) Return(arg0 *GithubService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetGithubServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetGithubServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.GithubService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetGithubServiceCall {
+func (c *MockServicesServiceInterfaceGetGithubServiceCall) Do(f func(any, ...RequestOptionFunc) (*GithubService, *Response, error)) *MockServicesServiceInterfaceGetGithubServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetGithubServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.GithubService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetGithubServiceCall {
+func (c *MockServicesServiceInterfaceGetGithubServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*GithubService, *Response, error)) *MockServicesServiceInterfaceGetGithubServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetHarborService mocks base method.
-func (m *MockServicesServiceInterface) GetHarborService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.HarborService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetHarborService(pid any, options ...RequestOptionFunc) (*HarborService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetHarborService", varargs...)
-	ret0, _ := ret[0].(*gitlab.HarborService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*HarborService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1395,33 +1395,33 @@ type MockServicesServiceInterfaceGetHarborServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetHarborServiceCall) Return(arg0 *gitlab.HarborService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetHarborServiceCall {
+func (c *MockServicesServiceInterfaceGetHarborServiceCall) Return(arg0 *HarborService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetHarborServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetHarborServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.HarborService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetHarborServiceCall {
+func (c *MockServicesServiceInterfaceGetHarborServiceCall) Do(f func(any, ...RequestOptionFunc) (*HarborService, *Response, error)) *MockServicesServiceInterfaceGetHarborServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetHarborServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.HarborService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetHarborServiceCall {
+func (c *MockServicesServiceInterfaceGetHarborServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*HarborService, *Response, error)) *MockServicesServiceInterfaceGetHarborServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetJenkinsCIService mocks base method.
-func (m *MockServicesServiceInterface) GetJenkinsCIService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.JenkinsCIService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetJenkinsCIService(pid any, options ...RequestOptionFunc) (*JenkinsCIService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetJenkinsCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.JenkinsCIService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*JenkinsCIService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1440,33 +1440,33 @@ type MockServicesServiceInterfaceGetJenkinsCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetJenkinsCIServiceCall) Return(arg0 *gitlab.JenkinsCIService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceGetJenkinsCIServiceCall) Return(arg0 *JenkinsCIService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetJenkinsCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetJenkinsCIServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.JenkinsCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceGetJenkinsCIServiceCall) Do(f func(any, ...RequestOptionFunc) (*JenkinsCIService, *Response, error)) *MockServicesServiceInterfaceGetJenkinsCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetJenkinsCIServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.JenkinsCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceGetJenkinsCIServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*JenkinsCIService, *Response, error)) *MockServicesServiceInterfaceGetJenkinsCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetJiraService mocks base method.
-func (m *MockServicesServiceInterface) GetJiraService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.JiraService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetJiraService(pid any, options ...RequestOptionFunc) (*JiraService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetJiraService", varargs...)
-	ret0, _ := ret[0].(*gitlab.JiraService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*JiraService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1485,33 +1485,33 @@ type MockServicesServiceInterfaceGetJiraServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetJiraServiceCall) Return(arg0 *gitlab.JiraService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetJiraServiceCall {
+func (c *MockServicesServiceInterfaceGetJiraServiceCall) Return(arg0 *JiraService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetJiraServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetJiraServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.JiraService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetJiraServiceCall {
+func (c *MockServicesServiceInterfaceGetJiraServiceCall) Do(f func(any, ...RequestOptionFunc) (*JiraService, *Response, error)) *MockServicesServiceInterfaceGetJiraServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetJiraServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.JiraService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetJiraServiceCall {
+func (c *MockServicesServiceInterfaceGetJiraServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*JiraService, *Response, error)) *MockServicesServiceInterfaceGetJiraServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetMattermostService mocks base method.
-func (m *MockServicesServiceInterface) GetMattermostService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.MattermostService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetMattermostService(pid any, options ...RequestOptionFunc) (*MattermostService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMattermostService", varargs...)
-	ret0, _ := ret[0].(*gitlab.MattermostService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MattermostService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1530,33 +1530,33 @@ type MockServicesServiceInterfaceGetMattermostServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetMattermostServiceCall) Return(arg0 *gitlab.MattermostService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetMattermostServiceCall {
+func (c *MockServicesServiceInterfaceGetMattermostServiceCall) Return(arg0 *MattermostService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetMattermostServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetMattermostServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.MattermostService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetMattermostServiceCall {
+func (c *MockServicesServiceInterfaceGetMattermostServiceCall) Do(f func(any, ...RequestOptionFunc) (*MattermostService, *Response, error)) *MockServicesServiceInterfaceGetMattermostServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetMattermostServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.MattermostService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetMattermostServiceCall {
+func (c *MockServicesServiceInterfaceGetMattermostServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*MattermostService, *Response, error)) *MockServicesServiceInterfaceGetMattermostServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetMattermostSlashCommandsService mocks base method.
-func (m *MockServicesServiceInterface) GetMattermostSlashCommandsService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.MattermostSlashCommandsService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetMattermostSlashCommandsService(pid any, options ...RequestOptionFunc) (*MattermostSlashCommandsService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMattermostSlashCommandsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.MattermostSlashCommandsService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MattermostSlashCommandsService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1575,33 +1575,33 @@ type MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall) Return(arg0 *gitlab.MattermostSlashCommandsService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall) Return(arg0 *MattermostSlashCommandsService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.MattermostSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall) Do(f func(any, ...RequestOptionFunc) (*MattermostSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.MattermostSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*MattermostSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceGetMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetMicrosoftTeamsService mocks base method.
-func (m *MockServicesServiceInterface) GetMicrosoftTeamsService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.MicrosoftTeamsService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetMicrosoftTeamsService(pid any, options ...RequestOptionFunc) (*MicrosoftTeamsService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMicrosoftTeamsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.MicrosoftTeamsService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MicrosoftTeamsService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1620,33 +1620,33 @@ type MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall) Return(arg0 *gitlab.MicrosoftTeamsService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall) Return(arg0 *MicrosoftTeamsService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.MicrosoftTeamsService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall) Do(f func(any, ...RequestOptionFunc) (*MicrosoftTeamsService, *Response, error)) *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.MicrosoftTeamsService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*MicrosoftTeamsService, *Response, error)) *MockServicesServiceInterfaceGetMicrosoftTeamsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetPipelinesEmailService mocks base method.
-func (m *MockServicesServiceInterface) GetPipelinesEmailService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.PipelinesEmailService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetPipelinesEmailService(pid any, options ...RequestOptionFunc) (*PipelinesEmailService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetPipelinesEmailService", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelinesEmailService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelinesEmailService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1665,33 +1665,33 @@ type MockServicesServiceInterfaceGetPipelinesEmailServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetPipelinesEmailServiceCall) Return(arg0 *gitlab.PipelinesEmailService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetPipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceGetPipelinesEmailServiceCall) Return(arg0 *PipelinesEmailService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetPipelinesEmailServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetPipelinesEmailServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.PipelinesEmailService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetPipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceGetPipelinesEmailServiceCall) Do(f func(any, ...RequestOptionFunc) (*PipelinesEmailService, *Response, error)) *MockServicesServiceInterfaceGetPipelinesEmailServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetPipelinesEmailServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.PipelinesEmailService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetPipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceGetPipelinesEmailServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*PipelinesEmailService, *Response, error)) *MockServicesServiceInterfaceGetPipelinesEmailServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetPrometheusService mocks base method.
-func (m *MockServicesServiceInterface) GetPrometheusService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.PrometheusService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetPrometheusService(pid any, options ...RequestOptionFunc) (*PrometheusService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetPrometheusService", varargs...)
-	ret0, _ := ret[0].(*gitlab.PrometheusService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PrometheusService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1710,33 +1710,33 @@ type MockServicesServiceInterfaceGetPrometheusServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetPrometheusServiceCall) Return(arg0 *gitlab.PrometheusService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetPrometheusServiceCall {
+func (c *MockServicesServiceInterfaceGetPrometheusServiceCall) Return(arg0 *PrometheusService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetPrometheusServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetPrometheusServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.PrometheusService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetPrometheusServiceCall {
+func (c *MockServicesServiceInterfaceGetPrometheusServiceCall) Do(f func(any, ...RequestOptionFunc) (*PrometheusService, *Response, error)) *MockServicesServiceInterfaceGetPrometheusServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetPrometheusServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.PrometheusService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetPrometheusServiceCall {
+func (c *MockServicesServiceInterfaceGetPrometheusServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*PrometheusService, *Response, error)) *MockServicesServiceInterfaceGetPrometheusServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetRedmineService mocks base method.
-func (m *MockServicesServiceInterface) GetRedmineService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.RedmineService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetRedmineService(pid any, options ...RequestOptionFunc) (*RedmineService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetRedmineService", varargs...)
-	ret0, _ := ret[0].(*gitlab.RedmineService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*RedmineService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1755,33 +1755,33 @@ type MockServicesServiceInterfaceGetRedmineServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetRedmineServiceCall) Return(arg0 *gitlab.RedmineService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetRedmineServiceCall {
+func (c *MockServicesServiceInterfaceGetRedmineServiceCall) Return(arg0 *RedmineService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetRedmineServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetRedmineServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.RedmineService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetRedmineServiceCall {
+func (c *MockServicesServiceInterfaceGetRedmineServiceCall) Do(f func(any, ...RequestOptionFunc) (*RedmineService, *Response, error)) *MockServicesServiceInterfaceGetRedmineServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetRedmineServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.RedmineService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetRedmineServiceCall {
+func (c *MockServicesServiceInterfaceGetRedmineServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*RedmineService, *Response, error)) *MockServicesServiceInterfaceGetRedmineServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSlackApplication mocks base method.
-func (m *MockServicesServiceInterface) GetSlackApplication(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.SlackApplication, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetSlackApplication(pid any, options ...RequestOptionFunc) (*SlackApplication, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSlackApplication", varargs...)
-	ret0, _ := ret[0].(*gitlab.SlackApplication)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SlackApplication)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1800,33 +1800,33 @@ type MockServicesServiceInterfaceGetSlackApplicationCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetSlackApplicationCall) Return(arg0 *gitlab.SlackApplication, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetSlackApplicationCall {
+func (c *MockServicesServiceInterfaceGetSlackApplicationCall) Return(arg0 *SlackApplication, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetSlackApplicationCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetSlackApplicationCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.SlackApplication, *gitlab.Response, error)) *MockServicesServiceInterfaceGetSlackApplicationCall {
+func (c *MockServicesServiceInterfaceGetSlackApplicationCall) Do(f func(any, ...RequestOptionFunc) (*SlackApplication, *Response, error)) *MockServicesServiceInterfaceGetSlackApplicationCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetSlackApplicationCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.SlackApplication, *gitlab.Response, error)) *MockServicesServiceInterfaceGetSlackApplicationCall {
+func (c *MockServicesServiceInterfaceGetSlackApplicationCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*SlackApplication, *Response, error)) *MockServicesServiceInterfaceGetSlackApplicationCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSlackService mocks base method.
-func (m *MockServicesServiceInterface) GetSlackService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.SlackService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetSlackService(pid any, options ...RequestOptionFunc) (*SlackService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSlackService", varargs...)
-	ret0, _ := ret[0].(*gitlab.SlackService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SlackService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1845,33 +1845,33 @@ type MockServicesServiceInterfaceGetSlackServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetSlackServiceCall) Return(arg0 *gitlab.SlackService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetSlackServiceCall {
+func (c *MockServicesServiceInterfaceGetSlackServiceCall) Return(arg0 *SlackService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetSlackServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetSlackServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.SlackService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetSlackServiceCall {
+func (c *MockServicesServiceInterfaceGetSlackServiceCall) Do(f func(any, ...RequestOptionFunc) (*SlackService, *Response, error)) *MockServicesServiceInterfaceGetSlackServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetSlackServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.SlackService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetSlackServiceCall {
+func (c *MockServicesServiceInterfaceGetSlackServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*SlackService, *Response, error)) *MockServicesServiceInterfaceGetSlackServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetSlackSlashCommandsService mocks base method.
-func (m *MockServicesServiceInterface) GetSlackSlashCommandsService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.SlackSlashCommandsService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetSlackSlashCommandsService(pid any, options ...RequestOptionFunc) (*SlackSlashCommandsService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetSlackSlashCommandsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.SlackSlashCommandsService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SlackSlashCommandsService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1890,33 +1890,33 @@ type MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall) Return(arg0 *gitlab.SlackSlashCommandsService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall) Return(arg0 *SlackSlashCommandsService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.SlackSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall) Do(f func(any, ...RequestOptionFunc) (*SlackSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.SlackSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*SlackSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceGetSlackSlashCommandsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetTelegramService mocks base method.
-func (m *MockServicesServiceInterface) GetTelegramService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.TelegramService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetTelegramService(pid any, options ...RequestOptionFunc) (*TelegramService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetTelegramService", varargs...)
-	ret0, _ := ret[0].(*gitlab.TelegramService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*TelegramService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1935,33 +1935,33 @@ type MockServicesServiceInterfaceGetTelegramServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetTelegramServiceCall) Return(arg0 *gitlab.TelegramService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetTelegramServiceCall {
+func (c *MockServicesServiceInterfaceGetTelegramServiceCall) Return(arg0 *TelegramService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetTelegramServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetTelegramServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.TelegramService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetTelegramServiceCall {
+func (c *MockServicesServiceInterfaceGetTelegramServiceCall) Do(f func(any, ...RequestOptionFunc) (*TelegramService, *Response, error)) *MockServicesServiceInterfaceGetTelegramServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetTelegramServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.TelegramService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetTelegramServiceCall {
+func (c *MockServicesServiceInterfaceGetTelegramServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*TelegramService, *Response, error)) *MockServicesServiceInterfaceGetTelegramServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetYouTrackService mocks base method.
-func (m *MockServicesServiceInterface) GetYouTrackService(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.YouTrackService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) GetYouTrackService(pid any, options ...RequestOptionFunc) (*YouTrackService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetYouTrackService", varargs...)
-	ret0, _ := ret[0].(*gitlab.YouTrackService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*YouTrackService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -1980,33 +1980,33 @@ type MockServicesServiceInterfaceGetYouTrackServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceGetYouTrackServiceCall) Return(arg0 *gitlab.YouTrackService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceGetYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceGetYouTrackServiceCall) Return(arg0 *YouTrackService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceGetYouTrackServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceGetYouTrackServiceCall) Do(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.YouTrackService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceGetYouTrackServiceCall) Do(f func(any, ...RequestOptionFunc) (*YouTrackService, *Response, error)) *MockServicesServiceInterfaceGetYouTrackServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceGetYouTrackServiceCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) (*gitlab.YouTrackService, *gitlab.Response, error)) *MockServicesServiceInterfaceGetYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceGetYouTrackServiceCall) DoAndReturn(f func(any, ...RequestOptionFunc) (*YouTrackService, *Response, error)) *MockServicesServiceInterfaceGetYouTrackServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListServices mocks base method.
-func (m *MockServicesServiceInterface) ListServices(pid any, options ...gitlab.RequestOptionFunc) ([]*gitlab.Service, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) ListServices(pid any, options ...RequestOptionFunc) ([]*Service, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListServices", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Service)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Service)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2025,33 +2025,33 @@ type MockServicesServiceInterfaceListServicesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceListServicesCall) Return(arg0 []*gitlab.Service, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceListServicesCall {
+func (c *MockServicesServiceInterfaceListServicesCall) Return(arg0 []*Service, arg1 *Response, arg2 error) *MockServicesServiceInterfaceListServicesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceListServicesCall) Do(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.Service, *gitlab.Response, error)) *MockServicesServiceInterfaceListServicesCall {
+func (c *MockServicesServiceInterfaceListServicesCall) Do(f func(any, ...RequestOptionFunc) ([]*Service, *Response, error)) *MockServicesServiceInterfaceListServicesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceListServicesCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.Service, *gitlab.Response, error)) *MockServicesServiceInterfaceListServicesCall {
+func (c *MockServicesServiceInterfaceListServicesCall) DoAndReturn(f func(any, ...RequestOptionFunc) ([]*Service, *Response, error)) *MockServicesServiceInterfaceListServicesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetCustomIssueTrackerService mocks base method.
-func (m *MockServicesServiceInterface) SetCustomIssueTrackerService(pid any, opt *gitlab.SetCustomIssueTrackerServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.CustomIssueTrackerService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetCustomIssueTrackerService(pid any, opt *SetCustomIssueTrackerServiceOptions, options ...RequestOptionFunc) (*CustomIssueTrackerService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetCustomIssueTrackerService", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomIssueTrackerService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomIssueTrackerService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2070,33 +2070,33 @@ type MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall) Return(arg0 *gitlab.CustomIssueTrackerService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall) Return(arg0 *CustomIssueTrackerService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall) Do(f func(any, *gitlab.SetCustomIssueTrackerServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.CustomIssueTrackerService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall) Do(f func(any, *SetCustomIssueTrackerServiceOptions, ...RequestOptionFunc) (*CustomIssueTrackerService, *Response, error)) *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall) DoAndReturn(f func(any, *gitlab.SetCustomIssueTrackerServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.CustomIssueTrackerService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall {
+func (c *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall) DoAndReturn(f func(any, *SetCustomIssueTrackerServiceOptions, ...RequestOptionFunc) (*CustomIssueTrackerService, *Response, error)) *MockServicesServiceInterfaceSetCustomIssueTrackerServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetDataDogService mocks base method.
-func (m *MockServicesServiceInterface) SetDataDogService(pid any, opt *gitlab.SetDataDogServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.DataDogService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetDataDogService(pid any, opt *SetDataDogServiceOptions, options ...RequestOptionFunc) (*DataDogService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetDataDogService", varargs...)
-	ret0, _ := ret[0].(*gitlab.DataDogService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DataDogService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2115,33 +2115,33 @@ type MockServicesServiceInterfaceSetDataDogServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetDataDogServiceCall) Return(arg0 *gitlab.DataDogService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetDataDogServiceCall {
+func (c *MockServicesServiceInterfaceSetDataDogServiceCall) Return(arg0 *DataDogService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetDataDogServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetDataDogServiceCall) Do(f func(any, *gitlab.SetDataDogServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.DataDogService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetDataDogServiceCall {
+func (c *MockServicesServiceInterfaceSetDataDogServiceCall) Do(f func(any, *SetDataDogServiceOptions, ...RequestOptionFunc) (*DataDogService, *Response, error)) *MockServicesServiceInterfaceSetDataDogServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetDataDogServiceCall) DoAndReturn(f func(any, *gitlab.SetDataDogServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.DataDogService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetDataDogServiceCall {
+func (c *MockServicesServiceInterfaceSetDataDogServiceCall) DoAndReturn(f func(any, *SetDataDogServiceOptions, ...RequestOptionFunc) (*DataDogService, *Response, error)) *MockServicesServiceInterfaceSetDataDogServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetDiscordService mocks base method.
-func (m *MockServicesServiceInterface) SetDiscordService(pid any, opt *gitlab.SetDiscordServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.DiscordService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetDiscordService(pid any, opt *SetDiscordServiceOptions, options ...RequestOptionFunc) (*DiscordService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetDiscordService", varargs...)
-	ret0, _ := ret[0].(*gitlab.DiscordService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DiscordService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2160,33 +2160,33 @@ type MockServicesServiceInterfaceSetDiscordServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetDiscordServiceCall) Return(arg0 *gitlab.DiscordService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetDiscordServiceCall {
+func (c *MockServicesServiceInterfaceSetDiscordServiceCall) Return(arg0 *DiscordService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetDiscordServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetDiscordServiceCall) Do(f func(any, *gitlab.SetDiscordServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.DiscordService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetDiscordServiceCall {
+func (c *MockServicesServiceInterfaceSetDiscordServiceCall) Do(f func(any, *SetDiscordServiceOptions, ...RequestOptionFunc) (*DiscordService, *Response, error)) *MockServicesServiceInterfaceSetDiscordServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetDiscordServiceCall) DoAndReturn(f func(any, *gitlab.SetDiscordServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.DiscordService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetDiscordServiceCall {
+func (c *MockServicesServiceInterfaceSetDiscordServiceCall) DoAndReturn(f func(any, *SetDiscordServiceOptions, ...RequestOptionFunc) (*DiscordService, *Response, error)) *MockServicesServiceInterfaceSetDiscordServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetDroneCIService mocks base method.
-func (m *MockServicesServiceInterface) SetDroneCIService(pid any, opt *gitlab.SetDroneCIServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.DroneCIService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetDroneCIService(pid any, opt *SetDroneCIServiceOptions, options ...RequestOptionFunc) (*DroneCIService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetDroneCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.DroneCIService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*DroneCIService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2205,33 +2205,33 @@ type MockServicesServiceInterfaceSetDroneCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetDroneCIServiceCall) Return(arg0 *gitlab.DroneCIService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceSetDroneCIServiceCall) Return(arg0 *DroneCIService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetDroneCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetDroneCIServiceCall) Do(f func(any, *gitlab.SetDroneCIServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.DroneCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceSetDroneCIServiceCall) Do(f func(any, *SetDroneCIServiceOptions, ...RequestOptionFunc) (*DroneCIService, *Response, error)) *MockServicesServiceInterfaceSetDroneCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetDroneCIServiceCall) DoAndReturn(f func(any, *gitlab.SetDroneCIServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.DroneCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetDroneCIServiceCall {
+func (c *MockServicesServiceInterfaceSetDroneCIServiceCall) DoAndReturn(f func(any, *SetDroneCIServiceOptions, ...RequestOptionFunc) (*DroneCIService, *Response, error)) *MockServicesServiceInterfaceSetDroneCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetEmailsOnPushService mocks base method.
-func (m *MockServicesServiceInterface) SetEmailsOnPushService(pid any, opt *gitlab.SetEmailsOnPushServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.EmailsOnPushService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetEmailsOnPushService(pid any, opt *SetEmailsOnPushServiceOptions, options ...RequestOptionFunc) (*EmailsOnPushService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetEmailsOnPushService", varargs...)
-	ret0, _ := ret[0].(*gitlab.EmailsOnPushService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*EmailsOnPushService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2250,33 +2250,33 @@ type MockServicesServiceInterfaceSetEmailsOnPushServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetEmailsOnPushServiceCall) Return(arg0 *gitlab.EmailsOnPushService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceSetEmailsOnPushServiceCall) Return(arg0 *EmailsOnPushService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetEmailsOnPushServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetEmailsOnPushServiceCall) Do(f func(any, *gitlab.SetEmailsOnPushServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.EmailsOnPushService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceSetEmailsOnPushServiceCall) Do(f func(any, *SetEmailsOnPushServiceOptions, ...RequestOptionFunc) (*EmailsOnPushService, *Response, error)) *MockServicesServiceInterfaceSetEmailsOnPushServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetEmailsOnPushServiceCall) DoAndReturn(f func(any, *gitlab.SetEmailsOnPushServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.EmailsOnPushService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetEmailsOnPushServiceCall {
+func (c *MockServicesServiceInterfaceSetEmailsOnPushServiceCall) DoAndReturn(f func(any, *SetEmailsOnPushServiceOptions, ...RequestOptionFunc) (*EmailsOnPushService, *Response, error)) *MockServicesServiceInterfaceSetEmailsOnPushServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetExternalWikiService mocks base method.
-func (m *MockServicesServiceInterface) SetExternalWikiService(pid any, opt *gitlab.SetExternalWikiServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ExternalWikiService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetExternalWikiService(pid any, opt *SetExternalWikiServiceOptions, options ...RequestOptionFunc) (*ExternalWikiService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetExternalWikiService", varargs...)
-	ret0, _ := ret[0].(*gitlab.ExternalWikiService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ExternalWikiService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2295,32 +2295,32 @@ type MockServicesServiceInterfaceSetExternalWikiServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetExternalWikiServiceCall) Return(arg0 *gitlab.ExternalWikiService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceSetExternalWikiServiceCall) Return(arg0 *ExternalWikiService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetExternalWikiServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetExternalWikiServiceCall) Do(f func(any, *gitlab.SetExternalWikiServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.ExternalWikiService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceSetExternalWikiServiceCall) Do(f func(any, *SetExternalWikiServiceOptions, ...RequestOptionFunc) (*ExternalWikiService, *Response, error)) *MockServicesServiceInterfaceSetExternalWikiServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetExternalWikiServiceCall) DoAndReturn(f func(any, *gitlab.SetExternalWikiServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.ExternalWikiService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetExternalWikiServiceCall {
+func (c *MockServicesServiceInterfaceSetExternalWikiServiceCall) DoAndReturn(f func(any, *SetExternalWikiServiceOptions, ...RequestOptionFunc) (*ExternalWikiService, *Response, error)) *MockServicesServiceInterfaceSetExternalWikiServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetGitLabCIService mocks base method.
-func (m *MockServicesServiceInterface) SetGitLabCIService(pid any, opt *gitlab.SetGitLabCIServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetGitLabCIService(pid any, opt *SetGitLabCIServiceOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetGitLabCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -2339,33 +2339,33 @@ type MockServicesServiceInterfaceSetGitLabCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetGitLabCIServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceSetGitLabCIServiceCall {
+func (c *MockServicesServiceInterfaceSetGitLabCIServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceSetGitLabCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetGitLabCIServiceCall) Do(f func(any, *gitlab.SetGitLabCIServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceSetGitLabCIServiceCall {
+func (c *MockServicesServiceInterfaceSetGitLabCIServiceCall) Do(f func(any, *SetGitLabCIServiceOptions, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceSetGitLabCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetGitLabCIServiceCall) DoAndReturn(f func(any, *gitlab.SetGitLabCIServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceSetGitLabCIServiceCall {
+func (c *MockServicesServiceInterfaceSetGitLabCIServiceCall) DoAndReturn(f func(any, *SetGitLabCIServiceOptions, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceSetGitLabCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetGithubService mocks base method.
-func (m *MockServicesServiceInterface) SetGithubService(pid any, opt *gitlab.SetGithubServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.GithubService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetGithubService(pid any, opt *SetGithubServiceOptions, options ...RequestOptionFunc) (*GithubService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetGithubService", varargs...)
-	ret0, _ := ret[0].(*gitlab.GithubService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*GithubService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2384,33 +2384,33 @@ type MockServicesServiceInterfaceSetGithubServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetGithubServiceCall) Return(arg0 *gitlab.GithubService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetGithubServiceCall {
+func (c *MockServicesServiceInterfaceSetGithubServiceCall) Return(arg0 *GithubService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetGithubServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetGithubServiceCall) Do(f func(any, *gitlab.SetGithubServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.GithubService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetGithubServiceCall {
+func (c *MockServicesServiceInterfaceSetGithubServiceCall) Do(f func(any, *SetGithubServiceOptions, ...RequestOptionFunc) (*GithubService, *Response, error)) *MockServicesServiceInterfaceSetGithubServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetGithubServiceCall) DoAndReturn(f func(any, *gitlab.SetGithubServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.GithubService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetGithubServiceCall {
+func (c *MockServicesServiceInterfaceSetGithubServiceCall) DoAndReturn(f func(any, *SetGithubServiceOptions, ...RequestOptionFunc) (*GithubService, *Response, error)) *MockServicesServiceInterfaceSetGithubServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetHarborService mocks base method.
-func (m *MockServicesServiceInterface) SetHarborService(pid any, opt *gitlab.SetHarborServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.HarborService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetHarborService(pid any, opt *SetHarborServiceOptions, options ...RequestOptionFunc) (*HarborService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetHarborService", varargs...)
-	ret0, _ := ret[0].(*gitlab.HarborService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*HarborService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2429,32 +2429,32 @@ type MockServicesServiceInterfaceSetHarborServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetHarborServiceCall) Return(arg0 *gitlab.HarborService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetHarborServiceCall {
+func (c *MockServicesServiceInterfaceSetHarborServiceCall) Return(arg0 *HarborService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetHarborServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetHarborServiceCall) Do(f func(any, *gitlab.SetHarborServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.HarborService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetHarborServiceCall {
+func (c *MockServicesServiceInterfaceSetHarborServiceCall) Do(f func(any, *SetHarborServiceOptions, ...RequestOptionFunc) (*HarborService, *Response, error)) *MockServicesServiceInterfaceSetHarborServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetHarborServiceCall) DoAndReturn(f func(any, *gitlab.SetHarborServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.HarborService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetHarborServiceCall {
+func (c *MockServicesServiceInterfaceSetHarborServiceCall) DoAndReturn(f func(any, *SetHarborServiceOptions, ...RequestOptionFunc) (*HarborService, *Response, error)) *MockServicesServiceInterfaceSetHarborServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetHipChatService mocks base method.
-func (m *MockServicesServiceInterface) SetHipChatService(pid any, opt *gitlab.SetHipChatServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetHipChatService(pid any, opt *SetHipChatServiceOptions, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetHipChatService", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -2473,33 +2473,33 @@ type MockServicesServiceInterfaceSetHipChatServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetHipChatServiceCall) Return(arg0 *gitlab.Response, arg1 error) *MockServicesServiceInterfaceSetHipChatServiceCall {
+func (c *MockServicesServiceInterfaceSetHipChatServiceCall) Return(arg0 *Response, arg1 error) *MockServicesServiceInterfaceSetHipChatServiceCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetHipChatServiceCall) Do(f func(any, *gitlab.SetHipChatServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceSetHipChatServiceCall {
+func (c *MockServicesServiceInterfaceSetHipChatServiceCall) Do(f func(any, *SetHipChatServiceOptions, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceSetHipChatServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetHipChatServiceCall) DoAndReturn(f func(any, *gitlab.SetHipChatServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockServicesServiceInterfaceSetHipChatServiceCall {
+func (c *MockServicesServiceInterfaceSetHipChatServiceCall) DoAndReturn(f func(any, *SetHipChatServiceOptions, ...RequestOptionFunc) (*Response, error)) *MockServicesServiceInterfaceSetHipChatServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetJenkinsCIService mocks base method.
-func (m *MockServicesServiceInterface) SetJenkinsCIService(pid any, opt *gitlab.SetJenkinsCIServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.JenkinsCIService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetJenkinsCIService(pid any, opt *SetJenkinsCIServiceOptions, options ...RequestOptionFunc) (*JenkinsCIService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetJenkinsCIService", varargs...)
-	ret0, _ := ret[0].(*gitlab.JenkinsCIService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*JenkinsCIService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2518,33 +2518,33 @@ type MockServicesServiceInterfaceSetJenkinsCIServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetJenkinsCIServiceCall) Return(arg0 *gitlab.JenkinsCIService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceSetJenkinsCIServiceCall) Return(arg0 *JenkinsCIService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetJenkinsCIServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetJenkinsCIServiceCall) Do(f func(any, *gitlab.SetJenkinsCIServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.JenkinsCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceSetJenkinsCIServiceCall) Do(f func(any, *SetJenkinsCIServiceOptions, ...RequestOptionFunc) (*JenkinsCIService, *Response, error)) *MockServicesServiceInterfaceSetJenkinsCIServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetJenkinsCIServiceCall) DoAndReturn(f func(any, *gitlab.SetJenkinsCIServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.JenkinsCIService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetJenkinsCIServiceCall {
+func (c *MockServicesServiceInterfaceSetJenkinsCIServiceCall) DoAndReturn(f func(any, *SetJenkinsCIServiceOptions, ...RequestOptionFunc) (*JenkinsCIService, *Response, error)) *MockServicesServiceInterfaceSetJenkinsCIServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetJiraService mocks base method.
-func (m *MockServicesServiceInterface) SetJiraService(pid any, opt *gitlab.SetJiraServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.JiraService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetJiraService(pid any, opt *SetJiraServiceOptions, options ...RequestOptionFunc) (*JiraService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetJiraService", varargs...)
-	ret0, _ := ret[0].(*gitlab.JiraService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*JiraService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2563,33 +2563,33 @@ type MockServicesServiceInterfaceSetJiraServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetJiraServiceCall) Return(arg0 *gitlab.JiraService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetJiraServiceCall {
+func (c *MockServicesServiceInterfaceSetJiraServiceCall) Return(arg0 *JiraService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetJiraServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetJiraServiceCall) Do(f func(any, *gitlab.SetJiraServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.JiraService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetJiraServiceCall {
+func (c *MockServicesServiceInterfaceSetJiraServiceCall) Do(f func(any, *SetJiraServiceOptions, ...RequestOptionFunc) (*JiraService, *Response, error)) *MockServicesServiceInterfaceSetJiraServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetJiraServiceCall) DoAndReturn(f func(any, *gitlab.SetJiraServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.JiraService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetJiraServiceCall {
+func (c *MockServicesServiceInterfaceSetJiraServiceCall) DoAndReturn(f func(any, *SetJiraServiceOptions, ...RequestOptionFunc) (*JiraService, *Response, error)) *MockServicesServiceInterfaceSetJiraServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetMattermostService mocks base method.
-func (m *MockServicesServiceInterface) SetMattermostService(pid any, opt *gitlab.SetMattermostServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MattermostService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetMattermostService(pid any, opt *SetMattermostServiceOptions, options ...RequestOptionFunc) (*MattermostService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetMattermostService", varargs...)
-	ret0, _ := ret[0].(*gitlab.MattermostService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MattermostService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2608,33 +2608,33 @@ type MockServicesServiceInterfaceSetMattermostServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetMattermostServiceCall) Return(arg0 *gitlab.MattermostService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetMattermostServiceCall {
+func (c *MockServicesServiceInterfaceSetMattermostServiceCall) Return(arg0 *MattermostService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetMattermostServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetMattermostServiceCall) Do(f func(any, *gitlab.SetMattermostServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.MattermostService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetMattermostServiceCall {
+func (c *MockServicesServiceInterfaceSetMattermostServiceCall) Do(f func(any, *SetMattermostServiceOptions, ...RequestOptionFunc) (*MattermostService, *Response, error)) *MockServicesServiceInterfaceSetMattermostServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetMattermostServiceCall) DoAndReturn(f func(any, *gitlab.SetMattermostServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.MattermostService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetMattermostServiceCall {
+func (c *MockServicesServiceInterfaceSetMattermostServiceCall) DoAndReturn(f func(any, *SetMattermostServiceOptions, ...RequestOptionFunc) (*MattermostService, *Response, error)) *MockServicesServiceInterfaceSetMattermostServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetMattermostSlashCommandsService mocks base method.
-func (m *MockServicesServiceInterface) SetMattermostSlashCommandsService(pid any, opt *gitlab.SetMattermostSlashCommandsServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MattermostSlashCommandsService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetMattermostSlashCommandsService(pid any, opt *SetMattermostSlashCommandsServiceOptions, options ...RequestOptionFunc) (*MattermostSlashCommandsService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetMattermostSlashCommandsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.MattermostSlashCommandsService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MattermostSlashCommandsService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2653,33 +2653,33 @@ type MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall) Return(arg0 *gitlab.MattermostSlashCommandsService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall) Return(arg0 *MattermostSlashCommandsService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall) Do(f func(any, *gitlab.SetMattermostSlashCommandsServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.MattermostSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall) Do(f func(any, *SetMattermostSlashCommandsServiceOptions, ...RequestOptionFunc) (*MattermostSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall) DoAndReturn(f func(any, *gitlab.SetMattermostSlashCommandsServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.MattermostSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall) DoAndReturn(f func(any, *SetMattermostSlashCommandsServiceOptions, ...RequestOptionFunc) (*MattermostSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceSetMattermostSlashCommandsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetMicrosoftTeamsService mocks base method.
-func (m *MockServicesServiceInterface) SetMicrosoftTeamsService(pid any, opt *gitlab.SetMicrosoftTeamsServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.MicrosoftTeamsService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetMicrosoftTeamsService(pid any, opt *SetMicrosoftTeamsServiceOptions, options ...RequestOptionFunc) (*MicrosoftTeamsService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetMicrosoftTeamsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.MicrosoftTeamsService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*MicrosoftTeamsService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2698,33 +2698,33 @@ type MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall) Return(arg0 *gitlab.MicrosoftTeamsService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall) Return(arg0 *MicrosoftTeamsService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall) Do(f func(any, *gitlab.SetMicrosoftTeamsServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.MicrosoftTeamsService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall) Do(f func(any, *SetMicrosoftTeamsServiceOptions, ...RequestOptionFunc) (*MicrosoftTeamsService, *Response, error)) *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall) DoAndReturn(f func(any, *gitlab.SetMicrosoftTeamsServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.MicrosoftTeamsService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall {
+func (c *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall) DoAndReturn(f func(any, *SetMicrosoftTeamsServiceOptions, ...RequestOptionFunc) (*MicrosoftTeamsService, *Response, error)) *MockServicesServiceInterfaceSetMicrosoftTeamsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetPipelinesEmailService mocks base method.
-func (m *MockServicesServiceInterface) SetPipelinesEmailService(pid any, opt *gitlab.SetPipelinesEmailServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PipelinesEmailService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetPipelinesEmailService(pid any, opt *SetPipelinesEmailServiceOptions, options ...RequestOptionFunc) (*PipelinesEmailService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetPipelinesEmailService", varargs...)
-	ret0, _ := ret[0].(*gitlab.PipelinesEmailService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PipelinesEmailService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2743,33 +2743,33 @@ type MockServicesServiceInterfaceSetPipelinesEmailServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetPipelinesEmailServiceCall) Return(arg0 *gitlab.PipelinesEmailService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetPipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceSetPipelinesEmailServiceCall) Return(arg0 *PipelinesEmailService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetPipelinesEmailServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetPipelinesEmailServiceCall) Do(f func(any, *gitlab.SetPipelinesEmailServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelinesEmailService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetPipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceSetPipelinesEmailServiceCall) Do(f func(any, *SetPipelinesEmailServiceOptions, ...RequestOptionFunc) (*PipelinesEmailService, *Response, error)) *MockServicesServiceInterfaceSetPipelinesEmailServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetPipelinesEmailServiceCall) DoAndReturn(f func(any, *gitlab.SetPipelinesEmailServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.PipelinesEmailService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetPipelinesEmailServiceCall {
+func (c *MockServicesServiceInterfaceSetPipelinesEmailServiceCall) DoAndReturn(f func(any, *SetPipelinesEmailServiceOptions, ...RequestOptionFunc) (*PipelinesEmailService, *Response, error)) *MockServicesServiceInterfaceSetPipelinesEmailServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetPrometheusService mocks base method.
-func (m *MockServicesServiceInterface) SetPrometheusService(pid any, opt *gitlab.SetPrometheusServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.PrometheusService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetPrometheusService(pid any, opt *SetPrometheusServiceOptions, options ...RequestOptionFunc) (*PrometheusService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetPrometheusService", varargs...)
-	ret0, _ := ret[0].(*gitlab.PrometheusService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*PrometheusService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2788,33 +2788,33 @@ type MockServicesServiceInterfaceSetPrometheusServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetPrometheusServiceCall) Return(arg0 *gitlab.PrometheusService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetPrometheusServiceCall {
+func (c *MockServicesServiceInterfaceSetPrometheusServiceCall) Return(arg0 *PrometheusService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetPrometheusServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetPrometheusServiceCall) Do(f func(any, *gitlab.SetPrometheusServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.PrometheusService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetPrometheusServiceCall {
+func (c *MockServicesServiceInterfaceSetPrometheusServiceCall) Do(f func(any, *SetPrometheusServiceOptions, ...RequestOptionFunc) (*PrometheusService, *Response, error)) *MockServicesServiceInterfaceSetPrometheusServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetPrometheusServiceCall) DoAndReturn(f func(any, *gitlab.SetPrometheusServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.PrometheusService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetPrometheusServiceCall {
+func (c *MockServicesServiceInterfaceSetPrometheusServiceCall) DoAndReturn(f func(any, *SetPrometheusServiceOptions, ...RequestOptionFunc) (*PrometheusService, *Response, error)) *MockServicesServiceInterfaceSetPrometheusServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetRedmineService mocks base method.
-func (m *MockServicesServiceInterface) SetRedmineService(pid any, opt *gitlab.SetRedmineServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.RedmineService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetRedmineService(pid any, opt *SetRedmineServiceOptions, options ...RequestOptionFunc) (*RedmineService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetRedmineService", varargs...)
-	ret0, _ := ret[0].(*gitlab.RedmineService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*RedmineService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2833,33 +2833,33 @@ type MockServicesServiceInterfaceSetRedmineServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetRedmineServiceCall) Return(arg0 *gitlab.RedmineService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetRedmineServiceCall {
+func (c *MockServicesServiceInterfaceSetRedmineServiceCall) Return(arg0 *RedmineService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetRedmineServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetRedmineServiceCall) Do(f func(any, *gitlab.SetRedmineServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.RedmineService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetRedmineServiceCall {
+func (c *MockServicesServiceInterfaceSetRedmineServiceCall) Do(f func(any, *SetRedmineServiceOptions, ...RequestOptionFunc) (*RedmineService, *Response, error)) *MockServicesServiceInterfaceSetRedmineServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetRedmineServiceCall) DoAndReturn(f func(any, *gitlab.SetRedmineServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.RedmineService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetRedmineServiceCall {
+func (c *MockServicesServiceInterfaceSetRedmineServiceCall) DoAndReturn(f func(any, *SetRedmineServiceOptions, ...RequestOptionFunc) (*RedmineService, *Response, error)) *MockServicesServiceInterfaceSetRedmineServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetSlackApplication mocks base method.
-func (m *MockServicesServiceInterface) SetSlackApplication(pid any, opt *gitlab.SetSlackApplicationOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SlackApplication, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetSlackApplication(pid any, opt *SetSlackApplicationOptions, options ...RequestOptionFunc) (*SlackApplication, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetSlackApplication", varargs...)
-	ret0, _ := ret[0].(*gitlab.SlackApplication)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SlackApplication)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2878,33 +2878,33 @@ type MockServicesServiceInterfaceSetSlackApplicationCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetSlackApplicationCall) Return(arg0 *gitlab.SlackApplication, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetSlackApplicationCall {
+func (c *MockServicesServiceInterfaceSetSlackApplicationCall) Return(arg0 *SlackApplication, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetSlackApplicationCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetSlackApplicationCall) Do(f func(any, *gitlab.SetSlackApplicationOptions, ...gitlab.RequestOptionFunc) (*gitlab.SlackApplication, *gitlab.Response, error)) *MockServicesServiceInterfaceSetSlackApplicationCall {
+func (c *MockServicesServiceInterfaceSetSlackApplicationCall) Do(f func(any, *SetSlackApplicationOptions, ...RequestOptionFunc) (*SlackApplication, *Response, error)) *MockServicesServiceInterfaceSetSlackApplicationCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetSlackApplicationCall) DoAndReturn(f func(any, *gitlab.SetSlackApplicationOptions, ...gitlab.RequestOptionFunc) (*gitlab.SlackApplication, *gitlab.Response, error)) *MockServicesServiceInterfaceSetSlackApplicationCall {
+func (c *MockServicesServiceInterfaceSetSlackApplicationCall) DoAndReturn(f func(any, *SetSlackApplicationOptions, ...RequestOptionFunc) (*SlackApplication, *Response, error)) *MockServicesServiceInterfaceSetSlackApplicationCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetSlackService mocks base method.
-func (m *MockServicesServiceInterface) SetSlackService(pid any, opt *gitlab.SetSlackServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SlackService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetSlackService(pid any, opt *SetSlackServiceOptions, options ...RequestOptionFunc) (*SlackService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetSlackService", varargs...)
-	ret0, _ := ret[0].(*gitlab.SlackService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SlackService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2923,33 +2923,33 @@ type MockServicesServiceInterfaceSetSlackServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetSlackServiceCall) Return(arg0 *gitlab.SlackService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetSlackServiceCall {
+func (c *MockServicesServiceInterfaceSetSlackServiceCall) Return(arg0 *SlackService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetSlackServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetSlackServiceCall) Do(f func(any, *gitlab.SetSlackServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.SlackService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetSlackServiceCall {
+func (c *MockServicesServiceInterfaceSetSlackServiceCall) Do(f func(any, *SetSlackServiceOptions, ...RequestOptionFunc) (*SlackService, *Response, error)) *MockServicesServiceInterfaceSetSlackServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetSlackServiceCall) DoAndReturn(f func(any, *gitlab.SetSlackServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.SlackService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetSlackServiceCall {
+func (c *MockServicesServiceInterfaceSetSlackServiceCall) DoAndReturn(f func(any, *SetSlackServiceOptions, ...RequestOptionFunc) (*SlackService, *Response, error)) *MockServicesServiceInterfaceSetSlackServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetSlackSlashCommandsService mocks base method.
-func (m *MockServicesServiceInterface) SetSlackSlashCommandsService(pid any, opt *gitlab.SetSlackSlashCommandsServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.SlackSlashCommandsService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetSlackSlashCommandsService(pid any, opt *SetSlackSlashCommandsServiceOptions, options ...RequestOptionFunc) (*SlackSlashCommandsService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetSlackSlashCommandsService", varargs...)
-	ret0, _ := ret[0].(*gitlab.SlackSlashCommandsService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*SlackSlashCommandsService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -2968,33 +2968,33 @@ type MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall) Return(arg0 *gitlab.SlackSlashCommandsService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall) Return(arg0 *SlackSlashCommandsService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall) Do(f func(any, *gitlab.SetSlackSlashCommandsServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.SlackSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall) Do(f func(any, *SetSlackSlashCommandsServiceOptions, ...RequestOptionFunc) (*SlackSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall) DoAndReturn(f func(any, *gitlab.SetSlackSlashCommandsServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.SlackSlashCommandsService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall {
+func (c *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall) DoAndReturn(f func(any, *SetSlackSlashCommandsServiceOptions, ...RequestOptionFunc) (*SlackSlashCommandsService, *Response, error)) *MockServicesServiceInterfaceSetSlackSlashCommandsServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetTelegramService mocks base method.
-func (m *MockServicesServiceInterface) SetTelegramService(pid any, opt *gitlab.SetTelegramServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.TelegramService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetTelegramService(pid any, opt *SetTelegramServiceOptions, options ...RequestOptionFunc) (*TelegramService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetTelegramService", varargs...)
-	ret0, _ := ret[0].(*gitlab.TelegramService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*TelegramService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -3013,33 +3013,33 @@ type MockServicesServiceInterfaceSetTelegramServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetTelegramServiceCall) Return(arg0 *gitlab.TelegramService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetTelegramServiceCall {
+func (c *MockServicesServiceInterfaceSetTelegramServiceCall) Return(arg0 *TelegramService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetTelegramServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetTelegramServiceCall) Do(f func(any, *gitlab.SetTelegramServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.TelegramService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetTelegramServiceCall {
+func (c *MockServicesServiceInterfaceSetTelegramServiceCall) Do(f func(any, *SetTelegramServiceOptions, ...RequestOptionFunc) (*TelegramService, *Response, error)) *MockServicesServiceInterfaceSetTelegramServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetTelegramServiceCall) DoAndReturn(f func(any, *gitlab.SetTelegramServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.TelegramService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetTelegramServiceCall {
+func (c *MockServicesServiceInterfaceSetTelegramServiceCall) DoAndReturn(f func(any, *SetTelegramServiceOptions, ...RequestOptionFunc) (*TelegramService, *Response, error)) *MockServicesServiceInterfaceSetTelegramServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetYouTrackService mocks base method.
-func (m *MockServicesServiceInterface) SetYouTrackService(pid any, opt *gitlab.SetYouTrackServiceOptions, options ...gitlab.RequestOptionFunc) (*gitlab.YouTrackService, *gitlab.Response, error) {
+func (m *MockServicesServiceInterface) SetYouTrackService(pid any, opt *SetYouTrackServiceOptions, options ...RequestOptionFunc) (*YouTrackService, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetYouTrackService", varargs...)
-	ret0, _ := ret[0].(*gitlab.YouTrackService)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*YouTrackService)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -3058,19 +3058,19 @@ type MockServicesServiceInterfaceSetYouTrackServiceCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServicesServiceInterfaceSetYouTrackServiceCall) Return(arg0 *gitlab.YouTrackService, arg1 *gitlab.Response, arg2 error) *MockServicesServiceInterfaceSetYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceSetYouTrackServiceCall) Return(arg0 *YouTrackService, arg1 *Response, arg2 error) *MockServicesServiceInterfaceSetYouTrackServiceCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServicesServiceInterfaceSetYouTrackServiceCall) Do(f func(any, *gitlab.SetYouTrackServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.YouTrackService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceSetYouTrackServiceCall) Do(f func(any, *SetYouTrackServiceOptions, ...RequestOptionFunc) (*YouTrackService, *Response, error)) *MockServicesServiceInterfaceSetYouTrackServiceCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServicesServiceInterfaceSetYouTrackServiceCall) DoAndReturn(f func(any, *gitlab.SetYouTrackServiceOptions, ...gitlab.RequestOptionFunc) (*gitlab.YouTrackService, *gitlab.Response, error)) *MockServicesServiceInterfaceSetYouTrackServiceCall {
+func (c *MockServicesServiceInterfaceSetYouTrackServiceCall) DoAndReturn(f func(any, *SetYouTrackServiceOptions, ...RequestOptionFunc) (*YouTrackService, *Response, error)) *MockServicesServiceInterfaceSetYouTrackServiceCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

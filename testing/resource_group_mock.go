@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockResourceGroupServiceInterface) EXPECT() *MockResourceGroupServiceIn
 }
 
 // EditAnExistingResourceGroup mocks base method.
-func (m *MockResourceGroupServiceInterface) EditAnExistingResourceGroup(pid any, key string, opts *gitlab.EditAnExistingResourceGroupOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ResourceGroup, *gitlab.Response, error) {
+func (m *MockResourceGroupServiceInterface) EditAnExistingResourceGroup(pid any, key string, opts *EditAnExistingResourceGroupOptions, options ...RequestOptionFunc) (*ResourceGroup, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, key, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditAnExistingResourceGroup", varargs...)
-	ret0, _ := ret[0].(*gitlab.ResourceGroup)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ResourceGroup)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,33 +68,33 @@ type MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall) Return(arg0 *gitlab.ResourceGroup, arg1 *gitlab.Response, arg2 error) *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall) Return(arg0 *ResourceGroup, arg1 *Response, arg2 error) *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall) Do(f func(any, string, *gitlab.EditAnExistingResourceGroupOptions, ...gitlab.RequestOptionFunc) (*gitlab.ResourceGroup, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall) Do(f func(any, string, *EditAnExistingResourceGroupOptions, ...RequestOptionFunc) (*ResourceGroup, *Response, error)) *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall) DoAndReturn(f func(any, string, *gitlab.EditAnExistingResourceGroupOptions, ...gitlab.RequestOptionFunc) (*gitlab.ResourceGroup, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall) DoAndReturn(f func(any, string, *EditAnExistingResourceGroupOptions, ...RequestOptionFunc) (*ResourceGroup, *Response, error)) *MockResourceGroupServiceInterfaceEditAnExistingResourceGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetASpecificResourceGroup mocks base method.
-func (m *MockResourceGroupServiceInterface) GetASpecificResourceGroup(pid any, key string, options ...gitlab.RequestOptionFunc) (*gitlab.ResourceGroup, *gitlab.Response, error) {
+func (m *MockResourceGroupServiceInterface) GetASpecificResourceGroup(pid any, key string, options ...RequestOptionFunc) (*ResourceGroup, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetASpecificResourceGroup", varargs...)
-	ret0, _ := ret[0].(*gitlab.ResourceGroup)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ResourceGroup)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -113,33 +113,33 @@ type MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall) Return(arg0 *gitlab.ResourceGroup, arg1 *gitlab.Response, arg2 error) *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall) Return(arg0 *ResourceGroup, arg1 *Response, arg2 error) *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.ResourceGroup, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall) Do(f func(any, string, ...RequestOptionFunc) (*ResourceGroup, *Response, error)) *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.ResourceGroup, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*ResourceGroup, *Response, error)) *MockResourceGroupServiceInterfaceGetASpecificResourceGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetAllResourceGroupsForAProject mocks base method.
-func (m *MockResourceGroupServiceInterface) GetAllResourceGroupsForAProject(pid any, options ...gitlab.RequestOptionFunc) ([]*gitlab.ResourceGroup, *gitlab.Response, error) {
+func (m *MockResourceGroupServiceInterface) GetAllResourceGroupsForAProject(pid any, options ...RequestOptionFunc) ([]*ResourceGroup, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetAllResourceGroupsForAProject", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ResourceGroup)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ResourceGroup)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall) Return(arg0 []*gitlab.ResourceGroup, arg1 *gitlab.Response, arg2 error) *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall {
+func (c *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall) Return(arg0 []*ResourceGroup, arg1 *Response, arg2 error) *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall) Do(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.ResourceGroup, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall {
+func (c *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall) Do(f func(any, ...RequestOptionFunc) ([]*ResourceGroup, *Response, error)) *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall) DoAndReturn(f func(any, ...gitlab.RequestOptionFunc) ([]*gitlab.ResourceGroup, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall {
+func (c *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall) DoAndReturn(f func(any, ...RequestOptionFunc) ([]*ResourceGroup, *Response, error)) *MockResourceGroupServiceInterfaceGetAllResourceGroupsForAProjectCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListUpcomingJobsForASpecificResourceGroup mocks base method.
-func (m *MockResourceGroupServiceInterface) ListUpcomingJobsForASpecificResourceGroup(pid any, key string, options ...gitlab.RequestOptionFunc) ([]*gitlab.Job, *gitlab.Response, error) {
+func (m *MockResourceGroupServiceInterface) ListUpcomingJobsForASpecificResourceGroup(pid any, key string, options ...RequestOptionFunc) ([]*Job, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListUpcomingJobsForASpecificResourceGroup", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Job)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Job)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,19 +203,19 @@ type MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupC
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall) Return(arg0 []*gitlab.Job, arg1 *gitlab.Response, arg2 error) *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall) Return(arg0 []*Job, arg1 *Response, arg2 error) *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) ([]*gitlab.Job, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall) Do(f func(any, string, ...RequestOptionFunc) ([]*Job, *Response, error)) *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) ([]*gitlab.Job, *gitlab.Response, error)) *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall {
+func (c *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) ([]*Job, *Response, error)) *MockResourceGroupServiceInterfaceListUpcomingJobsForASpecificResourceGroupCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockDependenciesServiceInterface) EXPECT() *MockDependenciesServiceInte
 }
 
 // ListProjectDependencies mocks base method.
-func (m *MockDependenciesServiceInterface) ListProjectDependencies(pid any, opt *gitlab.ListProjectDependenciesOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Dependency, *gitlab.Response, error) {
+func (m *MockDependenciesServiceInterface) ListProjectDependencies(pid any, opt *ListProjectDependenciesOptions, options ...RequestOptionFunc) ([]*Dependency, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectDependencies", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Dependency)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Dependency)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,19 +68,19 @@ type MockDependenciesServiceInterfaceListProjectDependenciesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockDependenciesServiceInterfaceListProjectDependenciesCall) Return(arg0 []*gitlab.Dependency, arg1 *gitlab.Response, arg2 error) *MockDependenciesServiceInterfaceListProjectDependenciesCall {
+func (c *MockDependenciesServiceInterfaceListProjectDependenciesCall) Return(arg0 []*Dependency, arg1 *Response, arg2 error) *MockDependenciesServiceInterfaceListProjectDependenciesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockDependenciesServiceInterfaceListProjectDependenciesCall) Do(f func(any, *gitlab.ListProjectDependenciesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Dependency, *gitlab.Response, error)) *MockDependenciesServiceInterfaceListProjectDependenciesCall {
+func (c *MockDependenciesServiceInterfaceListProjectDependenciesCall) Do(f func(any, *ListProjectDependenciesOptions, ...RequestOptionFunc) ([]*Dependency, *Response, error)) *MockDependenciesServiceInterfaceListProjectDependenciesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockDependenciesServiceInterfaceListProjectDependenciesCall) DoAndReturn(f func(any, *gitlab.ListProjectDependenciesOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Dependency, *gitlab.Response, error)) *MockDependenciesServiceInterfaceListProjectDependenciesCall {
+func (c *MockDependenciesServiceInterfaceListProjectDependenciesCall) DoAndReturn(f func(any, *ListProjectDependenciesOptions, ...RequestOptionFunc) ([]*Dependency, *Response, error)) *MockDependenciesServiceInterfaceListProjectDependenciesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

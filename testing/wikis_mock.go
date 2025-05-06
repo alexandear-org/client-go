@@ -10,10 +10,10 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	io "io"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -42,15 +42,15 @@ func (m *MockWikisServiceInterface) EXPECT() *MockWikisServiceInterfaceMockRecor
 }
 
 // CreateWikiPage mocks base method.
-func (m *MockWikisServiceInterface) CreateWikiPage(pid any, opt *gitlab.CreateWikiPageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error) {
+func (m *MockWikisServiceInterface) CreateWikiPage(pid any, opt *CreateWikiPageOptions, options ...RequestOptionFunc) (*Wiki, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateWikiPage", varargs...)
-	ret0, _ := ret[0].(*gitlab.Wiki)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Wiki)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -69,32 +69,32 @@ type MockWikisServiceInterfaceCreateWikiPageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockWikisServiceInterfaceCreateWikiPageCall) Return(arg0 *gitlab.Wiki, arg1 *gitlab.Response, arg2 error) *MockWikisServiceInterfaceCreateWikiPageCall {
+func (c *MockWikisServiceInterfaceCreateWikiPageCall) Return(arg0 *Wiki, arg1 *Response, arg2 error) *MockWikisServiceInterfaceCreateWikiPageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockWikisServiceInterfaceCreateWikiPageCall) Do(f func(any, *gitlab.CreateWikiPageOptions, ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceCreateWikiPageCall {
+func (c *MockWikisServiceInterfaceCreateWikiPageCall) Do(f func(any, *CreateWikiPageOptions, ...RequestOptionFunc) (*Wiki, *Response, error)) *MockWikisServiceInterfaceCreateWikiPageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockWikisServiceInterfaceCreateWikiPageCall) DoAndReturn(f func(any, *gitlab.CreateWikiPageOptions, ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceCreateWikiPageCall {
+func (c *MockWikisServiceInterfaceCreateWikiPageCall) DoAndReturn(f func(any, *CreateWikiPageOptions, ...RequestOptionFunc) (*Wiki, *Response, error)) *MockWikisServiceInterfaceCreateWikiPageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteWikiPage mocks base method.
-func (m *MockWikisServiceInterface) DeleteWikiPage(pid any, slug string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockWikisServiceInterface) DeleteWikiPage(pid any, slug string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, slug}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteWikiPage", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -113,33 +113,33 @@ type MockWikisServiceInterfaceDeleteWikiPageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockWikisServiceInterfaceDeleteWikiPageCall) Return(arg0 *gitlab.Response, arg1 error) *MockWikisServiceInterfaceDeleteWikiPageCall {
+func (c *MockWikisServiceInterfaceDeleteWikiPageCall) Return(arg0 *Response, arg1 error) *MockWikisServiceInterfaceDeleteWikiPageCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockWikisServiceInterfaceDeleteWikiPageCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockWikisServiceInterfaceDeleteWikiPageCall {
+func (c *MockWikisServiceInterfaceDeleteWikiPageCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockWikisServiceInterfaceDeleteWikiPageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockWikisServiceInterfaceDeleteWikiPageCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockWikisServiceInterfaceDeleteWikiPageCall {
+func (c *MockWikisServiceInterfaceDeleteWikiPageCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockWikisServiceInterfaceDeleteWikiPageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditWikiPage mocks base method.
-func (m *MockWikisServiceInterface) EditWikiPage(pid any, slug string, opt *gitlab.EditWikiPageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error) {
+func (m *MockWikisServiceInterface) EditWikiPage(pid any, slug string, opt *EditWikiPageOptions, options ...RequestOptionFunc) (*Wiki, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, slug, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditWikiPage", varargs...)
-	ret0, _ := ret[0].(*gitlab.Wiki)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Wiki)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -158,33 +158,33 @@ type MockWikisServiceInterfaceEditWikiPageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockWikisServiceInterfaceEditWikiPageCall) Return(arg0 *gitlab.Wiki, arg1 *gitlab.Response, arg2 error) *MockWikisServiceInterfaceEditWikiPageCall {
+func (c *MockWikisServiceInterfaceEditWikiPageCall) Return(arg0 *Wiki, arg1 *Response, arg2 error) *MockWikisServiceInterfaceEditWikiPageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockWikisServiceInterfaceEditWikiPageCall) Do(f func(any, string, *gitlab.EditWikiPageOptions, ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceEditWikiPageCall {
+func (c *MockWikisServiceInterfaceEditWikiPageCall) Do(f func(any, string, *EditWikiPageOptions, ...RequestOptionFunc) (*Wiki, *Response, error)) *MockWikisServiceInterfaceEditWikiPageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockWikisServiceInterfaceEditWikiPageCall) DoAndReturn(f func(any, string, *gitlab.EditWikiPageOptions, ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceEditWikiPageCall {
+func (c *MockWikisServiceInterfaceEditWikiPageCall) DoAndReturn(f func(any, string, *EditWikiPageOptions, ...RequestOptionFunc) (*Wiki, *Response, error)) *MockWikisServiceInterfaceEditWikiPageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetWikiPage mocks base method.
-func (m *MockWikisServiceInterface) GetWikiPage(pid any, slug string, opt *gitlab.GetWikiPageOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error) {
+func (m *MockWikisServiceInterface) GetWikiPage(pid any, slug string, opt *GetWikiPageOptions, options ...RequestOptionFunc) (*Wiki, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, slug, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetWikiPage", varargs...)
-	ret0, _ := ret[0].(*gitlab.Wiki)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*Wiki)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -203,33 +203,33 @@ type MockWikisServiceInterfaceGetWikiPageCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockWikisServiceInterfaceGetWikiPageCall) Return(arg0 *gitlab.Wiki, arg1 *gitlab.Response, arg2 error) *MockWikisServiceInterfaceGetWikiPageCall {
+func (c *MockWikisServiceInterfaceGetWikiPageCall) Return(arg0 *Wiki, arg1 *Response, arg2 error) *MockWikisServiceInterfaceGetWikiPageCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockWikisServiceInterfaceGetWikiPageCall) Do(f func(any, string, *gitlab.GetWikiPageOptions, ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceGetWikiPageCall {
+func (c *MockWikisServiceInterfaceGetWikiPageCall) Do(f func(any, string, *GetWikiPageOptions, ...RequestOptionFunc) (*Wiki, *Response, error)) *MockWikisServiceInterfaceGetWikiPageCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockWikisServiceInterfaceGetWikiPageCall) DoAndReturn(f func(any, string, *gitlab.GetWikiPageOptions, ...gitlab.RequestOptionFunc) (*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceGetWikiPageCall {
+func (c *MockWikisServiceInterfaceGetWikiPageCall) DoAndReturn(f func(any, string, *GetWikiPageOptions, ...RequestOptionFunc) (*Wiki, *Response, error)) *MockWikisServiceInterfaceGetWikiPageCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListWikis mocks base method.
-func (m *MockWikisServiceInterface) ListWikis(pid any, opt *gitlab.ListWikisOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error) {
+func (m *MockWikisServiceInterface) ListWikis(pid any, opt *ListWikisOptions, options ...RequestOptionFunc) ([]*Wiki, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListWikis", varargs...)
-	ret0, _ := ret[0].([]*gitlab.Wiki)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*Wiki)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -248,33 +248,33 @@ type MockWikisServiceInterfaceListWikisCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockWikisServiceInterfaceListWikisCall) Return(arg0 []*gitlab.Wiki, arg1 *gitlab.Response, arg2 error) *MockWikisServiceInterfaceListWikisCall {
+func (c *MockWikisServiceInterfaceListWikisCall) Return(arg0 []*Wiki, arg1 *Response, arg2 error) *MockWikisServiceInterfaceListWikisCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockWikisServiceInterfaceListWikisCall) Do(f func(any, *gitlab.ListWikisOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceListWikisCall {
+func (c *MockWikisServiceInterfaceListWikisCall) Do(f func(any, *ListWikisOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockWikisServiceInterfaceListWikisCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockWikisServiceInterfaceListWikisCall) DoAndReturn(f func(any, *gitlab.ListWikisOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.Wiki, *gitlab.Response, error)) *MockWikisServiceInterfaceListWikisCall {
+func (c *MockWikisServiceInterfaceListWikisCall) DoAndReturn(f func(any, *ListWikisOptions, ...RequestOptionFunc) ([]*Wiki, *Response, error)) *MockWikisServiceInterfaceListWikisCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UploadWikiAttachment mocks base method.
-func (m *MockWikisServiceInterface) UploadWikiAttachment(pid any, content io.Reader, filename string, opt *gitlab.UploadWikiAttachmentOptions, options ...gitlab.RequestOptionFunc) (*gitlab.WikiAttachment, *gitlab.Response, error) {
+func (m *MockWikisServiceInterface) UploadWikiAttachment(pid any, content io.Reader, filename string, opt *UploadWikiAttachmentOptions, options ...RequestOptionFunc) (*WikiAttachment, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, content, filename, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UploadWikiAttachment", varargs...)
-	ret0, _ := ret[0].(*gitlab.WikiAttachment)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*WikiAttachment)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -293,19 +293,19 @@ type MockWikisServiceInterfaceUploadWikiAttachmentCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockWikisServiceInterfaceUploadWikiAttachmentCall) Return(arg0 *gitlab.WikiAttachment, arg1 *gitlab.Response, arg2 error) *MockWikisServiceInterfaceUploadWikiAttachmentCall {
+func (c *MockWikisServiceInterfaceUploadWikiAttachmentCall) Return(arg0 *WikiAttachment, arg1 *Response, arg2 error) *MockWikisServiceInterfaceUploadWikiAttachmentCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockWikisServiceInterfaceUploadWikiAttachmentCall) Do(f func(any, io.Reader, string, *gitlab.UploadWikiAttachmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.WikiAttachment, *gitlab.Response, error)) *MockWikisServiceInterfaceUploadWikiAttachmentCall {
+func (c *MockWikisServiceInterfaceUploadWikiAttachmentCall) Do(f func(any, io.Reader, string, *UploadWikiAttachmentOptions, ...RequestOptionFunc) (*WikiAttachment, *Response, error)) *MockWikisServiceInterfaceUploadWikiAttachmentCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockWikisServiceInterfaceUploadWikiAttachmentCall) DoAndReturn(f func(any, io.Reader, string, *gitlab.UploadWikiAttachmentOptions, ...gitlab.RequestOptionFunc) (*gitlab.WikiAttachment, *gitlab.Response, error)) *MockWikisServiceInterfaceUploadWikiAttachmentCall {
+func (c *MockWikisServiceInterfaceUploadWikiAttachmentCall) DoAndReturn(f func(any, io.Reader, string, *UploadWikiAttachmentOptions, ...RequestOptionFunc) (*WikiAttachment, *Response, error)) *MockWikisServiceInterfaceUploadWikiAttachmentCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

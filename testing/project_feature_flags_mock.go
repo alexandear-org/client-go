@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectFeatureFlagServiceInterface) EXPECT() *MockProjectFeatureFla
 }
 
 // CreateProjectFeatureFlag mocks base method.
-func (m *MockProjectFeatureFlagServiceInterface) CreateProjectFeatureFlag(pid any, opt *gitlab.CreateProjectFeatureFlagOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error) {
+func (m *MockProjectFeatureFlagServiceInterface) CreateProjectFeatureFlag(pid any, opt *CreateProjectFeatureFlagOptions, options ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "CreateProjectFeatureFlag", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectFeatureFlag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectFeatureFlag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall) Return(arg0 *gitlab.ProjectFeatureFlag, arg1 *gitlab.Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall) Return(arg0 *ProjectFeatureFlag, arg1 *Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall) Do(f func(any, *gitlab.CreateProjectFeatureFlagOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall) Do(f func(any, *CreateProjectFeatureFlagOptions, ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall) DoAndReturn(f func(any, *gitlab.CreateProjectFeatureFlagOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall) DoAndReturn(f func(any, *CreateProjectFeatureFlagOptions, ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceCreateProjectFeatureFlagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteProjectFeatureFlag mocks base method.
-func (m *MockProjectFeatureFlagServiceInterface) DeleteProjectFeatureFlag(pid any, name string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProjectFeatureFlagServiceInterface) DeleteProjectFeatureFlag(pid any, name string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, name}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteProjectFeatureFlag", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall) Return(arg0 *gitlab.Response, arg1 error) *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall) Return(arg0 *Response, arg1 error) *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall) Do(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*Response, error)) *MockProjectFeatureFlagServiceInterfaceDeleteProjectFeatureFlagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectFeatureFlag mocks base method.
-func (m *MockProjectFeatureFlagServiceInterface) GetProjectFeatureFlag(pid any, name string, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error) {
+func (m *MockProjectFeatureFlagServiceInterface) GetProjectFeatureFlag(pid any, name string, options ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, name}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectFeatureFlag", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectFeatureFlag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectFeatureFlag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall) Return(arg0 *gitlab.ProjectFeatureFlag, arg1 *gitlab.Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall) Return(arg0 *ProjectFeatureFlag, arg1 *Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall) Do(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall) Do(f func(any, string, ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall) DoAndReturn(f func(any, string, ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall) DoAndReturn(f func(any, string, ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceGetProjectFeatureFlagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectFeatureFlags mocks base method.
-func (m *MockProjectFeatureFlagServiceInterface) ListProjectFeatureFlags(pid any, opt *gitlab.ListProjectFeatureFlagOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectFeatureFlag, *gitlab.Response, error) {
+func (m *MockProjectFeatureFlagServiceInterface) ListProjectFeatureFlags(pid any, opt *ListProjectFeatureFlagOptions, options ...RequestOptionFunc) ([]*ProjectFeatureFlag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectFeatureFlags", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectFeatureFlag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectFeatureFlag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall) Return(arg0 []*gitlab.ProjectFeatureFlag, arg1 *gitlab.Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall {
+func (c *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall) Return(arg0 []*ProjectFeatureFlag, arg1 *Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall) Do(f func(any, *gitlab.ListProjectFeatureFlagOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall {
+func (c *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall) Do(f func(any, *ListProjectFeatureFlagOptions, ...RequestOptionFunc) ([]*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall) DoAndReturn(f func(any, *gitlab.ListProjectFeatureFlagOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall {
+func (c *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall) DoAndReturn(f func(any, *ListProjectFeatureFlagOptions, ...RequestOptionFunc) ([]*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceListProjectFeatureFlagsCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // UpdateProjectFeatureFlag mocks base method.
-func (m *MockProjectFeatureFlagServiceInterface) UpdateProjectFeatureFlag(pid any, name string, opt *gitlab.UpdateProjectFeatureFlagOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error) {
+func (m *MockProjectFeatureFlagServiceInterface) UpdateProjectFeatureFlag(pid any, name string, opt *UpdateProjectFeatureFlagOptions, options ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, name, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "UpdateProjectFeatureFlag", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectFeatureFlag)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectFeatureFlag)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,19 +247,19 @@ type MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall) Return(arg0 *gitlab.ProjectFeatureFlag, arg1 *gitlab.Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall) Return(arg0 *ProjectFeatureFlag, arg1 *Response, arg2 error) *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall) Do(f func(any, string, *gitlab.UpdateProjectFeatureFlagOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall) Do(f func(any, string, *UpdateProjectFeatureFlagOptions, ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall) DoAndReturn(f func(any, string, *gitlab.UpdateProjectFeatureFlagOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectFeatureFlag, *gitlab.Response, error)) *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall {
+func (c *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall) DoAndReturn(f func(any, string, *UpdateProjectFeatureFlagOptions, ...RequestOptionFunc) (*ProjectFeatureFlag, *Response, error)) *MockProjectFeatureFlagServiceInterfaceUpdateProjectFeatureFlagCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,15 +41,15 @@ func (m *MockProjectMembersServiceInterface) EXPECT() *MockProjectMembersService
 }
 
 // AddProjectMember mocks base method.
-func (m *MockProjectMembersServiceInterface) AddProjectMember(pid any, opt *gitlab.AddProjectMemberOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error) {
+func (m *MockProjectMembersServiceInterface) AddProjectMember(pid any, opt *AddProjectMemberOptions, options ...RequestOptionFunc) (*ProjectMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "AddProjectMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -68,32 +68,32 @@ type MockProjectMembersServiceInterfaceAddProjectMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectMembersServiceInterfaceAddProjectMemberCall) Return(arg0 *gitlab.ProjectMember, arg1 *gitlab.Response, arg2 error) *MockProjectMembersServiceInterfaceAddProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceAddProjectMemberCall) Return(arg0 *ProjectMember, arg1 *Response, arg2 error) *MockProjectMembersServiceInterfaceAddProjectMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectMembersServiceInterfaceAddProjectMemberCall) Do(f func(any, *gitlab.AddProjectMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceAddProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceAddProjectMemberCall) Do(f func(any, *AddProjectMemberOptions, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceAddProjectMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectMembersServiceInterfaceAddProjectMemberCall) DoAndReturn(f func(any, *gitlab.AddProjectMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceAddProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceAddProjectMemberCall) DoAndReturn(f func(any, *AddProjectMemberOptions, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceAddProjectMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteProjectMember mocks base method.
-func (m *MockProjectMembersServiceInterface) DeleteProjectMember(pid any, user int, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockProjectMembersServiceInterface) DeleteProjectMember(pid any, user int, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteProjectMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -112,33 +112,33 @@ type MockProjectMembersServiceInterfaceDeleteProjectMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectMembersServiceInterfaceDeleteProjectMemberCall) Return(arg0 *gitlab.Response, arg1 error) *MockProjectMembersServiceInterfaceDeleteProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceDeleteProjectMemberCall) Return(arg0 *Response, arg1 error) *MockProjectMembersServiceInterfaceDeleteProjectMemberCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectMembersServiceInterfaceDeleteProjectMemberCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectMembersServiceInterfaceDeleteProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceDeleteProjectMemberCall) Do(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockProjectMembersServiceInterfaceDeleteProjectMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectMembersServiceInterfaceDeleteProjectMemberCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockProjectMembersServiceInterfaceDeleteProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceDeleteProjectMemberCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*Response, error)) *MockProjectMembersServiceInterfaceDeleteProjectMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EditProjectMember mocks base method.
-func (m *MockProjectMembersServiceInterface) EditProjectMember(pid any, user int, opt *gitlab.EditProjectMemberOptions, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error) {
+func (m *MockProjectMembersServiceInterface) EditProjectMember(pid any, user int, opt *EditProjectMemberOptions, options ...RequestOptionFunc) (*ProjectMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, user, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "EditProjectMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -157,33 +157,33 @@ type MockProjectMembersServiceInterfaceEditProjectMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectMembersServiceInterfaceEditProjectMemberCall) Return(arg0 *gitlab.ProjectMember, arg1 *gitlab.Response, arg2 error) *MockProjectMembersServiceInterfaceEditProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceEditProjectMemberCall) Return(arg0 *ProjectMember, arg1 *Response, arg2 error) *MockProjectMembersServiceInterfaceEditProjectMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectMembersServiceInterfaceEditProjectMemberCall) Do(f func(any, int, *gitlab.EditProjectMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceEditProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceEditProjectMemberCall) Do(f func(any, int, *EditProjectMemberOptions, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceEditProjectMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectMembersServiceInterfaceEditProjectMemberCall) DoAndReturn(f func(any, int, *gitlab.EditProjectMemberOptions, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceEditProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceEditProjectMemberCall) DoAndReturn(f func(any, int, *EditProjectMemberOptions, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceEditProjectMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetInheritedProjectMember mocks base method.
-func (m *MockProjectMembersServiceInterface) GetInheritedProjectMember(pid any, user int, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error) {
+func (m *MockProjectMembersServiceInterface) GetInheritedProjectMember(pid any, user int, options ...RequestOptionFunc) (*ProjectMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetInheritedProjectMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -202,33 +202,33 @@ type MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall) Return(arg0 *gitlab.ProjectMember, arg1 *gitlab.Response, arg2 error) *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall) Return(arg0 *ProjectMember, arg1 *Response, arg2 error) *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall) Do(f func(any, int, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceGetInheritedProjectMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetProjectMember mocks base method.
-func (m *MockProjectMembersServiceInterface) GetProjectMember(pid any, user int, options ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error) {
+func (m *MockProjectMembersServiceInterface) GetProjectMember(pid any, user int, options ...RequestOptionFunc) (*ProjectMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetProjectMember", varargs...)
-	ret0, _ := ret[0].(*gitlab.ProjectMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*ProjectMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -247,33 +247,33 @@ type MockProjectMembersServiceInterfaceGetProjectMemberCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectMembersServiceInterfaceGetProjectMemberCall) Return(arg0 *gitlab.ProjectMember, arg1 *gitlab.Response, arg2 error) *MockProjectMembersServiceInterfaceGetProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceGetProjectMemberCall) Return(arg0 *ProjectMember, arg1 *Response, arg2 error) *MockProjectMembersServiceInterfaceGetProjectMemberCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectMembersServiceInterfaceGetProjectMemberCall) Do(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceGetProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceGetProjectMemberCall) Do(f func(any, int, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceGetProjectMemberCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectMembersServiceInterfaceGetProjectMemberCall) DoAndReturn(f func(any, int, ...gitlab.RequestOptionFunc) (*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceGetProjectMemberCall {
+func (c *MockProjectMembersServiceInterfaceGetProjectMemberCall) DoAndReturn(f func(any, int, ...RequestOptionFunc) (*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceGetProjectMemberCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListAllProjectMembers mocks base method.
-func (m *MockProjectMembersServiceInterface) ListAllProjectMembers(pid any, opt *gitlab.ListProjectMembersOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectMember, *gitlab.Response, error) {
+func (m *MockProjectMembersServiceInterface) ListAllProjectMembers(pid any, opt *ListProjectMembersOptions, options ...RequestOptionFunc) ([]*ProjectMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAllProjectMembers", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -292,33 +292,33 @@ type MockProjectMembersServiceInterfaceListAllProjectMembersCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectMembersServiceInterfaceListAllProjectMembersCall) Return(arg0 []*gitlab.ProjectMember, arg1 *gitlab.Response, arg2 error) *MockProjectMembersServiceInterfaceListAllProjectMembersCall {
+func (c *MockProjectMembersServiceInterfaceListAllProjectMembersCall) Return(arg0 []*ProjectMember, arg1 *Response, arg2 error) *MockProjectMembersServiceInterfaceListAllProjectMembersCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectMembersServiceInterfaceListAllProjectMembersCall) Do(f func(any, *gitlab.ListProjectMembersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceListAllProjectMembersCall {
+func (c *MockProjectMembersServiceInterfaceListAllProjectMembersCall) Do(f func(any, *ListProjectMembersOptions, ...RequestOptionFunc) ([]*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceListAllProjectMembersCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectMembersServiceInterfaceListAllProjectMembersCall) DoAndReturn(f func(any, *gitlab.ListProjectMembersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceListAllProjectMembersCall {
+func (c *MockProjectMembersServiceInterfaceListAllProjectMembersCall) DoAndReturn(f func(any, *ListProjectMembersOptions, ...RequestOptionFunc) ([]*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceListAllProjectMembersCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListProjectMembers mocks base method.
-func (m *MockProjectMembersServiceInterface) ListProjectMembers(pid any, opt *gitlab.ListProjectMembersOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectMember, *gitlab.Response, error) {
+func (m *MockProjectMembersServiceInterface) ListProjectMembers(pid any, opt *ListProjectMembersOptions, options ...RequestOptionFunc) ([]*ProjectMember, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{pid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectMembers", varargs...)
-	ret0, _ := ret[0].([]*gitlab.ProjectMember)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*ProjectMember)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -337,19 +337,19 @@ type MockProjectMembersServiceInterfaceListProjectMembersCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockProjectMembersServiceInterfaceListProjectMembersCall) Return(arg0 []*gitlab.ProjectMember, arg1 *gitlab.Response, arg2 error) *MockProjectMembersServiceInterfaceListProjectMembersCall {
+func (c *MockProjectMembersServiceInterfaceListProjectMembersCall) Return(arg0 []*ProjectMember, arg1 *Response, arg2 error) *MockProjectMembersServiceInterfaceListProjectMembersCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockProjectMembersServiceInterfaceListProjectMembersCall) Do(f func(any, *gitlab.ListProjectMembersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceListProjectMembersCall {
+func (c *MockProjectMembersServiceInterfaceListProjectMembersCall) Do(f func(any, *ListProjectMembersOptions, ...RequestOptionFunc) ([]*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceListProjectMembersCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockProjectMembersServiceInterfaceListProjectMembersCall) DoAndReturn(f func(any, *gitlab.ListProjectMembersOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.ProjectMember, *gitlab.Response, error)) *MockProjectMembersServiceInterfaceListProjectMembersCall {
+func (c *MockProjectMembersServiceInterfaceListProjectMembersCall) DoAndReturn(f func(any, *ListProjectMembersOptions, ...RequestOptionFunc) ([]*ProjectMember, *Response, error)) *MockProjectMembersServiceInterfaceListProjectMembersCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -10,9 +10,9 @@
 package testing
 
 import (
+	gitlab2 "gitlab.com/gitlab-org/api/client-go/pkg/gitlab"
 	reflect "reflect"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -41,14 +41,14 @@ func (m *MockCustomAttributesServiceInterface) EXPECT() *MockCustomAttributesSer
 }
 
 // DeleteCustomGroupAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) DeleteCustomGroupAttribute(group int, key string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) DeleteCustomGroupAttribute(group int, key string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{group, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteCustomGroupAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -67,32 +67,32 @@ type MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall) Return(arg0 *gitlab.Response, arg1 error) *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall) Return(arg0 *Response, arg1 error) *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall) Do(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall) Do(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall) DoAndReturn(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall) DoAndReturn(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomGroupAttributeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteCustomProjectAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) DeleteCustomProjectAttribute(project int, key string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) DeleteCustomProjectAttribute(project int, key string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{project, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteCustomProjectAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -111,32 +111,32 @@ type MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall struct
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall) Return(arg0 *gitlab.Response, arg1 error) *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall) Return(arg0 *Response, arg1 error) *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall) Do(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall) Do(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall) DoAndReturn(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall) DoAndReturn(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomProjectAttributeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // DeleteCustomUserAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) DeleteCustomUserAttribute(user int, key string, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) DeleteCustomUserAttribute(user int, key string, options ...RequestOptionFunc) (*Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "DeleteCustomUserAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.Response)
+	ret0, _ := ret[0].(*Response)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -155,33 +155,33 @@ type MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall) Return(arg0 *gitlab.Response, arg1 error) *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall) Return(arg0 *Response, arg1 error) *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall) Do(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall) Do(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall) DoAndReturn(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall) DoAndReturn(f func(int, string, ...RequestOptionFunc) (*Response, error)) *MockCustomAttributesServiceInterfaceDeleteCustomUserAttributeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCustomGroupAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) GetCustomGroupAttribute(group int, key string, options ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) GetCustomGroupAttribute(group int, key string, options ...RequestOptionFunc) (*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{group, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCustomGroupAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -200,33 +200,33 @@ type MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall) Return(arg0 *gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall) Return(arg0 *CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall) Do(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall) Do(f func(int, string, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall) DoAndReturn(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall) DoAndReturn(f func(int, string, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceGetCustomGroupAttributeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCustomProjectAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) GetCustomProjectAttribute(project int, key string, options ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) GetCustomProjectAttribute(project int, key string, options ...RequestOptionFunc) (*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{project, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCustomProjectAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -245,33 +245,33 @@ type MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall) Return(arg0 *gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall) Return(arg0 *CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall) Do(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall) Do(f func(int, string, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall) DoAndReturn(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall) DoAndReturn(f func(int, string, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceGetCustomProjectAttributeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // GetCustomUserAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) GetCustomUserAttribute(user int, key string, options ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) GetCustomUserAttribute(user int, key string, options ...RequestOptionFunc) (*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, key}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetCustomUserAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -290,33 +290,33 @@ type MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall) Return(arg0 *gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall) Return(arg0 *CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall) Do(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall) Do(f func(int, string, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall) DoAndReturn(f func(int, string, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall {
+func (c *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall) DoAndReturn(f func(int, string, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceGetCustomUserAttributeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListCustomGroupAttributes mocks base method.
-func (m *MockCustomAttributesServiceInterface) ListCustomGroupAttributes(group int, options ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) ListCustomGroupAttributes(group int, options ...RequestOptionFunc) ([]*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{group}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListCustomGroupAttributes", varargs...)
-	ret0, _ := ret[0].([]*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -335,33 +335,33 @@ type MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall) Return(arg0 []*gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall) Return(arg0 []*CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall) Do(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall) Do(f func(int, ...RequestOptionFunc) ([]*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall) DoAndReturn(f func(int, ...RequestOptionFunc) ([]*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceListCustomGroupAttributesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListCustomProjectAttributes mocks base method.
-func (m *MockCustomAttributesServiceInterface) ListCustomProjectAttributes(project int, options ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) ListCustomProjectAttributes(project int, options ...RequestOptionFunc) ([]*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{project}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListCustomProjectAttributes", varargs...)
-	ret0, _ := ret[0].([]*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -380,33 +380,33 @@ type MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall struct 
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall) Return(arg0 []*gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall) Return(arg0 []*CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall) Do(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall) Do(f func(int, ...RequestOptionFunc) ([]*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall) DoAndReturn(f func(int, ...RequestOptionFunc) ([]*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceListCustomProjectAttributesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ListCustomUserAttributes mocks base method.
-func (m *MockCustomAttributesServiceInterface) ListCustomUserAttributes(user int, options ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) ListCustomUserAttributes(user int, options ...RequestOptionFunc) ([]*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListCustomUserAttributes", varargs...)
-	ret0, _ := ret[0].([]*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].([]*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -425,33 +425,33 @@ type MockCustomAttributesServiceInterfaceListCustomUserAttributesCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall) Return(arg0 []*gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall) Return(arg0 []*CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall) Do(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall) Do(f func(int, ...RequestOptionFunc) ([]*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall) DoAndReturn(f func(int, ...gitlab.RequestOptionFunc) ([]*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall {
+func (c *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall) DoAndReturn(f func(int, ...RequestOptionFunc) ([]*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceListCustomUserAttributesCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SetCustomGroupAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) SetCustomGroupAttribute(group int, c gitlab.CustomAttribute, options ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) SetCustomGroupAttribute(group int, c CustomAttribute, options ...RequestOptionFunc) (*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{group, c}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetCustomGroupAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -470,33 +470,33 @@ type MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall) Return(arg0 *gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall) Return(arg0 *CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall {
 	c_2.Call = c_2.Call.Return(arg0, arg1, arg2)
 	return c_2
 }
 
 // Do rewrite *gomock.Call.Do
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall) Do(f func(int, gitlab.CustomAttribute, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall) Do(f func(int, CustomAttribute, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall {
 	c_2.Call = c_2.Call.Do(f)
 	return c_2
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall) DoAndReturn(f func(int, gitlab.CustomAttribute, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall) DoAndReturn(f func(int, CustomAttribute, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceSetCustomGroupAttributeCall {
 	c_2.Call = c_2.Call.DoAndReturn(f)
 	return c_2
 }
 
 // SetCustomProjectAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) SetCustomProjectAttribute(project int, c gitlab.CustomAttribute, options ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) SetCustomProjectAttribute(project int, c CustomAttribute, options ...RequestOptionFunc) (*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{project, c}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetCustomProjectAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -515,33 +515,33 @@ type MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall) Return(arg0 *gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall) Return(arg0 *CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall {
 	c_2.Call = c_2.Call.Return(arg0, arg1, arg2)
 	return c_2
 }
 
 // Do rewrite *gomock.Call.Do
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall) Do(f func(int, gitlab.CustomAttribute, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall) Do(f func(int, CustomAttribute, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall {
 	c_2.Call = c_2.Call.Do(f)
 	return c_2
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall) DoAndReturn(f func(int, gitlab.CustomAttribute, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall) DoAndReturn(f func(int, CustomAttribute, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceSetCustomProjectAttributeCall {
 	c_2.Call = c_2.Call.DoAndReturn(f)
 	return c_2
 }
 
 // SetCustomUserAttribute mocks base method.
-func (m *MockCustomAttributesServiceInterface) SetCustomUserAttribute(user int, c gitlab.CustomAttribute, options ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error) {
+func (m *MockCustomAttributesServiceInterface) SetCustomUserAttribute(user int, c CustomAttribute, options ...RequestOptionFunc) (*CustomAttribute, *Response, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{user, c}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "SetCustomUserAttribute", varargs...)
-	ret0, _ := ret[0].(*gitlab.CustomAttribute)
-	ret1, _ := ret[1].(*gitlab.Response)
+	ret0, _ := ret[0].(*CustomAttribute)
+	ret1, _ := ret[1].(*Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
@@ -560,19 +560,19 @@ type MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall) Return(arg0 *gitlab.CustomAttribute, arg1 *gitlab.Response, arg2 error) *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall) Return(arg0 *CustomAttribute, arg1 *Response, arg2 error) *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall {
 	c_2.Call = c_2.Call.Return(arg0, arg1, arg2)
 	return c_2
 }
 
 // Do rewrite *gomock.Call.Do
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall) Do(f func(int, gitlab.CustomAttribute, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall) Do(f func(int, CustomAttribute, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall {
 	c_2.Call = c_2.Call.Do(f)
 	return c_2
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c_2 *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall) DoAndReturn(f func(int, gitlab.CustomAttribute, ...gitlab.RequestOptionFunc) (*gitlab.CustomAttribute, *gitlab.Response, error)) *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall {
+func (c_2 *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall) DoAndReturn(f func(int, CustomAttribute, ...RequestOptionFunc) (*CustomAttribute, *Response, error)) *MockCustomAttributesServiceInterfaceSetCustomUserAttributeCall {
 	c_2.Call = c_2.Call.DoAndReturn(f)
 	return c_2
 }
