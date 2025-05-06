@@ -16,6 +16,7 @@ package gitlab
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/http"
 	"testing"
 	"time"
@@ -358,4 +359,46 @@ func TestWithRequestRetry(t *testing.T) {
 
 	_, err = client.Do(req, nil)
 	assert.ErrorContains(t, err, ": 422", "expect to returns StatusUnprocessableEntity error")
+}
+
+func ExampleWithRequestRetry_createMergeRequestAndSetAutoMerge() {
+	git, err := NewClient("yourtokengoeshere")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	projectName := "example/example"
+
+	// Create a new Merge Request
+	mr, _, err := git.MergeRequests.CreateMergeRequest(projectName, &CreateMergeRequestOptions{
+		SourceBranch:       Ptr("my-topic-branch"),
+		TargetBranch:       Ptr("main"),
+		Title:              Ptr("New MergeRequest"),
+		Description:        Ptr("New MergeRequest"),
+		RemoveSourceBranch: Ptr(true),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Set auto-merge to created Merge Request
+	// c.f. https://docs.gitlab.com/user/project/merge_requests/auto_merge/
+	_, _, err = git.MergeRequests.AcceptMergeRequest(
+		projectName, mr.IID, &AcceptMergeRequestOptions{MergeWhenPipelineSucceeds: Ptr(true)},
+
+		// RetryHTTPCheck retries when 429 and 5xx errors.
+		WithRequestRetry(git.RetryHTTPCheck(func(ctx context.Context, resp *http.Response) (bool, error) {
+			// In addition to the above, further retries are made at 405 and 422 errors
+			//
+			// If AcceptMergeRequest is called immediately after CreateMergeRequest, 405 or 422 error will be returned.
+			// c.f. https://docs.gitlab.com/api/merge_requests/#merge-a-merge-request
+			if resp.StatusCode == http.StatusMethodNotAllowed || resp.StatusCode == http.StatusUnprocessableEntity {
+				return true, nil
+			}
+			return false, nil
+		})),
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
 }
