@@ -32,7 +32,7 @@ type (
 		// Will be removed in v5 of the API, use Work Items API instead
 		RemoveEpicIssue(gid any, epic, epicIssue int, options ...RequestOptionFunc) (*EpicIssueAssignment, *Response, error)
 		// Will be removed in v5 of the API, use Work Items API instead
-		UpdateEpicIssueAssignment(gid any, epic, epicIssue int, opt *UpdateEpicIssueAssignmentOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error)
+		UpdateEpicIssueAssignment(gid any, epic, epicIssue int, opt *UpdateEpicIsssueAssignmentOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error)
 	}
 
 	// EpicIssuesService handles communication with the epic issue related methods
@@ -149,13 +149,17 @@ type UpdateEpicIssueAssignmentOptions struct {
 	MoveAfterID  *int `url:"move_after_id,omitempty" json:"move_after_id,omitempty"`
 }
 
+// UpdateEpicIsssueAssignmentOptions is kept for backwards compatibility.
+// Deprecated: use UpdateEpicIssueAssignmentOptions instead.
+type UpdateEpicIsssueAssignmentOptions = UpdateEpicIssueAssignmentOptions
+
 // UpdateEpicIssueAssignment moves an issue before or after another issue in an
 // epic issue list.
 // Will be removed in v5 of the API, use Work Items API instead
 //
 // Gitlab API Docs:
 // https://docs.gitlab.com/api/epic_issues/#update-epic---issue-association
-func (s *EpicIssuesService) UpdateEpicIssueAssignment(gid any, epic, epicIssue int, opt *UpdateEpicIssueAssignmentOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
+func (s *EpicIssuesService) UpdateEpicIssueAssignment(gid any, epic, epicIssue int, opt *UpdateEpicIsssueAssignmentOptions, options ...RequestOptionFunc) ([]*Issue, *Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
 		return nil, nil, err
