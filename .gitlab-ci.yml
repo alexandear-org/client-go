@@ -158,9 +158,9 @@ generate-release-notes:
         fi
       fi
     - |
+      # Determine version.
       if [ -z "$CI_COMMIT_TAG" ]; then
-        last_stable_version_sha="$(git tag | grep -E '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$' | sort -Vr | head -n1)"
-        version="${last_stable_version_sha}+${CI_COMMIT_SHA}"
+        version="$(git describe --tags --match 'v*')"
       else
         version="$CI_COMMIT_TAG"
       fi
