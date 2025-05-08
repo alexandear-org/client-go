@@ -915,11 +915,11 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 		}
 	}
 
-	// for avoid overwriting c.client. Use copy of c.client and apply any client options from request context
-	client := c.cloneRetryablehttpClient()
+	client := c.client
 
 	if cr := checkRetryFromContext(req.Context()); cr != nil {
-		client.CheckRetry = cr
+		// for avoid overwriting c.client. Use copy of c.client and apply checkRetry from request context
+		client = c.newRetryableHTTPClientWithRetryCheck(cr)
 	}
 
 	resp, err := client.Do(req)
@@ -1107,15 +1107,15 @@ func parseError(raw any) string {
 	}
 }
 
-// cloneRetryablehttpClient returns a `retryablehttp.Client` clone of itself
-func (c *Client) cloneRetryablehttpClient() *retryablehttp.Client {
+// newRetryableHTTPClientWithRetryCheck returns a `retryablehttp.Client` clone of itself with the given CheckRetry function
+func (c *Client) newRetryableHTTPClientWithRetryCheck(cr retryablehttp.CheckRetry) *retryablehttp.Client {
 	return &retryablehttp.Client{
 		Logger:         c.client.Logger,
 		RetryWaitMin:   c.client.RetryWaitMin,
 		RetryWaitMax:   c.client.RetryWaitMax,
 		RetryMax:       c.client.RetryMax,
 		RequestLogHook: c.client.RequestLogHook,
-		CheckRetry:     c.client.CheckRetry,
+		CheckRetry:     cr,
 		Backoff:        c.client.Backoff,
 		ErrorHandler:   c.client.ErrorHandler,
 		PrepareRetry:   c.client.PrepareRetry,

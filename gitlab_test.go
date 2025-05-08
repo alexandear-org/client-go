@@ -471,7 +471,7 @@ func TestPaginationPopulatePageValuesKeyset(t *testing.T) {
 	}
 }
 
-func TestCloneRetryablehttpClient(t *testing.T) {
+func TestNewRetryableHTTPClientWithRetryCheck(t *testing.T) {
 	t.Parallel()
 
 	_, client := setup(t)
@@ -495,6 +495,10 @@ func TestCloneRetryablehttpClient(t *testing.T) {
 		return nil
 	})
 
+	newCheckRetry := retryablehttp.CheckRetry(func(ctx context.Context, resp *http.Response, err error) (bool, error) {
+		return false, nil
+	})
+
 	client.client.Logger = logger
 	client.client.RetryWaitMin = retryWaitMin
 	client.client.RetryWaitMax = retryWaitMax
@@ -505,14 +509,14 @@ func TestCloneRetryablehttpClient(t *testing.T) {
 	client.client.ErrorHandler = errorHandler
 	client.client.PrepareRetry = prepareRetry
 
-	actual := client.cloneRetryablehttpClient()
+	actual := client.newRetryableHTTPClientWithRetryCheck(newCheckRetry)
 
 	assert.Equal(t, logger, actual.Logger)
 	assert.Equal(t, retryWaitMin, actual.RetryWaitMin)
 	assert.Equal(t, retryWaitMax, actual.RetryWaitMax)
 	assert.Equal(t, retryMax, actual.RetryMax)
 	assert.Equal(t, reflect.ValueOf(requestLogHook).Pointer(), reflect.ValueOf(actual.RequestLogHook).Pointer())
-	assert.Equal(t, reflect.ValueOf(checkRetry).Pointer(), reflect.ValueOf(actual.CheckRetry).Pointer())
+	assert.Equal(t, reflect.ValueOf(newCheckRetry).Pointer(), reflect.ValueOf(actual.CheckRetry).Pointer())
 	assert.Equal(t, reflect.ValueOf(backoff).Pointer(), reflect.ValueOf(actual.Backoff).Pointer())
 	assert.Equal(t, reflect.ValueOf(errorHandler).Pointer(), reflect.ValueOf(actual.ErrorHandler).Pointer())
 	assert.Equal(t, reflect.ValueOf(prepareRetry).Pointer(), reflect.ValueOf(actual.PrepareRetry).Pointer())
