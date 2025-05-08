@@ -145,7 +145,6 @@ generate-release-notes:
     GIT_DEPTH: 400
     GIT_FETCH_EXTRA_FLAGS: '--tags'
   script:
-    - set -x
     - |
       # Download upstream tags if running from a fork
       if [ "${CI_MERGE_REQUEST_SOURCE_PROJECT_ID}" != "${CI_MERGE_REQUEST_PROJECT_ID}" ]; then
@@ -165,7 +164,6 @@ generate-release-notes:
         version="$CI_COMMIT_TAG"
       fi
       urlencoded_version="$(jq -rn --arg x "${version}" '$x|@uri')"
-    - set +x
     - echo "Generating release notes for ${version} (urlencoded=${urlencoded_version}) ..."
     - 'curl --fail-with-body --header "JOB-TOKEN: $CI_JOB_TOKEN" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/repository/changelog?version=${urlencoded_version}" | jq -r .notes > release-notes.md'
     - cat release-notes.md
