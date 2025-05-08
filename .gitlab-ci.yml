@@ -164,8 +164,15 @@ generate-release-notes:
         version="$CI_COMMIT_TAG"
       fi
       urlencoded_version="$(jq -rn --arg x "${version}" '$x|@uri')"
-    - echo "Generating release notes for ${version} (urlencoded=${urlencoded_version}) ..."
-    - 'curl --fail-with-body --header "JOB-TOKEN: $CI_JOB_TOKEN" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/repository/changelog?version=${urlencoded_version}" | jq -r .notes > release-notes.md'
+      echo "Generating release notes for ${version} (urlencoded=${urlencoded_version}) ..."
+    - |
+      # If running in a merge request pipeline, generate the release notes using the target project.
+      PROJECT_ID="${CI_PROJECT_ID}"
+      if [ -n "${CI_MERGE_REQUEST_PROJECT_ID}" ]; then
+        PROJECT_ID="${CI_MERGE_REQUEST_PROJECT_ID}"
+      fi
+    - url="https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/changelog?version=${urlencoded_version}"; echo "url=\"${url}\""
+    - curl --fail-with-body "${url}" | jq -r .notes >release-notes.md
     - cat release-notes.md
   artifacts:
     paths:
