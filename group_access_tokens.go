@@ -59,7 +59,10 @@ func (v GroupAccessToken) String() string {
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_access_tokens/#list-all-group-access-tokens
-type ListGroupAccessTokensOptions ListOptions
+type ListGroupAccessTokensOptions struct {
+	ListOptions
+	State *string `url:"state,omitempty" json:"state,omitempty"`
+}
 
 // ListGroupAccessTokens gets a list of all group access tokens in a group.
 //
