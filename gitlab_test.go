@@ -17,14 +17,15 @@
 package gitlab
 
 import (
-	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -83,22 +84,32 @@ func testFormBody(t *testing.T, r *http.Request, key string, want string) {
 	}
 }
 
-func testBody(t *testing.T, r *http.Request, want string) {
-	buffer := new(bytes.Buffer)
-	_, err := buffer.ReadFrom(r.Body)
-	if err != nil {
-		t.Fatalf("Failed to Read Body: %v", err)
+// testBodyJSON tests that the JSON request body is what we expect. The want
+// argument is typically either a struct, a map[string]string, or a
+// map[string]any, though other types are handled as well.
+//
+// Calls t.Fatal if decoding the request body fails, failing the test
+// immediately.
+//
+// When the request body is not equal to "want", the error is reported but the
+// test is allowed to continue. You can use the return value to end the test on
+// error: returns true if the decoded body is identical to want, false
+// otherwise.
+func testBodyJSON[T any](t *testing.T, r *http.Request, want T) bool {
+	var got T
+
+	if err := json.NewDecoder(r.Body).Decode(&got); err != nil {
+		t.Fatalf("Failed to decode JSON from request body: %v", err)
 	}
 
-	if got := buffer.String(); got != want {
-		t.Errorf("Request body: %s, want %s", got, want)
-	}
+	return assert.Equal(t, want, got)
 }
 
-func testParams(t *testing.T, r *http.Request, want string) {
-	if got := r.URL.RawQuery; got != want {
-		t.Errorf("Request query: %s, want %s", got, want)
-	}
+// testParam checks whether the given request contains the expected parameter and whether the parameter has the expected value.
+func testParam(t *testing.T, r *http.Request, key, value string) {
+	require.True(t, r.URL.Query().Has(key), "Request does not contain the %q parameter", key)
+	assert.Equal(t, 1, len(r.URL.Query()[key]), "Request contains multiple %q parameters when only one is expected", key)
+	require.Equal(t, value, r.URL.Query().Get(key))
 }
 
 func mustWriteHTTPResponse(t *testing.T, w io.Writer, fixturePath string) {
@@ -110,6 +121,24 @@ func mustWriteHTTPResponse(t *testing.T, w io.Writer, fixturePath string) {
 	if _, err = io.Copy(w, f); err != nil {
 		t.Fatalf("error writing response: %v", err)
 	}
+}
+
+// mustWriteJSONResponse writes a JSON response to w.
+// It uses t.Fatal to stop the test and report an error if encoding the response fails.
+// This helper is useful when implementing handlers in unit tests.
+func mustWriteJSONResponse(t *testing.T, w io.Writer, response any) {
+	if err := json.NewEncoder(w).Encode(response); err != nil {
+		t.Fatalf("Failed to write response: %v", err)
+	}
+}
+
+// mustWriteErrorResponse writes an error response to w in a format that CheckResponse can parse.
+// It uses t.Fatal to stop the test and report an error if encoding the response fails.
+// This is useful when testing error conditions.
+func mustWriteErrorResponse(t *testing.T, w io.Writer, err error) {
+	mustWriteJSONResponse(t, w, map[string]any{
+		"error": err.Error(),
+	})
 }
 
 func errorOption(*retryablehttp.Request) error {
@@ -459,6 +488,57 @@ func TestPaginationPopulatePageValuesKeyset(t *testing.T) {
 			t.Errorf("For %s, expected %d, got %d", k, v, gotPageHeaders[k])
 		}
 	}
+}
+
+func TestNewRetryableHTTPClientWithRetryCheck(t *testing.T) {
+	t.Parallel()
+
+	_, client := setup(t)
+
+	logger := struct{}{}
+	retryWaitMin := 10 * time.Second
+	retryWaitMax := 20 * time.Second
+	retryMax := 30
+	requestLogHook := retryablehttp.RequestLogHook(func(logger retryablehttp.Logger, request *http.Request, i int) {
+	})
+	checkRetry := retryablehttp.CheckRetry(func(ctx context.Context, resp *http.Response, err error) (bool, error) {
+		return false, nil
+	})
+	backoff := retryablehttp.Backoff(func(min, max time.Duration, attemptNum int, resp *http.Response) time.Duration {
+		return time.Second
+	})
+	errorHandler := retryablehttp.ErrorHandler(func(resp *http.Response, err error, numTries int) (*http.Response, error) {
+		return nil, nil
+	})
+	prepareRetry := retryablehttp.PrepareRetry(func(req *http.Request) error {
+		return nil
+	})
+
+	newCheckRetry := retryablehttp.CheckRetry(func(ctx context.Context, resp *http.Response, err error) (bool, error) {
+		return false, nil
+	})
+
+	client.client.Logger = logger
+	client.client.RetryWaitMin = retryWaitMin
+	client.client.RetryWaitMax = retryWaitMax
+	client.client.RetryMax = retryMax
+	client.client.RequestLogHook = requestLogHook
+	client.client.CheckRetry = checkRetry
+	client.client.Backoff = backoff
+	client.client.ErrorHandler = errorHandler
+	client.client.PrepareRetry = prepareRetry
+
+	actual := client.newRetryableHTTPClientWithRetryCheck(newCheckRetry)
+
+	assert.Equal(t, logger, actual.Logger)
+	assert.Equal(t, retryWaitMin, actual.RetryWaitMin)
+	assert.Equal(t, retryWaitMax, actual.RetryWaitMax)
+	assert.Equal(t, retryMax, actual.RetryMax)
+	assert.Equal(t, reflect.ValueOf(requestLogHook).Pointer(), reflect.ValueOf(actual.RequestLogHook).Pointer())
+	assert.Equal(t, reflect.ValueOf(newCheckRetry).Pointer(), reflect.ValueOf(actual.CheckRetry).Pointer())
+	assert.Equal(t, reflect.ValueOf(backoff).Pointer(), reflect.ValueOf(actual.Backoff).Pointer())
+	assert.Equal(t, reflect.ValueOf(errorHandler).Pointer(), reflect.ValueOf(actual.ErrorHandler).Pointer())
+	assert.Equal(t, reflect.ValueOf(prepareRetry).Pointer(), reflect.ValueOf(actual.PrepareRetry).Pointer())
 }
 
 func TestExponentialBackoffLogic(t *testing.T) {

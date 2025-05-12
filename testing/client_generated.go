@@ -62,6 +62,7 @@ type testClientMocks struct {
 	MockGroupIssueBoards                 *MockGroupIssueBoardsServiceInterface
 	MockGroupIterations                  *MockGroupIterationsServiceInterface
 	MockGroupLabels                      *MockGroupLabelsServiceInterface
+	MockGroupMarkdownUploads             *MockGroupMarkdownUploadsServiceInterface
 	MockGroupMembers                     *MockGroupMembersServiceInterface
 	MockGroupMilestones                  *MockGroupMilestonesServiceInterface
 	MockGroupProtectedEnvironments       *MockGroupProtectedEnvironmentsServiceInterface
@@ -86,7 +87,6 @@ type testClientMocks struct {
 	MockLabels                           *MockLabelsServiceInterface
 	MockLicense                          *MockLicenseServiceInterface
 	MockLicenseTemplates                 *MockLicenseTemplatesServiceInterface
-	MockManagedLicenses                  *MockManagedLicensesServiceInterface
 	MockMarkdown                         *MockMarkdownServiceInterface
 	MockMemberRolesService               *MockMemberRolesServiceInterface
 	MockMergeRequestApprovals            *MockMergeRequestApprovalsServiceInterface
@@ -210,6 +210,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockGroupIssueBoards := NewMockGroupIssueBoardsServiceInterface(ctrl)
 	mockGroupIterations := NewMockGroupIterationsServiceInterface(ctrl)
 	mockGroupLabels := NewMockGroupLabelsServiceInterface(ctrl)
+	mockGroupMarkdownUploads := NewMockGroupMarkdownUploadsServiceInterface(ctrl)
 	mockGroupMembers := NewMockGroupMembersServiceInterface(ctrl)
 	mockGroupMilestones := NewMockGroupMilestonesServiceInterface(ctrl)
 	mockGroupProtectedEnvironments := NewMockGroupProtectedEnvironmentsServiceInterface(ctrl)
@@ -234,7 +235,6 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 	mockLabels := NewMockLabelsServiceInterface(ctrl)
 	mockLicense := NewMockLicenseServiceInterface(ctrl)
 	mockLicenseTemplates := NewMockLicenseTemplatesServiceInterface(ctrl)
-	mockManagedLicenses := NewMockManagedLicensesServiceInterface(ctrl)
 	mockMarkdown := NewMockMarkdownServiceInterface(ctrl)
 	mockMemberRolesService := NewMockMemberRolesServiceInterface(ctrl)
 	mockMergeRequestApprovals := NewMockMergeRequestApprovalsServiceInterface(ctrl)
@@ -358,6 +358,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			GroupIssueBoards:                 mockGroupIssueBoards,
 			GroupIterations:                  mockGroupIterations,
 			GroupLabels:                      mockGroupLabels,
+			GroupMarkdownUploads:             mockGroupMarkdownUploads,
 			GroupMembers:                     mockGroupMembers,
 			GroupMilestones:                  mockGroupMilestones,
 			GroupProtectedEnvironments:       mockGroupProtectedEnvironments,
@@ -382,7 +383,6 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			Labels:                           mockLabels,
 			License:                          mockLicense,
 			LicenseTemplates:                 mockLicenseTemplates,
-			ManagedLicenses:                  mockManagedLicenses,
 			Markdown:                         mockMarkdown,
 			MemberRolesService:               mockMemberRolesService,
 			MergeRequestApprovals:            mockMergeRequestApprovals,
@@ -505,6 +505,7 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockGroupIssueBoards:                 mockGroupIssueBoards,
 			MockGroupIterations:                  mockGroupIterations,
 			MockGroupLabels:                      mockGroupLabels,
+			MockGroupMarkdownUploads:             mockGroupMarkdownUploads,
 			MockGroupMembers:                     mockGroupMembers,
 			MockGroupMilestones:                  mockGroupMilestones,
 			MockGroupProtectedEnvironments:       mockGroupProtectedEnvironments,
@@ -529,7 +530,6 @@ func newTestClientWithCtrl(ctrl *gomock.Controller) *TestClient {
 			MockLabels:                           mockLabels,
 			MockLicense:                          mockLicense,
 			MockLicenseTemplates:                 mockLicenseTemplates,
-			MockManagedLicenses:                  mockManagedLicenses,
 			MockMarkdown:                         mockMarkdown,
 			MockMemberRolesService:               mockMemberRolesService,
 			MockMergeRequestApprovals:            mockMergeRequestApprovals,

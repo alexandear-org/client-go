@@ -25,6 +25,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+const DefaultBranch = "master"
+
 func TestGetBranch(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
@@ -35,14 +37,13 @@ func TestGetBranch(t *testing.T) {
 	})
 
 	branch, resp, err := client.Branches.GetBranch(1, "master")
-	if err != nil {
-		t.Fatalf("Branches.GetBranch returned error: %v, response %v", err, resp)
-	}
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
 
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
 	want := &Branch{
-		Name:               "master",
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
@@ -79,7 +80,7 @@ func TestBranchesService_ListBranches(t *testing.T) {
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
 	want := []*Branch{{
-		Name:               "master",
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
@@ -103,45 +104,58 @@ func TestBranchesService_ListBranches(t *testing.T) {
 	}}
 
 	b, resp, err := client.Branches.ListBranches(5, nil)
-	require.NoError(t, err)
-	require.NotNil(t, resp)
-	require.Equal(t, want, b)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
+	assert.Equal(t, want, b)
 
 	b, resp, err = client.Branches.ListBranches(5.01, nil)
-	require.ErrorIs(t, err, ErrInvalidIDType)
-	require.Nil(t, resp)
-	require.Nil(t, b)
+	assert.ErrorIs(t, err, ErrInvalidIDType)
+	assert.Nil(t, resp)
+	assert.Nil(t, b)
 
 	b, resp, err = client.Branches.ListBranches(5, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
-	require.Nil(t, resp)
-	require.Nil(t, b)
+	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.Nil(t, resp)
+	assert.Nil(t, b)
 
 	b, resp, err = client.Branches.ListBranches(3, nil)
-	require.Error(t, err)
-	require.Nil(t, b)
-	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	assert.Error(t, err)
+	assert.Nil(t, b)
+	assert.Equal(t, http.StatusNotFound, resp.StatusCode)
 }
 
-func TestBranchesService_ProtectBranch(t *testing.T) {
+func TestBranchesService_ListBranchesWithSearch(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/projects/1/repository/branches/master/protect", func(w http.ResponseWriter, r *http.Request) {
-		testMethod(t, r, http.MethodPut)
-		mustWriteHTTPResponse(t, w, "testdata/get_branch.json")
+	mux.HandleFunc("/api/v4/projects/5/repository/branches", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		testURL(t, r, "/api/v4/projects/5/repository/branches?search=feature")
+		mustWriteHTTPResponse(t, w, "testdata/list_branches.json")
 	})
+
+	opts := &ListBranchesOptions{
+		Search: Ptr("feature"),
+	}
+
+	b, resp, err := client.Branches.ListBranches(5, opts)
+	assert.NoError(t, err)
+	require.NotNil(t, resp)
+	require.NotNil(t, b)
+	assert.Equal(t, http.StatusOK, resp.StatusCode)
+	assert.Len(t, b, 1, "Expected exactly one branch in the response")
 
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
-	want := &Branch{
-		Name:               "master",
+	expectedBranch := &Branch{
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
 		DevelopersCanPush:  false,
 		DevelopersCanMerge: false,
 		CanPush:            true,
+		WebURL:             "https://gitlab.example.com/my-group/my-project/-/tree/master",
 		Commit: &Commit{
 			AuthorEmail:    "john@example.com",
 			AuthorName:     exampleEventUserName,
@@ -156,47 +170,41 @@ func TestBranchesService_ProtectBranch(t *testing.T) {
 			ParentIDs:      []string{"4ad91d3c1144c406e50c7b33bae684bd6837faf8"},
 		},
 	}
-
-	b, resp, err := client.Branches.ProtectBranch(1, "master", nil)
-	require.NoError(t, err)
-	require.NotNil(t, resp)
-	require.Equal(t, want, b)
-
-	b, resp, err = client.Branches.ProtectBranch(1.01, "master", nil)
-	require.ErrorIs(t, err, ErrInvalidIDType)
-	require.Nil(t, resp)
-	require.Nil(t, b)
-
-	b, resp, err = client.Branches.ProtectBranch(1, "master", nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
-	require.Nil(t, resp)
-	require.Nil(t, b)
-
-	b, resp, err = client.Branches.ProtectBranch(3, "master", nil)
-	require.Error(t, err)
-	require.Nil(t, b)
-	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	assert.Equal(t, expectedBranch, b[0])
 }
 
-func TestBranchesService_UnprotectBranch(t *testing.T) {
+func TestBranchesService_ListBranchesWithRegex(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
-	mux.HandleFunc("/api/v4/projects/1/repository/branches/master/unprotect", func(w http.ResponseWriter, r *http.Request) {
-		testMethod(t, r, http.MethodPut)
-		mustWriteHTTPResponse(t, w, "testdata/get_branch.json")
+	mux.HandleFunc("/api/v4/projects/5/repository/branches", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		testParam(t, r, "regex", "^feature-.*")
+		mustWriteHTTPResponse(t, w, "testdata/list_branches.json")
 	})
+
+	opts := &ListBranchesOptions{
+		Regex: Ptr("^feature-.*"),
+	}
+
+	b, resp, err := client.Branches.ListBranches(5, opts)
+	assert.NoError(t, err)
+	require.NotNil(t, resp)
+	require.NotNil(t, b)
+	assert.Equal(t, http.StatusOK, resp.StatusCode)
+	assert.Len(t, b, 1, "Expected exactly one branch in the response")
 
 	authoredDate := time.Date(2012, 6, 27, 5, 51, 39, 0, time.UTC)
 	committedDate := time.Date(2012, 6, 28, 3, 44, 20, 0, time.UTC)
-	want := &Branch{
-		Name:               "master",
+	expectedBranch := &Branch{
+		Name:               DefaultBranch,
 		Merged:             false,
 		Protected:          true,
 		Default:            true,
 		DevelopersCanPush:  false,
 		DevelopersCanMerge: false,
 		CanPush:            true,
+		WebURL:             "https://gitlab.example.com/my-group/my-project/-/tree/master",
 		Commit: &Commit{
 			AuthorEmail:    "john@example.com",
 			AuthorName:     exampleEventUserName,
@@ -211,26 +219,7 @@ func TestBranchesService_UnprotectBranch(t *testing.T) {
 			ParentIDs:      []string{"4ad91d3c1144c406e50c7b33bae684bd6837faf8"},
 		},
 	}
-
-	b, resp, err := client.Branches.UnprotectBranch(1, "master", nil)
-	require.NoError(t, err)
-	require.NotNil(t, resp)
-	require.Equal(t, want, b)
-
-	b, resp, err = client.Branches.UnprotectBranch(1.01, "master", nil)
-	require.ErrorIs(t, err, ErrInvalidIDType)
-	require.Nil(t, resp)
-	require.Nil(t, b)
-
-	b, resp, err = client.Branches.UnprotectBranch(1, "master", nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
-	require.Nil(t, resp)
-	require.Nil(t, b)
-
-	b, resp, err = client.Branches.UnprotectBranch(3, "master", nil)
-	require.Error(t, err)
-	require.Nil(t, b)
-	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	assert.Equal(t, expectedBranch, b[0])
 }
 
 func TestBranchesService_CreateBranch(t *testing.T) {
@@ -268,24 +257,24 @@ func TestBranchesService_CreateBranch(t *testing.T) {
 	}
 
 	b, resp, err := client.Branches.CreateBranch(1, nil)
-	require.NoError(t, err)
-	require.NotNil(t, resp)
-	require.Equal(t, want, b)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
+	assert.Equal(t, want, b)
 
 	b, resp, err = client.Branches.CreateBranch(1.01, nil)
-	require.ErrorIs(t, err, ErrInvalidIDType)
-	require.Nil(t, resp)
-	require.Nil(t, b)
+	assert.ErrorIs(t, err, ErrInvalidIDType)
+	assert.Nil(t, resp)
+	assert.Nil(t, b)
 
 	b, resp, err = client.Branches.CreateBranch(1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
-	require.Nil(t, resp)
-	require.Nil(t, b)
+	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.Nil(t, resp)
+	assert.Nil(t, b)
 
 	b, resp, err = client.Branches.CreateBranch(3, nil)
-	require.Error(t, err)
-	require.Nil(t, b)
-	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	assert.Error(t, err)
+	assert.Nil(t, b)
+	assert.Equal(t, http.StatusNotFound, resp.StatusCode)
 }
 
 func TestBranchesService_DeleteBranch(t *testing.T) {
@@ -297,20 +286,20 @@ func TestBranchesService_DeleteBranch(t *testing.T) {
 	})
 
 	resp, err := client.Branches.DeleteBranch(1, "master", nil)
-	require.NoError(t, err)
-	require.NotNil(t, resp)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
 
 	resp, err = client.Branches.DeleteBranch(1.01, "master", nil)
-	require.ErrorIs(t, err, ErrInvalidIDType)
-	require.Nil(t, resp)
+	assert.ErrorIs(t, err, ErrInvalidIDType)
+	assert.Nil(t, resp)
 
 	resp, err = client.Branches.DeleteBranch(1, "master", nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
-	require.Nil(t, resp)
+	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.Nil(t, resp)
 
 	resp, err = client.Branches.DeleteBranch(3, "master", nil)
-	require.Error(t, err)
-	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	assert.Error(t, err)
+	assert.Equal(t, http.StatusNotFound, resp.StatusCode)
 }
 
 func TestBranchesService_DeleteMergedBranches(t *testing.T) {
@@ -322,18 +311,18 @@ func TestBranchesService_DeleteMergedBranches(t *testing.T) {
 	})
 
 	resp, err := client.Branches.DeleteMergedBranches(1, nil)
-	require.NoError(t, err)
-	require.NotNil(t, resp)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
 
 	resp, err = client.Branches.DeleteMergedBranches(1.01, nil)
-	require.ErrorIs(t, err, ErrInvalidIDType)
-	require.Nil(t, resp)
+	assert.ErrorIs(t, err, ErrInvalidIDType)
+	assert.Nil(t, resp)
 
 	resp, err = client.Branches.DeleteMergedBranches(1, nil, errorOption)
-	require.EqualError(t, err, "RequestOptionFunc returns an error")
-	require.Nil(t, resp)
+	assert.EqualError(t, err, "RequestOptionFunc returns an error")
+	assert.Nil(t, resp)
 
 	resp, err = client.Branches.DeleteMergedBranches(3, nil)
-	require.Error(t, err)
-	require.Equal(t, http.StatusNotFound, resp.StatusCode)
+	assert.Error(t, err)
+	assert.Equal(t, http.StatusNotFound, resp.StatusCode)
 }
