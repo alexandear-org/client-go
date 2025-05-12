@@ -112,11 +112,16 @@ func TestSearchService_UsersByGroup(t *testing.T) {
 
 		mux.HandleFunc("/api/v4/groups/3/-/search", func(w http.ResponseWriter, r *http.Request) {
 			testMethod(t, r, http.MethodGet)
+
+			query := r.URL.Query()
+			if got := query.Get("search"); got != "doe" {
+				t.Errorf("expected query 'search=doe', got 'search=%s'", got)
+			}
+
 			mustWriteHTTPResponse(t, w, "testdata/search_users.json")
 		})
 
-		opts := &SearchOptions{ListOptions: ListOptions{PerPage: 2}}
-		users, _, err := client.Search.UsersByGroup("3", "doe", opts)
+		users, _, err := client.Search.UsersByGroup("3", "doe", nil)
 
 		require.NoError(t, err)
 
