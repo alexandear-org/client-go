@@ -64,7 +64,7 @@ func TestProjectVariablesService_GetVariable(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/variables/TEST_VARIABLE_1", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		testParams(t, r, "filter%5Benvironment_scope%5D=prod")
+		testParam(t, r, "filter[environment_scope]", "prod")
 		fmt.Fprintf(w, `
 			{
 				"key": "TEST_VARIABLE_1",
@@ -340,7 +340,7 @@ func TestProjectVariablesService_RemoveVariable(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/variables/VARIABLE_1", func(_ http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodDelete)
-		testParams(t, r, "filter%5Benvironment_scope%5D=prod")
+		testParam(t, r, "filter[environment_scope]", "prod")
 	})
 
 	resp, err := client.ProjectVariables.RemoveVariable(1, "VARIABLE_1", &RemoveProjectVariableOptions{Filter: &VariableFilter{EnvironmentScope: "prod"}}, nil)

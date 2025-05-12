@@ -112,12 +112,6 @@ func testParam(t *testing.T, r *http.Request, key, value string) {
 	require.Equal(t, value, r.URL.Query().Get(key))
 }
 
-func testParams(t *testing.T, r *http.Request, want string) {
-	if got := r.URL.RawQuery; got != want {
-		t.Errorf("Request query: %s, want %s", got, want)
-	}
-}
-
 func mustWriteHTTPResponse(t *testing.T, w io.Writer, fixturePath string) {
 	f, err := os.Open(fixturePath)
 	if err != nil {

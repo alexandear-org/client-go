@@ -179,7 +179,7 @@ func TestGetLatestPipeline(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/pipelines/latest", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		testParams(t, r, "")
+		assert.Equal(t, "", r.URL.RawQuery)
 		fmt.Fprint(w, `{"id":1,"status":"success"}`)
 	})
 
@@ -195,7 +195,7 @@ func TestGetLatestPipeline_WithRef(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/projects/1/pipelines/latest", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		testParams(t, r, "ref=abc")
+		testParam(t, r, "ref", "abc")
 		fmt.Fprint(w, `{"id":1,"status":"success"}`)
 	})
 
