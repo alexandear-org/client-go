@@ -23,6 +23,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestGetIssue(t *testing.T) {
@@ -1017,4 +1018,34 @@ func TestGetIssueWithServiceDesk(t *testing.T) {
 	if !reflect.DeepEqual(want, issue) {
 		t.Errorf("Issues.GetIssue returned %+v, want %+v", issue, want)
 	}
+}
+
+func TestUpdateIssue_RemoveWeight(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/projects/1/issues/5", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			fmt.Fprint(w, `{"id": 1, "title": "Test issue", "weight": 5}`)
+		case http.MethodPut:
+			testBody(t, r, `{"remove_weight":true}`)
+			fmt.Fprint(w, `{"id": 1, "title": "Test issue", "weight": null}`)
+		}
+	})
+
+	// Fetch the issue and validate the initial weight
+	issue, _, err := client.Issues.GetIssue(1, 5)
+	require.NoError(t, err)
+	assert.Equal(t, 5, issue.Weight)
+
+	// Clear the weight
+	removeWeight := true
+	updateIssueOpt := &UpdateIssueOptions{
+		RemoveWeight: &removeWeight,
+	}
+
+	updatedIssue, _, err := client.Issues.UpdateIssue(1, 5, updateIssueOpt)
+	require.NoError(t, err)
+	assert.Equal(t, 0, updatedIssue.Weight)
 }
