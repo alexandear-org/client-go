@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/go-querystring/query"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -1375,6 +1376,8 @@ func TestCreateGroupDefaultBranchSettingsWithAvatar(t *testing.T) {
 			},
 		},
 	}
+
+	var _ query.Encoder = &DefaultBranchProtectionDefaultsOptions{}
 
 	group, _, err := client.Groups.CreateGroup(opt, nil)
 	if err != nil {
