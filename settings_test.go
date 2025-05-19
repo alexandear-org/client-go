@@ -154,8 +154,7 @@ func TestSettings_RequestBody(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// This is the payload that should be produced. Float vs int won't matter when converted to a JSON string, so don't bother investigating why
-	// it uses float insead of int when unmarshalled.
+	// This is the payload that should be produced. This allows us to test that the request produced matches our options input.
 	want := map[string]any{
 		"enforce_ci_inbound_job_token_scope_enabled": true,
 	}
