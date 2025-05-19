@@ -1,6 +1,7 @@
 package gitlab
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -1313,5 +1314,94 @@ func TestUpdateGroupWithAllowedEmailDomainsList(t *testing.T) {
 	want := &Group{ID: 1, AllowedEmailDomainsList: domain}
 	if !reflect.DeepEqual(want, group) {
 		t.Errorf("Groups.UpdatedGroup returned %+v, want %+v", group, want)
+	}
+}
+
+func TestCreateGroupDefaultBranchSettingsWithAvatar(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/groups",
+		func(w http.ResponseWriter, r *http.Request) {
+			testMethod(t, r, http.MethodPost)
+
+			testFormBody(t, r, "name", "g")
+			testFormBody(t, r, "path", "g")
+			testFormBody(t, r, "default_branch_protection_defaults[allowed_to_push][][access_level]", "40")
+			testFormBody(t, r, "default_branch_protection_defaults[allowed_to_merge][][access_level]", "40")
+
+			fmt.Fprint(w, `
+			{
+				"id": 1,
+				"name": "g",
+				"path": "g",
+				"default_branch_protection_defaults": {
+					"allowed_to_push": [
+						{
+							"access_level": 40
+						}
+					],
+					"allow_force_push": false,
+					"allowed_to_merge": [
+						{
+							"access_level": 40
+						}
+					]
+				},
+				"avatar_url":"http://localhost/uploads/-/system/group/avatar/999/avatar.png"
+			}
+			`)
+		})
+
+	avatar := new(bytes.Buffer)
+	groupAvatar := &GroupAvatar{
+		Image:    avatar,
+		Filename: "avatar.png",
+	}
+	opt := &CreateGroupOptions{
+		Name:   Ptr("g"),
+		Path:   Ptr("g"),
+		Avatar: groupAvatar,
+		DefaultBranchProtectionDefaults: &DefaultBranchProtectionDefaultsOptions{
+			AllowedToPush: &[]*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(AccessLevelValue(40)),
+				},
+			},
+			AllowedToMerge: &[]*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(AccessLevelValue(40)),
+				},
+			},
+		},
+	}
+
+	group, _, err := client.Groups.CreateGroup(opt, nil)
+	if err != nil {
+		t.Errorf("Groups.CreateGroup returned error: %v", err)
+	}
+
+	// Create the group that we want to get back
+	want := &Group{
+		ID:        1,
+		Name:      "g",
+		Path:      "g",
+		AvatarURL: "http://localhost/uploads/-/system/group/avatar/999/avatar.png",
+		DefaultBranchProtectionDefaults: &BranchProtectionDefaults{
+			AllowedToMerge: []*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(MaintainerPermissions),
+				},
+			},
+			AllowedToPush: []*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(MaintainerPermissions),
+				},
+			},
+		},
+	}
+
+	if !reflect.DeepEqual(want, group) {
+		t.Errorf("Groups.CreateGroup returned %+v, want %+v", group, want)
 	}
 }
