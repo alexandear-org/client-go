@@ -534,6 +534,11 @@ func (s *GroupsService) CreateGroup(opt *CreateGroupOptions, options ...RequestO
 	if opt.Avatar == nil {
 		req, err = s.client.NewRequest(http.MethodPost, "groups", opt, options)
 	} else {
+		// since the Avatar is provided, check allowed_to_push and
+		// allowed_to_merge access levels and error if multiples are provided
+		if len(*opt.DefaultBranchProtectionDefaults.AllowedToMerge) > 1 || len(*opt.DefaultBranchProtectionDefaults.AllowedToPush) > 1 {
+			return nil, nil, fmt.Errorf("multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior")
+		}
 		req, err = s.client.UploadRequest(
 			http.MethodPost,
 			"groups",
@@ -682,6 +687,11 @@ func (s *GroupsService) UpdateGroup(gid any, opt *UpdateGroupOptions, options ..
 	if opt.Avatar == nil || (opt.Avatar.Filename == "" && opt.Avatar.Image == nil) {
 		req, err = s.client.NewRequest(http.MethodPut, u, opt, options)
 	} else {
+		// since the Avatar is provided, check allowed_to_push and
+		// allowed_to_merge access levels and error if multiples are provided
+		if len(*opt.DefaultBranchProtectionDefaults.AllowedToMerge) > 1 || len(*opt.DefaultBranchProtectionDefaults.AllowedToPush) > 1 {
+			return nil, nil, fmt.Errorf("multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior")
+		}
 		req, err = s.client.UploadRequest(
 			http.MethodPut,
 			u,

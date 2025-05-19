@@ -1408,3 +1408,89 @@ func TestCreateGroupDefaultBranchSettingsWithAvatar(t *testing.T) {
 		t.Errorf("Groups.CreateGroup returned %+v, want %+v", group, want)
 	}
 }
+
+// Test to ensure an error occurs when providing an avatar and multiple
+// allowed to push / allowed to merge access levels during group creation
+func TestCreateGroupMultipleDefaultBranchSettingsWithAvatarShouldError(t *testing.T) {
+	t.Parallel()
+	_, client := setup(t)
+
+	avatar := new(bytes.Buffer)
+	groupAvatar := &GroupAvatar{
+		Image:    avatar,
+		Filename: "avatar.png",
+	}
+	opt := &CreateGroupOptions{
+		Name:   Ptr("g"),
+		Path:   Ptr("g"),
+		Avatar: groupAvatar,
+		DefaultBranchProtectionDefaults: &DefaultBranchProtectionDefaultsOptions{
+			AllowedToPush: &[]*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(AccessLevelValue(40)),
+				},
+				{
+					AccessLevel: Ptr(AccessLevelValue(30)),
+				},
+			},
+			AllowedToMerge: &[]*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(AccessLevelValue(40)),
+				},
+				{
+					AccessLevel: Ptr(AccessLevelValue(30)),
+				},
+			},
+		},
+	}
+
+	var _ query.Encoder = &DefaultBranchProtectionDefaultsOptions{}
+
+	group, _, err := client.Groups.CreateGroup(opt, nil)
+	assert.Error(t, err)
+	assert.Equal(t, "multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior", err.Error())
+	assert.Nil(t, group)
+}
+
+// Test to ensure an error occurs when providing an avatar and multiple
+// allowed to push / allowed to merge access levels during group update
+func TestUpdateGroupMultipleDefaultBranchSettingsWithAvatarShouldError(t *testing.T) {
+	t.Parallel()
+	_, client := setup(t)
+
+	avatar := new(bytes.Buffer)
+	groupAvatar := &GroupAvatar{
+		Image:    avatar,
+		Filename: "avatar.png",
+	}
+	opt := &UpdateGroupOptions{
+		Name:   Ptr("g"),
+		Path:   Ptr("g"),
+		Avatar: groupAvatar,
+		DefaultBranchProtectionDefaults: &DefaultBranchProtectionDefaultsOptions{
+			AllowedToPush: &[]*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(AccessLevelValue(40)),
+				},
+				{
+					AccessLevel: Ptr(AccessLevelValue(30)),
+				},
+			},
+			AllowedToMerge: &[]*GroupAccessLevel{
+				{
+					AccessLevel: Ptr(AccessLevelValue(40)),
+				},
+				{
+					AccessLevel: Ptr(AccessLevelValue(30)),
+				},
+			},
+		},
+	}
+
+	var _ query.Encoder = &DefaultBranchProtectionDefaultsOptions{}
+
+	group, _, err := client.Groups.UpdateGroup(1, opt)
+	assert.Error(t, err)
+	assert.Equal(t, "multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior", err.Error())
+	assert.Nil(t, group)
+}
