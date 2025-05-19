@@ -1448,7 +1448,7 @@ func TestCreateGroupMultipleDefaultBranchSettingsWithAvatarShouldError(t *testin
 
 	group, _, err := client.Groups.CreateGroup(opt, nil)
 	assert.Error(t, err)
-	assert.Equal(t, "multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior", err.Error())
+	assert.Equal(t, "multiple access levels for allowed_to_merge or allowed_to_push are not permitted when an Avatar is also specified as it will result in unexpected behavior", err.Error())
 	assert.Nil(t, group)
 }
 
@@ -1491,6 +1491,6 @@ func TestUpdateGroupMultipleDefaultBranchSettingsWithAvatarShouldError(t *testin
 
 	group, _, err := client.Groups.UpdateGroup(1, opt)
 	assert.Error(t, err)
-	assert.Equal(t, "multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior", err.Error())
+	assert.Equal(t, "multiple access levels for allowed_to_merge or allowed_to_push are not permitted when an Avatar is also specified as it will result in unexpected behavior", err.Error())
 	assert.Nil(t, group)
 }

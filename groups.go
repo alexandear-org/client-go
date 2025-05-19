@@ -520,11 +520,11 @@ func (d *DefaultBranchProtectionDefaultsOptions) EncodeValues(key string, v *url
 // CreateGroup creates a new project group. Available only for users who can
 // create groups.
 //
-// When `default_branch_protection_defaults` are defined, only one value for `allowed_to_push`
-// and `allowed_to_merge` will be used as the GitLab API only accepts one value for
-// those attributes even when multiples are provided on the request.
-// The API will take the highest permission level.  For instance,
-// if 'developer' and 'maintainer' are provided, the API will take 'maintainer'.
+// When `default_branch_protection_defaults` are defined with an `avatar` value,
+// only one value for `allowed_to_push` and `allowed_to_merge` will be used as
+// the GitLab API only accepts one value for those attributes even when multiples
+// are provided on the request. The API will take the highest permission level.
+// For instance, if 'developer' and 'maintainer' are provided, the API will take 'maintainer'.
 //
 // GitLab API docs: https://docs.gitlab.com/api/groups/#create-a-group
 func (s *GroupsService) CreateGroup(opt *CreateGroupOptions, options ...RequestOptionFunc) (*Group, *Response, error) {
@@ -537,7 +537,7 @@ func (s *GroupsService) CreateGroup(opt *CreateGroupOptions, options ...RequestO
 		// since the Avatar is provided, check allowed_to_push and
 		// allowed_to_merge access levels and error if multiples are provided
 		if len(*opt.DefaultBranchProtectionDefaults.AllowedToMerge) > 1 || len(*opt.DefaultBranchProtectionDefaults.AllowedToPush) > 1 {
-			return nil, nil, fmt.Errorf("multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior")
+			return nil, nil, fmt.Errorf("multiple access levels for allowed_to_merge or allowed_to_push are not permitted when an Avatar is also specified as it will result in unexpected behavior")
 		}
 		req, err = s.client.UploadRequest(
 			http.MethodPost,
@@ -668,11 +668,11 @@ type UpdateGroupOptions struct {
 // UpdateGroup updates an existing group; only available to group owners and
 // administrators.
 //
-// When `default_branch_protection_defaults` are defined, only one value for `allowed_to_push`
-// and `allowed_to_merge` will be used as the GitLab API only accepts one value for
-// those attributes even when multiples are provided on the request.
-// The API will take the highest permission level.  For instance,
-// if 'developer' and 'maintainer' are provided, the API will take 'maintainer'.
+// When `default_branch_protection_defaults` are defined with an `avatar` value,
+// only one value for `allowed_to_push` and `allowed_to_merge` will be used as
+// the GitLab API only accepts one value for those attributes even when multiples
+// are provided on the request. The API will take the highest permission level.
+// For instance, if 'developer' and 'maintainer' are provided, the API will take 'maintainer'.
 //
 // GitLab API docs: https://docs.gitlab.com/api/groups/#update-group-attributes
 func (s *GroupsService) UpdateGroup(gid any, opt *UpdateGroupOptions, options ...RequestOptionFunc) (*Group, *Response, error) {
@@ -690,7 +690,7 @@ func (s *GroupsService) UpdateGroup(gid any, opt *UpdateGroupOptions, options ..
 		// since the Avatar is provided, check allowed_to_push and
 		// allowed_to_merge access levels and error if multiples are provided
 		if len(*opt.DefaultBranchProtectionDefaults.AllowedToMerge) > 1 || len(*opt.DefaultBranchProtectionDefaults.AllowedToPush) > 1 {
-			return nil, nil, fmt.Errorf("multiple access levels for allowed_to_merge or allowed_to_push are not permitted as it will result in unexpected behavior")
+			return nil, nil, fmt.Errorf("multiple access levels for allowed_to_merge or allowed_to_push are not permitted when an Avatar is also specified as it will result in unexpected behavior")
 		}
 		req, err = s.client.UploadRequest(
 			http.MethodPut,
