@@ -37,14 +37,14 @@ func TestListProjectPipelines(t *testing.T) {
 	})
 
 	opt := &ListProjectPipelinesOptions{Ref: Ptr("master")}
-	piplines, _, err := client.Pipelines.ListProjectPipelines(1, opt)
+	pipelines, _, err := client.Pipelines.ListProjectPipelines(1, opt)
 	if err != nil {
 		t.Errorf("Pipelines.ListProjectPipelines returned error: %v", err)
 	}
 
 	want := []*PipelineInfo{{ID: 1, Name: "test"}, {ID: 2}}
-	if !reflect.DeepEqual(want, piplines) {
-		t.Errorf("Pipelines.ListProjectPipelines returned %+v, want %+v", piplines, want)
+	if !reflect.DeepEqual(want, pipelines) {
+		t.Errorf("Pipelines.ListProjectPipelines returned %+v, want %+v", pipelines, want)
 	}
 }
 
