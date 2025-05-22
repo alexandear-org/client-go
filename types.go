@@ -33,6 +33,16 @@ func Ptr[T any](v T) *T {
 	return &v
 }
 
+// PtrTime is a helper that returns a time.Time pointer to v
+func ParseTimePtr(v string) *time.Time {
+	t, err := time.Parse(time.RFC3339, v)
+	if err != nil {
+		return nil
+	}
+
+	return &t
+}
+
 // AccessControlValue represents an access control value within GitLab,
 // used for managing access to certain project features.
 //
