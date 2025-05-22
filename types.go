@@ -37,7 +37,7 @@ func Ptr[T any](v T) *T {
 func ParseTimePtr(v string) *time.Time {
 	t, err := time.Parse(time.RFC3339, v)
 	if err != nil {
-		return nil
+		panic(fmt.Sprintf("invalid time string %q: %v", v, err))
 	}
 
 	return &t
