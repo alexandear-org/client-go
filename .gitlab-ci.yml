@@ -104,6 +104,8 @@ verify-generated-code:
 commitlint:
   stage: lint
   needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
   image:
     name: commitlint/commitlint:19.8.1
     entrypoint: [""]
