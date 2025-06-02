@@ -296,8 +296,20 @@ func NewClient(token string, options ...ClientOptionFunc) (*Client, error) {
 	return client, nil
 }
 
-// NewBasicAuthClient returns a new GitLab API client. To use API methods which
-// require authentication, provide a valid username and password.
+// NewBasicAuthClient returns a new GitLab API client using OAuth 2.0 Resource Owner
+// Password Credentials flow. The provided username and password are used to obtain
+// an OAuth access token from GitLab's token endpoint on the first API request.
+// The token is then cached and reused for subsequent requests.
+//
+// Note: This method uses OAuth tokens with Bearer authentication, not HTTP Basic Auth.
+// The Resource Owner Password Credentials flow is only recommended for trusted,
+// first-party applications and may not work with users who have two-factor
+// authentication enabled.
+//
+// For enhanced security and token refresh capabilities, consider using Device
+// Authorization Grant flow or Personal Access Tokens instead.
+//
+// Deprecated: GitLab recommends against using this authentication method.
 func NewBasicAuthClient(username, password string, options ...ClientOptionFunc) (*Client, error) {
 	client, err := newClient(options...)
 	if err != nil {
@@ -891,20 +903,16 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 
 	// Set the correct authentication header. If using basic auth, then check
 	// if we already have a token and if not first authenticate and get one.
-	var basicAuthToken string
 	switch c.authType {
 	case BasicAuth:
-		c.tokenLock.RLock()
-		basicAuthToken = c.token
-		c.tokenLock.RUnlock()
-		if basicAuthToken == "" {
-			// If we don't have a token yet, we first need to request one.
-			basicAuthToken, err = c.requestOAuthToken(req.Context(), basicAuthToken)
+		if values := req.Header.Values("Authorization"); len(values) == 0 {
+			token, err := c.passwordCredentialsToken(req.Context())
 			if err != nil {
 				return nil, err
 			}
+
+			req.Header.Set("Authorization", "Bearer "+token)
 		}
-		req.Header.Set("Authorization", "Bearer "+basicAuthToken)
 	case JobToken:
 		if values := req.Header.Values("JOB-TOKEN"); len(values) == 0 {
 			req.Header.Set("JOB-TOKEN", c.token)
@@ -936,16 +944,10 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 		return nil, err
 	}
 
-	if resp.StatusCode == http.StatusUnauthorized && c.authType == BasicAuth {
+	defer func() {
+		io.Copy(io.Discard, resp.Body)
 		resp.Body.Close()
-		// The token most likely expired, so we need to request a new one and try again.
-		if _, err := c.requestOAuthToken(req.Context(), basicAuthToken); err != nil {
-			return nil, err
-		}
-		return c.Do(req, v)
-	}
-	defer resp.Body.Close()
-	defer io.Copy(io.Discard, resp.Body)
+	}()
 
 	// If not yet configured, try to configure the rate limiter
 	// using the response headers we just received. Fail silently
@@ -972,30 +974,26 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	return response, err
 }
 
-func (c *Client) requestOAuthToken(ctx context.Context, token string) (string, error) {
+func (c *Client) passwordCredentialsToken(ctx context.Context) (string, error) {
 	c.tokenLock.Lock()
 	defer c.tokenLock.Unlock()
 
-	// Return early if the token was updated while waiting for the lock.
-	if c.token != token {
-		return c.token, nil
+	if c.tokenSource == nil {
+		ctx = context.WithValue(ctx, oauth2.HTTPClient, c.client.HTTPClient)
+
+		config := &oauth2.Config{
+			Endpoint: c.endpoint(),
+		}
+
+		t, err := config.PasswordCredentialsToken(ctx, c.username, c.password)
+		if err != nil {
+			return "", err
+		}
+
+		c.tokenSource = config.TokenSource(ctx, t)
 	}
 
-	config := &oauth2.Config{
-		Endpoint: oauth2.Endpoint{
-			AuthURL:  strings.TrimSuffix(c.baseURL.String(), apiVersionPath) + "oauth/authorize",
-			TokenURL: strings.TrimSuffix(c.baseURL.String(), apiVersionPath) + "oauth/token",
-		},
-	}
-
-	ctx = context.WithValue(ctx, oauth2.HTTPClient, c.client.HTTPClient)
-	t, err := config.PasswordCredentialsToken(ctx, c.username, c.password)
-	if err != nil {
-		return "", err
-	}
-	c.token = t.AccessToken
-
-	return c.token, nil
+	return c.oauthToken()
 }
 
 // oauthToken returns the the access token from a token source. If no token
@@ -1011,6 +1009,16 @@ func (c *Client) oauthToken() (string, error) {
 	}
 
 	return t.AccessToken, nil
+}
+
+func (c *Client) endpoint() oauth2.Endpoint {
+	baseURL := strings.TrimSuffix(c.baseURL.String(), apiVersionPath)
+
+	return oauth2.Endpoint{
+		AuthURL:       baseURL + "oauth/authorize",
+		TokenURL:      baseURL + "oauth/token",
+		DeviceAuthURL: baseURL + "oauth/authorize_device",
+	}
 }
 
 // ErrInvalidIDType is returned when a function expecting an ID as either an integer
