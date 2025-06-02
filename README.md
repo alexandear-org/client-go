@@ -114,6 +114,7 @@ func TestMockExample(t *testing.T) {
     client := testing.NewTestClient(t)
     opts := &gitlab.ListAgentsOptions{}
     expectedResp := &gitlab.Response{}
+    pid := 1
     // Setup expectations
     client.MockClusterAgents.EXPECT().
         ListAgents(gomock.Any(), opts).
@@ -122,7 +123,7 @@ func TestMockExample(t *testing.T) {
     // Use the client in your test
     // You'd probably call your own code here that gets the client injected.
     // You can also retrieve a `gitlab.Client` object from `client.Client`.
-    agents, resp, err := client.ClusterAgents.ListAgents(context.TODO(), opts)
+    agents, resp, err := client.ClusterAgents.ListAgents(pid, opts)
     assert.NoError(t, err)
     assert.Equal(t, expectedResp, resp)
     assert.Len(t, agents, 1)
