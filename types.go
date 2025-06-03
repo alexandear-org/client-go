@@ -680,6 +680,7 @@ const (
 	MaintainerProjectCreation ProjectCreationLevelValue = "maintainer"
 	DeveloperProjectCreation  ProjectCreationLevelValue = "developer"
 	OwnerProjectCreation      ProjectCreationLevelValue = "owner"
+	AdministratorProjectCreation      ProjectCreationLevelValue = "administrator"
 )
 
 // ProjectHookEvent represents a project hook event.
