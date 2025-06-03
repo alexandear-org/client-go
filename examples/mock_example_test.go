@@ -7,11 +7,11 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"gitlab.com/gitlab-org/api/client-go"
-	clientgotesting "gitlab.com/gitlab-org/api/client-go/testing"
+	gitlabtesting "gitlab.com/gitlab-org/api/client-go/testing"
 )
 
 func TestMockExample(t *testing.T) {
-	client := clientgotesting.NewTestClient(t)
+	client := gitlabtesting.NewTestClient(t)
 	opts := &gitlab.ListAgentsOptions{}
 	expectedResp := &gitlab.Response{}
 	pid := 1

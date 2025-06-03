@@ -111,13 +111,13 @@ You can use them like this:
 
 ```go
 func TestMockExample(t *testing.T) {
-    client := testing.NewTestClient(t)
+    client := gitlabtesting.NewTestClient(t)
     opts := &gitlab.ListAgentsOptions{}
     expectedResp := &gitlab.Response{}
     pid := 1
     // Setup expectations
     client.MockClusterAgents.EXPECT().
-        ListAgents(gomock.Any(), opts).
+        ListAgents(pid, opts).
         Return([]*gitlab.Agent{{ID: 1}}, expectedResp, nil)
 
     // Use the client in your test
