@@ -14,7 +14,7 @@ const (
 
 type (
 	GraphQLInterface interface {
-		Do(query GraphQLQuery, response any) (*Response, error)
+		Do(query GraphQLQuery, response any, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	GraphQL struct {
@@ -73,11 +73,11 @@ func (e *GraphQLResponseError) Error() string {
 //			} `json:"project"`
 //		} `json:"data"`
 //	}
-//	_, err := client.GraphQL.Do(GraphQLQuery{Query: `query { project(fullPath: "gitlab-org/gitlab") { id } }`}, &response)
+//	_, err := client.GraphQL.Do(GraphQLQuery{Query: `query { project(fullPath: "gitlab-org/gitlab") { id } }`}, &response, gitlab.WithContext(ctx))
 //
 // Attention: This API is experimental and may be subject to breaking changes to improve the API in the future.
-func (g *GraphQL) Do(query GraphQLQuery, response any) (*Response, error) {
-	request, err := g.client.NewRequest(http.MethodPost, "", query, nil)
+func (g *GraphQL) Do(query GraphQLQuery, response any, options ...RequestOptionFunc) (*Response, error) {
+	request, err := g.client.NewRequest(http.MethodPost, "", query, options)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create GraphQL request: %w", err)
 	}
