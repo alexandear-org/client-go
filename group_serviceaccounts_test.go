@@ -151,6 +151,7 @@ func TestListServiceAccountPersonalAccessTokens(t *testing.T) {
       	"name":"service_account_token",
       	"revoked":false,
       	"created_at":"2023-06-13T07:47:13.000Z",
+		"description":"A token",
       	"scopes":["api"],
       	"user_id":71,
       	"last_used_at":null,
@@ -171,16 +172,17 @@ func TestListServiceAccountPersonalAccessTokens(t *testing.T) {
 	expiresAt := ISOTime(time.Date(2024, time.June, 12, 0, 0, 0, 0, time.UTC))
 
 	want := []*PersonalAccessToken{{
-		ID:         6,
-		Name:       "service_account_token",
-		Revoked:    false,
-		CreatedAt:  &datePointer,
-		Scopes:     []string{"api"},
-		UserID:     71,
-		LastUsedAt: nil,
-		Active:     true,
-		ExpiresAt:  &expiresAt,
-		Token:      "random_token",
+		ID:          6,
+		Name:        "service_account_token",
+		Revoked:     false,
+		CreatedAt:   &datePointer,
+		Description: "A token",
+		Scopes:      []string{"api"},
+		UserID:      71,
+		LastUsedAt:  nil,
+		Active:      true,
+		ExpiresAt:   &expiresAt,
+		Token:       "random_token",
 	}}
 	assert.Equal(t, want, pats)
 }
@@ -197,6 +199,7 @@ func TestCreateServiceAccountPersonalAccessToken(t *testing.T) {
       	"name":"service_account_token",
       	"revoked":false,
       	"created_at":"2023-06-13T07:47:13.000Z",
+		"description":"A token",
       	"scopes":["api"],
       	"user_id":71,
       	"last_used_at":null,
@@ -222,16 +225,17 @@ func TestCreateServiceAccountPersonalAccessToken(t *testing.T) {
 	expiresAt := ISOTime(time.Date(2024, time.June, 12, 0, 0, 0, 0, time.UTC))
 
 	want := &PersonalAccessToken{
-		ID:         6,
-		Name:       "service_account_token",
-		Revoked:    false,
-		CreatedAt:  &datePointer,
-		Scopes:     []string{"api"},
-		UserID:     71,
-		LastUsedAt: nil,
-		Active:     true,
-		ExpiresAt:  &expiresAt,
-		Token:      "random_token",
+		ID:          6,
+		Name:        "service_account_token",
+		Revoked:     false,
+		CreatedAt:   &datePointer,
+		Description: "A token",
+		Scopes:      []string{"api"},
+		UserID:      71,
+		LastUsedAt:  nil,
+		Active:      true,
+		ExpiresAt:   &expiresAt,
+		Token:       "random_token",
 	}
 	assert.Equal(t, want, pat)
 }
@@ -260,6 +264,7 @@ func TestRotateServiceAccountPersonalAccessToken(t *testing.T) {
       	"name":"service_account_token",
       	"revoked":false,
       	"created_at":"2023-06-13T07:54:49.000Z",
+		"description":"A token",
       	"scopes":["api"],
       	"user_id":71,
       	"last_used_at":null,
@@ -277,16 +282,17 @@ func TestRotateServiceAccountPersonalAccessToken(t *testing.T) {
 	assert.NotNil(t, resp)
 
 	want := &PersonalAccessToken{
-		ID:         7,
-		Name:       "service_account_token",
-		Revoked:    false,
-		CreatedAt:  &datePointer,
-		Scopes:     []string{"api"},
-		UserID:     71,
-		LastUsedAt: nil,
-		Active:     true,
-		ExpiresAt:  &expiresAt,
-		Token:      "random_token_2",
+		ID:          7,
+		Name:        "service_account_token",
+		Revoked:     false,
+		CreatedAt:   &datePointer,
+		Description: "A token",
+		Scopes:      []string{"api"},
+		UserID:      71,
+		LastUsedAt:  nil,
+		Active:      true,
+		ExpiresAt:   &expiresAt,
+		Token:       "random_token_2",
 	}
 	assert.Equal(t, want, pat)
 }
