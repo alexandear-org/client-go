@@ -174,7 +174,7 @@ func (s *GroupsService) DeleteServiceAccount(gid any, serviceAccount int, opt *D
 // ListServiceAccountPersonalAccessTokens() options.
 //
 // GitLab API docs:
-// hhttps://docs.gitlab.com/api/group_service_accounts/#list-all-personal-access-tokens-for-a-service-account-user
+// https://docs.gitlab.com/api/group_service_accounts/#list-all-personal-access-tokens-for-a-service-account-user
 type ListServiceAccountPersonalAccessTokensOptions struct {
 	ListOptions
 	CreatedAfter   *time.Time `url:"created_after,omitempty" json:"created_after,omitempty"`
@@ -194,7 +194,7 @@ type ListServiceAccountPersonalAccessTokensOptions struct {
 // service account user for a group.
 //
 // GitLab API docs:
-// hhttps://docs.gitlab.com/api/group_service_accounts/#list-all-personal-access-tokens-for-a-service-account-user
+// https://docs.gitlab.com/api/group_service_accounts/#list-all-personal-access-tokens-for-a-service-account-user
 func (s *GroupsService) ListServiceAccountPersonalAccessTokens(gid any, serviceAccount int, opt *ListServiceAccountPersonalAccessTokensOptions, options ...RequestOptionFunc) ([]*PersonalAccessToken, *Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
