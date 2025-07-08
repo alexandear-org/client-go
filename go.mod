@@ -1,8 +1,6 @@
 module gitlab.com/gitlab-org/api/client-go
 
-go 1.23.0
-
-toolchain go1.23.8
+go 1.24.5
 
 require (
 	github.com/google/go-querystring v1.1.0
