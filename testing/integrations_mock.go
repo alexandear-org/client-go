@@ -41,9 +41,9 @@ func (m *MockIntegrationsServiceInterface) EXPECT() *MockIntegrationsServiceInte
 }
 
 // DisableGroupHarbor mocks base method.
-func (m *MockIntegrationsServiceInterface) DisableGroupHarbor(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
+func (m *MockIntegrationsServiceInterface) DisableGroupHarbor(gid any, options ...gitlab.RequestOptionFunc) (*gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{pid}
+	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
@@ -54,9 +54,9 @@ func (m *MockIntegrationsServiceInterface) DisableGroupHarbor(pid any, options .
 }
 
 // DisableGroupHarbor indicates an expected call of DisableGroupHarbor.
-func (mr *MockIntegrationsServiceInterfaceMockRecorder) DisableGroupHarbor(pid any, options ...any) *MockIntegrationsServiceInterfaceDisableGroupHarborCall {
+func (mr *MockIntegrationsServiceInterfaceMockRecorder) DisableGroupHarbor(gid any, options ...any) *MockIntegrationsServiceInterfaceDisableGroupHarborCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{pid}, options...)
+	varargs := append([]any{gid}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DisableGroupHarbor", reflect.TypeOf((*MockIntegrationsServiceInterface)(nil).DisableGroupHarbor), varargs...)
 	return &MockIntegrationsServiceInterfaceDisableGroupHarborCall{Call: call}
 }
@@ -129,9 +129,9 @@ func (c *MockIntegrationsServiceInterfaceDisableGroupMicrosoftTeamsNotifications
 }
 
 // GetGroupHarborSettings mocks base method.
-func (m *MockIntegrationsServiceInterface) GetGroupHarborSettings(pid any, options ...gitlab.RequestOptionFunc) (*gitlab.Integration, *gitlab.Response, error) {
+func (m *MockIntegrationsServiceInterface) GetGroupHarborSettings(gid any, options ...gitlab.RequestOptionFunc) (*gitlab.Integration, *gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{pid}
+	varargs := []any{gid}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
@@ -143,9 +143,9 @@ func (m *MockIntegrationsServiceInterface) GetGroupHarborSettings(pid any, optio
 }
 
 // GetGroupHarborSettings indicates an expected call of GetGroupHarborSettings.
-func (mr *MockIntegrationsServiceInterfaceMockRecorder) GetGroupHarborSettings(pid any, options ...any) *MockIntegrationsServiceInterfaceGetGroupHarborSettingsCall {
+func (mr *MockIntegrationsServiceInterfaceMockRecorder) GetGroupHarborSettings(gid any, options ...any) *MockIntegrationsServiceInterfaceGetGroupHarborSettingsCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{pid}, options...)
+	varargs := append([]any{gid}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGroupHarborSettings", reflect.TypeOf((*MockIntegrationsServiceInterface)(nil).GetGroupHarborSettings), varargs...)
 	return &MockIntegrationsServiceInterfaceGetGroupHarborSettingsCall{Call: call}
 }
@@ -309,9 +309,9 @@ func (c *MockIntegrationsServiceInterfaceSetGroupMicrosoftTeamsNotificationsCall
 }
 
 // SetUpGroupHarbor mocks base method.
-func (m *MockIntegrationsServiceInterface) SetUpGroupHarbor(pid any, opt *gitlab.SetUpHarborOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Integration, *gitlab.Response, error) {
+func (m *MockIntegrationsServiceInterface) SetUpGroupHarbor(gid any, opt *gitlab.SetUpHarborOptions, options ...gitlab.RequestOptionFunc) (*gitlab.Integration, *gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{pid, opt}
+	varargs := []any{gid, opt}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
@@ -323,9 +323,9 @@ func (m *MockIntegrationsServiceInterface) SetUpGroupHarbor(pid any, opt *gitlab
 }
 
 // SetUpGroupHarbor indicates an expected call of SetUpGroupHarbor.
-func (mr *MockIntegrationsServiceInterfaceMockRecorder) SetUpGroupHarbor(pid, opt any, options ...any) *MockIntegrationsServiceInterfaceSetUpGroupHarborCall {
+func (mr *MockIntegrationsServiceInterfaceMockRecorder) SetUpGroupHarbor(gid, opt any, options ...any) *MockIntegrationsServiceInterfaceSetUpGroupHarborCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{pid, opt}, options...)
+	varargs := append([]any{gid, opt}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetUpGroupHarbor", reflect.TypeOf((*MockIntegrationsServiceInterface)(nil).SetUpGroupHarbor), varargs...)
 	return &MockIntegrationsServiceInterfaceSetUpGroupHarborCall{Call: call}
 }

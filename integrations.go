@@ -22,9 +22,9 @@ import (
 type (
 	IntegrationsServiceInterface interface {
 		ListActiveGroupIntegrations(gid any, opt *ListActiveIntegrationsOptions, options ...RequestOptionFunc) ([]*Integration, *Response, error)
-		SetUpGroupHarbor(pid any, opt *SetUpHarborOptions, options ...RequestOptionFunc) (*Integration, *Response, error)
-		DisableGroupHarbor(pid any, options ...RequestOptionFunc) (*Response, error)
-		GetGroupHarborSettings(pid any, options ...RequestOptionFunc) (*Integration, *Response, error)
+		SetUpGroupHarbor(gid any, opt *SetUpHarborOptions, options ...RequestOptionFunc) (*Integration, *Response, error)
+		DisableGroupHarbor(gid any, options ...RequestOptionFunc) (*Response, error)
+		GetGroupHarborSettings(gid any, options ...RequestOptionFunc) (*Integration, *Response, error)
 		SetGroupMicrosoftTeamsNotifications(gid any, opt *SetMicrosoftTeamsNotificationsOptions, options ...RequestOptionFunc) (*Integration, *Response, error)
 		DisableGroupMicrosoftTeamsNotifications(gid any, options ...RequestOptionFunc) (*Response, error)
 		GetGroupMicrosoftTeamsNotifications(gid any, options ...RequestOptionFunc) (*Integration, *Response, error)
