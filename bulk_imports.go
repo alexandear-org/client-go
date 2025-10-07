@@ -15,7 +15,7 @@ type (
 		ListMigrationEntities(importID int, opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error)
 		GetMigrationEntityDetails(importID, entityID int, options ...RequestOptionFunc) (*BulkImportEntity, *Response, error)
 		GetMigrationEntityFailures(importID int, entityID int, options ...RequestOptionFunc) (*BulkImportEntityFailure, *Response, error)
-		CancelMigration(importID int, options ...RequestOptionFunc) (*BulkImportRecord, *Response, error) 
+		CancelMigration(importID int, options ...RequestOptionFunc) (*BulkImportRecord, *Response, error)
 	}
 
 	// BulkImportsService handles communication with GitLab's direct transfer API.
@@ -186,25 +186,25 @@ type BulkImportEntityStats struct {
 // GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
 // GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
 type BulkImportEntity struct {
-	ID                   int                   `json:"id"`
-	BulkImportID         int                   `json:"bulk_import_id"`
-	Status               string                `json:"status"`
-	EntityType           string                `json:"entity_type"`
-	SourceFullPath       string                `json:"source_full_path"`
-	DestinationFullPath  string                `json:"destination_full_path"`
-	DestinationName      string                `json:"destination_name"`
-	DestinationSlug      string                `json:"destination_slug"`
-	DestinationNamespace string                `json:"destination_namespace"`
-	ParentID             *int                  `json:"parent_id"`
-	NamespaceID          *int                  `json:"namespace_id"`
-	ProjectID            *int                  `json:"project_id"`
-	CreatedAt            time.Time             `json:"created_at"`
-	UpdatedAt            time.Time             `json:"updated_at"`
+	ID                   int                       `json:"id"`
+	BulkImportID         int                       `json:"bulk_import_id"`
+	Status               string                    `json:"status"`
+	EntityType           string                    `json:"entity_type"`
+	SourceFullPath       string                    `json:"source_full_path"`
+	DestinationFullPath  string                    `json:"destination_full_path"`
+	DestinationName      string                    `json:"destination_name"`
+	DestinationSlug      string                    `json:"destination_slug"`
+	DestinationNamespace string                    `json:"destination_namespace"`
+	ParentID             *int                      `json:"parent_id"`
+	NamespaceID          *int                      `json:"namespace_id"`
+	ProjectID            *int                      `json:"project_id"`
+	CreatedAt            time.Time                 `json:"created_at"`
+	UpdatedAt            time.Time                 `json:"updated_at"`
 	Failures             []BulkImportEntityFailure `json:"failures,omitempty"`
-	MigrateProjects      bool                  `json:"migrate_projects"`
-	MigrateMemberships   bool                  `json:"migrate_memberships"`
-	HasFailures          bool                  `json:"has_failures"`
-	Stats                BulkImportEntityStats `json:"stats"`
+	MigrateProjects      bool                      `json:"migrate_projects"`
+	MigrateMemberships   bool                      `json:"migrate_memberships"`
+	HasFailures          bool                      `json:"has_failures"`
+	Stats                BulkImportEntityStats     `json:"stats"`
 }
 
 // BulkImportDetail represents the details of a specific bulk import job.

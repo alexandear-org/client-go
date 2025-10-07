@@ -56,7 +56,6 @@ func TestBulkImportsService_StartMigration(t *testing.T) {
 	assert.Equal(t, wantStartMigrationResponse, gotStartMigrationResponse)
 }
 
-
 func TestBulkImportStatusValidate(t *testing.T) {
 	tests := []struct {
 		name    string
