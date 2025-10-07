@@ -231,7 +231,7 @@ type BulkImportEntityFailureDetail struct {
 	SourceTitle        string `json:"source_title"`
 }
 
-// ListAllImports retrieves all bulk import records.
+// ListAllMigrations retrieves all bulk import records.
 //
 // GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations
 func (s *BulkImportsService) ListAllMigrations(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportRecord, *Response, error) {
@@ -262,7 +262,7 @@ func (s *BulkImportsService) ListAllMigrations(opts *BulkImportListOptions, opti
 	return imports, resp, nil
 }
 
-// ListAllImportEntities retrieves all import entities across all bulk imports.
+// ListAllMigrationEntities retrieves all import entities across all bulk imports.
 //
 // GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
 func (s *BulkImportsService) ListAllMigrationEntities(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error) {
