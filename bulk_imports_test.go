@@ -180,7 +180,7 @@ func TestListAllMigrationEntities(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Len(t, entities, 1)
-	assert.Equal(t, 201, entities[0].ID)
+	assert.Equal(t, int64(201), entities[0].ID)
 	assert.False(t, entities[0].HasFailures)
 	assert.Equal(t, map[string]int{"done": 5}, entities[0].Stats.Labels)
 }
@@ -220,7 +220,7 @@ func TestListMigrationEntities(t *testing.T) {
 	entities, resp, err := client.BulkImports.ListMigrationEntities(101, nil)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
-	assert.Equal(t, 301, entities[0].ID)
+	assert.Equal(t, int64(301), entities[0].ID)
 }
 
 func TestGetMigrationEntityDetails(t *testing.T) {
@@ -235,7 +235,7 @@ func TestGetMigrationEntityDetails(t *testing.T) {
 	entity, resp, err := client.BulkImports.GetMigrationEntityDetails(101, 501)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
-	assert.Equal(t, 501, entity.ID)
+	assert.Equal(t, int64(501), entity.ID)
 	assert.Equal(t, "project", entity.EntityType)
 }
 
@@ -267,6 +267,6 @@ func TestCancelMigration(t *testing.T) {
 	record, resp, err := client.BulkImports.CancelMigration(101)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
-	assert.Equal(t, 101, record.ID)
+	assert.Equal(t, int64(101), record.ID)
 	assert.Equal(t, "canceled", record.Status)
 }
