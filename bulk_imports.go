@@ -8,19 +8,59 @@ import (
 
 type (
 	BulkImportsServiceInterface interface {
+		// StartMigration starts a migration.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
 		StartMigration(startMigrationOptions *BulkImportStartMigrationOptions, options ...RequestOptionFunc) (*BulkImportStartMigrationResponse, *Response, error)
+
+		// ListAllMigrations retrieves all bulk import records.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations
 		ListAllMigrations(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportRecord, *Response, error)
+
+		// ListAllMigrationEntities retrieves all import entities across all bulk imports.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
 		ListAllMigrationEntities(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error)
+
+		// GetMigrationDetails retrieves details of a specific bulk import by its ID.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-details
 		GetMigrationDetails(importID int, options ...RequestOptionFunc) (*BulkImportDetail, *Response, error)
+
+		// ListMigrationEntities retrieves all import entities for a specific bulk import by its ID.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
 		ListMigrationEntities(importID int, opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error)
+
+		// GetMigrationEntityDetails retrieves details of a specific import entity by its ID within a bulk import.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
 		GetMigrationEntityDetails(importID, entityID int, options ...RequestOptionFunc) (*BulkImportEntity, *Response, error)
+
+		// GetMigrationEntityFailures retrieves failure details for a specific import entity by its ID within a bulk import.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#get-list-of-failed-import-records-for-group-or-project-migration-entity
 		GetMigrationEntityFailures(importID int, entityID int, options ...RequestOptionFunc) (*BulkImportEntityFailure, *Response, error)
+
+		// CancelMigration cancels an bulk import by its ID.
+		//
+		// GitLab API docs:
+		// https://docs.gitlab.com/api/bulk_imports/#cancel-a-migration
 		CancelMigration(importID int, options ...RequestOptionFunc) (*BulkImportRecord, *Response, error)
 	}
 
 	// BulkImportsService handles communication with GitLab's direct transfer API.
 	//
-	// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/
+	// GitLab API docs:
+	// https://docs.gitlab.com/api/bulk_imports/
 	BulkImportsService struct {
 		client *Client
 	}
@@ -30,7 +70,8 @@ var _ BulkImportsServiceInterface = (*BulkImportsService)(nil)
 
 // BulkImportStartMigrationConfiguration represents the available configuration options to start a migration.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
 type BulkImportStartMigrationConfiguration struct {
 	URL         *string `json:"url,omitempty"`
 	AccessToken *string `json:"access_token,omitempty"`
@@ -38,7 +79,8 @@ type BulkImportStartMigrationConfiguration struct {
 
 // BulkImportStartMigrationEntity represents the available entity options to start a migration.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
 type BulkImportStartMigrationEntity struct {
 	SourceType           *string `json:"source_type,omitempty"`
 	SourceFullPath       *string `json:"source_full_path,omitempty"`
@@ -50,7 +92,8 @@ type BulkImportStartMigrationEntity struct {
 
 // BulkImportStartMigrationOptions represents the available start migration options.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
 type BulkImportStartMigrationOptions struct {
 	Configuration *BulkImportStartMigrationConfiguration `json:"configuration,omitempty"`
 	Entities      []BulkImportStartMigrationEntity       `json:"entities,omitempty"`
@@ -58,9 +101,10 @@ type BulkImportStartMigrationOptions struct {
 
 // BulkImportStartMigrationResponse represents the start migration response.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
 type BulkImportStartMigrationResponse struct {
-	ID          int       `json:"id"`
+	ID          int64     `json:"id"`
 	Status      string    `json:"status"`
 	SourceType  string    `json:"source_type"`
 	SourceURL   string    `json:"source_url"`
@@ -69,9 +113,6 @@ type BulkImportStartMigrationResponse struct {
 	HasFailures bool      `json:"has_failures"`
 }
 
-// StartMigration starts a migration.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#start-a-new-group-or-project-migration
 func (b *BulkImportsService) StartMigration(startMigrationOptions *BulkImportStartMigrationOptions, options ...RequestOptionFunc) (*BulkImportStartMigrationResponse, *Response, error) {
 	request, err := b.client.NewRequest(http.MethodPost, "bulk_imports", startMigrationOptions, options)
 	if err != nil {
@@ -130,9 +171,10 @@ func (s SortOrder) Validate() error {
 
 // BulkImportListOptions defines the query parameters for listing bulk imports or their entities.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations
+// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
+// https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
 type BulkImportListOptions struct {
 	PerPage *int              `url:"per_page,omitempty"`
 	Page    *int              `url:"page,omitempty"`
@@ -142,10 +184,11 @@ type BulkImportListOptions struct {
 
 // BulkImportRecord represents a single migration record.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#cancel-a-migration
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations
+// https://docs.gitlab.com/api/bulk_imports/#cancel-a-migration
 type BulkImportRecord struct {
-	ID          int       `json:"id"`
+	ID          int64     `json:"id"`
 	Status      string    `json:"status"`
 	SourceType  string    `json:"source_type"`
 	SourceURL   string    `json:"source_url"`
@@ -156,9 +199,10 @@ type BulkImportRecord struct {
 
 // BulkImportEntityFailure represents a single failure record for an import entity.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
+// https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
+// https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
 type BulkImportEntityFailure struct {
 	Relation           string    `json:"relation"`
 	Step               string    `json:"step"`
@@ -172,9 +216,10 @@ type BulkImportEntityFailure struct {
 
 // BulkImportEntityStats represents statistics for migrated resources.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
+// https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
+// https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
 type BulkImportEntityStats struct {
 	Labels     map[string]int `json:"labels,omitempty"`
 	Milestones map[string]int `json:"milestones,omitempty"`
@@ -182,12 +227,13 @@ type BulkImportEntityStats struct {
 
 // BulkImportEntity represents a single group or project migration entity.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
+// https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
+// https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
 type BulkImportEntity struct {
-	ID                   int                       `json:"id"`
-	BulkImportID         int                       `json:"bulk_import_id"`
+	ID                   int64                     `json:"id"`
+	BulkImportID         int64                     `json:"bulk_import_id"`
 	Status               string                    `json:"status"`
 	EntityType           string                    `json:"entity_type"`
 	SourceFullPath       string                    `json:"source_full_path"`
@@ -195,9 +241,9 @@ type BulkImportEntity struct {
 	DestinationName      string                    `json:"destination_name"`
 	DestinationSlug      string                    `json:"destination_slug"`
 	DestinationNamespace string                    `json:"destination_namespace"`
-	ParentID             *int                      `json:"parent_id"`
-	NamespaceID          *int                      `json:"namespace_id"`
-	ProjectID            *int                      `json:"project_id"`
+	ParentID             *int64                    `json:"parent_id"`
+	NamespaceID          *int64                    `json:"namespace_id"`
+	ProjectID            *int64                    `json:"project_id"`
 	CreatedAt            time.Time                 `json:"created_at"`
 	UpdatedAt            time.Time                 `json:"updated_at"`
 	Failures             []BulkImportEntityFailure `json:"failures,omitempty"`
@@ -209,7 +255,8 @@ type BulkImportEntity struct {
 
 // BulkImportDetail represents the details of a specific bulk import job.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-details
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-details
 type BulkImportDetail struct {
 	ID         int64     `json:"id"`
 	Status     string    `json:"status"`
@@ -221,7 +268,8 @@ type BulkImportDetail struct {
 
 // BulkImportEntityFailureDetail represents detailed failure information for a specific import entity.
 //
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-list-of-failed-import-records-for-group-or-project-migration-entity
+// GitLab API docs:
+// https://docs.gitlab.com/api/bulk_imports/#get-list-of-failed-import-records-for-group-or-project-migration-entity
 type BulkImportEntityFailureDetail struct {
 	Relation           string `json:"relation"`
 	ExceptionMessage   string `json:"exception_message"`
@@ -231,9 +279,6 @@ type BulkImportEntityFailureDetail struct {
 	SourceTitle        string `json:"source_title"`
 }
 
-// ListAllMigrations retrieves all bulk import records.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations
 func (s *BulkImportsService) ListAllMigrations(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportRecord, *Response, error) {
 	if opts != nil {
 		if opts.Status != nil {
@@ -262,9 +307,6 @@ func (s *BulkImportsService) ListAllMigrations(opts *BulkImportListOptions, opti
 	return imports, resp, nil
 }
 
-// ListAllMigrationEntities retrieves all import entities across all bulk imports.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
 func (s *BulkImportsService) ListAllMigrationEntities(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error) {
 	if opts != nil {
 		if opts.Status != nil {
@@ -293,9 +335,6 @@ func (s *BulkImportsService) ListAllMigrationEntities(opts *BulkImportListOption
 	return entities, resp, nil
 }
 
-// GetMigrationDetails retrieves details of a specific bulk import by its ID.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-details
 func (s *BulkImportsService) GetMigrationDetails(importID int, options ...RequestOptionFunc) (*BulkImportDetail, *Response, error) {
 	u := fmt.Sprintf("bulk_imports/%d", importID)
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
@@ -312,9 +351,6 @@ func (s *BulkImportsService) GetMigrationDetails(importID int, options ...Reques
 	return detail, resp, nil
 }
 
-// ListMigrationEntities retrieves all import entities for a specific bulk import by its ID.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
 func (s *BulkImportsService) ListMigrationEntities(importID int, opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error) {
 	if opts != nil {
 		if opts.Status != nil {
@@ -344,9 +380,6 @@ func (s *BulkImportsService) ListMigrationEntities(importID int, opts *BulkImpor
 	return entities, resp, nil
 }
 
-// GetMigrationEntityDetails retrieves details of a specific import entity by its ID within a bulk import.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-group-or-project-migration-entity-details
 func (s *BulkImportsService) GetMigrationEntityDetails(importID, entityID int, options ...RequestOptionFunc) (*BulkImportEntity, *Response, error) {
 	u := fmt.Sprintf("bulk_imports/%d/entities/%d", importID, entityID)
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
@@ -363,9 +396,6 @@ func (s *BulkImportsService) GetMigrationEntityDetails(importID, entityID int, o
 	return entity, resp, nil
 }
 
-// GetMigrationEntityFailures retrieves failure details for a specific import entity by its ID within a bulk import.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#get-list-of-failed-import-records-for-group-or-project-migration-entity
 func (s *BulkImportsService) GetMigrationEntityFailures(importID int, entityID int, options ...RequestOptionFunc) (*BulkImportEntityFailure, *Response, error) {
 	u := fmt.Sprintf("bulk_imports/%d/entities/%d/failures", importID, entityID)
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
@@ -382,9 +412,6 @@ func (s *BulkImportsService) GetMigrationEntityFailures(importID int, entityID i
 	return failures, resp, nil
 }
 
-// CancelMigration cancels an bulk import by its ID.
-//
-// GitLab API docs: https://docs.gitlab.com/api/bulk_imports/#cancel-a-migration
 func (s *BulkImportsService) CancelMigration(importID int, options ...RequestOptionFunc) (*BulkImportRecord, *Response, error) {
 	u := fmt.Sprintf("bulk_imports/%d/cancel", importID)
 	req, err := s.client.NewRequest(http.MethodPost, u, nil, options)
