@@ -48,7 +48,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/bulk_imports/#get-list-of-failed-import-records-for-group-or-project-migration-entity
-		GetMigrationEntityFailures(importID int, entityID int, options ...RequestOptionFunc) (*BulkImportEntityFailure, *Response, error)
+		GetMigrationEntityFailures(importID int, entityID int, opts *ListOptions, options ...RequestOptionFunc) ([]*BulkImportEntityFailureDetail, *Response, error)
 
 		// CancelMigration cancels an bulk import by its ID.
 		//
@@ -128,47 +128,6 @@ func (b *BulkImportsService) StartMigration(startMigrationOptions *BulkImportSta
 	return startMigrationResponse, response, nil
 }
 
-// BulkImportStatus represents the allowed statuses for a bulk import operation.
-type BulkImportStatus string
-
-const (
-	BulkImportStatusCreated  BulkImportStatus = "created"
-	BulkImportStatusStarted  BulkImportStatus = "started"
-	BulkImportStatusFinished BulkImportStatus = "finished"
-	BulkImportStatusFailed   BulkImportStatus = "failed"
-)
-
-// Validate checks if the BulkImportStatus is valid.
-func (s BulkImportStatus) Validate() error {
-	switch s {
-	case BulkImportStatusCreated,
-		BulkImportStatusStarted,
-		BulkImportStatusFinished,
-		BulkImportStatusFailed:
-		return nil
-	default:
-		return fmt.Errorf("invalid import status: %q (allowed: created, started, finished, failed)", s)
-	}
-}
-
-// SortOrder represents sorting order for list queries.
-type SortOrder string
-
-const (
-	SortAscending  SortOrder = "asc"
-	SortDescending SortOrder = "desc"
-)
-
-// Validate checks if the SortOrder is valid.
-func (s SortOrder) Validate() error {
-	switch s {
-	case SortAscending, SortDescending:
-		return nil
-	default:
-		return fmt.Errorf("invalid sort order: %q (allowed: asc, desc)", s)
-	}
-}
-
 // BulkImportListOptions defines the query parameters for listing bulk imports or their entities.
 //
 // GitLab API docs:
@@ -176,10 +135,10 @@ func (s SortOrder) Validate() error {
 // https://docs.gitlab.com/api/bulk_imports/#list-all-group-or-project-migrations-entities
 // https://docs.gitlab.com/api/bulk_imports/#list-group-or-project-migration-entities
 type BulkImportListOptions struct {
-	PerPage *int              `url:"per_page,omitempty"`
-	Page    *int              `url:"page,omitempty"`
-	Sort    *SortOrder        `url:"sort,omitempty"`
-	Status  *BulkImportStatus `url:"status,omitempty"`
+	PerPage *int    `url:"per_page,omitempty"`
+	Page    *int    `url:"page,omitempty"`
+	Sort    *string `url:"sort,omitempty"`
+	Status  *string `url:"status,omitempty"`
 }
 
 // BulkImportRecord represents a single migration record.
@@ -280,19 +239,6 @@ type BulkImportEntityFailureDetail struct {
 }
 
 func (s *BulkImportsService) ListAllMigrations(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportRecord, *Response, error) {
-	if opts != nil {
-		if opts.Status != nil {
-			if err := opts.Status.Validate(); err != nil {
-				return nil, nil, err
-			}
-		}
-		if opts.Sort != nil {
-			if err := opts.Sort.Validate(); err != nil {
-				return nil, nil, err
-			}
-		}
-	}
-
 	req, err := s.client.NewRequest(http.MethodGet, "bulk_imports", opts, options)
 	if err != nil {
 		return nil, nil, err
@@ -308,19 +254,6 @@ func (s *BulkImportsService) ListAllMigrations(opts *BulkImportListOptions, opti
 }
 
 func (s *BulkImportsService) ListAllMigrationEntities(opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error) {
-	if opts != nil {
-		if opts.Status != nil {
-			if err := opts.Status.Validate(); err != nil {
-				return nil, nil, err
-			}
-		}
-		if opts.Sort != nil {
-			if err := opts.Sort.Validate(); err != nil {
-				return nil, nil, err
-			}
-		}
-	}
-
 	req, err := s.client.NewRequest(http.MethodGet, "bulk_imports/entities", opts, options)
 	if err != nil {
 		return nil, nil, err
@@ -352,19 +285,6 @@ func (s *BulkImportsService) GetMigrationDetails(importID int, options ...Reques
 }
 
 func (s *BulkImportsService) ListMigrationEntities(importID int, opts *BulkImportListOptions, options ...RequestOptionFunc) ([]*BulkImportEntity, *Response, error) {
-	if opts != nil {
-		if opts.Status != nil {
-			if err := opts.Status.Validate(); err != nil {
-				return nil, nil, err
-			}
-		}
-		if opts.Sort != nil {
-			if err := opts.Sort.Validate(); err != nil {
-				return nil, nil, err
-			}
-		}
-	}
-
 	u := fmt.Sprintf("bulk_imports/%d/entities", importID)
 	req, err := s.client.NewRequest(http.MethodGet, u, opts, options)
 	if err != nil {
@@ -396,14 +316,14 @@ func (s *BulkImportsService) GetMigrationEntityDetails(importID, entityID int, o
 	return entity, resp, nil
 }
 
-func (s *BulkImportsService) GetMigrationEntityFailures(importID int, entityID int, options ...RequestOptionFunc) (*BulkImportEntityFailure, *Response, error) {
+func (s *BulkImportsService) GetMigrationEntityFailures(importID int, entityID int, opts *ListOptions, options ...RequestOptionFunc) ([]*BulkImportEntityFailureDetail, *Response, error) {
 	u := fmt.Sprintf("bulk_imports/%d/entities/%d/failures", importID, entityID)
-	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)
+	req, err := s.client.NewRequest(http.MethodGet, u, opts, options)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	var failures *BulkImportEntityFailure
+	var failures []*BulkImportEntityFailureDetail
 	resp, err := s.client.Do(req, &failures)
 	if err != nil {
 		return nil, resp, err

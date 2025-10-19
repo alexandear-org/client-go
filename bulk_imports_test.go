@@ -56,61 +56,13 @@ func TestBulkImportsService_StartMigration(t *testing.T) {
 	assert.Equal(t, wantStartMigrationResponse, gotStartMigrationResponse)
 }
 
-func TestBulkImportStatusValidate(t *testing.T) {
-	tests := []struct {
-		name    string
-		status  BulkImportStatus
-		wantErr bool
-	}{
-		{"Valid - created", BulkImportStatusCreated, false},
-		{"Valid - started", BulkImportStatusStarted, false},
-		{"Valid - finished", BulkImportStatusFinished, false},
-		{"Valid - failed", BulkImportStatusFailed, false},
-		{"Invalid - random", BulkImportStatus("invalid_status"), true},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			err := tt.status.Validate()
-			if tt.wantErr {
-				assert.Error(t, err)
-			} else {
-				assert.NoError(t, err)
-			}
-		})
-	}
-}
-
-func TestSortOrderValidate(t *testing.T) {
-	tests := []struct {
-		name    string
-		order   SortOrder
-		wantErr bool
-	}{
-		{"Valid - asc", SortAscending, false},
-		{"Valid - desc", SortDescending, false},
-		{"Invalid - up", SortOrder("up"), true},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			err := tt.order.Validate()
-			if tt.wantErr {
-				assert.Error(t, err)
-			} else {
-				assert.NoError(t, err)
-			}
-		})
-	}
-}
-
 func TestListAllMigrations(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
 
 	mux.HandleFunc("/api/v4/bulk_imports", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		testURL(t, r, "/api/v4/bulk_imports?page=2&per_page=3&sort=asc&status=created")
+		testURL(t, r, "/api/v4/bulk_imports")
 
 		fmt.Fprint(w, `[{
 			"id": 101,
@@ -123,16 +75,7 @@ func TestListAllMigrations(t *testing.T) {
 		}]`)
 	})
 
-	status := BulkImportStatusCreated
-	sort := SortAscending
-	opts := &BulkImportListOptions{
-		Page:    Ptr(2),
-		PerPage: Ptr(3),
-		Status:  &status,
-		Sort:    &sort,
-	}
-
-	imports, resp, err := client.BulkImports.ListAllMigrations(opts)
+	imports, resp, err := client.BulkImports.ListAllMigrations(nil)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
 	assert.Len(t, imports, 1)
@@ -245,14 +188,15 @@ func TestGetMigrationEntityFailures(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/bulk_imports/101/entities/501/failures", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		fmt.Fprint(w, `{"relation":"users","exception_message":"timeout","exception_class":"TimeoutError"}`)
+		fmt.Fprint(w, `[{"relation":"users","exception_message":"timeout","exception_class":"TimeoutError"}]`)
 	})
 
-	failures, resp, err := client.BulkImports.GetMigrationEntityFailures(101, 501)
+	failures, resp, err := client.BulkImports.GetMigrationEntityFailures(101, 501, nil)
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
-	assert.Equal(t, "users", failures.Relation)
-	assert.Equal(t, "timeout", failures.ExceptionMessage)
+	assert.Len(t, failures, 1)
+	assert.Equal(t, "users", failures[0].Relation)
+	assert.Equal(t, "timeout", failures[0].ExceptionMessage)
 }
 
 func TestCancelMigration(t *testing.T) {

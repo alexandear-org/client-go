@@ -176,23 +176,23 @@ func (c *MockBulkImportsServiceInterfaceGetMigrationEntityDetailsCall) DoAndRetu
 }
 
 // GetMigrationEntityFailures mocks base method.
-func (m *MockBulkImportsServiceInterface) GetMigrationEntityFailures(importID, entityID int, options ...gitlab.RequestOptionFunc) (*gitlab.BulkImportEntityFailure, *gitlab.Response, error) {
+func (m *MockBulkImportsServiceInterface) GetMigrationEntityFailures(importID, entityID int, opts *gitlab.ListOptions, options ...gitlab.RequestOptionFunc) ([]*gitlab.BulkImportEntityFailureDetail, *gitlab.Response, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{importID, entityID}
+	varargs := []any{importID, entityID, opts}
 	for _, a := range options {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "GetMigrationEntityFailures", varargs...)
-	ret0, _ := ret[0].(*gitlab.BulkImportEntityFailure)
+	ret0, _ := ret[0].([]*gitlab.BulkImportEntityFailureDetail)
 	ret1, _ := ret[1].(*gitlab.Response)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
 
 // GetMigrationEntityFailures indicates an expected call of GetMigrationEntityFailures.
-func (mr *MockBulkImportsServiceInterfaceMockRecorder) GetMigrationEntityFailures(importID, entityID any, options ...any) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
+func (mr *MockBulkImportsServiceInterfaceMockRecorder) GetMigrationEntityFailures(importID, entityID, opts any, options ...any) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{importID, entityID}, options...)
+	varargs := append([]any{importID, entityID, opts}, options...)
 	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMigrationEntityFailures", reflect.TypeOf((*MockBulkImportsServiceInterface)(nil).GetMigrationEntityFailures), varargs...)
 	return &MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall{Call: call}
 }
@@ -203,19 +203,19 @@ type MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall) Return(arg0 *gitlab.BulkImportEntityFailure, arg1 *gitlab.Response, arg2 error) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
+func (c *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall) Return(arg0 []*gitlab.BulkImportEntityFailureDetail, arg1 *gitlab.Response, arg2 error) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall) Do(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.BulkImportEntityFailure, *gitlab.Response, error)) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
+func (c *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall) Do(f func(int, int, *gitlab.ListOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BulkImportEntityFailureDetail, *gitlab.Response, error)) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall) DoAndReturn(f func(int, int, ...gitlab.RequestOptionFunc) (*gitlab.BulkImportEntityFailure, *gitlab.Response, error)) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
+func (c *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall) DoAndReturn(f func(int, int, *gitlab.ListOptions, ...gitlab.RequestOptionFunc) ([]*gitlab.BulkImportEntityFailureDetail, *gitlab.Response, error)) *MockBulkImportsServiceInterfaceGetMigrationEntityFailuresCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
