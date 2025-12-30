@@ -109,48 +109,51 @@ var _ GroupsServiceInterface = (*GroupsService)(nil)
 //
 // GitLab API docs: https://docs.gitlab.com/api/groups/
 type Group struct {
-	ID                              int64                      `json:"id"`
-	Name                            string                     `json:"name"`
-	Path                            string                     `json:"path"`
-	Description                     string                     `json:"description"`
-	MembershipLock                  bool                       `json:"membership_lock"`
-	Visibility                      VisibilityValue            `json:"visibility"`
-	LFSEnabled                      bool                       `json:"lfs_enabled"`
-	DefaultBranch                   string                     `json:"default_branch"`
-	DefaultBranchProtectionDefaults *BranchProtectionDefaults  `json:"default_branch_protection_defaults"`
-	AvatarURL                       string                     `json:"avatar_url"`
-	WebURL                          string                     `json:"web_url"`
-	RequestAccessEnabled            bool                       `json:"request_access_enabled"`
-	RepositoryStorage               string                     `json:"repository_storage"`
-	FullName                        string                     `json:"full_name"`
-	FullPath                        string                     `json:"full_path"`
-	FileTemplateProjectID           int64                      `json:"file_template_project_id"`
-	ParentID                        int64                      `json:"parent_id"`
-	Statistics                      *Statistics                `json:"statistics"`
-	CustomAttributes                []*CustomAttribute         `json:"custom_attributes"`
-	ShareWithGroupLock              bool                       `json:"share_with_group_lock"`
-	RequireTwoFactorAuth            bool                       `json:"require_two_factor_authentication"`
-	TwoFactorGracePeriod            int64                      `json:"two_factor_grace_period"`
-	ProjectCreationLevel            ProjectCreationLevelValue  `json:"project_creation_level"`
-	AutoDevopsEnabled               bool                       `json:"auto_devops_enabled"`
-	SubGroupCreationLevel           SubGroupCreationLevelValue `json:"subgroup_creation_level"`
-	EmailsEnabled                   bool                       `json:"emails_enabled"`
-	MentionsDisabled                bool                       `json:"mentions_disabled"`
-	RunnersToken                    string                     `json:"runners_token"`
-	SharedRunnersSetting            SharedRunnersSettingValue  `json:"shared_runners_setting"`
-	SharedWithGroups                []SharedWithGroup          `json:"shared_with_groups"`
-	LDAPCN                          string                     `json:"ldap_cn"`
-	LDAPAccess                      AccessLevelValue           `json:"ldap_access"`
-	LDAPGroupLinks                  []*LDAPGroupLink           `json:"ldap_group_links"`
-	SAMLGroupLinks                  []*SAMLGroupLink           `json:"saml_group_links"`
-	SharedRunnersMinutesLimit       int64                      `json:"shared_runners_minutes_limit"`
-	ExtraSharedRunnersMinutesLimit  int64                      `json:"extra_shared_runners_minutes_limit"`
-	PreventForkingOutsideGroup      bool                       `json:"prevent_forking_outside_group"`
-	MarkedForDeletionOn             *ISOTime                   `json:"marked_for_deletion_on"`
-	CreatedAt                       *time.Time                 `json:"created_at"`
-	IPRestrictionRanges             string                     `json:"ip_restriction_ranges"`
-	AllowedEmailDomainsList         string                     `json:"allowed_email_domains_list"`
-	WikiAccessLevel                 AccessControlValue         `json:"wiki_access_level"`
+	ID                                        int64                      `json:"id"`
+	Name                                      string                     `json:"name"`
+	Path                                      string                     `json:"path"`
+	Description                               string                     `json:"description"`
+	MembershipLock                            bool                       `json:"membership_lock"`
+	Visibility                                VisibilityValue            `json:"visibility"`
+	LFSEnabled                                bool                       `json:"lfs_enabled"`
+	DefaultBranch                             string                     `json:"default_branch"`
+	DefaultBranchProtectionDefaults           *BranchProtectionDefaults  `json:"default_branch_protection_defaults"`
+	AvatarURL                                 string                     `json:"avatar_url"`
+	WebURL                                    string                     `json:"web_url"`
+	RequestAccessEnabled                      bool                       `json:"request_access_enabled"`
+	RepositoryStorage                         string                     `json:"repository_storage"`
+	FullName                                  string                     `json:"full_name"`
+	FullPath                                  string                     `json:"full_path"`
+	FileTemplateProjectID                     int64                      `json:"file_template_project_id"`
+	ParentID                                  int64                      `json:"parent_id"`
+	Statistics                                *Statistics                `json:"statistics"`
+	CustomAttributes                          []*CustomAttribute         `json:"custom_attributes"`
+	ShareWithGroupLock                        bool                       `json:"share_with_group_lock"`
+	RequireTwoFactorAuth                      bool                       `json:"require_two_factor_authentication"`
+	TwoFactorGracePeriod                      int64                      `json:"two_factor_grace_period"`
+	ProjectCreationLevel                      ProjectCreationLevelValue  `json:"project_creation_level"`
+	AutoDevopsEnabled                         bool                       `json:"auto_devops_enabled"`
+	SubGroupCreationLevel                     SubGroupCreationLevelValue `json:"subgroup_creation_level"`
+	EmailsEnabled                             bool                       `json:"emails_enabled"`
+	MentionsDisabled                          bool                       `json:"mentions_disabled"`
+	RunnersToken                              string                     `json:"runners_token"`
+	SharedRunnersSetting                      SharedRunnersSettingValue  `json:"shared_runners_setting"`
+	SharedWithGroups                          []SharedWithGroup          `json:"shared_with_groups"`
+	LDAPCN                                    string                     `json:"ldap_cn"`
+	LDAPAccess                                AccessLevelValue           `json:"ldap_access"`
+	LDAPGroupLinks                            []*LDAPGroupLink           `json:"ldap_group_links"`
+	SAMLGroupLinks                            []*SAMLGroupLink           `json:"saml_group_links"`
+	SharedRunnersMinutesLimit                 int64                      `json:"shared_runners_minutes_limit"`
+	ExtraSharedRunnersMinutesLimit            int64                      `json:"extra_shared_runners_minutes_limit"`
+	PreventForkingOutsideGroup                bool                       `json:"prevent_forking_outside_group"`
+	MarkedForDeletionOn                       *ISOTime                   `json:"marked_for_deletion_on"`
+	CreatedAt                                 *time.Time                 `json:"created_at"`
+	IPRestrictionRanges                       string                     `json:"ip_restriction_ranges"`
+	AllowedEmailDomainsList                   string                     `json:"allowed_email_domains_list"`
+	WikiAccessLevel                           AccessControlValue         `json:"wiki_access_level"`
+	OnlyAllowMergeIfAllDiscussionsAreResolved bool                       `json:"only_allow_merge_if_all_discussions_are_resolved"`
+	OnlyAllowMergeIfPipelineSucceeds          bool                       `json:"only_allow_merge_if_pipeline_succeeds"`
+	AllowMergeOnSkippedPipeline               bool                       `json:"allow_merge_on_skipped_pipeline"`
 
 	// Deprecated: will be removed in v5 of the API, use ListGroupProjects instead
 	Projects []*Project `json:"projects"`
@@ -447,28 +450,31 @@ func (s *GroupsService) DownloadAvatar(gid any, options ...RequestOptionFunc) (*
 //
 // GitLab API docs: https://docs.gitlab.com/api/groups/#create-a-group
 type CreateGroupOptions struct {
-	Name                            *string                                 `url:"name,omitempty" json:"name,omitempty"`
-	Path                            *string                                 `url:"path,omitempty" json:"path,omitempty"`
-	Avatar                          *GroupAvatar                            `url:"-" json:"-"`
-	DefaultBranch                   *string                                 `url:"default_branch,omitempty" json:"default_branch,omitempty"`
-	Description                     *string                                 `url:"description,omitempty" json:"description,omitempty"`
-	MembershipLock                  *bool                                   `url:"membership_lock,omitempty" json:"membership_lock,omitempty"`
-	Visibility                      *VisibilityValue                        `url:"visibility,omitempty" json:"visibility,omitempty"`
-	ShareWithGroupLock              *bool                                   `url:"share_with_group_lock,omitempty" json:"share_with_group_lock,omitempty"`
-	RequireTwoFactorAuth            *bool                                   `url:"require_two_factor_authentication,omitempty" json:"require_two_factor_authentication,omitempty"`
-	TwoFactorGracePeriod            *int64                                  `url:"two_factor_grace_period,omitempty" json:"two_factor_grace_period,omitempty"`
-	ProjectCreationLevel            *ProjectCreationLevelValue              `url:"project_creation_level,omitempty" json:"project_creation_level,omitempty"`
-	AutoDevopsEnabled               *bool                                   `url:"auto_devops_enabled,omitempty" json:"auto_devops_enabled,omitempty"`
-	SubGroupCreationLevel           *SubGroupCreationLevelValue             `url:"subgroup_creation_level,omitempty" json:"subgroup_creation_level,omitempty"`
-	EmailsEnabled                   *bool                                   `url:"emails_enabled,omitempty" json:"emails_enabled,omitempty"`
-	MentionsDisabled                *bool                                   `url:"mentions_disabled,omitempty" json:"mentions_disabled,omitempty"`
-	LFSEnabled                      *bool                                   `url:"lfs_enabled,omitempty" json:"lfs_enabled,omitempty"`
-	DefaultBranchProtectionDefaults *DefaultBranchProtectionDefaultsOptions `url:"default_branch_protection_defaults,omitempty" json:"default_branch_protection_defaults,omitempty"`
-	RequestAccessEnabled            *bool                                   `url:"request_access_enabled,omitempty" json:"request_access_enabled,omitempty"`
-	ParentID                        *int64                                  `url:"parent_id,omitempty" json:"parent_id,omitempty"`
-	SharedRunnersMinutesLimit       *int64                                  `url:"shared_runners_minutes_limit,omitempty" json:"shared_runners_minutes_limit,omitempty"`
-	ExtraSharedRunnersMinutesLimit  *int64                                  `url:"extra_shared_runners_minutes_limit,omitempty" json:"extra_shared_runners_minutes_limit,omitempty"`
-	WikiAccessLevel                 *AccessControlValue                     `url:"wiki_access_level,omitempty" json:"wiki_access_level,omitempty"`
+	Name                                      *string                                 `url:"name,omitempty" json:"name,omitempty"`
+	Path                                      *string                                 `url:"path,omitempty" json:"path,omitempty"`
+	Avatar                                    *GroupAvatar                            `url:"-" json:"-"`
+	DefaultBranch                             *string                                 `url:"default_branch,omitempty" json:"default_branch,omitempty"`
+	Description                               *string                                 `url:"description,omitempty" json:"description,omitempty"`
+	MembershipLock                            *bool                                   `url:"membership_lock,omitempty" json:"membership_lock,omitempty"`
+	Visibility                                *VisibilityValue                        `url:"visibility,omitempty" json:"visibility,omitempty"`
+	ShareWithGroupLock                        *bool                                   `url:"share_with_group_lock,omitempty" json:"share_with_group_lock,omitempty"`
+	RequireTwoFactorAuth                      *bool                                   `url:"require_two_factor_authentication,omitempty" json:"require_two_factor_authentication,omitempty"`
+	TwoFactorGracePeriod                      *int64                                  `url:"two_factor_grace_period,omitempty" json:"two_factor_grace_period,omitempty"`
+	ProjectCreationLevel                      *ProjectCreationLevelValue              `url:"project_creation_level,omitempty" json:"project_creation_level,omitempty"`
+	AutoDevopsEnabled                         *bool                                   `url:"auto_devops_enabled,omitempty" json:"auto_devops_enabled,omitempty"`
+	SubGroupCreationLevel                     *SubGroupCreationLevelValue             `url:"subgroup_creation_level,omitempty" json:"subgroup_creation_level,omitempty"`
+	EmailsEnabled                             *bool                                   `url:"emails_enabled,omitempty" json:"emails_enabled,omitempty"`
+	MentionsDisabled                          *bool                                   `url:"mentions_disabled,omitempty" json:"mentions_disabled,omitempty"`
+	LFSEnabled                                *bool                                   `url:"lfs_enabled,omitempty" json:"lfs_enabled,omitempty"`
+	DefaultBranchProtectionDefaults           *DefaultBranchProtectionDefaultsOptions `url:"default_branch_protection_defaults,omitempty" json:"default_branch_protection_defaults,omitempty"`
+	RequestAccessEnabled                      *bool                                   `url:"request_access_enabled,omitempty" json:"request_access_enabled,omitempty"`
+	ParentID                                  *int64                                  `url:"parent_id,omitempty" json:"parent_id,omitempty"`
+	SharedRunnersMinutesLimit                 *int64                                  `url:"shared_runners_minutes_limit,omitempty" json:"shared_runners_minutes_limit,omitempty"`
+	ExtraSharedRunnersMinutesLimit            *int64                                  `url:"extra_shared_runners_minutes_limit,omitempty" json:"extra_shared_runners_minutes_limit,omitempty"`
+	WikiAccessLevel                           *AccessControlValue                     `url:"wiki_access_level,omitempty" json:"wiki_access_level,omitempty"`
+	OnlyAllowMergeIfAllDiscussionsAreResolved *bool                                   `url:"only_allow_merge_if_all_discussions_are_resolved,omitempty" json:"only_allow_merge_if_all_discussions_are_resolved,omitempty"`
+	OnlyAllowMergeIfPipelineSucceeds          *bool                                   `url:"only_allow_merge_if_pipeline_succeeds,omitempty" json:"only_allow_merge_if_pipeline_succeeds,omitempty"`
+	AllowMergeOnSkippedPipeline               *bool                                   `url:"allow_merge_on_skipped_pipeline,omitempty" json:"allow_merge_on_skipped_pipeline,omitempty"`
 
 	// Deprecated: Use EmailsEnabled instead
 	EmailsDisabled *bool `url:"emails_disabled,omitempty" json:"emails_disabled,omitempty"`
@@ -633,33 +639,36 @@ func (s *GroupsService) TransferSubGroup(gid any, opt *TransferSubGroupOptions, 
 //
 // GitLab API docs: https://docs.gitlab.com/api/groups/#update-group-attributes
 type UpdateGroupOptions struct {
-	Name                                 *string                                 `url:"name,omitempty" json:"name,omitempty"`
-	Path                                 *string                                 `url:"path,omitempty" json:"path,omitempty"`
-	Avatar                               *GroupAvatar                            `url:"-" json:"avatar,omitempty"`
-	DefaultBranch                        *string                                 `url:"default_branch,omitempty" json:"default_branch,omitempty"`
-	Description                          *string                                 `url:"description,omitempty" json:"description,omitempty"`
-	MembershipLock                       *bool                                   `url:"membership_lock,omitempty" json:"membership_lock,omitempty"`
-	Visibility                           *VisibilityValue                        `url:"visibility,omitempty" json:"visibility,omitempty"`
-	ShareWithGroupLock                   *bool                                   `url:"share_with_group_lock,omitempty" json:"share_with_group_lock,omitempty"`
-	RequireTwoFactorAuth                 *bool                                   `url:"require_two_factor_authentication,omitempty" json:"require_two_factor_authentication,omitempty"`
-	TwoFactorGracePeriod                 *int64                                  `url:"two_factor_grace_period,omitempty" json:"two_factor_grace_period,omitempty"`
-	ProjectCreationLevel                 *ProjectCreationLevelValue              `url:"project_creation_level,omitempty" json:"project_creation_level,omitempty"`
-	AutoDevopsEnabled                    *bool                                   `url:"auto_devops_enabled,omitempty" json:"auto_devops_enabled,omitempty"`
-	SubGroupCreationLevel                *SubGroupCreationLevelValue             `url:"subgroup_creation_level,omitempty" json:"subgroup_creation_level,omitempty"`
-	EmailsEnabled                        *bool                                   `url:"emails_enabled,omitempty" json:"emails_enabled,omitempty"`
-	MentionsDisabled                     *bool                                   `url:"mentions_disabled,omitempty" json:"mentions_disabled,omitempty"`
-	LFSEnabled                           *bool                                   `url:"lfs_enabled,omitempty" json:"lfs_enabled,omitempty"`
-	RequestAccessEnabled                 *bool                                   `url:"request_access_enabled,omitempty" json:"request_access_enabled,omitempty"`
-	DefaultBranchProtectionDefaults      *DefaultBranchProtectionDefaultsOptions `url:"default_branch_protection_defaults,omitempty" json:"default_branch_protection_defaults,omitempty"`
-	FileTemplateProjectID                *int64                                  `url:"file_template_project_id,omitempty" json:"file_template_project_id,omitempty"`
-	SharedRunnersMinutesLimit            *int64                                  `url:"shared_runners_minutes_limit,omitempty" json:"shared_runners_minutes_limit,omitempty"`
-	ExtraSharedRunnersMinutesLimit       *int64                                  `url:"extra_shared_runners_minutes_limit,omitempty" json:"extra_shared_runners_minutes_limit,omitempty"`
-	PreventForkingOutsideGroup           *bool                                   `url:"prevent_forking_outside_group,omitempty" json:"prevent_forking_outside_group,omitempty"`
-	SharedRunnersSetting                 *SharedRunnersSettingValue              `url:"shared_runners_setting,omitempty" json:"shared_runners_setting,omitempty"`
-	PreventSharingGroupsOutsideHierarchy *bool                                   `url:"prevent_sharing_groups_outside_hierarchy,omitempty" json:"prevent_sharing_groups_outside_hierarchy,omitempty"`
-	IPRestrictionRanges                  *string                                 `url:"ip_restriction_ranges,omitempty" json:"ip_restriction_ranges,omitempty"`
-	AllowedEmailDomainsList              *string                                 `url:"allowed_email_domains_list,omitempty" json:"allowed_email_domains_list,omitempty"`
-	WikiAccessLevel                      *AccessControlValue                     `url:"wiki_access_level,omitempty" json:"wiki_access_level,omitempty"`
+	Name                                      *string                                 `url:"name,omitempty" json:"name,omitempty"`
+	Path                                      *string                                 `url:"path,omitempty" json:"path,omitempty"`
+	Avatar                                    *GroupAvatar                            `url:"-" json:"avatar,omitempty"`
+	DefaultBranch                             *string                                 `url:"default_branch,omitempty" json:"default_branch,omitempty"`
+	Description                               *string                                 `url:"description,omitempty" json:"description,omitempty"`
+	MembershipLock                            *bool                                   `url:"membership_lock,omitempty" json:"membership_lock,omitempty"`
+	Visibility                                *VisibilityValue                        `url:"visibility,omitempty" json:"visibility,omitempty"`
+	ShareWithGroupLock                        *bool                                   `url:"share_with_group_lock,omitempty" json:"share_with_group_lock,omitempty"`
+	RequireTwoFactorAuth                      *bool                                   `url:"require_two_factor_authentication,omitempty" json:"require_two_factor_authentication,omitempty"`
+	TwoFactorGracePeriod                      *int64                                  `url:"two_factor_grace_period,omitempty" json:"two_factor_grace_period,omitempty"`
+	ProjectCreationLevel                      *ProjectCreationLevelValue              `url:"project_creation_level,omitempty" json:"project_creation_level,omitempty"`
+	AutoDevopsEnabled                         *bool                                   `url:"auto_devops_enabled,omitempty" json:"auto_devops_enabled,omitempty"`
+	SubGroupCreationLevel                     *SubGroupCreationLevelValue             `url:"subgroup_creation_level,omitempty" json:"subgroup_creation_level,omitempty"`
+	EmailsEnabled                             *bool                                   `url:"emails_enabled,omitempty" json:"emails_enabled,omitempty"`
+	MentionsDisabled                          *bool                                   `url:"mentions_disabled,omitempty" json:"mentions_disabled,omitempty"`
+	LFSEnabled                                *bool                                   `url:"lfs_enabled,omitempty" json:"lfs_enabled,omitempty"`
+	RequestAccessEnabled                      *bool                                   `url:"request_access_enabled,omitempty" json:"request_access_enabled,omitempty"`
+	DefaultBranchProtectionDefaults           *DefaultBranchProtectionDefaultsOptions `url:"default_branch_protection_defaults,omitempty" json:"default_branch_protection_defaults,omitempty"`
+	FileTemplateProjectID                     *int64                                  `url:"file_template_project_id,omitempty" json:"file_template_project_id,omitempty"`
+	SharedRunnersMinutesLimit                 *int64                                  `url:"shared_runners_minutes_limit,omitempty" json:"shared_runners_minutes_limit,omitempty"`
+	ExtraSharedRunnersMinutesLimit            *int64                                  `url:"extra_shared_runners_minutes_limit,omitempty" json:"extra_shared_runners_minutes_limit,omitempty"`
+	PreventForkingOutsideGroup                *bool                                   `url:"prevent_forking_outside_group,omitempty" json:"prevent_forking_outside_group,omitempty"`
+	SharedRunnersSetting                      *SharedRunnersSettingValue              `url:"shared_runners_setting,omitempty" json:"shared_runners_setting,omitempty"`
+	PreventSharingGroupsOutsideHierarchy      *bool                                   `url:"prevent_sharing_groups_outside_hierarchy,omitempty" json:"prevent_sharing_groups_outside_hierarchy,omitempty"`
+	IPRestrictionRanges                       *string                                 `url:"ip_restriction_ranges,omitempty" json:"ip_restriction_ranges,omitempty"`
+	AllowedEmailDomainsList                   *string                                 `url:"allowed_email_domains_list,omitempty" json:"allowed_email_domains_list,omitempty"`
+	WikiAccessLevel                           *AccessControlValue                     `url:"wiki_access_level,omitempty" json:"wiki_access_level,omitempty"`
+	OnlyAllowMergeIfAllDiscussionsAreResolved *bool                                   `url:"only_allow_merge_if_all_discussions_are_resolved,omitempty" json:"only_allow_merge_if_all_discussions_are_resolved,omitempty"`
+	OnlyAllowMergeIfPipelineSucceeds          *bool                                   `url:"only_allow_merge_if_pipeline_succeeds,omitempty" json:"only_allow_merge_if_pipeline_succeeds,omitempty"`
+	AllowMergeOnSkippedPipeline               *bool                                   `url:"allow_merge_on_skipped_pipeline,omitempty" json:"allow_merge_on_skipped_pipeline,omitempty"`
 
 	// Deprecated: Use EmailsEnabled instead
 	EmailsDisabled *bool `url:"emails_disabled,omitempty" json:"emails_disabled,omitempty"`
