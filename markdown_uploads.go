@@ -90,7 +90,7 @@ func downloadMarkdownUploadByID(client *Client, resourceType ResourceType, id Pa
 }
 
 // downloadMarkdownUploadBySecretAndFilename downloads a specific upload by secret and filename
-func downloadMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id Pather, secret string, filename string, options []RequestOptionFunc) (*bytes.Buffer, *Response, error) {
+func downloadMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id Pather, secret, filename string, options []RequestOptionFunc) (*bytes.Buffer, *Response, error) {
 	file, resp, err := do[bytes.Buffer](client,
 		withMethod(http.MethodGet),
 		withPath("%s/%s/uploads/%s/%s", resourceType, id, secret, filename),
@@ -112,7 +112,7 @@ func deleteMarkdownUploadByID(client *Client, resourceType ResourceType, id Path
 }
 
 // deleteMarkdownUploadBySecretAndFilename deletes an upload by secret and filename
-func deleteMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id Pather, secret string, filename string, options []RequestOptionFunc) (*Response, error) {
+func deleteMarkdownUploadBySecretAndFilename(client *Client, resourceType ResourceType, id Pather, secret, filename string, options []RequestOptionFunc) (*Response, error) {
 	_, resp, err := do[none](client,
 		withMethod(http.MethodDelete),
 		withPath("%s/%s/uploads/%s/%s", resourceType, id, secret, filename),

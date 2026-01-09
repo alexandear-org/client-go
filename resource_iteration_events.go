@@ -25,7 +25,7 @@ import (
 type (
 	ResourceIterationEventsServiceInterface interface {
 		ListIssueIterationEvents(pid any, issue int64, opt *ListIterationEventsOptions, options ...RequestOptionFunc) ([]*IterationEvent, *Response, error)
-		GetIssueIterationEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*IterationEvent, *Response, error)
+		GetIssueIterationEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*IterationEvent, *Response, error)
 	}
 
 	// ResourceIterationEventsService handles communication with the event related
@@ -109,7 +109,7 @@ func (s *ResourceIterationEventsService) ListIssueIterationEvents(pid any, issue
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_iteration_events/#get-single-issue-iteration-event
-func (s *ResourceIterationEventsService) GetIssueIterationEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*IterationEvent, *Response, error) {
+func (s *ResourceIterationEventsService) GetIssueIterationEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*IterationEvent, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err

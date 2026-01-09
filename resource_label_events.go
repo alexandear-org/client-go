@@ -25,14 +25,14 @@ import (
 type (
 	ResourceLabelEventsServiceInterface interface {
 		ListIssueLabelEvents(pid any, issue int64, opt *ListLabelEventsOptions, options ...RequestOptionFunc) ([]*LabelEvent, *Response, error)
-		GetIssueLabelEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error)
+		GetIssueLabelEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error)
 		ListMergeRequestsLabelEvents(pid any, request int64, opt *ListLabelEventsOptions, options ...RequestOptionFunc) ([]*LabelEvent, *Response, error)
-		GetMergeRequestLabelEvent(pid any, request int64, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error)
+		GetMergeRequestLabelEvent(pid any, request, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error)
 
 		// Will be removed in v5, use Work Items API instead
 		ListGroupEpicLabelEvents(gid any, epic int64, opt *ListLabelEventsOptions, options ...RequestOptionFunc) ([]*LabelEvent, *Response, error)
 		// Will be removed in v5, use Work Items API instead
-		GetGroupEpicLabelEvent(gid any, epic int64, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error)
+		GetGroupEpicLabelEvent(gid any, epic, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error)
 	}
 
 	// ResourceLabelEventsService handles communication with the event related
@@ -111,7 +111,7 @@ func (s *ResourceLabelEventsService) ListIssueLabelEvents(pid any, issue int64, 
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_label_events/#get-single-issue-label-event
-func (s *ResourceLabelEventsService) GetIssueLabelEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error) {
+func (s *ResourceLabelEventsService) GetIssueLabelEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -164,7 +164,7 @@ func (s *ResourceLabelEventsService) ListGroupEpicLabelEvents(gid any, epic int6
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_label_events/#get-single-epic-label-event
-func (s *ResourceLabelEventsService) GetGroupEpicLabelEvent(gid any, epic int64, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error) {
+func (s *ResourceLabelEventsService) GetGroupEpicLabelEvent(gid any, epic, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
 		return nil, nil, err
@@ -215,7 +215,7 @@ func (s *ResourceLabelEventsService) ListMergeRequestsLabelEvents(pid any, reque
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_label_events/#get-single-merge-request-label-event
-func (s *ResourceLabelEventsService) GetMergeRequestLabelEvent(pid any, request int64, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error) {
+func (s *ResourceLabelEventsService) GetMergeRequestLabelEvent(pid any, request, event int64, options ...RequestOptionFunc) (*LabelEvent, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err

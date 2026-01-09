@@ -25,9 +25,9 @@ import (
 type (
 	ResourceMilestoneEventsServiceInterface interface {
 		ListIssueMilestoneEvents(pid any, issue int64, opt *ListMilestoneEventsOptions, options ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error)
-		GetIssueMilestoneEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error)
+		GetIssueMilestoneEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error)
 		ListMergeMilestoneEvents(pid any, request int64, opt *ListMilestoneEventsOptions, options ...RequestOptionFunc) ([]*MilestoneEvent, *Response, error)
-		GetMergeRequestMilestoneEvent(pid any, request int64, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error)
+		GetMergeRequestMilestoneEvent(pid any, request, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error)
 	}
 
 	// ResourceMilestoneEventsService handles communication with the event related
@@ -93,7 +93,7 @@ func (s *ResourceMilestoneEventsService) ListIssueMilestoneEvents(pid any, issue
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_milestone_events/#get-single-issue-milestone-event
-func (s *ResourceMilestoneEventsService) GetIssueMilestoneEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error) {
+func (s *ResourceMilestoneEventsService) GetIssueMilestoneEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -144,7 +144,7 @@ func (s *ResourceMilestoneEventsService) ListMergeMilestoneEvents(pid any, reque
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_milestone_events/#get-single-merge-request-milestone-event
-func (s *ResourceMilestoneEventsService) GetMergeRequestMilestoneEvent(pid any, request int64, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error) {
+func (s *ResourceMilestoneEventsService) GetMergeRequestMilestoneEvent(pid any, request, event int64, options ...RequestOptionFunc) (*MilestoneEvent, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err

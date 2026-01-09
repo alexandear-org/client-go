@@ -99,7 +99,7 @@ type (
 		// GetSSHKeyForUser gets a single key for a given user.
 		//
 		// GitLab API docs: https://docs.gitlab.com/api/user_keys/#get-an-ssh-key-for-a-user
-		GetSSHKeyForUser(user int64, key int64, options ...RequestOptionFunc) (*SSHKey, *Response, error)
+		GetSSHKeyForUser(user, key int64, options ...RequestOptionFunc) (*SSHKey, *Response, error)
 		// AddSSHKey creates a new key owned by the currently authenticated user.
 		//
 		// GitLab API docs: https://docs.gitlab.com/api/user_keys/#add-an-ssh-key
@@ -837,7 +837,7 @@ func (s *UsersService) GetSSHKey(key int64, options ...RequestOptionFunc) (*SSHK
 	return k, resp, nil
 }
 
-func (s *UsersService) GetSSHKeyForUser(user int64, key int64, options ...RequestOptionFunc) (*SSHKey, *Response, error) {
+func (s *UsersService) GetSSHKeyForUser(user, key int64, options ...RequestOptionFunc) (*SSHKey, *Response, error) {
 	u := fmt.Sprintf("users/%d/keys/%d", user, key)
 
 	req, err := s.client.NewRequest(http.MethodGet, u, nil, options)

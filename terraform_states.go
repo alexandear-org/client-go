@@ -11,7 +11,7 @@ import (
 type (
 	TerraformStatesServiceInterface interface {
 		List(projectFullPath string, options ...RequestOptionFunc) ([]TerraformState, *Response, error)
-		Get(projectFullPath string, name string, options ...RequestOptionFunc) (*TerraformState, *Response, error)
+		Get(projectFullPath, name string, options ...RequestOptionFunc) (*TerraformState, *Response, error)
 		Download(pid any, name string, serial uint64, options ...RequestOptionFunc) (io.Reader, *Response, error)
 		DownloadLatest(pid any, name string, options ...RequestOptionFunc) (io.Reader, *Response, error)
 		Delete(pid any, name string, options ...RequestOptionFunc) (*Response, error)
@@ -99,7 +99,7 @@ func (s *TerraformStatesService) List(projectFullPath string, options ...Request
 }
 
 // Get returns a single Terraform state
-func (s *TerraformStatesService) Get(projectFullPath string, name string, options ...RequestOptionFunc) (*TerraformState, *Response, error) {
+func (s *TerraformStatesService) Get(projectFullPath, name string, options ...RequestOptionFunc) (*TerraformState, *Response, error) {
 	query := GraphQLQuery{
 		Query: fmt.Sprintf(`
 			query {

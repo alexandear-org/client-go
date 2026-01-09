@@ -38,7 +38,7 @@ func WithContext(ctx context.Context) RequestOptionFunc {
 }
 
 // copyContextValues copy some context key and values in old context
-func copyContextValues(oldCtx context.Context, newCtx context.Context) context.Context {
+func copyContextValues(oldCtx, newCtx context.Context) context.Context {
 	checkRetry := checkRetryFromContext(oldCtx)
 
 	if checkRetry != nil {

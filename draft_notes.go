@@ -34,7 +34,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/draft_notes/#get-a-single-draft-note
-		GetDraftNote(pid any, mergeRequest int64, note int64, options ...RequestOptionFunc) (*DraftNote, *Response, error)
+		GetDraftNote(pid any, mergeRequest, note int64, options ...RequestOptionFunc) (*DraftNote, *Response, error)
 
 		// CreateDraftNote creates a draft note for a merge request.
 		//
@@ -46,19 +46,19 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/draft_notes/#update-a-draft-note
-		UpdateDraftNote(pid any, mergeRequest int64, note int64, opt *UpdateDraftNoteOptions, options ...RequestOptionFunc) (*DraftNote, *Response, error)
+		UpdateDraftNote(pid any, mergeRequest, note int64, opt *UpdateDraftNoteOptions, options ...RequestOptionFunc) (*DraftNote, *Response, error)
 
 		// DeleteDraftNote deletes a single draft note for a merge request.
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/draft_notes/#delete-a-draft-note
-		DeleteDraftNote(pid any, mergeRequest int64, note int64, options ...RequestOptionFunc) (*Response, error)
+		DeleteDraftNote(pid any, mergeRequest, note int64, options ...RequestOptionFunc) (*Response, error)
 
 		// PublishDraftNote publishes a single draft note for a merge request.
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/draft_notes/#publish-a-draft-note
-		PublishDraftNote(pid any, mergeRequest int64, note int64, options ...RequestOptionFunc) (*Response, error)
+		PublishDraftNote(pid any, mergeRequest, note int64, options ...RequestOptionFunc) (*Response, error)
 
 		// PublishAllDraftNotes publishes all draft notes for a merge request that belong to the user.
 		//
@@ -123,7 +123,7 @@ func (s *DraftNotesService) ListDraftNotes(pid any, mergeRequest int64, opt *Lis
 	return n, resp, nil
 }
 
-func (s *DraftNotesService) GetDraftNote(pid any, mergeRequest int64, note int64, options ...RequestOptionFunc) (*DraftNote, *Response, error) {
+func (s *DraftNotesService) GetDraftNote(pid any, mergeRequest, note int64, options ...RequestOptionFunc) (*DraftNote, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -190,7 +190,7 @@ type UpdateDraftNoteOptions struct {
 	Position *PositionOptions `url:"position,omitempty" json:"position,omitempty"`
 }
 
-func (s *DraftNotesService) UpdateDraftNote(pid any, mergeRequest int64, note int64, opt *UpdateDraftNoteOptions, options ...RequestOptionFunc) (*DraftNote, *Response, error) {
+func (s *DraftNotesService) UpdateDraftNote(pid any, mergeRequest, note int64, opt *UpdateDraftNoteOptions, options ...RequestOptionFunc) (*DraftNote, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -211,7 +211,7 @@ func (s *DraftNotesService) UpdateDraftNote(pid any, mergeRequest int64, note in
 	return n, resp, nil
 }
 
-func (s *DraftNotesService) DeleteDraftNote(pid any, mergeRequest int64, note int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *DraftNotesService) DeleteDraftNote(pid any, mergeRequest, note int64, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err
@@ -226,7 +226,7 @@ func (s *DraftNotesService) DeleteDraftNote(pid any, mergeRequest int64, note in
 	return s.client.Do(req, nil)
 }
 
-func (s *DraftNotesService) PublishDraftNote(pid any, mergeRequest int64, note int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *DraftNotesService) PublishDraftNote(pid any, mergeRequest, note int64, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err

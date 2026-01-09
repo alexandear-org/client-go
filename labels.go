@@ -25,13 +25,13 @@ import (
 type (
 	LabelsServiceInterface interface {
 		ListLabels(pid any, opt *ListLabelsOptions, options ...RequestOptionFunc) ([]*Label, *Response, error)
-		GetLabel(pid any, lid any, options ...RequestOptionFunc) (*Label, *Response, error)
+		GetLabel(pid, lid any, options ...RequestOptionFunc) (*Label, *Response, error)
 		CreateLabel(pid any, opt *CreateLabelOptions, options ...RequestOptionFunc) (*Label, *Response, error)
-		DeleteLabel(pid any, lid any, opt *DeleteLabelOptions, options ...RequestOptionFunc) (*Response, error)
-		UpdateLabel(pid any, lid any, opt *UpdateLabelOptions, options ...RequestOptionFunc) (*Label, *Response, error)
-		SubscribeToLabel(pid any, lid any, options ...RequestOptionFunc) (*Label, *Response, error)
-		UnsubscribeFromLabel(pid any, lid any, options ...RequestOptionFunc) (*Response, error)
-		PromoteLabel(pid any, lid any, options ...RequestOptionFunc) (*Response, error)
+		DeleteLabel(pid, lid any, opt *DeleteLabelOptions, options ...RequestOptionFunc) (*Response, error)
+		UpdateLabel(pid, lid any, opt *UpdateLabelOptions, options ...RequestOptionFunc) (*Label, *Response, error)
+		SubscribeToLabel(pid, lid any, options ...RequestOptionFunc) (*Label, *Response, error)
+		UnsubscribeFromLabel(pid, lid any, options ...RequestOptionFunc) (*Response, error)
+		PromoteLabel(pid, lid any, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// LabelsService handles communication with the label related methods of the
@@ -123,7 +123,7 @@ func (s *LabelsService) ListLabels(pid any, opt *ListLabelsOptions, options ...R
 // GetLabel get a single label for a given project.
 //
 // GitLab API docs: https://docs.gitlab.com/api/labels/#get-a-single-project-label
-func (s *LabelsService) GetLabel(pid any, lid any, options ...RequestOptionFunc) (*Label, *Response, error) {
+func (s *LabelsService) GetLabel(pid, lid any, options ...RequestOptionFunc) (*Label, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -193,7 +193,7 @@ type DeleteLabelOptions struct {
 // DeleteLabel deletes a label given by its name or ID.
 //
 // GitLab API docs: https://docs.gitlab.com/api/labels/#delete-a-label
-func (s *LabelsService) DeleteLabel(pid any, lid any, opt *DeleteLabelOptions, options ...RequestOptionFunc) (*Response, error) {
+func (s *LabelsService) DeleteLabel(pid, lid any, opt *DeleteLabelOptions, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err
@@ -231,7 +231,7 @@ type UpdateLabelOptions struct {
 // one parameter is required, to update the label.
 //
 // GitLab API docs: https://docs.gitlab.com/api/labels/#edit-an-existing-label
-func (s *LabelsService) UpdateLabel(pid any, lid any, opt *UpdateLabelOptions, options ...RequestOptionFunc) (*Label, *Response, error) {
+func (s *LabelsService) UpdateLabel(pid, lid any, opt *UpdateLabelOptions, options ...RequestOptionFunc) (*Label, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -266,7 +266,7 @@ func (s *LabelsService) UpdateLabel(pid any, lid any, opt *UpdateLabelOptions, o
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/labels/#subscribe-to-a-label
-func (s *LabelsService) SubscribeToLabel(pid any, lid any, options ...RequestOptionFunc) (*Label, *Response, error) {
+func (s *LabelsService) SubscribeToLabel(pid, lid any, options ...RequestOptionFunc) (*Label, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -297,7 +297,7 @@ func (s *LabelsService) SubscribeToLabel(pid any, lid any, options ...RequestOpt
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/labels/#unsubscribe-from-a-label
-func (s *LabelsService) UnsubscribeFromLabel(pid any, lid any, options ...RequestOptionFunc) (*Response, error) {
+func (s *LabelsService) UnsubscribeFromLabel(pid, lid any, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err
@@ -320,7 +320,7 @@ func (s *LabelsService) UnsubscribeFromLabel(pid any, lid any, options ...Reques
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/labels/#promote-a-project-label-to-a-group-label
-func (s *LabelsService) PromoteLabel(pid any, lid any, options ...RequestOptionFunc) (*Response, error) {
+func (s *LabelsService) PromoteLabel(pid, lid any, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err

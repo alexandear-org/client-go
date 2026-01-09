@@ -39,7 +39,7 @@ type (
 		GetGroup(gid any, opt *GetGroupOptions, options ...RequestOptionFunc) (*Group, *Response, error)
 		DownloadAvatar(gid any, options ...RequestOptionFunc) (*bytes.Reader, *Response, error)
 		CreateGroup(opt *CreateGroupOptions, options ...RequestOptionFunc) (*Group, *Response, error)
-		TransferGroup(gid any, pid any, options ...RequestOptionFunc) (*Group, *Response, error)
+		TransferGroup(gid, pid any, options ...RequestOptionFunc) (*Group, *Response, error)
 		TransferSubGroup(gid any, opt *TransferSubGroupOptions, options ...RequestOptionFunc) (*Group, *Response, error)
 		UpdateGroup(gid any, opt *UpdateGroupOptions, options ...RequestOptionFunc) (*Group, *Response, error)
 		UploadAvatar(gid any, avatar io.Reader, filename string, options ...RequestOptionFunc) (*Group, *Response, error)
@@ -67,7 +67,7 @@ type (
 		// group_hooks.go
 		ListGroupHooks(gid any, opt *ListGroupHooksOptions, options ...RequestOptionFunc) ([]*GroupHook, *Response, error)
 		GetGroupHook(gid any, hook int64, options ...RequestOptionFunc) (*GroupHook, *Response, error)
-		ResendGroupHookEvent(gid any, hook int64, hookEventID int64, options ...RequestOptionFunc) (*Response, error)
+		ResendGroupHookEvent(gid any, hook, hookEventID int64, options ...RequestOptionFunc) (*Response, error)
 		AddGroupHook(gid any, opt *AddGroupHookOptions, options ...RequestOptionFunc) (*GroupHook, *Response, error)
 		EditGroupHook(gid any, hook int64, opt *EditGroupHookOptions, options ...RequestOptionFunc) (*GroupHook, *Response, error)
 		DeleteGroupHook(gid any, hook int64, options ...RequestOptionFunc) (*Response, error)
@@ -575,7 +575,7 @@ func (s *GroupsService) CreateGroup(opt *CreateGroupOptions, options ...RequestO
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/groups/#transfer-a-project-to-a-group
-func (s *GroupsService) TransferGroup(gid any, pid any, options ...RequestOptionFunc) (*Group, *Response, error) {
+func (s *GroupsService) TransferGroup(gid, pid any, options ...RequestOptionFunc) (*Group, *Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
 		return nil, nil, err

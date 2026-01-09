@@ -61,7 +61,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/cluster_agents/#get-a-single-agent-token
-		GetAgentToken(pid any, aid int64, id int64, options ...RequestOptionFunc) (*AgentToken, *Response, error)
+		GetAgentToken(pid any, aid, id int64, options ...RequestOptionFunc) (*AgentToken, *Response, error)
 
 		// CreateAgentToken creates a new token for an agent.
 		//
@@ -73,7 +73,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/cluster_agents/#revoke-an-agent-token
-		RevokeAgentToken(pid any, aid int64, id int64, options ...RequestOptionFunc) (*Response, error)
+		RevokeAgentToken(pid any, aid, id int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// ClusterAgentsService handles communication with the cluster agents related
@@ -199,7 +199,7 @@ func (s *ClusterAgentsService) ListAgentTokens(pid any, aid int64, opt *ListAgen
 	)
 }
 
-func (s *ClusterAgentsService) GetAgentToken(pid any, aid int64, id int64, options ...RequestOptionFunc) (*AgentToken, *Response, error) {
+func (s *ClusterAgentsService) GetAgentToken(pid any, aid, id int64, options ...RequestOptionFunc) (*AgentToken, *Response, error) {
 	return do[*AgentToken](s.client,
 		withMethod(http.MethodGet),
 		withPath("projects/%s/cluster_agents/%d/tokens/%d", ProjectID{pid}, aid, id),
@@ -225,7 +225,7 @@ func (s *ClusterAgentsService) CreateAgentToken(pid any, aid int64, opt *CreateA
 	)
 }
 
-func (s *ClusterAgentsService) RevokeAgentToken(pid any, aid int64, id int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *ClusterAgentsService) RevokeAgentToken(pid any, aid, id int64, options ...RequestOptionFunc) (*Response, error) {
 	_, resp, err := do[none](s.client,
 		withMethod(http.MethodDelete),
 		withPath("projects/%s/cluster_agents/%d/tokens/%d", ProjectID{pid}, aid, id),
