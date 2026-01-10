@@ -113,8 +113,9 @@ func TestCreateGroup(t *testing.T) {
 		})
 
 	opt := &CreateGroupOptions{
-		Name: Ptr("g"),
-		Path: Ptr("g"),
+		Name:             Ptr("g"),
+		Path:             Ptr("g"),
+		MaxArtifactsSize: Ptr(100),
 	}
 
 	group, _, err := client.Groups.CreateGroup(opt, nil)
@@ -135,13 +136,14 @@ func TestCreateGroupWithDefaultBranch(t *testing.T) {
 	mux.HandleFunc("/api/v4/groups",
 		func(w http.ResponseWriter, r *http.Request) {
 			testMethod(t, r, http.MethodPost)
-			fmt.Fprint(w, `{"id": 1, "name": "g", "path": "g", "default_branch": "branch"}`)
+			fmt.Fprint(w, `{"id": 1, "name": "g", "path": "g", "default_branch": "branch", "max_artifacts_size": 100}`)
 		})
 
 	opt := &CreateGroupOptions{
-		Name:          Ptr("g"),
-		Path:          Ptr("g"),
-		DefaultBranch: Ptr("branch"),
+		Name:             Ptr("g"),
+		Path:             Ptr("g"),
+		DefaultBranch:    Ptr("branch"),
+		MaxArtifactsSize: Ptr(100),
 	}
 
 	group, _, err := client.Groups.CreateGroup(opt, nil)
@@ -149,7 +151,7 @@ func TestCreateGroupWithDefaultBranch(t *testing.T) {
 		t.Errorf("Groups.CreateGroup returned error: %v", err)
 	}
 
-	want := &Group{ID: 1, Name: "g", Path: "g", DefaultBranch: "branch"}
+	want := &Group{ID: 1, Name: "g", Path: "g", DefaultBranch: "branch", MaxArtifactsSize: 100}
 	if !reflect.DeepEqual(want, group) {
 		t.Errorf("Groups.CreateGroup returned %+v, want %+v", group, want)
 	}
@@ -175,6 +177,7 @@ func TestCreateGroupDefaultBranchSettings(t *testing.T) {
 				"id": 1,
 				"name": "g",
 				"path": "g",
+				"max_artifacts_size": 100,
 				"default_branch_protection_defaults": {
 					"allowed_to_push": [
 						{
@@ -193,8 +196,9 @@ func TestCreateGroupDefaultBranchSettings(t *testing.T) {
 		})
 
 	opt := &CreateGroupOptions{
-		Name: Ptr("g"),
-		Path: Ptr("g"),
+		Name:             Ptr("g"),
+		Path:             Ptr("g"),
+		MaxArtifactsSize: Ptr(100),
 		DefaultBranchProtectionDefaults: &DefaultBranchProtectionDefaultsOptions{
 			AllowedToPush: &[]*GroupAccessLevel{
 				{
@@ -216,9 +220,10 @@ func TestCreateGroupDefaultBranchSettings(t *testing.T) {
 
 	// Create the group that we want to get back
 	want := &Group{
-		ID:   1,
-		Name: "g",
-		Path: "g",
+		ID:               1,
+		Name:             "g",
+		Path:             "g",
+		MaxArtifactsSize: 100,
 		DefaultBranchProtectionDefaults: &BranchProtectionDefaults{
 			AllowedToMerge: []*GroupAccessLevel{
 				{
