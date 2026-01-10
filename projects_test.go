@@ -329,7 +329,7 @@ func TestEditProject(t *testing.T) {
 	var developerRole AccessControlValue = "developer"
 	developerPipelineVariablesRole := CIPipelineVariablesDeveloperRole
 	opt := &EditProjectOptions{
-		MaxArtifactsSize:                       Ptr(100),
+		MaxArtifactsSize:                       Ptr(int64(100)),
 		CIRestrictPipelineCancellationRole:     Ptr(developerRole),
 		CIPipelineVariablesMinimumOverrideRole: Ptr(developerPipelineVariablesRole),
 	}
@@ -531,7 +531,7 @@ func TestCreateProject(t *testing.T) {
 
 	opt := &CreateProjectOptions{
 		Name:             Ptr("n"),
-		MaxArtifactsSize: Ptr(100),
+		MaxArtifactsSize: Ptr(int64(100)),
 		MergeMethod:      Ptr(RebaseMerge),
 	}
 
