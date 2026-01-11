@@ -150,7 +150,7 @@ type Project struct {
 	PreventMergeWithoutJiraIssue              bool                                        `json:"prevent_merge_without_jira_issue"`
 	PrintingMergeRequestLinkEnabled           bool                                        `json:"printing_merge_request_link_enabled"`
 	LFSEnabled                                bool                                        `json:"lfs_enabled"`
-	MaxArtifactsSize                          int64                                         `json:"max_artifacts_size"`
+	MaxArtifactsSize                          int64                                       `json:"max_artifacts_size"`
 	RepositoryStorage                         string                                      `json:"repository_storage"`
 	RequestAccessEnabled                      bool                                        `json:"request_access_enabled"`
 	MergeMethod                               MergeMethodValue                            `json:"merge_method"`
@@ -733,7 +733,7 @@ type CreateProjectOptions struct {
 	IssuesAccessLevel                         *AccessControlValue                  `url:"issues_access_level,omitempty" json:"issues_access_level,omitempty"`
 	IssueBranchTemplate                       *string                              `url:"issue_branch_template,omitempty" json:"issue_branch_template,omitempty"`
 	LFSEnabled                                *bool                                `url:"lfs_enabled,omitempty" json:"lfs_enabled,omitempty"`
-	MaxArtifactsSize                          *int64                                 `url:"max_artifacts_size,omitempty" json:"max_artifacts_size,omitempty"`
+	MaxArtifactsSize                          *int64                               `url:"max_artifacts_size,omitempty" json:"max_artifacts_size,omitempty"`
 	MergeCommitTemplate                       *string                              `url:"merge_commit_template,omitempty" json:"merge_commit_template,omitempty"`
 	MergeMethod                               *MergeMethodValue                    `url:"merge_method,omitempty" json:"merge_method,omitempty"`
 	MergePipelinesEnabled                     *bool                                `url:"merge_pipelines_enabled,omitempty" json:"merge_pipelines_enabled,omitempty"`
