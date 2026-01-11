@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
@@ -25,7 +26,7 @@ func ExamplePipelinesService_GetPipelineTestReport() {
 	pipelines, _, _ := git.Pipelines.ListProjectPipelines(1234, &gitlab.ListProjectPipelinesOptions{Ref: gitlab.Ptr("master")})
 
 	for _, pipeline := range pipelines {
-		report, _, _ := git.Pipelines.GetPipelineTestReport(1234, int64(pipeline.ID))
+		report, _, _ := git.Pipelines.GetPipelineTestReport(1234, pipeline.ID)
 		fmt.Printf("Tests: %d total, %d succeeded\n", report.TotalCount, report.SuccessCount)
 	}
 
