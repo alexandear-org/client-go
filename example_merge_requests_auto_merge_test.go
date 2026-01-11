@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
@@ -36,5 +37,3 @@ func ExampleMergeRequestsService_autoMerge() {
 	// Created MR #1
 	// Auto-merge enabled
 }
-
-

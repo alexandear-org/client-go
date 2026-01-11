@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
@@ -22,7 +23,3 @@ func ExampleDeploymentMergeRequestsService() {
 
 	// Output: Found 1 merge request(s)
 }
-
-
-
-

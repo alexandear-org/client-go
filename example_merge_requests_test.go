@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
@@ -54,4 +55,3 @@ func ExampleMergeRequestsService() {
 	// Approved MR #1
 	// Comment: This is a comment on the merge request.
 }
-

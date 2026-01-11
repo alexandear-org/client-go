@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
@@ -31,4 +32,3 @@ func ExampleClusterAgentsService() {
 	// Registered: agent-2
 	// Found 1 agent(s)
 }
-
