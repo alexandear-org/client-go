@@ -953,7 +953,7 @@ func isValidHostname(hostname string) bool {
 	}
 
 	// Check each label
-	for _, label := range strings.Split(hostname, ".") {
+	for label := range strings.SplitSeq(hostname, ".") {
 		labelLen := len(label)
 		if labelLen == 0 || labelLen > 63 {
 			return false
@@ -963,12 +963,14 @@ func isValidHostname(hostname string) bool {
 			return false
 		}
 		// Check all characters
-		for _, ch := range label {
-			if !isAlphanumeric(byte(ch)) && ch != '-' {
+		for i := range labelLen {
+			ch := label[i]
+			if !isAlphanumeric(ch) && ch != '-' {
 				return false
 			}
 		}
 	}
+
 	return true
 }
 
