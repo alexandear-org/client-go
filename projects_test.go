@@ -531,7 +531,6 @@ func TestCreateProject(t *testing.T) {
 
 	opt := &CreateProjectOptions{
 		Name:             Ptr("n"),
-		MaxArtifactsSize: Ptr(int64(100)),
 		MergeMethod:      Ptr(RebaseMerge),
 	}
 
