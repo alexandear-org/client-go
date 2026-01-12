@@ -963,9 +963,8 @@ func isValidHostname(hostname string) bool {
 			return false
 		}
 		// Check all characters
-		for i := 0; i < labelLen; i++ {
-			ch := label[i]
-			if !isAlphanumeric(ch) && ch != '-' {
+		for _, ch := range label {
+			if !isAlphanumeric(byte(ch)) && ch != '-' {
 				return false
 			}
 		}

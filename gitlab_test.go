@@ -1642,8 +1642,8 @@ func TestSetBaseURL(t *testing.T) {
 				// Check for specific error type if provided
 				if tt.errType != nil {
 					var validationErr *URLValidationError
-					if assert.True(t, errors.As(err, &validationErr), "Error should be URLValidationError") {
-						assert.True(t, errors.Is(validationErr.Err, tt.errType),
+					if assert.ErrorAs(t, err, &validationErr, "Error should be URLValidationError") {
+						assert.ErrorIs(t, validationErr.Err, tt.errType,
 							"Expected error type %v, got %v", tt.errType, validationErr.Err)
 					}
 				}
@@ -1669,7 +1669,7 @@ func TestURLValidationError_Unwrap(t *testing.T) {
 	}
 
 	// THEN
-	assert.True(t, errors.Is(wrappedErr, baseErr),
+	assert.ErrorIs(t, wrappedErr, baseErr,
 		"URLValidationError should wrap the base error correctly")
 }
 
@@ -1714,10 +1714,10 @@ func TestNewClient_InvalidBaseURL(t *testing.T) {
 			require.Error(t, err, "Expected error for URL: %s", tt.url)
 
 			var validationErr *URLValidationError
-			if assert.True(t, errors.As(err, &validationErr),
+			if assert.ErrorAs(t, err, &validationErr,
 				"Error should be URLValidationError") {
-				assert.True(t, errors.Is(validationErr.Err, tt.errType),
-					"Expected error type %v for URL: %s", tt.errType, tt.url)
+				assert.ErrorIs(t, validationErr.Err, tt.errType,
+					"Expected error type %v for URL: %s", tt.errType, validationErr.Err)
 				assert.NotEmpty(t, validationErr.Hint,
 					"Validation error should include a helpful hint")
 			}
