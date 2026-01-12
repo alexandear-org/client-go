@@ -190,6 +190,26 @@ tests:unit:
         coverage_format: cobertura
     when: always
 
+tests:examples:
+  extends:
+    - .go:base
+    - .go:versions
+  stage: test
+  needs: []
+  image: golang:$GOLANG_IMAGE_VERSION
+  script:
+    - echo "Running testable examples to verify output..."
+    - go test -v -run Example ./...
+  rules:
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+    - if: $CI_COMMIT_TAG
+    - changes:
+        - "**/*.go"
+        - "example_*_test.go"
+        - go.mod
+        - go.sum
+        - .gitlab-ci.yml
+
 
 tests:integration:
   stage: test
