@@ -97,7 +97,7 @@ func Test_ProjectAddProjectHook(t *testing.T) {
 		Name:                 &name,
 		Description:          &description,
 		VulnerabilityEvents:  gitlab.Ptr(true),
-		BranchFilterStrategy: gitlab.Ptr("feature/*"),
+		BranchFilterStrategy: gitlab.Ptr("all_branches"),
 	})
 	require.NoError(t, err, "Failed to add project hook")
 
@@ -106,7 +106,7 @@ func Test_ProjectAddProjectHook(t *testing.T) {
 	assert.Equal(t, name, hook.Name)
 	assert.Equal(t, description, hook.Description)
 	assert.True(t, hook.VulnerabilityEvents)
-	assert.Equal(t, "feature/*", hook.BranchFilterStrategy)
+	assert.Equal(t, "all_branches", hook.BranchFilterStrategy)
 }
 
 func Test_ProjectEditProjectHook(t *testing.T) {
@@ -127,7 +127,7 @@ func Test_ProjectEditProjectHook(t *testing.T) {
 		Name:                 &name,
 		Description:          &description,
 		VulnerabilityEvents:  gitlab.Ptr(true),
-		BranchFilterStrategy: gitlab.Ptr("feature/*"),
+		BranchFilterStrategy: gitlab.Ptr("all_branches"),
 	})
 	require.NoError(t, err, "Failed to edit project hook")
 
@@ -136,5 +136,5 @@ func Test_ProjectEditProjectHook(t *testing.T) {
 	assert.Equal(t, name, updatedHook.Name)
 	assert.Equal(t, description, updatedHook.Description)
 	assert.True(t, updatedHook.VulnerabilityEvents)
-	assert.Equal(t, "feature/*", updatedHook.BranchFilterStrategy)
+	assert.Equal(t, "all_branches", updatedHook.BranchFilterStrategy)
 }
