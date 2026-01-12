@@ -3,7 +3,9 @@
 package gitlab_test
 
 import (
+	"fmt"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -43,4 +45,88 @@ func Test_ProjectPullMirror_Integration(t *testing.T) {
 	assert.Equal(t, true, mirror.OnlyMirrorProtectedBranches)
 	assert.Equal(t, true, mirror.MirrorOverwritesDivergedBranches)
 	assert.Equal(t, projectToMirror.HTTPURLToRepo, mirror.URL)
+}
+
+func Test_ProjectListProjectHooks_Integration(t *testing.T) {
+	client := SetupIntegrationClient(t)
+
+	project := CreateTestProject(t, client)
+	hook, err := CreateTestProjectHook(t, project.ID, client)
+	require.NoError(t, err, "Failed to create test hook")
+
+	hooks, _, err := client.Projects.ListProjectHooks(project.ID, &gitlab.ListProjectHooksOptions{})
+	require.NoError(t, err, "Failed to list project hooks")
+
+	assert.NotNil(t, hooks)
+	assert.GreaterOrEqual(t, len(hooks), 1)
+	assert.Equal(t, hook.ID, hooks[0].ID)
+}
+
+func Test_ProjectGetProjectHook_Integration(t *testing.T) {
+	client := SetupIntegrationClient(t)
+
+	project := CreateTestProject(t, client)
+	hook, err := CreateTestProjectHook(t, project.ID, client)
+	require.NoError(t, err, "Failed to create test hook")
+
+	retrievedHook, _, err := client.Projects.GetProjectHook(project.ID, hook.ID)
+	require.NoError(t, err, "Failed to get project hook")
+
+	assert.Equal(t, hook.ID, retrievedHook.ID)
+	assert.Equal(t, hook.URL, retrievedHook.URL)
+	assert.True(t, retrievedHook.PushEvents)
+}
+
+func Test_ProjectAddProjectHook(t *testing.T) {
+	client := SetupIntegrationClient(t)
+
+	project := CreateTestProject(t, client)
+	suffix := time.Now().UnixNano()
+	name := fmt.Sprintf("testhook%d", suffix)
+	description := fmt.Sprintf("Test Hook %d", suffix)
+	hookURL := fmt.Sprintf("https://example.com/%d", suffix)
+
+	hook, _, err := client.Projects.AddProjectHook(project.ID, &gitlab.AddProjectHookOptions{
+		URL:                  &hookURL,
+		Name:                 &name,
+		Description:          &description,
+		VulnerabilityEvents:  gitlab.Ptr(true),
+		BranchFilterStrategy: gitlab.Ptr("feature/*"),
+	})
+	require.NoError(t, err, "Failed to add project hook")
+
+	assert.NotZero(t, hook.ID)
+	assert.Equal(t, hookURL, hook.URL)
+	assert.Equal(t, name, hook.Name)
+	assert.Equal(t, description, hook.Description)
+	assert.True(t, hook.VulnerabilityEvents)
+	assert.Equal(t, "feature/*", hook.BranchFilterStrategy)
+}
+
+func Test_ProjectEditProjectHook(t *testing.T) {
+	client := SetupIntegrationClient(t)
+
+	project := CreateTestProject(t, client)
+	hook, err := CreateTestProjectHook(t, project.ID, client)
+	require.NoError(t, err, "Failed to create test hook")
+	suffix := time.Now().UnixNano()
+	name := fmt.Sprintf("testhook%d", suffix)
+	description := fmt.Sprintf("Test Hook %d", suffix)
+	hookURL := fmt.Sprintf("https://example.com/%d", suffix)
+
+	updatedHook, _, err := client.Projects.EditProjectHook(project.ID, hook.ID, &gitlab.EditProjectHookOptions{
+		URL:                  &hookURL,
+		Name:                 &name,
+		Description:          &description,
+		VulnerabilityEvents:  gitlab.Ptr(true),
+		BranchFilterStrategy: gitlab.Ptr("feature/*"),
+	})
+	require.NoError(t, err, "Failed to edit project hook")
+
+	assert.NotZero(t, updatedHook.ID)
+	assert.Equal(t, hookURL, updatedHook.URL)
+	assert.Equal(t, name, updatedHook.Name)
+	assert.Equal(t, description, updatedHook.Description)
+	assert.True(t, hook.VulnerabilityEvents)
+	assert.Equal(t, "feature/*", hook.BranchFilterStrategy)
 }
