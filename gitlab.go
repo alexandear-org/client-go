@@ -74,6 +74,37 @@ const (
 
 var ErrNotFound = errors.New("404 Not Found")
 
+// Sentinel errors for URL validation
+var (
+	ErrMissingScheme    = errors.New("base URL must include a scheme (http:// or https://)")
+	ErrInvalidScheme    = errors.New("base URL scheme must be http or https")
+	ErrMissingHost      = errors.New("base URL must include a host")
+	ErrInvalidHost      = errors.New("base URL contains an invalid host")
+	ErrInvalidPort      = errors.New("base URL contains an invalid port")
+	ErrContainsUserInfo = errors.New("base URL should not contain user credentials")
+	ErrContainsFragment = errors.New("base URL should not contain a fragment (#)")
+	ErrContainsQuery    = errors.New("base URL should not contain query parameters")
+)
+
+// URLValidationError wraps validation errors
+type URLValidationError struct {
+	URL  string
+	Err  error
+	Hint string
+}
+
+func (e *URLValidationError) Error() string {
+	msg := fmt.Sprintf("invalid base URL %q: %v", e.URL, e.Err)
+	if e.Hint != "" {
+		msg += fmt.Sprintf(" (hint: %s)", e.Hint)
+	}
+	return msg
+}
+
+func (e *URLValidationError) Unwrap() error {
+	return e.Err
+}
+
 // A Client manages communication with the GitLab API.
 type Client struct {
 	// HTTP client used to communicate with the API.
@@ -798,8 +829,173 @@ func (c *Client) BaseURL() *url.URL {
 	return &u
 }
 
+// validateBaseURL performs validation of the base URL
+func validateBaseURL(baseURL string) error {
+	if baseURL == "" {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  errors.New("empty URL"),
+			Hint: "provide a valid GitLab instance URL",
+		}
+	}
+
+	// Check if URL is missing a scheme (common mistake)
+	if !strings.Contains(baseURL, "://") {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrMissingScheme,
+			Hint: fmt.Sprintf("try \"https://%s\" instead", baseURL),
+		}
+	}
+
+	// Parse the URL
+	parsedURL, err := url.Parse(baseURL)
+	if err != nil {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  fmt.Errorf("malformed URL: %w", err),
+			Hint: "ensure the URL is properly formatted",
+		}
+	}
+
+	// Validate scheme
+	if parsedURL.Scheme == "" {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrMissingScheme,
+			Hint: "add \"https://\" or \"http://\" at the beginning",
+		}
+	}
+	if parsedURL.Scheme != "http" && parsedURL.Scheme != "https" {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrInvalidScheme,
+			Hint: fmt.Sprintf("use \"https://%s\" or \"http://%s\"", parsedURL.Host, parsedURL.Host),
+		}
+	}
+
+	// Validate host
+	if parsedURL.Host == "" {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrMissingHost,
+			Hint: "provide a hostname or IP address",
+		}
+	}
+
+	// Validate hostname/IP
+	host := parsedURL.Hostname()
+	if host == "" {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrInvalidHost,
+			Hint: "provide a valid hostname or IP address",
+		}
+	}
+
+	// Check if it's a valid IP or hostname
+	if ip := net.ParseIP(host); ip == nil {
+		// Not an IP, validate as hostname
+		if !isValidHostname(host) {
+			return &URLValidationError{
+				URL:  baseURL,
+				Err:  ErrInvalidHost,
+				Hint: "hostname contains invalid characters",
+			}
+		}
+	}
+
+	// Validate port if present
+	if port := parsedURL.Port(); port != "" {
+		if !isValidPort(port) {
+			return &URLValidationError{
+				URL:  baseURL,
+				Err:  ErrInvalidPort,
+				Hint: "port must be a number between 1 and 65535",
+			}
+		}
+	}
+
+	// Check for user info (credentials in URL)
+	if parsedURL.User != nil {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrContainsUserInfo,
+			Hint: "use token-based authentication instead",
+		}
+	}
+
+	// Check for fragment
+	if parsedURL.Fragment != "" {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrContainsFragment,
+			Hint: "remove the fragment from the URL",
+		}
+	}
+
+	// Check for query parameters
+	if parsedURL.RawQuery != "" {
+		return &URLValidationError{
+			URL:  baseURL,
+			Err:  ErrContainsQuery,
+			Hint: "remove query parameters from the base URL",
+		}
+	}
+
+	return nil
+}
+
+// isValidHostname checks if a hostname is valid
+func isValidHostname(hostname string) bool {
+	if len(hostname) == 0 || len(hostname) > 253 {
+		return false
+	}
+
+	// Check each label
+	for label := range strings.SplitSeq(hostname, ".") {
+		labelLen := len(label)
+		if labelLen == 0 || labelLen > 63 {
+			return false
+		}
+		// Label must start and end with alphanumeric
+		if !isAlphanumeric(label[0]) || !isAlphanumeric(label[labelLen-1]) {
+			return false
+		}
+		// Check all characters
+		for i := 0; i < labelLen; i++ {
+			ch := label[i]
+			if !isAlphanumeric(ch) && ch != '-' {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// isAlphanumeric checks if a byte is alphanumeric
+func isAlphanumeric(ch byte) bool {
+	return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9')
+}
+
+// isValidPort checks if a port string is valid
+func isValidPort(port string) bool {
+	// Parse port as integer
+	var portNum int
+	_, err := fmt.Sscanf(port, "%d", &portNum)
+	if err != nil {
+		return false
+	}
+	return portNum > 0 && portNum <= 65535
+}
+
 // setBaseURL sets the base URL for API requests to a custom endpoint.
 func (c *Client) setBaseURL(urlStr string) error {
+	// Validate the URL first (fail fast with clear errors)
+	if err := validateBaseURL(urlStr); err != nil {
+		return err
+	}
+
 	// Make sure the given URL end with a slash
 	if !strings.HasSuffix(urlStr, "/") {
 		urlStr += "/"
@@ -807,7 +1003,11 @@ func (c *Client) setBaseURL(urlStr string) error {
 
 	baseURL, err := url.Parse(urlStr)
 	if err != nil {
-		return err
+		return &URLValidationError{
+			URL:  urlStr,
+			Err:  err,
+			Hint: "unexpected error after validation",
+		}
 	}
 
 	if !strings.HasSuffix(baseURL.Path, apiVersionPath) {
