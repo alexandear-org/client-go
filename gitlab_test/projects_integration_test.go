@@ -48,6 +48,8 @@ func Test_ProjectPullMirror_Integration(t *testing.T) {
 }
 
 func Test_ProjectListProjectHooks_Integration(t *testing.T) {
+	t.Parallel()
+
 	client := SetupIntegrationClient(t)
 
 	project := CreateTestProject(t, client)
@@ -63,6 +65,8 @@ func Test_ProjectListProjectHooks_Integration(t *testing.T) {
 }
 
 func Test_ProjectGetProjectHook_Integration(t *testing.T) {
+	t.Parallel()
+
 	client := SetupIntegrationClient(t)
 
 	project := CreateTestProject(t, client)
@@ -78,6 +82,8 @@ func Test_ProjectGetProjectHook_Integration(t *testing.T) {
 }
 
 func Test_ProjectAddProjectHook(t *testing.T) {
+	t.Parallel()
+
 	client := SetupIntegrationClient(t)
 
 	project := CreateTestProject(t, client)
@@ -104,6 +110,8 @@ func Test_ProjectAddProjectHook(t *testing.T) {
 }
 
 func Test_ProjectEditProjectHook(t *testing.T) {
+	t.Parallel()
+
 	client := SetupIntegrationClient(t)
 
 	project := CreateTestProject(t, client)
@@ -127,6 +135,6 @@ func Test_ProjectEditProjectHook(t *testing.T) {
 	assert.Equal(t, hookURL, updatedHook.URL)
 	assert.Equal(t, name, updatedHook.Name)
 	assert.Equal(t, description, updatedHook.Description)
-	assert.True(t, hook.VulnerabilityEvents)
-	assert.Equal(t, "feature/*", hook.BranchFilterStrategy)
+	assert.True(t, updatedHook.VulnerabilityEvents)
+	assert.Equal(t, "feature/*", updatedHook.BranchFilterStrategy)
 }
