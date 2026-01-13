@@ -24,6 +24,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"maps"
 	"math"
 	"math/rand"
@@ -31,6 +32,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -74,19 +76,7 @@ const (
 
 var ErrNotFound = errors.New("404 Not Found")
 
-// Sentinel errors for URL validation
-var (
-	ErrMissingScheme    = errors.New("base URL must include a scheme (http:// or https://)")
-	ErrInvalidScheme    = errors.New("base URL scheme must be http or https")
-	ErrMissingHost      = errors.New("base URL must include a host")
-	ErrInvalidHost      = errors.New("base URL contains an invalid host")
-	ErrInvalidPort      = errors.New("base URL contains an invalid port")
-	ErrContainsUserInfo = errors.New("base URL should not contain user credentials")
-	ErrContainsFragment = errors.New("base URL should not contain a fragment (#)")
-	ErrContainsQuery    = errors.New("base URL should not contain query parameters")
-)
-
-// URLValidationError wraps validation errors
+// URLValidationError wraps URL parsing errors with helpful context
 type URLValidationError struct {
 	URL  string
 	Err  error
@@ -103,6 +93,15 @@ func (e *URLValidationError) Error() string {
 
 func (e *URLValidationError) Unwrap() error {
 	return e.Err
+}
+
+// urlWarningLogger is used to print URL validation warnings
+var urlWarningLogger = log.New(os.Stderr, "gitlab-client: ", log.LstdFlags)
+
+// SetURLWarningOutput sets the output destination for URL validation warnings.
+// Set to io.Discard to disable warnings.
+func SetURLWarningOutput(w io.Writer) {
+	urlWarningLogger.SetOutput(w)
 }
 
 // A Client manages communication with the GitLab API.
@@ -829,121 +828,74 @@ func (c *Client) BaseURL() *url.URL {
 	return &u
 }
 
-// validateBaseURL performs validation of the base URL
-func validateBaseURL(baseURL string) error {
+// validateBaseURL performs validation and prints warnings for potential issues.
+// only logs warnings to help users identify problems.
+func validateBaseURL(baseURL string) {
 	if baseURL == "" {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  errors.New("empty URL"),
-			Hint: "provide a valid GitLab instance URL",
-		}
+		urlWarningLogger.Printf("URL is empty (hint: provide a valid GitLab instance URL)")
+		return
 	}
 
-	// Check if URL is missing a scheme (common mistake)
+	// Check if URL is missing a scheme
 	if !strings.Contains(baseURL, "://") {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrMissingScheme,
-			Hint: fmt.Sprintf("try \"https://%s\" instead", baseURL),
-		}
+		urlWarningLogger.Printf("URL %q is missing a scheme, this may cause connection issues (hint: try \"https://%s\")", baseURL, baseURL)
 	}
 
 	// Parse the URL
 	parsedURL, err := url.Parse(baseURL)
 	if err != nil {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  fmt.Errorf("malformed URL: %w", err),
-			Hint: "ensure the URL is properly formatted",
-		}
+		urlWarningLogger.Printf("URL %q appears malformed and may cause connection issues (hint: ensure the URL is properly formatted)", baseURL)
+		return
 	}
 
-	// Validate scheme
+	// Warn about missing or invalid scheme
 	if parsedURL.Scheme == "" {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrMissingScheme,
-			Hint: "add \"https://\" or \"http://\" at the beginning",
-		}
-	}
-	if parsedURL.Scheme != "http" && parsedURL.Scheme != "https" {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrInvalidScheme,
-			Hint: fmt.Sprintf("use \"https://%s\" or \"http://%s\"", parsedURL.Host, parsedURL.Host),
-		}
+		urlWarningLogger.Printf("URL %q is missing a scheme, connection will likely fail (hint: add \"https://\" at the beginning)", baseURL)
+	} else if parsedURL.Scheme != "http" && parsedURL.Scheme != "https" {
+		urlWarningLogger.Printf("URL %q uses unsupported scheme %q (hint: use \"https://%s\" or \"http://%s\")", baseURL, parsedURL.Scheme, parsedURL.Host, parsedURL.Host)
 	}
 
-	// Validate host
+	// Warn about missing host
 	if parsedURL.Host == "" {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrMissingHost,
-			Hint: "provide a hostname or IP address",
-		}
+		urlWarningLogger.Printf("URL %q is missing a host, connection will fail (hint: provide a hostname or IP address)", baseURL)
+		return
 	}
 
 	// Validate hostname/IP
 	host := parsedURL.Hostname()
 	if host == "" {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrInvalidHost,
-			Hint: "provide a valid hostname or IP address",
-		}
+		urlWarningLogger.Printf("URL %q has an empty hostname, connection will fail (hint: provide a valid hostname or IP address)", baseURL)
+		return
 	}
 
 	// Check if it's a valid IP or hostname
 	if ip := net.ParseIP(host); ip == nil {
-		// Not an IP, validate as hostname
 		if !isValidHostname(host) {
-			return &URLValidationError{
-				URL:  baseURL,
-				Err:  ErrInvalidHost,
-				Hint: "hostname contains invalid characters",
-			}
+			urlWarningLogger.Printf("URL %q contains invalid hostname characters, connection may fail (hint: ensure hostname follows standard naming conventions)", baseURL)
 		}
 	}
 
 	// Validate port if present
 	if port := parsedURL.Port(); port != "" {
 		if !isValidPort(port) {
-			return &URLValidationError{
-				URL:  baseURL,
-				Err:  ErrInvalidPort,
-				Hint: "port must be a number between 1 and 65535",
-			}
+			urlWarningLogger.Printf("URL %q contains invalid port %q, connection will likely fail (hint: port must be between 1-65535)", baseURL, port)
 		}
 	}
 
-	// Check for user info (credentials in URL)
+	// Warn about user info
 	if parsedURL.User != nil {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrContainsUserInfo,
-			Hint: "use token-based authentication instead",
-		}
+		urlWarningLogger.Printf("URL %q contains credentials, which is a security risk (hint: use token-based authentication instead)", baseURL)
 	}
 
-	// Check for fragment
+	// Warn about fragment
 	if parsedURL.Fragment != "" {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrContainsFragment,
-			Hint: "remove the fragment from the URL",
-		}
+		urlWarningLogger.Printf("URL %q contains a fragment (#%s) which may cause unexpected behavior (hint: remove the fragment)", baseURL, parsedURL.Fragment)
 	}
 
-	// Check for query parameters
+	// Warn about query parameters
 	if parsedURL.RawQuery != "" {
-		return &URLValidationError{
-			URL:  baseURL,
-			Err:  ErrContainsQuery,
-			Hint: "remove query parameters from the base URL",
-		}
+		urlWarningLogger.Printf("URL %q contains query parameters which may cause unexpected behavior (hint: remove query parameters from base URL)", baseURL)
 	}
-
-	return nil
 }
 
 // isValidHostname checks if a hostname is valid
@@ -992,12 +944,10 @@ func isValidPort(port string) bool {
 
 // setBaseURL sets the base URL for API requests to a custom endpoint.
 func (c *Client) setBaseURL(urlStr string) error {
-	// Validate the URL first (fail fast with clear errors)
-	if err := validateBaseURL(urlStr); err != nil {
-		return err
-	}
+	// Validate the URL (only prints warnings)
+	validateBaseURL(urlStr)
 
-	// Make sure the given URL end with a slash
+	// Make sure the given URL ends with a slash
 	if !strings.HasSuffix(urlStr, "/") {
 		urlStr += "/"
 	}
@@ -1007,7 +957,7 @@ func (c *Client) setBaseURL(urlStr string) error {
 		return &URLValidationError{
 			URL:  urlStr,
 			Err:  err,
-			Hint: "unexpected error after validation",
+			Hint: "ensure the URL is properly formatted",
 		}
 	}
 

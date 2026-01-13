@@ -1546,82 +1546,31 @@ func TestSetBaseURL(t *testing.T) {
 		name        string
 		input       string
 		wantBaseURL string
-		wantErr     bool
-		errType     error
 	}{
-		// Valid URLs
 		{
 			name:        "valid HTTPS URL",
 			input:       "https://gitlab.com",
 			wantBaseURL: "https://gitlab.com/api/v4/",
-			wantErr:     false,
 		},
 		{
 			name:        "valid URL with custom path and port",
 			input:       "https://git.company.com:8443/gitlab",
 			wantBaseURL: "https://git.company.com:8443/gitlab/api/v4/",
-			wantErr:     false,
 		},
 		{
 			name:        "valid localhost",
 			input:       "http://localhost:8080",
 			wantBaseURL: "http://localhost:8080/api/v4/",
-			wantErr:     false,
 		},
 		{
 			name:        "valid IP address",
 			input:       "https://192.168.1.100",
 			wantBaseURL: "https://192.168.1.100/api/v4/",
-			wantErr:     false,
-		},
-
-		// Invalid URLs - one test per error type
-		{
-			name:    "missing scheme",
-			input:   "gitlab.com",
-			wantErr: true,
-			errType: ErrMissingScheme,
 		},
 		{
-			name:    "invalid scheme",
-			input:   "ftp://gitlab.com",
-			wantErr: true,
-			errType: ErrInvalidScheme,
-		},
-		{
-			name:    "missing host",
-			input:   "https://",
-			wantErr: true,
-			errType: ErrMissingHost,
-		},
-		{
-			name:    "invalid port",
-			input:   "https://gitlab.com:99999",
-			wantErr: true,
-			errType: ErrInvalidPort,
-		},
-		{
-			name:    "contains credentials",
-			input:   "https://user:pass@gitlab.com",
-			wantErr: true,
-			errType: ErrContainsUserInfo,
-		},
-		{
-			name:    "contains fragment",
-			input:   "https://gitlab.com#section",
-			wantErr: true,
-			errType: ErrContainsFragment,
-		},
-		{
-			name:    "contains query",
-			input:   "https://gitlab.com?token=abc",
-			wantErr: true,
-			errType: ErrContainsQuery,
-		},
-		{
-			name:    "empty string",
-			input:   "",
-			wantErr: true,
+			name:        "URL with trailing slash",
+			input:       "https://gitlab.com/",
+			wantBaseURL: "https://gitlab.com/api/v4/",
 		},
 	}
 
@@ -1636,24 +1585,29 @@ func TestSetBaseURL(t *testing.T) {
 			err := c.setBaseURL(tt.input)
 
 			// THEN
-			if tt.wantErr {
-				require.Error(t, err, "Expected error for input: %s", tt.input)
-
-				// Check for specific error type if provided
-				if tt.errType != nil {
-					var validationErr *URLValidationError
-					if assert.ErrorAs(t, err, &validationErr, "Error should be URLValidationError") {
-						assert.ErrorIs(t, validationErr.Err, tt.errType,
-							"Expected error type %v, got %v", tt.errType, validationErr.Err)
-					}
-				}
-			} else {
-				require.NoError(t, err, "Unexpected error for input: %s", tt.input)
-				require.NotNil(t, c.baseURL, "baseURL should not be nil")
-				assert.Equal(t, tt.wantBaseURL, c.baseURL.String(),
-					"baseURL mismatch for input: %s", tt.input)
-			}
+			require.NoError(t, err, "Unexpected error for input: %s", tt.input)
+			require.NotNil(t, c.baseURL, "baseURL should not be nil")
+			assert.Equal(t, tt.wantBaseURL, c.baseURL.String(),
+				"baseURL mismatch for input: %s", tt.input)
 		})
+	}
+}
+
+func TestSetBaseURL_MalformedURL(t *testing.T) {
+	t.Parallel()
+
+	// GIVEN
+	c := &Client{}
+
+	// WHEN - truly malformed URL that can't be parsed
+	err := c.setBaseURL("ht!tp://invalid url with spaces")
+
+	// THEN
+	require.Error(t, err, "Expected error for malformed URL")
+
+	var validationErr *URLValidationError
+	if assert.ErrorAs(t, err, &validationErr, "Error should be URLValidationError") {
+		assert.NotEmpty(t, validationErr.Hint, "Error should include a helpful hint")
 	}
 }
 
@@ -1661,66 +1615,14 @@ func TestURLValidationError_Unwrap(t *testing.T) {
 	t.Parallel()
 
 	// GIVEN
-	baseErr := ErrInvalidScheme
+	baseErr := errors.New("parse error")
 	wrappedErr := &URLValidationError{
-		URL:  "ftp://example.com",
+		URL:  "invalid://url",
 		Err:  baseErr,
-		Hint: "use https instead",
+		Hint: "fix the URL",
 	}
 
 	// THEN
 	assert.ErrorIs(t, wrappedErr, baseErr,
 		"URLValidationError should wrap the base error correctly")
-}
-
-func TestNewClient_InvalidBaseURL(t *testing.T) {
-	t.Parallel()
-
-	tests := []struct {
-		name    string
-		url     string
-		errType error
-	}{
-		{
-			name:    "missing scheme",
-			url:     "gitlab.com",
-			errType: ErrMissingScheme,
-		},
-		{
-			name:    "invalid scheme",
-			url:     "ftp://gitlab.com",
-			errType: ErrInvalidScheme,
-		},
-		{
-			name:    "invalid port",
-			url:     "https://gitlab.com:99999",
-			errType: ErrInvalidPort,
-		},
-		{
-			name:    "contains credentials",
-			url:     "https://user:pass@gitlab.com",
-			errType: ErrContainsUserInfo,
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-
-			// WHEN
-			_, err := NewClient("", WithBaseURL(tt.url))
-
-			// THEN
-			require.Error(t, err, "Expected error for URL: %s", tt.url)
-
-			var validationErr *URLValidationError
-			if assert.ErrorAs(t, err, &validationErr,
-				"Error should be URLValidationError") {
-				assert.ErrorIs(t, validationErr.Err, tt.errType,
-					"Expected error type %v for URL: %s", tt.errType, validationErr.Err)
-				assert.NotEmpty(t, validationErr.Hint,
-					"Validation error should include a helpful hint")
-			}
-		})
-	}
 }
