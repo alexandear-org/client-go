@@ -530,8 +530,8 @@ func TestCreateProject(t *testing.T) {
 	})
 
 	opt := &CreateProjectOptions{
-		Name:             Ptr("n"),
-		MergeMethod:      Ptr(RebaseMerge),
+		Name:        Ptr("n"),
+		MergeMethod: Ptr(RebaseMerge),
 	}
 
 	project, resp, err := client.Projects.CreateProject(opt)

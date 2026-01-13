@@ -113,8 +113,8 @@ func TestCreateGroup(t *testing.T) {
 		})
 
 	opt := &CreateGroupOptions{
-		Name:             Ptr("g"),
-		Path:             Ptr("g"),
+		Name: Ptr("g"),
+		Path: Ptr("g"),
 	}
 
 	group, _, err := client.Groups.CreateGroup(opt, nil)
@@ -139,9 +139,9 @@ func TestCreateGroupWithDefaultBranch(t *testing.T) {
 		})
 
 	opt := &CreateGroupOptions{
-		Name:             Ptr("g"),
-		Path:             Ptr("g"),
-		DefaultBranch:    Ptr("branch"),
+		Name:          Ptr("g"),
+		Path:          Ptr("g"),
+		DefaultBranch: Ptr("branch"),
 	}
 
 	group, _, err := client.Groups.CreateGroup(opt, nil)
@@ -193,8 +193,8 @@ func TestCreateGroupDefaultBranchSettings(t *testing.T) {
 		})
 
 	opt := &CreateGroupOptions{
-		Name:             Ptr("g"),
-		Path:             Ptr("g"),
+		Name: Ptr("g"),
+		Path: Ptr("g"),
 		DefaultBranchProtectionDefaults: &DefaultBranchProtectionDefaultsOptions{
 			AllowedToPush: &[]*GroupAccessLevel{
 				{
@@ -216,9 +216,9 @@ func TestCreateGroupDefaultBranchSettings(t *testing.T) {
 
 	// Create the group that we want to get back
 	want := &Group{
-		ID:               1,
-		Name:             "g",
-		Path:             "g",
+		ID:   1,
+		Name: "g",
+		Path: "g",
 		DefaultBranchProtectionDefaults: &BranchProtectionDefaults{
 			AllowedToMerge: []*GroupAccessLevel{
 				{
