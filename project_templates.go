@@ -24,7 +24,7 @@ import (
 type (
 	ProjectTemplatesServiceInterface interface {
 		ListTemplates(pid any, templateType string, opt *ListProjectTemplatesOptions, options ...RequestOptionFunc) ([]*ProjectTemplate, *Response, error)
-		GetProjectTemplate(pid any, templateType string, templateName string, options ...RequestOptionFunc) (*ProjectTemplate, *Response, error)
+		GetProjectTemplate(pid any, templateType, templateName string, options ...RequestOptionFunc) (*ProjectTemplate, *Response, error)
 	}
 
 	// ProjectTemplatesService handles communication with the project templates
@@ -97,7 +97,7 @@ func (s *ProjectTemplatesService) ListTemplates(pid any, templateType string, op
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/project_templates/#get-one-template-of-a-particular-type
-func (s *ProjectTemplatesService) GetProjectTemplate(pid any, templateType string, templateName string, options ...RequestOptionFunc) (*ProjectTemplate, *Response, error) {
+func (s *ProjectTemplatesService) GetProjectTemplate(pid any, templateType, templateName string, options ...RequestOptionFunc) (*ProjectTemplate, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err

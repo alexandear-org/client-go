@@ -9,7 +9,7 @@ import (
 
 type (
 	ModelRegistryServiceInterface interface {
-		DownloadMachineLearningModelPackage(pid, modelVersionID any, path string, filename string, options ...RequestOptionFunc) (*bytes.Reader, *Response, error)
+		DownloadMachineLearningModelPackage(pid, modelVersionID any, path, filename string, options ...RequestOptionFunc) (*bytes.Reader, *Response, error)
 	}
 
 	// ModelRegistryService handles communication with the model registry related methods
@@ -26,7 +26,7 @@ var _ ModelRegistryServiceInterface = (*ModelRegistryService)(nil)
 // DownloadMachineLearningModelPackage downloads a machine learning model package file.
 //
 // GitLab API docs: https://docs.gitlab.com/api/model_registry/#download-a-model-package-file
-func (s *ModelRegistryService) DownloadMachineLearningModelPackage(pid, modelVersionID any, path string, filename string, options ...RequestOptionFunc) (*bytes.Reader, *Response, error) {
+func (s *ModelRegistryService) DownloadMachineLearningModelPackage(pid, modelVersionID any, path, filename string, options ...RequestOptionFunc) (*bytes.Reader, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err

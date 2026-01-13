@@ -50,7 +50,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/status_checks/#retry-failed-status-check-for-a-merge-request
-		RetryFailedStatusCheckForAMergeRequest(pid any, mergeRequest int64, externalStatusCheck int64, options ...RequestOptionFunc) (*Response, error)
+		RetryFailedStatusCheckForAMergeRequest(pid any, mergeRequest, externalStatusCheck int64, options ...RequestOptionFunc) (*Response, error)
 
 		// SetExternalStatusCheckStatus sets the status of an external status check.
 		// Deprecated: to be removed in 1.0; use SetProjectMergeRequestExternalStatusCheckStatus instead
@@ -76,7 +76,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/status_checks/#retry-failed-status-check-for-a-merge-request
-		RetryFailedExternalStatusCheckForProjectMergeRequest(pid any, mergeRequest int64, externalStatusCheck int64, opt *RetryFailedExternalStatusCheckForProjectMergeRequestOptions, options ...RequestOptionFunc) (*Response, error)
+		RetryFailedExternalStatusCheckForProjectMergeRequest(pid any, mergeRequest, externalStatusCheck int64, opt *RetryFailedExternalStatusCheckForProjectMergeRequestOptions, options ...RequestOptionFunc) (*Response, error)
 
 		// CreateProjectExternalStatusCheck creates an external status check.
 		//
@@ -303,7 +303,7 @@ func (s *ExternalStatusChecksService) UpdateExternalStatusCheck(pid any, check i
 //
 // Gitlab API docs:
 // https://docs.gitlab.com/api/status_checks/#retry-failed-status-check-for-a-merge-request
-func (s *ExternalStatusChecksService) RetryFailedStatusCheckForAMergeRequest(pid any, mergeRequest int64, externalStatusCheck int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *ExternalStatusChecksService) RetryFailedStatusCheckForAMergeRequest(pid any, mergeRequest, externalStatusCheck int64, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err
@@ -490,7 +490,7 @@ type RetryFailedExternalStatusCheckForProjectMergeRequestOptions struct{}
 //
 // Gitlab API docs:
 // https://docs.gitlab.com/api/status_checks/#retry-failed-status-check-for-a-merge-request
-func (s *ExternalStatusChecksService) RetryFailedExternalStatusCheckForProjectMergeRequest(pid any, mergeRequest int64, externalStatusCheck int64, opt *RetryFailedExternalStatusCheckForProjectMergeRequestOptions, options ...RequestOptionFunc) (*Response, error) {
+func (s *ExternalStatusChecksService) RetryFailedExternalStatusCheckForProjectMergeRequest(pid any, mergeRequest, externalStatusCheck int64, opt *RetryFailedExternalStatusCheckForProjectMergeRequestOptions, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err

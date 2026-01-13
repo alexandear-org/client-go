@@ -189,7 +189,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/discussions/#get-single-commit-discussion-item
-		GetCommitDiscussion(pid any, commit string, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error)
+		GetCommitDiscussion(pid any, commit, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error)
 
 		// CreateCommitDiscussion creates a new discussion for a commit.
 		//
@@ -211,19 +211,19 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/discussions/#add-note-to-existing-commit-thread
-		AddCommitDiscussionNote(pid any, commit string, discussion string, opt *AddCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error)
+		AddCommitDiscussionNote(pid any, commit, discussion string, opt *AddCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error)
 
 		// UpdateCommitDiscussionNote modifies an existing note in a commit discussion.
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/discussions/#modify-an-existing-commit-thread-note
-		UpdateCommitDiscussionNote(pid any, commit string, discussion string, note int64, opt *UpdateCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error)
+		UpdateCommitDiscussionNote(pid any, commit, discussion string, note int64, opt *UpdateCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error)
 
 		// DeleteCommitDiscussionNote deletes a note from a commit discussion.
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/discussions/#delete-a-commit-thread-note
-		DeleteCommitDiscussionNote(pid any, commit string, discussion string, note int64, options ...RequestOptionFunc) (*Response, error)
+		DeleteCommitDiscussionNote(pid any, commit, discussion string, note int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// DiscussionsService handles communication with the discussions related
@@ -1071,7 +1071,7 @@ func (s *DiscussionsService) ListCommitDiscussions(pid any, commit string, opt *
 	return ds, resp, nil
 }
 
-func (s *DiscussionsService) GetCommitDiscussion(pid any, commit string, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error) {
+func (s *DiscussionsService) GetCommitDiscussion(pid any, commit, discussion string, options ...RequestOptionFunc) (*Discussion, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -1141,7 +1141,7 @@ type AddCommitDiscussionNoteOptions struct {
 	CreatedAt *time.Time `url:"created_at,omitempty" json:"created_at,omitempty"`
 }
 
-func (s *DiscussionsService) AddCommitDiscussionNote(pid any, commit string, discussion string, opt *AddCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
+func (s *DiscussionsService) AddCommitDiscussionNote(pid any, commit, discussion string, opt *AddCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -1176,7 +1176,7 @@ type UpdateCommitDiscussionNoteOptions struct {
 	CreatedAt *time.Time `url:"created_at,omitempty" json:"created_at,omitempty"`
 }
 
-func (s *DiscussionsService) UpdateCommitDiscussionNote(pid any, commit string, discussion string, note int64, opt *UpdateCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
+func (s *DiscussionsService) UpdateCommitDiscussionNote(pid any, commit, discussion string, note int64, opt *UpdateCommitDiscussionNoteOptions, options ...RequestOptionFunc) (*Note, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -1202,7 +1202,7 @@ func (s *DiscussionsService) UpdateCommitDiscussionNote(pid any, commit string, 
 	return n, resp, nil
 }
 
-func (s *DiscussionsService) DeleteCommitDiscussionNote(pid any, commit string, discussion string, note int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *DiscussionsService) DeleteCommitDiscussionNote(pid any, commit, discussion string, note int64, options ...RequestOptionFunc) (*Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, err

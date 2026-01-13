@@ -24,9 +24,9 @@ type (
 	GroupMarkdownUploadsServiceInterface interface {
 		ListGroupMarkdownUploads(gid any, opt *ListMarkdownUploadsOptions, options ...RequestOptionFunc) ([]*GroupMarkdownUpload, *Response, error)
 		DownloadGroupMarkdownUploadByID(gid any, uploadID int64, options ...RequestOptionFunc) (io.Reader, *Response, error)
-		DownloadGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error)
+		DownloadGroupMarkdownUploadBySecretAndFilename(gid any, secret, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error)
 		DeleteGroupMarkdownUploadByID(gid any, uploadID int64, options ...RequestOptionFunc) (*Response, error)
-		DeleteGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (*Response, error)
+		DeleteGroupMarkdownUploadBySecretAndFilename(gid any, secret, filename string, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// GroupMarkdownUploadsService handles communication with the group
@@ -71,7 +71,7 @@ func (s *GroupMarkdownUploadsService) DownloadGroupMarkdownUploadByID(gid any, u
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/group_markdown_uploads/#download-an-uploaded-file-by-secret-and-filename
-func (s *GroupMarkdownUploadsService) DownloadGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error) {
+func (s *GroupMarkdownUploadsService) DownloadGroupMarkdownUploadBySecretAndFilename(gid any, secret, filename string, options ...RequestOptionFunc) (io.Reader, *Response, error) {
 	buffer, resp, err := downloadMarkdownUploadBySecretAndFilename(s.client, GroupResource, GroupID{gid}, secret, filename, options)
 	if err != nil {
 		return nil, resp, err
@@ -92,6 +92,6 @@ func (s *GroupMarkdownUploadsService) DeleteGroupMarkdownUploadByID(gid any, upl
 //
 // GitLab API Docs:
 // https://docs.gitlab.com/api/group_markdown_uploads/#delete-an-uploaded-file-by-secret-and-filename
-func (s *GroupMarkdownUploadsService) DeleteGroupMarkdownUploadBySecretAndFilename(gid any, secret string, filename string, options ...RequestOptionFunc) (*Response, error) {
+func (s *GroupMarkdownUploadsService) DeleteGroupMarkdownUploadBySecretAndFilename(gid any, secret, filename string, options ...RequestOptionFunc) (*Response, error) {
 	return deleteMarkdownUploadBySecretAndFilename(s.client, GroupResource, GroupID{gid}, secret, filename, options)
 }

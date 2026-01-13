@@ -123,7 +123,7 @@ func (s *GroupsService) GetGroupHook(gid any, hook int64, options ...RequestOpti
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_webhooks/#resend-group-hook-event
-func (s *GroupsService) ResendGroupHookEvent(gid any, hook int64, hookEventID int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *GroupsService) ResendGroupHookEvent(gid any, hook, hookEventID int64, options ...RequestOptionFunc) (*Response, error) {
 	group, err := parseID(gid)
 	if err != nil {
 		return nil, err

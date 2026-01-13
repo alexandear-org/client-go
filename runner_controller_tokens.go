@@ -24,7 +24,7 @@ type (
 		//
 		// GitLab API docs: Documentation not yet available, see
 		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-		GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
+		GetRunnerControllerToken(rid, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error)
 		// CreateRunnerControllerToken creates a new runner controller token. This is
 		// an admin-only endpoint.
 		//
@@ -36,7 +36,7 @@ type (
 		//
 		// GitLab API docs: Documentation not yet available, see
 		// https://gitlab.com/gitlab-org/gitlab/-/issues/581275
-		RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error)
+		RevokeRunnerControllerToken(rid, tokenID int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
 	// RunnerControllerTokensService handles communication with the runner
@@ -78,7 +78,7 @@ func (s *RunnerControllerTokensService) ListRunnerControllerTokens(rid int64, op
 	)
 }
 
-func (s *RunnerControllerTokensService) GetRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
+func (s *RunnerControllerTokensService) GetRunnerControllerToken(rid, tokenID int64, options ...RequestOptionFunc) (*RunnerControllerToken, *Response, error) {
 	return do[*RunnerControllerToken](s.client,
 		withPath("runner_controllers/%d/tokens/%d", rid, tokenID),
 		withRequestOpts(options...),
@@ -103,7 +103,7 @@ func (s *RunnerControllerTokensService) CreateRunnerControllerToken(rid int64, o
 	)
 }
 
-func (s *RunnerControllerTokensService) RevokeRunnerControllerToken(rid int64, tokenID int64, options ...RequestOptionFunc) (*Response, error) {
+func (s *RunnerControllerTokensService) RevokeRunnerControllerToken(rid, tokenID int64, options ...RequestOptionFunc) (*Response, error) {
 	_, resp, err := do[none](s.client,
 		withMethod(http.MethodDelete),
 		withPath("runner_controllers/%d/tokens/%d", rid, tokenID),

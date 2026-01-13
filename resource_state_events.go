@@ -25,9 +25,9 @@ import (
 type (
 	ResourceStateEventsServiceInterface interface {
 		ListIssueStateEvents(pid any, issue int64, opt *ListStateEventsOptions, options ...RequestOptionFunc) ([]*StateEvent, *Response, error)
-		GetIssueStateEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error)
+		GetIssueStateEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error)
 		ListMergeStateEvents(pid any, request int64, opt *ListStateEventsOptions, options ...RequestOptionFunc) ([]*StateEvent, *Response, error)
-		GetMergeRequestStateEvent(pid any, request int64, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error)
+		GetMergeRequestStateEvent(pid any, request, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error)
 	}
 
 	// ResourceStateEventsService handles communication with the event related
@@ -92,7 +92,7 @@ func (s *ResourceStateEventsService) ListIssueStateEvents(pid any, issue int64, 
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_state_events/#get-single-issue-state-event
-func (s *ResourceStateEventsService) GetIssueStateEvent(pid any, issue int64, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error) {
+func (s *ResourceStateEventsService) GetIssueStateEvent(pid any, issue, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -143,7 +143,7 @@ func (s *ResourceStateEventsService) ListMergeStateEvents(pid any, request int64
 //
 // GitLab API docs:
 // https://docs.gitlab.com/api/resource_state_events/#get-single-merge-request-state-event
-func (s *ResourceStateEventsService) GetMergeRequestStateEvent(pid any, request int64, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error) {
+func (s *ResourceStateEventsService) GetMergeRequestStateEvent(pid any, request, event int64, options ...RequestOptionFunc) (*StateEvent, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
