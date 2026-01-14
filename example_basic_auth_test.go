@@ -3,41 +3,41 @@ package gitlab_test
 import (
 	"fmt"
 	"net/http"
-	"net/http/httptest"
 
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
-// Example_basicAuth demonstrates how to create a client with username and password.
+// Example_basicAuth demonstrates authenticating with username and password.
+// This uses OAuth2 password credentials flow under the hood.
 func Example_basicAuth() {
+	// Mock server simulating GitLab's OAuth2 and API endpoints
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 
-		// Handle OAuth token request first
-		if r.URL.Path == "/oauth/token" {
+		switch r.URL.Path {
+		case "/oauth/token":
+			// OAuth2 token exchange
 			fmt.Fprint(w, `{"access_token":"mock-token","token_type":"Bearer"}`)
-			return
-		}
-
-		// Handle projects list request
-		if r.URL.Path == "/api/v4/projects" {
+		case "/api/v4/projects":
+			// Return sample projects
 			fmt.Fprint(w, `[{"id":1,"name":"project1"},{"id":2,"name":"project2"}]`)
-			return
+		default:
+			http.NotFound(w, r)
 		}
-
-		http.NotFound(w, r)
 	})
 
-	server := httptest.NewServer(handler)
+	server := newMockServer(handler)
 	defer server.Close()
 
-	git, _ := gitlab.NewBasicAuthClient(
-		"username",
-		"password",
+	// Create client with username and password
+	client, _ := gitlab.NewBasicAuthClient(
+		"your-username",
+		"your-password",
 		gitlab.WithBaseURL(server.URL),
 	)
 
-	projects, _, _ := git.Projects.ListProjects(nil)
+	// Use the authenticated client
+	projects, _, _ := client.Projects.ListProjects(nil)
 	fmt.Printf("Found %d projects\n", len(projects))
 
 	// Output: Found 2 projects
