@@ -2,22 +2,14 @@ package gitlab_test
 
 import (
 	"fmt"
-	"net/http"
 
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 
 // Example_fileUpload demonstrates uploading a file to a GitLab repository.
 func Example_fileUpload() {
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Mock successful file creation
-		fmt.Fprint(w, `{"file_path":"README.md","branch":"main"}`)
-	})
-
-	server := newMockServer(handler)
+	client, server := setupFileUploadMock()
 	defer server.Close()
-
-	client, _ := newMockClient(server.URL)
 
 	// Create a new file in the repository
 	opts := &gitlab.CreateFileOptions{

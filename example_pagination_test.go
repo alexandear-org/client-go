@@ -4,7 +4,6 @@ package gitlab_test
 
 import (
 	"fmt"
-	"net/http"
 
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
@@ -12,23 +11,8 @@ import (
 // Example_pagination demonstrates standard offset-based pagination.
 // This automatically handles pagination using page numbers.
 func Example_pagination() {
-	callCount := 0
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		callCount++
-		if callCount == 1 {
-			// First page - indicate there's a next page
-			w.Header().Set("X-Next-Page", "2")
-			fmt.Fprint(w, `[{"id":1,"name":"project1"}]`)
-		} else {
-			// Second page - no more pages
-			fmt.Fprint(w, `[{"id":2,"name":"project2"}]`)
-		}
-	})
-
-	server := newMockServer(handler)
+	client, server := setupPaginationMock(false)
 	defer server.Close()
-
-	client, _ := newMockClient(server.URL)
 
 	// Configure pagination options
 	opts := &gitlab.ListProjectsOptions{
@@ -56,23 +40,8 @@ func Example_pagination() {
 // Keyset pagination is more efficient for large datasets and prevents
 // duplicates when data changes during pagination.
 func Example_keysetPagination() {
-	callCount := 0
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		callCount++
-		if callCount == 1 {
-			// First page - provide link to next page
-			w.Header().Set("Link", `<next>; rel="next"`)
-			fmt.Fprint(w, `[{"id":1,"name":"project1"}]`)
-		} else {
-			// Last page - no link header
-			fmt.Fprint(w, `[{"id":2,"name":"project2"}]`)
-		}
-	})
-
-	server := newMockServer(handler)
+	client, server := setupPaginationMock(true)
 	defer server.Close()
-
-	client, _ := newMockClient(server.URL)
 
 	// Configure keyset pagination
 	opts := &gitlab.ListProjectsOptions{
