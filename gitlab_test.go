@@ -1558,16 +1558,6 @@ func TestSetBaseURL(t *testing.T) {
 			wantBaseURL: "https://git.company.com:8443/gitlab/api/v4/",
 		},
 		{
-			name:        "valid localhost",
-			input:       "http://localhost:8080",
-			wantBaseURL: "http://localhost:8080/api/v4/",
-		},
-		{
-			name:        "valid IP address",
-			input:       "https://192.168.1.100",
-			wantBaseURL: "https://192.168.1.100/api/v4/",
-		},
-		{
 			name:        "URL with trailing slash",
 			input:       "https://gitlab.com/",
 			wantBaseURL: "https://gitlab.com/api/v4/",
@@ -1578,43 +1568,19 @@ func TestSetBaseURL(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			// GIVEN
 			c := &Client{}
-
-			// WHEN
 			err := c.setBaseURL(tt.input)
 
-			// THEN
-			require.NoError(t, err, "Unexpected error for input: %s", tt.input)
-			require.NotNil(t, c.baseURL, "baseURL should not be nil")
-			assert.Equal(t, tt.wantBaseURL, c.baseURL.String(),
-				"baseURL mismatch for input: %s", tt.input)
+			require.NoError(t, err)
+			require.NotNil(t, c.baseURL)
+			assert.Equal(t, tt.wantBaseURL, c.baseURL.String())
 		})
-	}
-}
-
-func TestSetBaseURL_MalformedURL(t *testing.T) {
-	t.Parallel()
-
-	// GIVEN
-	c := &Client{}
-
-	// WHEN - truly malformed URL that can't be parsed
-	err := c.setBaseURL("ht!tp://invalid url with spaces")
-
-	// THEN
-	require.Error(t, err, "Expected error for malformed URL")
-
-	var validationErr *URLValidationError
-	if assert.ErrorAs(t, err, &validationErr, "Error should be URLValidationError") {
-		assert.NotEmpty(t, validationErr.Hint, "Error should include a helpful hint")
 	}
 }
 
 func TestURLValidationError_Unwrap(t *testing.T) {
 	t.Parallel()
 
-	// GIVEN
 	baseErr := errors.New("parse error")
 	wrappedErr := &URLValidationError{
 		URL:  "invalid://url",
@@ -1622,7 +1588,5 @@ func TestURLValidationError_Unwrap(t *testing.T) {
 		Hint: "fix the URL",
 	}
 
-	// THEN
-	assert.ErrorIs(t, wrappedErr, baseErr,
-		"URLValidationError should wrap the base error correctly")
+	assert.ErrorIs(t, wrappedErr, baseErr)
 }

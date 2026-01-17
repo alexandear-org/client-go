@@ -95,12 +95,6 @@ func (e *URLValidationError) Unwrap() error {
 	return e.Err
 }
 
-// ValidationIssue represents a URL validation warning
-type ValidationIssue struct {
-	Message string
-	Hint    string
-}
-
 // urlWarningLogger is used to print URL validation warnings
 var urlWarningLogger = log.New(os.Stderr, "gitlab-client: ", log.LstdFlags)
 
@@ -834,186 +828,82 @@ func (c *Client) BaseURL() *url.URL {
 	return &u
 }
 
-// validateBaseURL performs validation and returns a list of issues found.
-// Returns validation issues as data, not errors. Only returns an error for parse failures.
-func validateBaseURL(baseURL string) ([]ValidationIssue, error) {
-	var issues []ValidationIssue
-
+// validateBaseURL checks for common real-world mistakes and returns them as errors.
+// Does not log - that's done by setBaseURL.
+// Returns the parsed URL if validation succeeds.
+func validateBaseURL(baseURL string) (*url.URL, error) {
+	// Check for empty URL
 	if baseURL == "" {
-		issues = append(issues, ValidationIssue{
-			Message: "URL is empty",
-			Hint:    "provide a valid GitLab instance URL",
-		})
-		return issues, nil
-	}
-
-	// Check if URL is missing a scheme
-	if !strings.Contains(baseURL, "://") {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q is missing a scheme, this may cause connection issues", baseURL),
-			Hint:    fmt.Sprintf("try \"https://%s\"", baseURL),
-		})
-	}
-
-	// Parse the URL
-	parsedURL, err := url.Parse(baseURL)
-	if err != nil {
-		// This is an actual parse failure, return as error
 		return nil, &URLValidationError{
 			URL:  baseURL,
-			Err:  err,
-			Hint: "ensure the URL is properly formatted",
+			Err:  errors.New("empty URL"),
+			Hint: "provide a valid GitLab instance URL (e.g., \"https://gitlab.com\")",
 		}
 	}
 
-	// Warn about missing or invalid scheme
-	if parsedURL.Scheme == "" {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q is missing a scheme, connection will likely fail", baseURL),
-			Hint:    "add \"https://\" at the beginning",
-		})
-	} else if parsedURL.Scheme != "http" && parsedURL.Scheme != "https" {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q uses unsupported scheme %q", baseURL, parsedURL.Scheme),
-			Hint:    fmt.Sprintf("use \"https://%s\" or \"http://%s\"", parsedURL.Host, parsedURL.Host),
-		})
-	}
-
-	// Warn about missing host
-	if parsedURL.Host == "" {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q is missing a host, connection will fail", baseURL),
-			Hint:    "provide a hostname or IP address",
-		})
-		return issues, nil
-	}
-
-	// Validate hostname/IP
-	host := parsedURL.Hostname()
-	if host == "" {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q has an empty hostname, connection will fail", baseURL),
-			Hint:    "provide a valid hostname or IP address",
-		})
-		return issues, nil
-	}
-
-	// Check if it's a valid IP or hostname
-	if ip := net.ParseIP(host); ip == nil {
-		if !isValidHostname(host) {
-			issues = append(issues, ValidationIssue{
-				Message: fmt.Sprintf("URL %q contains invalid hostname characters, connection may fail", baseURL),
-				Hint:    "ensure hostname follows standard naming conventions",
-			})
+	// Check for missing scheme - the most common mistake
+	if !strings.Contains(baseURL, "://") {
+		return nil, &URLValidationError{
+			URL:  baseURL,
+			Err:  errors.New("missing scheme"),
+			Hint: "try \"https://" + baseURL + "\"",
 		}
 	}
 
-	// Validate port if present
-	if port := parsedURL.Port(); port != "" {
-		if !isValidPort(port) {
-			issues = append(issues, ValidationIssue{
-				Message: fmt.Sprintf("URL %q contains invalid port %q, connection will likely fail", baseURL, port),
-				Hint:    "port must be between 1-65535",
-			})
-		}
-	}
-
-	// Warn about user info
-	if parsedURL.User != nil {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q contains credentials, which is a security risk", baseURL),
-			Hint:    "use token-based authentication instead",
-		})
-	}
-
-	// Warn about fragment
-	if parsedURL.Fragment != "" {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q contains a fragment (#%s) which may cause unexpected behavior", baseURL, parsedURL.Fragment),
-			Hint:    "remove the fragment",
-		})
-	}
-
-	// Warn about query parameters
-	if parsedURL.RawQuery != "" {
-		issues = append(issues, ValidationIssue{
-			Message: fmt.Sprintf("URL %q contains query parameters which may cause unexpected behavior", baseURL),
-			Hint:    "remove query parameters from base URL",
-		})
-	}
-
-	return issues, nil
-}
-
-// isValidHostname checks if a hostname is valid
-func isValidHostname(hostname string) bool {
-	if len(hostname) == 0 || len(hostname) > 253 {
-		return false
-	}
-
-	// Check each label
-	for label := range strings.SplitSeq(hostname, ".") {
-		labelLen := len(label)
-		if labelLen == 0 || labelLen > 63 {
-			return false
-		}
-		// Label must start and end with alphanumeric
-		if !isAlphanumeric(label[0]) || !isAlphanumeric(label[labelLen-1]) {
-			return false
-		}
-		// Check all characters
-		for i := range labelLen {
-			ch := label[i]
-			if !isAlphanumeric(ch) && ch != '-' {
-				return false
-			}
-		}
-	}
-
-	return true
-}
-
-// isAlphanumeric checks if a byte is alphanumeric
-func isAlphanumeric(ch byte) bool {
-	return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9')
-}
-
-// isValidPort checks if a port string is valid
-func isValidPort(port string) bool {
-	// Parse port as integer
-	var portNum int
-	_, err := fmt.Sscanf(port, "%d", &portNum)
+	// Parse to check for other common mistakes
+	parsedURL, err := url.Parse(baseURL)
 	if err != nil {
-		return false
+		return nil, &URLValidationError{
+			URL: baseURL,
+			Err: err,
+			Hint: "possible issues:\n" +
+				"  - missing hostname\n" +
+				"  - invalid characters/spaces\n" +
+				"  - invalid port (must be 1-65535)\n" +
+				"  - query parameters (?)\n" +
+				"  - fragments (#)\n" +
+				"  - invalid URL encoding",
+		}
 	}
-	return portNum > 0 && portNum <= 65535
+
+	// Check for wrong scheme (e.g., git://, ssh://, ftp://)
+	if parsedURL.Scheme != "http" && parsedURL.Scheme != "https" {
+		return nil, &URLValidationError{
+			URL:  baseURL,
+			Err:  fmt.Errorf("unsupported scheme %q", parsedURL.Scheme),
+			Hint: "GitLab API requires http or https (try \"https://" + parsedURL.Host + "\")",
+		}
+	}
+
+	return parsedURL, nil
 }
 
 // setBaseURL sets the base URL for API requests to a custom endpoint.
 func (c *Client) setBaseURL(urlStr string) error {
-	// Validate the URL and get any issues
-	issues, err := validateBaseURL(urlStr)
-	if err != nil {
-		// Parse failure - return error immediately
-		return err
-	}
-
-	// Log all validation warnings in a single place
-	for _, issue := range issues {
-		if issue.Hint != "" {
-			urlWarningLogger.Printf("%s (hint: %s)", issue.Message, issue.Hint)
-		} else {
-			urlWarningLogger.Printf("%s", issue.Message)
-		}
-	}
-
 	// Make sure the given URL ends with a slash
 	if !strings.HasSuffix(urlStr, "/") {
 		urlStr += "/"
 	}
 
-	// Parse the URL (we know it won't fail because validateBaseURL already checked it)
-	baseURL, _ := url.Parse(urlStr)
+	// Validate and parse
+	baseURL, err := validateBaseURL(urlStr)
+	if err != nil {
+		var validationErr *URLValidationError
+		if errors.As(err, &validationErr) {
+			if validationErr.Hint != "" {
+				urlWarningLogger.Printf("%s (hint: %s)", validationErr.Err.Error(), validationErr.Hint)
+			} else {
+				urlWarningLogger.Printf("%s", validationErr.Err.Error())
+			}
+		}
+		// Don't return the error - just warn and continue
+		// Try to parse anyway as a fallback
+		baseURL, err = url.Parse(urlStr)
+		if err != nil {
+			// If we really can't parse it, we have to give up
+			return fmt.Errorf("failed to parse base URL: %w", err)
+		}
+	}
 
 	if !strings.HasSuffix(baseURL.Path, apiVersionPath) {
 		baseURL.Path += apiVersionPath
