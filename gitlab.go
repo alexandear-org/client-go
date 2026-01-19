@@ -1108,7 +1108,7 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	}
 
 	// Check if v is a bodyReader before setting up the defer
-	reader, isReader := v.(*bodyReader)
+	_, isReader := v.(*bodyReader)
 	if !isReader {
 		defer func() {
 			io.Copy(io.Discard, resp.Body)
@@ -1136,12 +1136,13 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	}
 
 	if v != nil {
-		if isReader {
+		switch v := v.(type) {
+		case *bodyReader:
 			// Preserve the body without copying
-			reader.ReadCloser = resp.Body
-		} else if w, ok := v.(io.Writer); ok {
-			_, err = io.Copy(w, resp.Body)
-		} else {
+			v.ReadCloser = resp.Body
+		case io.Writer:
+			_, err = io.Copy(v, resp.Body)
+		default:
 			err = json.NewDecoder(resp.Body).Decode(v)
 		}
 	}
