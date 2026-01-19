@@ -102,31 +102,40 @@ var _ IntegrationsServiceInterface = (*IntegrationsService)(nil)
 // https://docs.gitlab.com/api/group_integrations/
 // https://docs.gitlab.com/api/project_integrations/
 type Integration struct {
-	ID                             int64      `json:"id"`
-	Title                          string     `json:"title"`
-	Slug                           string     `json:"slug"`
-	CreatedAt                      *time.Time `json:"created_at"`
-	UpdatedAt                      *time.Time `json:"updated_at"`
-	Active                         bool       `json:"active"`
-	AlertEvents                    bool       `json:"alert_events"`
-	CommitEvents                   bool       `json:"commit_events"`
-	ConfidentialIssuesEvents       bool       `json:"confidential_issues_events"`
-	ConfidentialNoteEvents         bool       `json:"confidential_note_events"`
-	DeploymentEvents               bool       `json:"deployment_events"`
-	GroupConfidentialMentionEvents bool       `json:"group_confidential_mention_events"`
-	GroupMentionEvents             bool       `json:"group_mention_events"`
-	IncidentEvents                 bool       `json:"incident_events"`
-	IssuesEvents                   bool       `json:"issues_events"`
-	JobEvents                      bool       `json:"job_events"`
-	MergeRequestsEvents            bool       `json:"merge_requests_events"`
-	NoteEvents                     bool       `json:"note_events"`
-	PipelineEvents                 bool       `json:"pipeline_events"`
-	PushEvents                     bool       `json:"push_events"`
-	TagPushEvents                  bool       `json:"tag_push_events"`
-	VulnerabilityEvents            bool       `json:"vulnerability_events"`
-	WikiPageEvents                 bool       `json:"wiki_page_events"`
-	CommentOnEventEnabled          bool       `json:"comment_on_event_enabled"`
-	Inherited                      bool       `json:"inherited"`
+	ID                             int64                        `json:"id"`
+	Title                          string                       `json:"title"`
+	Slug                           string                       `json:"slug"`
+	CreatedAt                      *time.Time                   `json:"created_at"`
+	UpdatedAt                      *time.Time                   `json:"updated_at"`
+	Active                         bool                         `json:"active"`
+	AlertEvents                    bool                         `json:"alert_events"`
+	CommitEvents                   bool                         `json:"commit_events"`
+	ConfidentialIssuesEvents       bool                         `json:"confidential_issues_events"`
+	ConfidentialNoteEvents         bool                         `json:"confidential_note_events"`
+	DeploymentEvents               bool                         `json:"deployment_events"`
+	GroupConfidentialMentionEvents bool                         `json:"group_confidential_mention_events"`
+	GroupMentionEvents             bool                         `json:"group_mention_events"`
+	IncidentEvents                 bool                         `json:"incident_events"`
+	IssuesEvents                   bool                         `json:"issues_events"`
+	JobEvents                      bool                         `json:"job_events"`
+	MergeRequestsEvents            bool                         `json:"merge_requests_events"`
+	NoteEvents                     bool                         `json:"note_events"`
+	PipelineEvents                 bool                         `json:"pipeline_events"`
+	PushEvents                     bool                         `json:"push_events"`
+	TagPushEvents                  bool                         `json:"tag_push_events"`
+	VulnerabilityEvents            bool                         `json:"vulnerability_events"`
+	WikiPageEvents                 bool                         `json:"wiki_page_events"`
+	CommentOnEventEnabled          bool                         `json:"comment_on_event_enabled"`
+	Inherited                      bool                         `json:"inherited"`
+	Properties                     *HarborIntegrationProperties `json:"properties"`
+}
+
+// HarborIntegrationProperties represents Harbor specific properties
+// returned by the GitLab API.
+type HarborIntegrationProperties struct {
+	URL         string `json:"url"`
+	ProjectName string `json:"project_name"`
+	Username    string `json:"username"`
 }
 
 // ListActiveIntegrationsOptions represents the available

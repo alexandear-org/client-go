@@ -9,6 +9,58 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestGroupIntegrationUnmarshalHarborProperties(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/groups/1/integrations/harbor", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		fmt.Fprint(w, `{
+			"id": 45,
+			"title": "Harbor",
+			"slug": "harbor",
+			"created_at": "2023-01-01T00:00:00.000Z",
+			"updated_at": "2023-01-02T00:00:00.000Z",
+			"active": true,
+			"properties": {
+				"url": "https://demo.goharbor.io",
+				"project_name": "library",
+				"username": "testuser"
+			}
+		}`)
+	})
+
+	integration, resp, err := client.Integrations.GetGroupHarborSettings(1)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
+	assert.NotNil(t, integration.Properties)
+	assert.Equal(t, "https://demo.goharbor.io", integration.Properties.URL)
+	assert.Equal(t, "library", integration.Properties.ProjectName)
+	assert.Equal(t, "testuser", integration.Properties.Username)
+}
+
+func TestGroupIntegrationWithoutProperties(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/groups/1/integrations/microsoft-teams", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		fmt.Fprint(w, `{
+			"id": 1,
+			"title": "Microsoft Teams",
+			"slug": "microsoft-teams",
+			"created_at": "2023-01-01T00:00:00.000Z",
+			"updated_at": "2023-01-02T00:00:00.000Z",
+			"active": true
+		}`)
+	})
+
+	integration, resp, err := client.Integrations.GetGroupMicrosoftTeamsNotifications(1)
+	assert.NoError(t, err)
+	assert.NotNil(t, resp)
+	assert.Nil(t, integration.Properties)
+}
+
 func TestListActiveGroupIntegrations(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
