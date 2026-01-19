@@ -211,7 +211,7 @@ func (s SecureFilesService) DownloadSecureFile(pid any, id int64, options ...Req
 		return nil, resp, err
 	}
 
-	return preserver.body, resp, err
+	return preserver, resp, err
 }
 
 // RemoveSecureFile removes a project's secure file.

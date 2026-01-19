@@ -157,7 +157,7 @@ func (s *TerraformStatesService) DownloadLatest(pid any, name string, options ..
 		return nil, resp, err
 	}
 
-	return preserver.body, resp, nil
+	return preserver, resp, nil
 }
 
 func (s *TerraformStatesService) Download(pid any, name string, serial uint64, options ...RequestOptionFunc) (io.Reader, *Response, error) {
@@ -178,7 +178,7 @@ func (s *TerraformStatesService) Download(pid any, name string, serial uint64, o
 		return nil, resp, err
 	}
 
-	return preserver.body, resp, nil
+	return preserver, resp, nil
 }
 
 // Delete deletes a single Terraform state

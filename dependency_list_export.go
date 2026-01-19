@@ -133,5 +133,5 @@ func (s *DependencyListExportService) DownloadDependencyListExport(id int64, opt
 		return nil, resp, err
 	}
 
-	return preserver.body, resp, nil
+	return preserver, resp, nil
 }

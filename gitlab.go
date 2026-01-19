@@ -1060,16 +1060,10 @@ func (r *Response) populateLinkValues() {
 }
 
 // bodyPreserver is a special type that signals to Client.Do that we want to
-// preserve the response body without copying it. The body field will be set
+// preserve the response body without copying it. The embedded ReadCloser will be set
 // to the actual response body, and the caller is responsible for closing it.
 type bodyPreserver struct {
-	body io.ReadCloser
-}
-
-// Write implements io.Writer but does nothing. This prevents Client.Do from
-// copying the body content.
-func (bp *bodyPreserver) Write(_ []byte) (n int, err error) {
-	return 0, nil
+	io.ReadCloser
 }
 
 // Do sends an API request and returns the API response. The API response is
@@ -1144,7 +1138,7 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	if v != nil {
 		if isPreserver {
 			// Preserve the body without copying
-			preserver.body = resp.Body
+			preserver.ReadCloser = resp.Body
 		} else if w, ok := v.(io.Writer); ok {
 			_, err = io.Copy(w, resp.Body)
 		} else {
