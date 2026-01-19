@@ -132,6 +132,9 @@ type Integration struct {
 
 // HarborIntegrationProperties represents Harbor specific properties
 // returned by the GitLab API.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/group_integrations/#get-harbor-settings
 type HarborIntegrationProperties struct {
 	URL         string `json:"url"`
 	ProjectName string `json:"project_name"`
