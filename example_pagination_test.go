@@ -11,6 +11,9 @@ import (
 // Example_pagination demonstrates standard offset-based pagination.
 // This automatically handles pagination using page numbers.
 func Example_pagination() {
+	// Note: The setupPaginationMock() function below is ONLY for the example purpose
+	// and has nothing to do with how a user will use client-go.
+	// In production, you would use a real authenticated GitLab client.
 	client, server := setupPaginationMock(false)
 	defer server.Close()
 
@@ -40,6 +43,9 @@ func Example_pagination() {
 // Keyset pagination is more efficient for large datasets and prevents
 // duplicates when data changes during pagination.
 func Example_keysetPagination() {
+	// Note: The setupPaginationMock() function below is ONLY for the example purpose
+	// and has nothing to do with how a user will use client-go.
+	// In production, you would use a real authenticated GitLab client.
 	client, server := setupPaginationMock(true)
 	defer server.Close()
 

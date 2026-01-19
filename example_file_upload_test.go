@@ -8,6 +8,9 @@ import (
 
 // Example_fileUpload demonstrates uploading a file to a GitLab repository.
 func Example_fileUpload() {
+	// Note: The setupFileUploadMock() function below is ONLY for the example purpose
+	// and has nothing to do with how a user will use client-go.
+	// In production, you would use a real authenticated GitLab client.
 	client, server := setupFileUploadMock()
 	defer server.Close()
 
