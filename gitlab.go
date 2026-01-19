@@ -1059,10 +1059,10 @@ func (r *Response) populateLinkValues() {
 	}
 }
 
-// bodyPreserver is a special type that signals to Client.Do that we want to
+// bodyReader is a special type that signals to Client.Do that we want to
 // preserve the response body without copying it. The embedded ReadCloser will be set
 // to the actual response body, and the caller is responsible for closing it.
-type bodyPreserver struct {
+type bodyReader struct {
 	io.ReadCloser
 }
 
@@ -1070,7 +1070,7 @@ type bodyPreserver struct {
 // JSON decoded and stored in the value pointed to by v, or returned as an
 // error if an API error has occurred. If v implements the io.Writer
 // interface, the raw response body will be written to v, without attempting to
-// first decode it. If v is a *bodyPreserver, the response body is preserved
+// first decode it. If v is a *bodyReader, the response body is preserved
 // without copying and the caller is responsible for closing it.
 func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	// Wait will block until the limiter can obtain a new token.
@@ -1107,9 +1107,9 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 		return nil, err
 	}
 
-	// Check if v is a bodyPreserver before setting up the defer
-	preserver, isPreserver := v.(*bodyPreserver)
-	if !isPreserver {
+	// Check if v is a bodyReader before setting up the defer
+	reader, isReader := v.(*bodyReader)
+	if !isReader {
 		defer func() {
 			io.Copy(io.Discard, resp.Body)
 			resp.Body.Close()
@@ -1127,8 +1127,8 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	if err != nil {
 		// Even though there was an error, we still return the response
 		// in case the caller wants to inspect it further.
-		// If using bodyPreserver, still need to close the body on error
-		if isPreserver {
+		// If using bodyReader, still need to close the body on error
+		if isReader {
 			io.Copy(io.Discard, resp.Body)
 			resp.Body.Close()
 		}
@@ -1136,9 +1136,9 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 	}
 
 	if v != nil {
-		if isPreserver {
+		if isReader {
 			// Preserve the body without copying
-			preserver.ReadCloser = resp.Body
+			reader.ReadCloser = resp.Body
 		} else if w, ok := v.(io.Writer); ok {
 			_, err = io.Copy(w, resp.Body)
 		} else {

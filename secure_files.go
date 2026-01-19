@@ -205,13 +205,13 @@ func (s SecureFilesService) DownloadSecureFile(pid any, id int64, options ...Req
 		return nil, nil, err
 	}
 
-	preserver := &bodyPreserver{}
-	resp, err := s.client.Do(req, preserver)
+	reader := &bodyReader{}
+	resp, err := s.client.Do(req, reader)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return preserver, resp, err
+	return reader, resp, err
 }
 
 // RemoveSecureFile removes a project's secure file.

@@ -127,11 +127,11 @@ func (s *DependencyListExportService) DownloadDependencyListExport(id int64, opt
 		return nil, nil, err
 	}
 
-	preserver := &bodyPreserver{}
-	resp, err := s.client.Do(req, preserver)
+	reader := &bodyReader{}
+	resp, err := s.client.Do(req, reader)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return preserver, resp, nil
+	return reader, resp, nil
 }
