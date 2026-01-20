@@ -1,7 +1,6 @@
 package gitlab
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"net/http"
@@ -128,11 +127,11 @@ func (s *DependencyListExportService) DownloadDependencyListExport(id int64, opt
 		return nil, nil, err
 	}
 
-	var sbomBuffer bytes.Buffer
-	resp, err := s.client.Do(req, &sbomBuffer)
+	reader := &bodyReader{}
+	resp, err := s.client.Do(req, reader)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return &sbomBuffer, resp, nil
+	return reader, resp, nil
 }
