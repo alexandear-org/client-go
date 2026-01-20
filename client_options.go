@@ -18,6 +18,8 @@ package gitlab
 
 import (
 	"errors"
+	"io"
+	"log"
 	"net/http"
 	"time"
 
@@ -146,6 +148,17 @@ func WithRequestOptions(options ...RequestOptionFunc) ClientOptionFunc {
 func WithUserAgent(userAgent string) ClientOptionFunc {
 	return func(c *Client) error {
 		c.UserAgent = userAgent
+		return nil
+	}
+}
+
+// WithURLWarningOutput sets the output destination for URL validation warnings.
+func WithURLWarningOutput(w io.Writer) ClientOptionFunc {
+	return func(c *Client) error {
+		if w == nil {
+			return errors.New("writer cannot be nil")
+		}
+		c.urlWarningLogger = log.New(w, "gitlab-client: ", log.LstdFlags)
 		return nil
 	}
 }

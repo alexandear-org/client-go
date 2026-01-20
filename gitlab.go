@@ -95,15 +95,6 @@ func (e *URLValidationError) Unwrap() error {
 	return e.Err
 }
 
-// urlWarningLogger is used to print URL validation warnings
-var urlWarningLogger = log.New(os.Stderr, "gitlab-client: ", log.LstdFlags)
-
-// SetURLWarningOutput sets the output destination for URL validation warnings.
-// Set to io.Discard to disable warnings.
-func SetURLWarningOutput(w io.Writer) {
-	urlWarningLogger.SetOutput(w)
-}
-
 // A Client manages communication with the GitLab API.
 type Client struct {
 	// HTTP client used to communicate with the API.
@@ -140,6 +131,9 @@ type Client struct {
 	// interceptors contain the stack of *http.Client round tripper builder func
 	// which are used to decorate the http.Client#Transport value.
 	interceptors []Interceptor
+
+	// urlWarningLogger is used to print URL validation warnings
+	urlWarningLogger *log.Logger
 
 	// User agent used when communicating with the GitLab API.
 	UserAgent string
@@ -409,8 +403,9 @@ func NewOAuthClient(token string, options ...ClientOptionFunc) (*Client, error) 
 // NewAuthSourceClient returns a new GitLab API client that uses the AuthSource for authentication.
 func NewAuthSourceClient(as AuthSource, options ...ClientOptionFunc) (*Client, error) {
 	c := &Client{
-		UserAgent:  userAgent,
-		authSource: as,
+		UserAgent:        userAgent,
+		authSource:       as,
+		urlWarningLogger: log.New(os.Stderr, "gitlab-client: ", log.LstdFlags),
 	}
 
 	// Configure the HTTP client.
@@ -829,7 +824,6 @@ func (c *Client) BaseURL() *url.URL {
 }
 
 // validateBaseURL checks for common real-world mistakes and returns them as errors.
-// Does not log - that's done by setBaseURL.
 // Returns the parsed URL if validation succeeds.
 func validateBaseURL(baseURL string) (*url.URL, error) {
 	// Check for empty URL
@@ -888,14 +882,9 @@ func (c *Client) setBaseURL(urlStr string) error {
 	// Validate and parse
 	baseURL, err := validateBaseURL(urlStr)
 	if err != nil {
-		var validationErr *URLValidationError
-		if errors.As(err, &validationErr) {
-			if validationErr.Hint != "" {
-				urlWarningLogger.Printf("%s (hint: %s)", validationErr.Err.Error(), validationErr.Hint)
-			} else {
-				urlWarningLogger.Printf("%s", validationErr.Err.Error())
-			}
-		}
+		// Log the validation warning
+		c.urlWarningLogger.Printf("%v", err)
+
 		// Don't return the error - just warn and continue
 		// Try to parse anyway as a fallback
 		baseURL, err = url.Parse(urlStr)
