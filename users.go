@@ -1600,6 +1600,31 @@ func (s *UsersService) GetUserMemberships(user int64, opt *GetUserMembershipOpti
 	return m, resp, nil
 }
 
+// GetPersonalProjectsOptions represents the options available to query user's personal projects.
+//
+// GitLab API docs:
+// TBD
+type GetPersonalProjectsOptions struct {
+	ListOptions
+}
+
+func (s *UsersService) GetPersonalProjects(user int64, opt *GetPersonalProjectsOptions, options ...RequestOptionFunc) ([]*Project, *Response, error) {
+	u := fmt.Sprintf("users/%d/projects", user)
+
+	req, err := s.client.NewRequest(http.MethodGet, u, opt, options)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var m []*Project
+	resp, err := s.client.Do(req, &m)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return m, resp, nil
+}
+
 func (s *UsersService) DisableTwoFactor(user int64, options ...RequestOptionFunc) error {
 	u := fmt.Sprintf("users/%d/disable_two_factor", user)
 
