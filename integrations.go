@@ -135,7 +135,7 @@ type Integration struct {
 // GitLab API docs:
 // https://docs.gitlab.com/api/group_integrations/#get-harbor-settings
 type HarborIntegration struct {
-	*Integration
+	Integration
 	Properties *HarborIntegrationProperties `json:"properties"`
 }
 

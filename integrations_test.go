@@ -278,7 +278,7 @@ func TestGetGroupHarborSettings(t *testing.T) {
 	createdAt, _ := time.Parse(time.RFC3339, "2023-01-01T00:00:00.000Z")
 	updatedAt, _ := time.Parse(time.RFC3339, "2023-01-02T00:00:00.000Z")
 	want := &HarborIntegration{
-		Integration: &Integration{
+		Integration: Integration{
 			ID:                       1,
 			Title:                    "Harbor",
 			Slug:                     "harbor",
