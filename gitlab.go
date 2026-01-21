@@ -383,12 +383,23 @@ func NewAuthSourceClient(as AuthSource, options ...ClientOptionFunc) (*Client, e
 		authSource: as,
 	}
 
+	transport := cleanhttp.DefaultPooledTransport()
+	transport.MaxConnsPerHost = 10
+	transport.MaxIdleConnsPerHost = 5
+	transport.IdleConnTimeout = 90 * time.Second
+	transport.ExpectContinueTimeout = 1 * time.Second
+
+	httpClient := &http.Client{
+		Transport: transport,
+		Timeout:   30 * time.Second,
+	}
+
 	// Configure the HTTP client.
 	c.client = &retryablehttp.Client{
 		Backoff:      c.retryHTTPBackoff,
 		CheckRetry:   c.retryHTTPCheck,
 		ErrorHandler: retryablehttp.PassthroughErrorHandler,
-		HTTPClient:   cleanhttp.DefaultPooledClient(),
+		HTTPClient:   httpClient,
 		RetryWaitMin: 100 * time.Millisecond,
 		RetryWaitMax: 400 * time.Millisecond,
 		RetryMax:     5,
@@ -629,6 +640,13 @@ func (c *Client) retryHTTPCheck(ctx context.Context, resp *http.Response, err er
 	}
 
 	if err != nil {
+		// Check for HTTP/2 stream errors
+		if strings.Contains(err.Error(), "stream error") ||
+			strings.Contains(err.Error(), "INTERNAL_ERROR") ||
+			strings.Contains(err.Error(), "http2:") {
+			return true, nil
+		}
+
 		// We should be able to retry requests with assumed idempotent HTTP methods.
 		// In a future iteration we might want to annotate requests that are idempotent
 		// to further improve this logic here.
@@ -1059,6 +1077,12 @@ func (r *Response) populateLinkValues() {
 	}
 }
 
+func (c *Client) closeIdleConnections() {
+	if transport, ok := c.client.HTTPClient.Transport.(*http.Transport); ok {
+		transport.CloseIdleConnections()
+	}
+}
+
 // Do sends an API request and returns the API response. The API response is
 // JSON decoded and stored in the value pointed to by v, or returned as an
 // error if an API error has occurred. If v implements the io.Writer
@@ -1096,12 +1120,20 @@ func (c *Client) Do(req *retryablehttp.Request, v any) (*Response, error) {
 
 	resp, err := client.Do(req)
 	if err != nil {
+		// Reset connections on HTTP/2 stream errors
+		if strings.Contains(err.Error(), "stream error") ||
+			strings.Contains(err.Error(), "INTERNAL_ERROR") {
+			c.closeIdleConnections()
+		}
 		return nil, err
 	}
 
 	defer func() {
-		io.Copy(io.Discard, resp.Body)
-		resp.Body.Close()
+		if resp.Body != nil {
+			// Read remaining data to prevent connection issues
+			io.Copy(io.Discard, resp.Body)
+			resp.Body.Close()
+		}
 	}()
 
 	// If not yet configured, try to configure the rate limiter
@@ -1274,8 +1306,13 @@ func HasStatusCode(err error, statusCode int) bool {
 
 // newRetryableHTTPClientWithRetryCheck returns a `retryablehttp.Client` clone of itself with the given CheckRetry function
 func (c *Client) newRetryableHTTPClientWithRetryCheck(cr retryablehttp.CheckRetry) *retryablehttp.Client {
+	httpClient := &http.Client{
+		Transport: c.client.HTTPClient.Transport,
+		Timeout:   c.client.HTTPClient.Timeout,
+	}
+
 	return &retryablehttp.Client{
-		HTTPClient:     c.client.HTTPClient,
+		HTTPClient:     httpClient,
 		Logger:         c.client.Logger,
 		RetryWaitMin:   c.client.RetryWaitMin,
 		RetryWaitMax:   c.client.RetryWaitMax,
