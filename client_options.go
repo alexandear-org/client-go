@@ -156,7 +156,7 @@ func WithUserAgent(userAgent string) ClientOptionFunc {
 func WithURLWarningOutput(w io.Writer) ClientOptionFunc {
 	return func(c *Client) error {
 		if w == nil {
-			return errors.New("writer cannot be nil")
+			return errors.New("URL warning output writer cannot be nil, use io.Discard to discard the URL warnings")
 		}
 		c.urlWarningLogger = log.New(w, "gitlab-client: ", log.LstdFlags)
 		return nil
