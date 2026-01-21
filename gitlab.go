@@ -24,7 +24,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
+	"log/slog"
 	"maps"
 	"math"
 	"math/rand"
@@ -91,10 +91,6 @@ func (e *URLValidationError) Error() string {
 	return msg
 }
 
-func (e *URLValidationError) Unwrap() error {
-	return e.Err
-}
-
 // A Client manages communication with the GitLab API.
 type Client struct {
 	// HTTP client used to communicate with the API.
@@ -133,7 +129,7 @@ type Client struct {
 	interceptors []Interceptor
 
 	// urlWarningLogger is used to print URL validation warnings
-	urlWarningLogger *log.Logger
+	urlWarningLogger *slog.Logger
 
 	// User agent used when communicating with the GitLab API.
 	UserAgent string
@@ -405,7 +401,7 @@ func NewAuthSourceClient(as AuthSource, options ...ClientOptionFunc) (*Client, e
 	c := &Client{
 		UserAgent:        userAgent,
 		authSource:       as,
-		urlWarningLogger: log.New(os.Stderr, "gitlab-client: ", log.LstdFlags),
+		urlWarningLogger: slog.New(slog.NewTextHandler(os.Stderr, nil)),
 	}
 
 	// Configure the HTTP client.
@@ -831,7 +827,7 @@ func validateBaseURL(baseURL string) (*url.URL, error) {
 		return nil, &URLValidationError{
 			URL:  baseURL,
 			Err:  errors.New("empty URL"),
-			Hint: "provide a valid GitLab instance URL (e.g., \"https://gitlab.com\")",
+			Hint: `provide a valid GitLab instance URL (e.g., "https://gitlab.com")`,
 		}
 	}
 
@@ -850,13 +846,13 @@ func validateBaseURL(baseURL string) (*url.URL, error) {
 		return nil, &URLValidationError{
 			URL: baseURL,
 			Err: err,
-			Hint: "possible issues:\n" +
-				"  - missing hostname\n" +
-				"  - invalid characters/spaces\n" +
-				"  - invalid port (must be 1-65535)\n" +
-				"  - query parameters (?)\n" +
-				"  - fragments (#)\n" +
-				"  - invalid URL encoding",
+			Hint: `possible issues:
+		  - missing hostname
+		  - invalid characters/spaces
+		  - invalid port (must be 1-65535)
+		  - query parameters (?)
+		  - fragments (#)
+		  - invalid URL encoding`,
 		}
 	}
 
@@ -865,7 +861,7 @@ func validateBaseURL(baseURL string) (*url.URL, error) {
 		return nil, &URLValidationError{
 			URL:  baseURL,
 			Err:  fmt.Errorf("unsupported scheme %q", parsedURL.Scheme),
-			Hint: "GitLab API requires http or https (try \"https://" + parsedURL.Host + "\")",
+			Hint: fmt.Sprintf(`GitLab API requires http or https (try "https://%s")`, parsedURL.Host),
 		}
 	}
 
@@ -883,7 +879,7 @@ func (c *Client) setBaseURL(urlStr string) error {
 	baseURL, err := validateBaseURL(urlStr)
 	if err != nil {
 		// Log the validation warning
-		c.urlWarningLogger.Printf("%v", err)
+		c.urlWarningLogger.Warn("URL validation warning", "error", err)
 
 		// Don't return the error - just warn and continue
 		// Try to parse anyway as a fallback

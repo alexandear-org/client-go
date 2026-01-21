@@ -19,7 +19,7 @@ package gitlab
 import (
 	"errors"
 	"io"
-	"log"
+	"log/slog"
 	"net/http"
 	"time"
 
@@ -158,7 +158,7 @@ func WithURLWarningOutput(w io.Writer) ClientOptionFunc {
 		if w == nil {
 			return errors.New("URL warning output writer cannot be nil, use io.Discard to discard the URL warnings")
 		}
-		c.urlWarningLogger = log.New(w, "gitlab-client: ", log.LstdFlags)
+		c.urlWarningLogger = slog.New(slog.NewTextHandler(w, nil))
 		return nil
 	}
 }

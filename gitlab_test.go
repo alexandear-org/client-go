@@ -22,6 +22,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net"
 	"net/http"
 	"net/http/cookiejar"
@@ -1578,15 +1579,51 @@ func TestSetBaseURL(t *testing.T) {
 	}
 }
 
-func TestURLValidationError_Unwrap(t *testing.T) {
+func TestSetBaseURL_ValidationWarnings(t *testing.T) {
 	t.Parallel()
 
-	baseErr := errors.New("parse error")
-	wrappedErr := &URLValidationError{
-		URL:  "invalid://url",
-		Err:  baseErr,
-		Hint: "fix the URL",
+	tests := []struct {
+		name        string
+		input       string
+		expectError bool
+	}{
+		{
+			name:        "empty URL logs warning but continues",
+			input:       "",
+			expectError: false,
+		},
+		{
+			name:        "missing scheme logs warning but continues",
+			input:       "gitlab.com",
+			expectError: false,
+		},
+		{
+			name:        "wrong scheme logs warning but continues",
+			input:       "git://gitlab.com",
+			expectError: false,
+		},
+		{
+			name:        "unparseable URL returns error",
+			input:       "://invalid",
+			expectError: true,
+		},
 	}
 
-	assert.ErrorIs(t, wrappedErr, baseErr)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			c := &Client{
+				urlWarningLogger: slog.New(slog.NewTextHandler(io.Discard, nil)),
+			}
+
+			err := c.setBaseURL(tt.input)
+
+			if tt.expectError {
+				assert.Error(t, err)
+			} else {
+				assert.NoError(t, err)
+			}
+		})
+	}
 }
