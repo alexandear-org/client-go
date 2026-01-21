@@ -18,7 +18,6 @@ package gitlab
 
 import (
 	"errors"
-	"io"
 	"log/slog"
 	"net/http"
 	"time"
@@ -152,13 +151,13 @@ func WithUserAgent(userAgent string) ClientOptionFunc {
 	}
 }
 
-// WithURLWarningOutput sets the output destination for URL validation warnings.
-func WithURLWarningOutput(w io.Writer) ClientOptionFunc {
+// WithURLWarningLogger sets a custom logger for URL validation warnings.
+func WithURLWarningLogger(logger *slog.Logger) ClientOptionFunc {
 	return func(c *Client) error {
-		if w == nil {
-			return errors.New("URL warning output writer cannot be nil, use io.Discard to discard the URL warnings")
+		if logger == nil {
+			return errors.New("logger cannot be nil, use slog.New(slog.NewTextHandler(io.Discard, nil)) to discard warnings")
 		}
-		c.urlWarningLogger = slog.New(slog.NewTextHandler(w, nil))
+		c.urlWarningLogger = logger
 		return nil
 	}
 }
