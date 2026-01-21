@@ -44,7 +44,7 @@ type (
 		//
 		// GitLab API docs:
 		// https://docs.gitlab.com/api/group_integrations/#get-harbor-settings
-		GetGroupHarborSettings(gid any, options ...RequestOptionFunc) (*Integration, *Response, error)
+		GetGroupHarborSettings(gid any, options ...RequestOptionFunc) (*HarborIntegration, *Response, error)
 
 		// SetGroupMicrosoftTeamsNotifications sets up Microsoft Teams notifications for a group.
 		//
@@ -124,10 +124,19 @@ type Integration struct {
 	PushEvents                     bool                         `json:"push_events"`
 	TagPushEvents                  bool                         `json:"tag_push_events"`
 	VulnerabilityEvents            bool                         `json:"vulnerability_events"`
-	WikiPageEvents                 bool                         `json:"wiki_page_events"`
-	CommentOnEventEnabled          bool                         `json:"comment_on_event_enabled"`
-	Inherited                      bool                         `json:"inherited"`
-	Properties                     *HarborIntegrationProperties `json:"properties"`
+	WikiPageEvents        bool `json:"wiki_page_events"`
+	CommentOnEventEnabled bool `json:"comment_on_event_enabled"`
+	Inherited             bool `json:"inherited"`
+}
+
+// HarborIntegration represents the Harbor integration settings.
+// It embeds the generic Integration struct and adds Harbor-specific properties.
+//
+// GitLab API docs:
+// https://docs.gitlab.com/api/group_integrations/#get-harbor-settings
+type HarborIntegration struct {
+	*Integration
+	Properties *HarborIntegrationProperties `json:"properties"`
 }
 
 // HarborIntegrationProperties represents Harbor specific properties
@@ -193,8 +202,8 @@ func (s *IntegrationsService) DisableGroupHarbor(gid any, options ...RequestOpti
 	return resp, err
 }
 
-func (s *IntegrationsService) GetGroupHarborSettings(gid any, options ...RequestOptionFunc) (*Integration, *Response, error) {
-	return do[*Integration](
+func (s *IntegrationsService) GetGroupHarborSettings(gid any, options ...RequestOptionFunc) (*HarborIntegration, *Response, error) {
+	return do[*HarborIntegration](
 		s.client,
 		withPath("groups/%s/integrations/harbor", GroupID{gid}),
 		withMethod(http.MethodGet),
