@@ -39,8 +39,6 @@ func TestGroupIntegrationUnmarshalHarborProperties(t *testing.T) {
 	assert.Equal(t, "testuser", integration.Properties.Username)
 }
 
-
-
 func TestListActiveGroupIntegrations(t *testing.T) {
 	t.Parallel()
 	mux, client := setup(t)
