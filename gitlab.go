@@ -840,7 +840,7 @@ func validateBaseURL(baseURL string) (*url.URL, error) {
 		return nil, &URLValidationError{
 			URL:  baseURL,
 			Err:  errors.New("missing scheme"),
-			Hint: "try \"https://" + baseURL + "\"",
+			Hint: fmt.Sprintf(`try "https://%s"`, baseURL),
 		}
 	}
 
