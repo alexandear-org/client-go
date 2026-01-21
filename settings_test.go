@@ -32,7 +32,7 @@ func TestGetSettings(t *testing.T) {
 
 	mux.HandleFunc("/api/v4/application/settings", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, http.MethodGet)
-		fmt.Fprint(w, `{"id":1,    "default_projects_limit" : 100000}`)
+		fmt.Fprint(w, `{"id":1, "default_projects_limit" : 100000}`)
 	})
 
 	settings, _, err := client.Settings.GetSettings()
@@ -160,4 +160,51 @@ func TestSettings_RequestBody(t *testing.T) {
 	}
 
 	assert.Equal(t, want["enforce_ci_inbound_job_token_scope_enabled"], requestBody["enforce_ci_inbound_job_token_scope_enabled"])
+}
+
+func TestSettingsGet_RequestBody_AnonymousSearchesAllowed(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	mux.HandleFunc("/api/v4/application/settings", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodGet)
+		fmt.Fprint(w, `{"id":1, "anonymous_searches_allowed": true}`)
+	})
+
+	settings, _, err := client.Settings.GetSettings()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.True(t, settings.AnonymousSearchesAllowed)
+}
+
+func TestSettingsUpdate_RequestBody_AnonymousSearchesAllowed(t *testing.T) {
+	t.Parallel()
+	mux, client := setup(t)
+
+	var requestBody map[string]any
+	mux.HandleFunc("/api/v4/application/settings", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, http.MethodPut)
+
+		err := json.NewDecoder(r.Body).Decode(&requestBody)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		fmt.Fprint(w, `{"id":1, "default_projects_limit" : 100000, "anonymous_searches_allowed": false}`)
+	})
+
+	_, _, err := client.Settings.UpdateSettings(&UpdateSettingsOptions{
+		AnonymousSearchesAllowed: Ptr(false),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	want := map[string]any{
+		"anonymous_searches_allowed": false,
+	}
+
+	assert.Equal(t, want["anonymous_searches_allowed"], requestBody["anonymous_searches_allowed"])
 }
