@@ -1,3 +1,9 @@
+## Unreleased
+
+### ⚠️ Breaking Changes
+
+- The following download methods now return `io.ReadCloser` instead of `io.Reader`: `TerraformStates.Download`, `TerraformStates.DownloadLatest`, `DependencyListExport.DownloadDependencyListExport`, and `SecureFiles.DownloadSecureFile`. Callers are now responsible for closing the returned `io.ReadCloser` to avoid leaking HTTP response bodies.
+
 ## 1.13.0
 
 ### 🚀 Features

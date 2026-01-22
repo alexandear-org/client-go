@@ -14,7 +14,6 @@
 package gitlab
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"net/http"
@@ -26,7 +25,12 @@ type (
 		ListProjectSecureFiles(pid any, opt *ListProjectSecureFilesOptions, options ...RequestOptionFunc) ([]*SecureFile, *Response, error)
 		ShowSecureFileDetails(pid any, id int64, options ...RequestOptionFunc) (*SecureFile, *Response, error)
 		CreateSecureFile(pid any, content io.Reader, opt *CreateSecureFileOptions, options ...RequestOptionFunc) (*SecureFile, *Response, error)
-		DownloadSecureFile(pid any, id int64, options ...RequestOptionFunc) (io.Reader, *Response, error)
+		// DownloadSecureFile downloads the contents of a project's secure file.
+		//
+		// The returned value implements io.ReadCloser and the caller is
+		// responsible for closing it to avoid leaking the underlying response
+		// body.
+		DownloadSecureFile(pid any, id int64, options ...RequestOptionFunc) (io.ReadCloser, *Response, error)
 		RemoveSecureFile(pid any, id int64, options ...RequestOptionFunc) (*Response, error)
 	}
 
@@ -190,11 +194,7 @@ func (s SecureFilesService) CreateSecureFile(pid any, content io.Reader, opt *Cr
 	return file, resp, nil
 }
 
-// DownloadSecureFile downloads the contents of a project's secure file.
-//
-// GitLab API docs:
-// https://docs.gitlab.com/api/secure_files/#download-secure-file
-func (s SecureFilesService) DownloadSecureFile(pid any, id int64, options ...RequestOptionFunc) (io.Reader, *Response, error) {
+func (s SecureFilesService) DownloadSecureFile(pid any, id int64, options ...RequestOptionFunc) (io.ReadCloser, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -206,13 +206,13 @@ func (s SecureFilesService) DownloadSecureFile(pid any, id int64, options ...Req
 		return nil, nil, err
 	}
 
-	var file bytes.Buffer
-	resp, err := s.client.Do(req, &file)
+	reader := &bodyReader{}
+	resp, err := s.client.Do(req, reader)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return &file, resp, err
+	return reader, resp, err
 }
 
 // RemoveSecureFile removes a project's secure file.

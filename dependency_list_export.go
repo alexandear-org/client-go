@@ -1,7 +1,6 @@
 package gitlab
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"net/http"
@@ -29,7 +28,7 @@ type (
 
 		// DownloadDependencyListExport downloads a single dependency list export.
 		//
-		// The github.com/CycloneDX/cyclonedx-go package can be used to parse the data from the returned io.Reader.
+		// The github.com/CycloneDX/cyclonedx-go package can be used to parse the data from the returned io.ReadCloser.
 		//
 		//	sbom := new(cdx.BOM)
 		//	decoder := cdx.NewBOMDecoder(reader, cdx.BOMFileFormatJSON)
@@ -40,7 +39,12 @@ type (
 		//
 		// GitLab docs:
 		// https://docs.gitlab.com/api/dependency_list_export/#download-dependency-list-export
-		DownloadDependencyListExport(id int64, options ...RequestOptionFunc) (io.Reader, *Response, error)
+		// DownloadDependencyListExport downloads a single dependency list export.
+		//
+		// The returned value implements io.ReadCloser and the caller is
+		// responsible for closing it to avoid leaking the underlying response
+		// body.
+		DownloadDependencyListExport(id int64, options ...RequestOptionFunc) (io.ReadCloser, *Response, error)
 	}
 
 	// DependencyListExportService handles communication with the dependency list export
@@ -119,7 +123,7 @@ func (s *DependencyListExportService) GetDependencyListExport(id int64, options 
 	return export, resp, nil
 }
 
-func (s *DependencyListExportService) DownloadDependencyListExport(id int64, options ...RequestOptionFunc) (io.Reader, *Response, error) {
+func (s *DependencyListExportService) DownloadDependencyListExport(id int64, options ...RequestOptionFunc) (io.ReadCloser, *Response, error) {
 	// GET /dependency_list_exports/:id/download
 	downloadExportPath := fmt.Sprintf("dependency_list_exports/%d/download", id)
 
@@ -128,11 +132,11 @@ func (s *DependencyListExportService) DownloadDependencyListExport(id int64, opt
 		return nil, nil, err
 	}
 
-	var sbomBuffer bytes.Buffer
-	resp, err := s.client.Do(req, &sbomBuffer)
+	reader := &bodyReader{}
+	resp, err := s.client.Do(req, reader)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return &sbomBuffer, resp, nil
+	return reader, resp, nil
 }

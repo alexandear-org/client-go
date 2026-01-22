@@ -1,7 +1,6 @@
 package gitlab
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"net/http"
@@ -12,8 +11,19 @@ type (
 	TerraformStatesServiceInterface interface {
 		List(projectFullPath string, options ...RequestOptionFunc) ([]TerraformState, *Response, error)
 		Get(projectFullPath string, name string, options ...RequestOptionFunc) (*TerraformState, *Response, error)
-		Download(pid any, name string, serial uint64, options ...RequestOptionFunc) (io.Reader, *Response, error)
-		DownloadLatest(pid any, name string, options ...RequestOptionFunc) (io.Reader, *Response, error)
+		// Download downloads the contents of a specific Terraform state version.
+		//
+		// The returned value implements io.ReadCloser and the caller is
+		// responsible for closing it to avoid leaking the underlying response
+		// body.
+		Download(pid any, name string, serial uint64, options ...RequestOptionFunc) (io.ReadCloser, *Response, error)
+		// DownloadLatest downloads the contents of the latest Terraform state
+		// version.
+		//
+		// The returned value implements io.ReadCloser and the caller is
+		// responsible for closing it to avoid leaking the underlying response
+		// body.
+		DownloadLatest(pid any, name string, options ...RequestOptionFunc) (io.ReadCloser, *Response, error)
 		Delete(pid any, name string, options ...RequestOptionFunc) (*Response, error)
 		DeleteVersion(pid any, name string, serial uint64, options ...RequestOptionFunc) (*Response, error)
 		Lock(pid any, name string, options ...RequestOptionFunc) (*Response, error)
@@ -140,7 +150,7 @@ func (s *TerraformStatesService) Get(projectFullPath string, name string, option
 	return response.Data.Project.TerraformState, resp, nil
 }
 
-func (s *TerraformStatesService) DownloadLatest(pid any, name string, options ...RequestOptionFunc) (io.Reader, *Response, error) {
+func (s *TerraformStatesService) DownloadLatest(pid any, name string, options ...RequestOptionFunc) (io.ReadCloser, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -152,16 +162,16 @@ func (s *TerraformStatesService) DownloadLatest(pid any, name string, options ..
 		return nil, nil, err
 	}
 
-	var b bytes.Buffer
-	resp, err := s.client.Do(req, &b)
+	reader := &bodyReader{}
+	resp, err := s.client.Do(req, reader)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return &b, resp, nil
+	return reader, resp, nil
 }
 
-func (s *TerraformStatesService) Download(pid any, name string, serial uint64, options ...RequestOptionFunc) (io.Reader, *Response, error) {
+func (s *TerraformStatesService) Download(pid any, name string, serial uint64, options ...RequestOptionFunc) (io.ReadCloser, *Response, error) {
 	project, err := parseID(pid)
 	if err != nil {
 		return nil, nil, err
@@ -173,13 +183,13 @@ func (s *TerraformStatesService) Download(pid any, name string, serial uint64, o
 		return nil, nil, err
 	}
 
-	var b bytes.Buffer
-	resp, err := s.client.Do(req, &b)
+	reader := &bodyReader{}
+	resp, err := s.client.Do(req, reader)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return &b, resp, nil
+	return reader, resp, nil
 }
 
 // Delete deletes a single Terraform state
