@@ -21,6 +21,11 @@ import (
 )
 
 type (
+	// SecureFilesServiceInterface defines the methods for the secure files
+	// related part of the GitLab API.
+	//
+	// GitLab API docs:
+	// https://docs.gitlab.com/api/secure_files/
 	SecureFilesServiceInterface interface {
 		ListProjectSecureFiles(pid any, opt *ListProjectSecureFilesOptions, options ...RequestOptionFunc) ([]*SecureFile, *Response, error)
 		ShowSecureFileDetails(pid any, id int64, options ...RequestOptionFunc) (*SecureFile, *Response, error)
